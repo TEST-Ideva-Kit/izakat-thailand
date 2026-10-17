@@ -210,6 +210,7 @@ Mark a task complete only after its stated procedure passes and its evidence is 
 
     Done when the handoff exists with ACC-09 explicitly open. **This task stays unchecked while T002 or T003 is open**, as 002 T040 does. Record an incomplete handoff instead.
   - Left unchecked (2026-10-17): T002 and T003 are open. The handoff files (`validation/README.md`, `specs/README.md`, `CLAUDE.md`) were not written in this increment. Host evidence is indexed in `validation/domain.md`.
+  - Status (2026-10-18): **incomplete handoff recorded** in [validation/README.md](validation/README.md) (ACC-09 open; T001, T002, T003 open). Left unchecked. `specs/README.md` and `CLAUDE.md` were updated the same day.
 
 ## Story delivery and coverage
 

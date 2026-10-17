@@ -376,6 +376,7 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
   - Files: `specs/004-zakat-planning/validation/README.md`, `specs/README.md`, `CLAUDE.md`.
   - Depends: T023, T024. Trace: FR-001–FR-026; ACC-01–ACC-18.
   - Verify / done: Link evidence per ACC ID. List as open: T002, T025–T028, 003 T002–T003, D-01 to D-16, and the rule that results stay provisional until an approved version exists. **This task stays unchecked while any deferred or blocked task is open**; record an incomplete handoff instead.
+  - Status (2026-10-18): **incomplete handoff recorded** in [validation/README.md](validation/README.md) (T002, T024–T028, ACC-15 to ACC-18 and D-01 to D-16 open). Left unchecked. `specs/README.md` and `CLAUDE.md` were updated the same day.
 
 ## Story delivery and coverage
 

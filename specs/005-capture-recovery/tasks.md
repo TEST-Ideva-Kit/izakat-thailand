@@ -605,6 +605,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
   - Files: `specs/005-capture-recovery/validation/README.md`.
   - Depends: T023 (host), and records the state of T011, T018, T022 and T024–T030. Trace: FR-001–FR-027; ACC-01–ACC-16.
   - Verify / done: link evidence per ACC ID, list deferred and blocked tasks with reasons, list open decisions D-01–D-12 and state the same-install backup limitation. If any required host check fails, record an incomplete handoff and leave this task unchecked. No production, distribution or security-review claim.
+  - Status (2026-10-18): **incomplete handoff recorded** in [validation/README.md](validation/README.md) (T023 host gate, T011, T018, T024–T030 and ACC-13 to ACC-16 open). Left unchecked.
 
 ## Story delivery and coverage
 
