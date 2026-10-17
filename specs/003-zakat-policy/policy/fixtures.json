@@ -631,13 +631,13 @@
       "expectedTimeline": [
         { "gregorian": "2026-02-01", "hijri": "1447-08-13", "baseMinor": 33000000, "baseWithoutInvestmentsMinor": 30000000, "thresholdMinor": 34000000, "classification": "below" },
         { "gregorian": "2026-03-01", "hijri": "1447-09-12", "baseMinor": 33000000, "baseWithoutInvestmentsMinor": 29500000, "thresholdMinor": 34000000, "classification": "below", "note": "transfer: no hawl effect" },
-        { "gregorian": "2026-03-15", "hijri": "1447-09-26", "baseMinor": 34500000, "baseWithoutInvestmentsMinor": 29500000, "thresholdMinor": 34000000, "classification": "meets", "transition": "review", "causeTest": { "baseHeldMinor": 33000000, "classificationHeld": "below" } }
+        { "gregorian": "2026-03-15", "hijri": "1447-09-26", "baseMinor": 34000000, "baseWithoutInvestmentsMinor": 29500000, "thresholdMinor": 34000000, "classification": "meets", "transition": "review", "causeTest": { "baseHeldMinor": 33000000, "classificationHeld": "below" }, "note": "corrected 2026-10-17: 29500000 bank + 4500000 fund target = 34000000 (was 34500000); equal to the threshold, so it meets (NIS-06)" }
       ],
       "expected": {
         "status": "needsReview",
         "evidence": "incomplete",
         "reasons": ["declaredInvestment"],
-        "selectedBaseMinor": 34500000,
+        "selectedBaseMinor": 34000000,
         "nisabThresholdMinor": 34000000,
         "hawlStart": null,
         "anniversary": null,

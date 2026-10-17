@@ -2,7 +2,7 @@
 
 **Feature ID:** 003-zakat-policy
 **Created:** 2026-10-17
-**Status:** Draft. The policy document and fixtures are proposed. No implementation exists. The policy is **UNAPPROVED**.
+**Status:** Draft. The policy document and fixtures are proposed. A host-tested pure-Dart domain exists, covering tasks T004 to T012 (2026-10-17; see [validation/domain.md](validation/domain.md)). The policy is **UNAPPROVED**, and ACC-01 and ACC-09 are open.
 **Branch:** Work continues on `002-core-ledger`; this specification creates no feature branch.
 **Source:** [PRD v1.1](../PRD.md), delivery step 2 "Policy and calculation feasibility" (§9), §3, §4E, FR-04, FR-04A, FR-05, FR-06, §8
 **Governance:** [Constitution v2.0.0](../../.specify/memory/constitution.md), principle IV in particular

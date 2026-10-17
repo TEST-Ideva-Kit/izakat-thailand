@@ -285,7 +285,9 @@ Benchmarks on 2026-02-01 and 2026-03-01: 58,970.00 THB per 15.244 g at 96.5%.
 |---|---|---|---|---|
 | 2026-02-01 | 1447-08-13 | 33,000,000 | 30,000,000 | below (not investment-sensitive) |
 | 2026-03-01 | 1447-09-12 | 33,000,000 | 29,500,000 | below. The transfer has no hawl effect (MIX-02). |
-| 2026-03-15 | 1447-09-26 | 34,500,000 | 29,500,000 | meets, but caused by the valuation |
+| 2026-03-15 | 1447-09-26 | 34,000,000 | 29,500,000 | meets (equal to the threshold, NIS-06), but caused by the valuation |
+
+**Correction (2026-10-17):** the 2026-03-15 base was first published as 34,500,000. The inputs give 29,500,000 (bank) + 4,500,000 (fund valuation target, which replaces the 3,500,000 balance) = **34,000,000**. The same fix was made in `fixtures.json` (`expectedTimeline` and `expected.selectedBaseMinor`). The executable fixture runner found the defect. The inputs are unchanged. The base now equals the 34,000,000 threshold, so it still meets nisab (NIS-06), and the status and reason do not change.
 
 **Expected:** `needsReview`, reason `declaredInvestment` (INV-02, HWL-06).
 **Alternative (INV-02 (a), open decision D-POL-04):** `hawlRunning` from 2026-03-15, anniversary 2027-03-05.

@@ -3,7 +3,7 @@
 **Date:** 2026-10-17 | **Feature:** 003-zakat-policy | **Branch:** `002-core-ledger` (no new branch created)
 
 **Input:** [specification](spec.md), [policy provisional-2026.1](policy/provisional-2026.1.md), [fixtures](policy/fixtures.md) ([JSON](policy/fixtures.json)), [PRD](../PRD.md), [constitution](../../.specify/memory/constitution.md), [002 data model](../002-core-ledger/data-model.md).
-**Status:** Planning document. No Dart code exists for this feature. The policy is UNAPPROVED. No scholar review, runtime acceptance, or production readiness is claimed.
+**Status:** Planning document. The domain in this plan was implemented on 2026-10-17 and has host tests only ([validation/domain.md](validation/domain.md)). The policy is UNAPPROVED. No scholar review, device acceptance, or production readiness is claimed.
 
 ## Summary
 
