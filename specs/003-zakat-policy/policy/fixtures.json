@@ -1,0 +1,749 @@
+{
+  "schema": "izakat.policy-fixtures/1",
+  "policyId": "provisional-2026.1",
+  "policyStatus": "UNAPPROVED",
+  "approvedBy": null,
+  "approvalDate": null,
+  "synthetic": true,
+  "notice": "Synthetic, unapproved fixtures. No result may be shown as a certified Zakat obligation.",
+  "calendarConvention": "tabular-civil-2026.1",
+  "reportingCurrency": "THB",
+  "currencies": { "THB": { "minorDigits": 2 }, "USD": { "minorDigits": 2 } },
+  "defaultTimeZone": "Asia/Bangkok",
+  "parameters": {
+    "benchmarkMetal": "gold",
+    "nisabMassMg": 85000,
+    "nisabPurity": { "numerator": 1, "denominator": 1 },
+    "benchmarkValidityDays": 30,
+    "fxValidityDays": 0,
+    "zakatRate": { "numerator": 1, "denominator": 40 },
+    "thresholdRounding": "ceiling",
+    "fxRounding": "halfUpPerContribution",
+    "zakatRounding": "halfUpPerAssessment"
+  },
+  "benchmarkUnits": {
+    "fineGram": { "unitMassMg": 1000, "purity": { "numerator": 1, "denominator": 1 } },
+    "thaiBar965": { "unitMassMg": 15244, "purity": { "numerator": 965, "denominator": 1000 } }
+  },
+  "statusValues": ["belowNisab", "hawlRunning", "dueProvisional", "needsReview"],
+  "evidenceValues": ["supportedByRecords", "userAttested", "estimated", "incomplete"],
+  "fixtures": [
+    {
+      "id": "FX-01",
+      "title": "Below nisab",
+      "rules": ["NIS-01", "NIS-05", "NIS-06", "SCO-01"],
+      "prdTrace": ["§8 below nisab"],
+      "asOf": { "gregorian": "2026-03-01", "hijri": "1447-09-12" },
+      "accounts": [{ "id": "bank", "type": "bank", "currency": "THB" }],
+      "selections": [{ "account": "bank", "effective": "2026-03-01", "mode": "full" }],
+      "benchmarks": [{ "date": "2026-03-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" }],
+      "fxRates": [],
+      "events": [
+        { "date": "2026-03-01", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 30000000 }
+      ],
+      "assertions": [],
+      "expectedTimeline": [
+        { "gregorian": "2026-03-01", "hijri": "1447-09-12", "baseMinor": 30000000, "thresholdMinor": 34000000, "classification": "below" }
+      ],
+      "expected": {
+        "status": "belowNisab",
+        "evidence": "supportedByRecords",
+        "reasons": [],
+        "selectedBaseMinor": 30000000,
+        "nisabThresholdMinor": 34000000,
+        "hawlStart": null,
+        "anniversary": null,
+        "interruptedOn": null,
+        "zakatMinor": null,
+        "assessments": []
+      }
+    },
+    {
+      "id": "FX-02",
+      "title": "Exactly at nisab",
+      "rules": ["NIS-05", "NIS-06", "HWL-01", "HWL-07"],
+      "prdTrace": ["§8 exactly at nisab"],
+      "asOf": { "gregorian": "2026-03-10", "hijri": "1447-09-21" },
+      "accounts": [{ "id": "bank", "type": "bank", "currency": "THB" }],
+      "selections": [{ "account": "bank", "effective": "2026-03-01", "mode": "full" }],
+      "benchmarks": [{ "date": "2026-03-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" }],
+      "fxRates": [],
+      "events": [
+        { "date": "2026-03-01", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 30000000 },
+        { "date": "2026-03-10", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 4000000 }
+      ],
+      "assertions": [],
+      "expectedTimeline": [
+        { "gregorian": "2026-03-01", "hijri": "1447-09-12", "baseMinor": 30000000, "thresholdMinor": 34000000, "classification": "below" },
+        { "gregorian": "2026-03-10", "hijri": "1447-09-21", "baseMinor": 34000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "start" }
+      ],
+      "expected": {
+        "status": "hawlRunning",
+        "evidence": "supportedByRecords",
+        "reasons": [],
+        "selectedBaseMinor": 34000000,
+        "nisabThresholdMinor": 34000000,
+        "hawlStart": { "gregorian": "2026-03-10", "hijri": "1447-09-21" },
+        "anniversary": { "gregorian": "2027-02-28", "hijri": "1448-09-21" },
+        "interruptedOn": null,
+        "zakatMinor": null,
+        "assessments": []
+      },
+      "variants": [
+        { "change": "income on 2026-03-10 is 3999999 instead of 4000000", "expected": { "status": "belowNisab", "selectedBaseMinor": 33999999, "hawlStart": null } }
+      ]
+    },
+    {
+      "id": "FX-03",
+      "title": "Above nisab through a complete hawl",
+      "rules": ["HWL-01", "HWL-03", "HWL-07", "HWL-08", "PRC-02", "PRC-03"],
+      "prdTrace": ["§8 above nisab", "FR-04A"],
+      "asOf": { "gregorian": "2026-01-21", "hijri": "1447-08-02" },
+      "accounts": [{ "id": "bank", "type": "bank", "currency": "THB" }],
+      "selections": [{ "account": "bank", "effective": "2025-01-05", "mode": "full" }],
+      "benchmarks": [
+        { "date": "2025-01-05", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-02-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2026-01-21", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" }
+      ],
+      "fxRates": [],
+      "events": [
+        { "date": "2025-01-05", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 20000000 },
+        { "date": "2025-02-01", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 20000000 }
+      ],
+      "assertions": [],
+      "expectedTimeline": [
+        { "gregorian": "2025-01-05", "hijri": "1446-07-05", "baseMinor": 20000000, "thresholdMinor": 34000000, "classification": "below" },
+        { "gregorian": "2025-02-01", "hijri": "1446-08-02", "baseMinor": 40000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "start" },
+        { "gregorian": "2026-01-21", "hijri": "1447-08-02", "baseMinor": 40000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "anniversary" }
+      ],
+      "expected": {
+        "status": "dueProvisional",
+        "evidence": "supportedByRecords",
+        "reasons": [],
+        "selectedBaseMinor": 40000000,
+        "nisabThresholdMinor": 34000000,
+        "hawlStart": { "gregorian": "2025-02-01", "hijri": "1446-08-02" },
+        "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" },
+        "interruptedOn": null,
+        "zakatMinor": 1000000,
+        "zakatRounded": false,
+        "nextHawlStart": { "gregorian": "2026-01-21", "hijri": "1447-08-02" },
+        "assessments": [
+          { "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" }, "status": "dueProvisional", "baseMinor": 40000000, "zakatMinor": 1000000, "outstandingMinor": 1000000 }
+        ]
+      }
+    },
+    {
+      "id": "FX-04",
+      "title": "First known crossing after recorded below-nisab history",
+      "rules": ["HWL-01", "RCP-01", "HWL-07"],
+      "prdTrace": ["§8 first known crossing"],
+      "asOf": { "gregorian": "2026-03-01", "hijri": "1447-09-12" },
+      "accounts": [{ "id": "bank", "type": "bank", "currency": "THB" }],
+      "selections": [{ "account": "bank", "effective": "2026-01-05", "mode": "full" }],
+      "benchmarks": [
+        { "date": "2026-01-05", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2026-02-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2026-03-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" }
+      ],
+      "fxRates": [],
+      "events": [
+        { "date": "2026-01-05", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 25000000 },
+        { "date": "2026-02-01", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 5000000, "category": "salary" },
+        { "date": "2026-03-01", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 5000000, "category": "salary" }
+      ],
+      "assertions": [],
+      "expectedTimeline": [
+        { "gregorian": "2026-01-05", "hijri": "1447-07-16", "baseMinor": 25000000, "thresholdMinor": 34000000, "classification": "below" },
+        { "gregorian": "2026-02-01", "hijri": "1447-08-13", "baseMinor": 30000000, "thresholdMinor": 34000000, "classification": "below" },
+        { "gregorian": "2026-03-01", "hijri": "1447-09-12", "baseMinor": 35000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "start" }
+      ],
+      "expected": {
+        "status": "hawlRunning",
+        "evidence": "supportedByRecords",
+        "reasons": [],
+        "selectedBaseMinor": 35000000,
+        "nisabThresholdMinor": 34000000,
+        "hawlStart": { "gregorian": "2026-03-01", "hijri": "1447-09-12" },
+        "anniversary": { "gregorian": "2027-02-19", "hijri": "1448-09-12" },
+        "interruptedOn": null,
+        "zakatMinor": null,
+        "assessments": []
+      }
+    },
+    {
+      "id": "FX-05",
+      "title": "Uncertain historical crossing (opening already above nisab)",
+      "rules": ["HWL-02", "HWL-09"],
+      "prdTrace": ["§8 uncertain historical crossings", "Journey B"],
+      "asOf": { "gregorian": "2026-01-05", "hijri": "1447-07-16" },
+      "accounts": [{ "id": "bank", "type": "bank", "currency": "THB" }],
+      "selections": [{ "account": "bank", "effective": "2026-01-05", "mode": "full" }],
+      "benchmarks": [{ "date": "2026-01-05", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" }],
+      "fxRates": [],
+      "events": [
+        { "date": "2026-01-05", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 50000000 }
+      ],
+      "assertions": [],
+      "expectedTimeline": [
+        { "gregorian": "2026-01-05", "hijri": "1447-07-16", "baseMinor": 50000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "review" }
+      ],
+      "expected": {
+        "status": "needsReview",
+        "evidence": "incomplete",
+        "reasons": ["startUnknown"],
+        "selectedBaseMinor": 50000000,
+        "nisabThresholdMinor": 34000000,
+        "hawlStart": null,
+        "anniversary": null,
+        "interruptedOn": null,
+        "zakatMinor": null,
+        "assessments": []
+      },
+      "variants": [
+        {
+          "change": "user asserts start 2025-11-20 with source 'recollection' and a reason (HWL-09; subject to open decision D-POL-05)",
+          "expected": {
+            "status": "hawlRunning",
+            "evidence": "userAttested",
+            "hawlStart": { "gregorian": "2025-11-20", "hijri": "1447-05-29" },
+            "anniversary": { "gregorian": "2026-11-10", "hijri": "1448-05-29" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "FX-06",
+      "title": "Spending that interrupts the hawl, then a new hawl",
+      "rules": ["HWL-03", "HWL-04", "HWL-01", "HWL-07"],
+      "prdTrace": ["§8 spending that does interrupt hawl", "FR-04 restart"],
+      "asOf": { "gregorian": "2025-08-01", "hijri": "1447-02-06" },
+      "accounts": [{ "id": "bank", "type": "bank", "currency": "THB" }],
+      "selections": [{ "account": "bank", "effective": "2025-01-05", "mode": "full" }],
+      "benchmarks": [
+        { "date": "2025-01-05", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-02-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-06-15", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-08-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" }
+      ],
+      "fxRates": [],
+      "events": [
+        { "date": "2025-01-05", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 20000000 },
+        { "date": "2025-02-01", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 20000000 },
+        { "date": "2025-06-15", "precision": "dateOnly", "kind": "expense", "account": "bank", "amountMinor": 7000000 },
+        { "date": "2025-08-01", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 2000000 }
+      ],
+      "assertions": [],
+      "expectedTimeline": [
+        { "gregorian": "2025-01-05", "hijri": "1446-07-05", "baseMinor": 20000000, "thresholdMinor": 34000000, "classification": "below" },
+        { "gregorian": "2025-02-01", "hijri": "1446-08-02", "baseMinor": 40000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "start" },
+        { "gregorian": "2025-06-15", "hijri": "1446-12-18", "baseMinor": 33000000, "thresholdMinor": 34000000, "classification": "below", "transition": "interrupted" },
+        { "gregorian": "2025-08-01", "hijri": "1447-02-06", "baseMinor": 35000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "start" }
+      ],
+      "expected": {
+        "status": "hawlRunning",
+        "evidence": "supportedByRecords",
+        "reasons": [],
+        "selectedBaseMinor": 35000000,
+        "nisabThresholdMinor": 34000000,
+        "hawlStart": { "gregorian": "2025-08-01", "hijri": "1447-02-06" },
+        "anniversary": { "gregorian": "2026-07-22", "hijri": "1448-02-06" },
+        "interruptedOn": { "gregorian": "2025-06-15", "hijri": "1446-12-18" },
+        "abandonedAnniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" },
+        "zakatMinor": null,
+        "assessments": []
+      }
+    },
+    {
+      "id": "FX-07",
+      "title": "Spending that does not interrupt; half-up rounding of the estimate",
+      "rules": ["HWL-03", "HWL-08", "PRC-02", "PRC-03"],
+      "prdTrace": ["§8 spending that does not interrupt hawl"],
+      "asOf": { "gregorian": "2026-01-21", "hijri": "1447-08-02" },
+      "accounts": [{ "id": "bank", "type": "bank", "currency": "THB" }],
+      "selections": [{ "account": "bank", "effective": "2025-01-05", "mode": "full" }],
+      "benchmarks": [
+        { "date": "2025-01-05", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-02-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-06-15", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2026-01-21", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" }
+      ],
+      "fxRates": [],
+      "events": [
+        { "date": "2025-01-05", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 20000000 },
+        { "date": "2025-02-01", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 20000000 },
+        { "date": "2025-06-15", "precision": "dateOnly", "kind": "expense", "account": "bank", "amountMinor": 4999980 }
+      ],
+      "assertions": [],
+      "expectedTimeline": [
+        { "gregorian": "2025-01-05", "hijri": "1446-07-05", "baseMinor": 20000000, "thresholdMinor": 34000000, "classification": "below" },
+        { "gregorian": "2025-02-01", "hijri": "1446-08-02", "baseMinor": 40000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "start" },
+        { "gregorian": "2025-06-15", "hijri": "1446-12-18", "baseMinor": 35000020, "thresholdMinor": 34000000, "classification": "meets" },
+        { "gregorian": "2026-01-21", "hijri": "1447-08-02", "baseMinor": 35000020, "thresholdMinor": 34000000, "classification": "meets", "transition": "anniversary" }
+      ],
+      "expected": {
+        "status": "dueProvisional",
+        "evidence": "supportedByRecords",
+        "reasons": [],
+        "selectedBaseMinor": 35000020,
+        "nisabThresholdMinor": 34000000,
+        "hawlStart": { "gregorian": "2025-02-01", "hijri": "1446-08-02" },
+        "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" },
+        "interruptedOn": null,
+        "zakatExact": { "numerator": 1750001, "denominator": 2 },
+        "zakatMinor": 875001,
+        "zakatRounded": true,
+        "assessments": [
+          { "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" }, "status": "dueProvisional", "baseMinor": 35000020, "zakatMinor": 875001, "outstandingMinor": 875001 }
+        ]
+      }
+    },
+    {
+      "id": "FX-08",
+      "title": "New salary receipts under the proposed single-hawl rule (RCP-01), with the per-receipt alternative (RCP-02)",
+      "rules": ["RCP-01", "RCP-02", "MIX-01", "PRC-03"],
+      "prdTrace": ["§8 new salary receipts under the approved policy", "FR-04"],
+      "asOf": { "gregorian": "2026-01-21", "hijri": "1447-08-02" },
+      "accounts": [{ "id": "bank", "type": "bank", "currency": "THB" }],
+      "selections": [{ "account": "bank", "effective": "2025-01-05", "mode": "full" }],
+      "benchmarks": [
+        { "date": "2025-01-05", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-02-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-05-25", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-09-25", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-12-25", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2026-01-21", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" }
+      ],
+      "fxRates": [],
+      "events": [
+        { "date": "2025-01-05", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 20000000 },
+        { "date": "2025-02-01", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 20000000 },
+        { "date": "2025-05-25", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 3000000, "category": "salary" },
+        { "date": "2025-09-25", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 3000000, "category": "salary" },
+        { "date": "2025-12-25", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 3000000, "category": "gift" }
+      ],
+      "assertions": [],
+      "expectedTimeline": [
+        { "gregorian": "2025-01-05", "hijri": "1446-07-05", "baseMinor": 20000000, "thresholdMinor": 34000000, "classification": "below" },
+        { "gregorian": "2025-02-01", "hijri": "1446-08-02", "baseMinor": 40000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "start" },
+        { "gregorian": "2025-05-25", "hijri": "1446-11-27", "baseMinor": 43000000, "thresholdMinor": 34000000, "classification": "meets" },
+        { "gregorian": "2025-09-25", "hijri": "1447-04-02", "baseMinor": 46000000, "thresholdMinor": 34000000, "classification": "meets" },
+        { "gregorian": "2025-12-25", "hijri": "1447-07-05", "baseMinor": 49000000, "thresholdMinor": 34000000, "classification": "meets" },
+        { "gregorian": "2026-01-21", "hijri": "1447-08-02", "baseMinor": 49000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "anniversary" }
+      ],
+      "expected": {
+        "status": "dueProvisional",
+        "evidence": "supportedByRecords",
+        "reasons": [],
+        "selectedBaseMinor": 49000000,
+        "nisabThresholdMinor": 34000000,
+        "hawlStart": { "gregorian": "2025-02-01", "hijri": "1446-08-02" },
+        "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" },
+        "interruptedOn": null,
+        "zakatMinor": 1225000,
+        "zakatRounded": false,
+        "receiptsDuringHawl": [
+          { "gregorian": "2025-05-25", "hijri": "1446-11-27", "amountMinor": 3000000 },
+          { "gregorian": "2025-09-25", "hijri": "1447-04-02", "amountMinor": 3000000 },
+          { "gregorian": "2025-12-25", "hijri": "1447-07-05", "amountMinor": 3000000 }
+        ],
+        "assessments": [
+          { "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" }, "status": "dueProvisional", "baseMinor": 49000000, "zakatMinor": 1225000, "outstandingMinor": 1225000 }
+        ]
+      },
+      "alternatives": [
+        {
+          "rule": "RCP-02",
+          "description": "Per-receipt hawl; not executed under provisional-2026.1. Each later amount is conditional on nisab continuity until its own anniversary, or may be paid early as advance payment if the reviewer approves.",
+          "expected": [
+            { "due": { "gregorian": "2026-01-21", "hijri": "1447-08-02" }, "baseMinor": 40000000, "zakatMinor": 1000000 },
+            { "due": { "gregorian": "2026-05-14", "hijri": "1447-11-27" }, "baseMinor": 3000000, "zakatMinor": 75000 },
+            { "due": { "gregorian": "2026-09-15", "hijri": "1448-04-02" }, "baseMinor": 3000000, "zakatMinor": 75000 },
+            { "due": { "gregorian": "2026-12-15", "hijri": "1448-07-05" }, "baseMinor": 3000000, "zakatMinor": 75000 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FX-09",
+      "title": "Assessed as due, then later spending (obligation persists)",
+      "rules": ["HWL-08", "HWL-04", "DEB-04", "DEB-05"],
+      "prdTrace": ["§8 existing due obligations followed by later spending", "§3 release policy"],
+      "asOf": { "gregorian": "2026-02-10", "hijri": "1447-08-22" },
+      "accounts": [{ "id": "bank", "type": "bank", "currency": "THB" }],
+      "selections": [{ "account": "bank", "effective": "2025-01-05", "mode": "full" }],
+      "benchmarks": [
+        { "date": "2025-01-05", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-02-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2026-01-21", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2026-02-10", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" }
+      ],
+      "fxRates": [],
+      "events": [
+        { "date": "2025-01-05", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 20000000 },
+        { "date": "2025-02-01", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 20000000 },
+        { "date": "2026-02-10", "precision": "dateOnly", "kind": "expense", "account": "bank", "amountMinor": 30000000 }
+      ],
+      "assertions": [],
+      "expectedTimeline": [
+        { "gregorian": "2025-01-05", "hijri": "1446-07-05", "baseMinor": 20000000, "thresholdMinor": 34000000, "classification": "below" },
+        { "gregorian": "2025-02-01", "hijri": "1446-08-02", "baseMinor": 40000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "start" },
+        { "gregorian": "2026-01-21", "hijri": "1447-08-02", "baseMinor": 40000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "anniversary" },
+        { "gregorian": "2026-02-10", "hijri": "1447-08-22", "baseMinor": 10000000, "thresholdMinor": 34000000, "classification": "below", "transition": "interrupted" }
+      ],
+      "expected": {
+        "status": "belowNisab",
+        "evidence": "supportedByRecords",
+        "reasons": [],
+        "selectedBaseMinor": 10000000,
+        "nisabThresholdMinor": 34000000,
+        "hawlStart": null,
+        "anniversary": null,
+        "interruptedOn": { "gregorian": "2026-02-10", "hijri": "1447-08-22" },
+        "interruptedHawlStart": { "gregorian": "2026-01-21", "hijri": "1447-08-02" },
+        "zakatMinor": null,
+        "assessments": [
+          { "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" }, "status": "dueProvisional", "baseMinor": 40000000, "zakatMinor": 1000000, "outstandingMinor": 1000000 }
+        ]
+      }
+    },
+    {
+      "id": "FX-10",
+      "title": "Gold-price-only threshold change",
+      "rules": ["THR-01", "NIS-05", "HWL-06"],
+      "prdTrace": ["§8 benchmark changes under the approved valuation rule", "FR-04", "§9 decision table"],
+      "asOf": { "gregorian": "2025-07-01", "hijri": "1447-01-05" },
+      "accounts": [{ "id": "bank", "type": "bank", "currency": "THB" }],
+      "selections": [{ "account": "bank", "effective": "2025-01-05", "mode": "full" }],
+      "benchmarks": [
+        { "date": "2025-01-05", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-02-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-07-01", "priceMinor": 420000, "unit": "fineGram", "source": "synthetic" }
+      ],
+      "fxRates": [],
+      "events": [
+        { "date": "2025-01-05", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 20000000 },
+        { "date": "2025-02-01", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 15000000 }
+      ],
+      "assertions": [],
+      "expectedTimeline": [
+        { "gregorian": "2025-01-05", "hijri": "1446-07-05", "baseMinor": 20000000, "thresholdMinor": 34000000, "classification": "below" },
+        { "gregorian": "2025-02-01", "hijri": "1446-08-02", "baseMinor": 35000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "start" },
+        { "gregorian": "2025-07-01", "hijri": "1447-01-05", "baseMinor": 35000000, "thresholdMinor": 35700000, "classification": "below", "transition": "review", "causeTest": { "thresholdHeldMinor": 34000000, "classificationHeld": "meets" } }
+      ],
+      "expected": {
+        "status": "needsReview",
+        "evidence": "incomplete",
+        "reasons": ["benchmarkOnlyCrossing"],
+        "selectedBaseMinor": 35000000,
+        "nisabThresholdMinor": 35700000,
+        "hawlStart": { "gregorian": "2025-02-01", "hijri": "1446-08-02" },
+        "anniversary": null,
+        "interruptedOn": null,
+        "zakatMinor": null,
+        "assessments": []
+      },
+      "alternatives": [
+        { "rule": "THR-01 alternative (a): price-only fall interrupts", "expected": { "status": "belowNisab", "interruptedOn": { "gregorian": "2025-07-01", "hijri": "1447-01-05" } } },
+        { "rule": "THR-01 alternative (b): start and anniversary only", "expected": { "status": "hawlRunning", "hawlStart": { "gregorian": "2025-02-01", "hijri": "1446-08-02" }, "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" } } }
+      ]
+    },
+    {
+      "id": "FX-11",
+      "title": "Foreign-currency balance with a missing rate",
+      "rules": ["FXR-01", "FXR-02", "SCO-01"],
+      "prdTrace": ["§8 foreign currencies and unavailable historical rates", "FR-06"],
+      "asOf": { "gregorian": "2026-03-01", "hijri": "1447-09-12" },
+      "accounts": [
+        { "id": "bank", "type": "bank", "currency": "THB" },
+        { "id": "usdWallet", "type": "eWallet", "currency": "USD" }
+      ],
+      "selections": [
+        { "account": "bank", "effective": "2026-02-01", "mode": "full" },
+        { "account": "usdWallet", "effective": "2026-02-01", "mode": "full" }
+      ],
+      "benchmarks": [
+        { "date": "2026-02-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2026-03-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" }
+      ],
+      "fxRates": [],
+      "events": [
+        { "date": "2026-02-01", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 30000000 },
+        { "date": "2026-02-01", "precision": "dateOnly", "kind": "opening", "account": "usdWallet", "amountMinor": 0, "note": "confirmed zero, not unknown" },
+        { "date": "2026-03-01", "precision": "dateOnly", "kind": "income", "account": "usdWallet", "amountMinor": 150000, "currency": "USD" }
+      ],
+      "assertions": [],
+      "expectedTimeline": [
+        { "gregorian": "2026-02-01", "hijri": "1447-08-13", "baseMinor": 30000000, "thresholdMinor": 34000000, "classification": "below", "note": "zero USD contribution needs no rate" },
+        { "gregorian": "2026-03-01", "hijri": "1447-09-12", "baseMinor": null, "knownThbSubtotalMinor": 30000000, "unconverted": [{ "currency": "USD", "amountMinor": 150000 }], "thresholdMinor": 34000000, "classification": "unknown", "transition": "review" }
+      ],
+      "expected": {
+        "status": "needsReview",
+        "evidence": "incomplete",
+        "reasons": ["missingFxRate"],
+        "selectedBaseMinor": null,
+        "knownThbSubtotalMinor": 30000000,
+        "nisabThresholdMinor": 34000000,
+        "hawlStart": null,
+        "anniversary": null,
+        "interruptedOn": null,
+        "zakatMinor": null,
+        "assessments": []
+      },
+      "variants": [
+        {
+          "change": "user supplies rate 3500 THB per 100 USD dated 2026-03-01, source 'user-entered'",
+          "fxRates": [{ "date": "2026-03-01", "base": "USD", "quote": "THB", "numerator": 3500, "denominator": 100, "source": "user-entered" }],
+          "expected": {
+            "status": "hawlRunning",
+            "evidence": "supportedByRecords",
+            "selectedBaseMinor": 35250000,
+            "usdContributionThbMinor": 5250000,
+            "hawlStart": { "gregorian": "2026-03-01", "hijri": "1447-09-12" },
+            "anniversary": { "gregorian": "2027-02-19", "hijri": "1448-09-12" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "FX-12",
+      "title": "Hijri year boundary: start on 30 Dhu al-Hijjah of a leap year, late-evening instant",
+      "rules": ["CAL-01", "CAL-02", "CAL-05", "HWL-07", "HWL-08", "PRC-02", "PRC-03"],
+      "prdTrace": ["§8 Hijri year boundaries", "FR-05 events around the Hijri date boundary"],
+      "asOf": { "gregorian": "2027-06-05", "hijri": "1448-12-29" },
+      "accounts": [{ "id": "bank", "type": "bank", "currency": "THB" }],
+      "selections": [{ "account": "bank", "effective": "2026-06-01", "mode": "full" }],
+      "benchmarks": [
+        { "date": "2026-06-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2026-06-16", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2027-06-05", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" }
+      ],
+      "fxRates": [],
+      "events": [
+        { "date": "2026-06-01", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 30000000 },
+        { "date": "2026-06-16", "precision": "instant", "localTime": "23:30", "timeZone": "Asia/Bangkok", "utc": "2026-06-16T16:30:00Z", "kind": "income", "account": "bank", "amountMinor": 5000050 }
+      ],
+      "assertions": [],
+      "expectedTimeline": [
+        { "gregorian": "2026-06-01", "hijri": "1447-12-15", "baseMinor": 30000000, "thresholdMinor": 34000000, "classification": "below" },
+        { "gregorian": "2026-06-16", "hijri": "1447-12-30", "baseMinor": 35000050, "thresholdMinor": 34000000, "classification": "meets", "transition": "start" },
+        { "gregorian": "2027-06-05", "hijri": "1448-12-29", "baseMinor": 35000050, "thresholdMinor": 34000000, "classification": "meets", "transition": "anniversary" }
+      ],
+      "expected": {
+        "status": "dueProvisional",
+        "evidence": "supportedByRecords",
+        "reasons": [],
+        "selectedBaseMinor": 35000050,
+        "nisabThresholdMinor": 34000000,
+        "hawlStart": { "gregorian": "2026-06-16", "hijri": "1447-12-30" },
+        "anniversary": { "gregorian": "2027-06-05", "hijri": "1448-12-29" },
+        "anniversaryDayClamped": true,
+        "interruptedOn": null,
+        "zakatExact": { "numerator": 3500005, "denominator": 4 },
+        "zakatMinor": 875001,
+        "zakatRounded": true,
+        "assessments": [
+          { "anniversary": { "gregorian": "2027-06-05", "hijri": "1448-12-29" }, "status": "dueProvisional", "baseMinor": 35000050, "zakatMinor": 875001, "outstandingMinor": 875001 }
+        ]
+      },
+      "negativeChecks": [
+        { "wrongMethod": "add one Gregorian year", "wrongAnniversary": { "gregorian": "2027-06-16", "hijri": "1449-01-11" } },
+        { "wrongMethod": "add 355 days (length of start year 1447)", "wrongAnniversary": { "gregorian": "2027-06-06", "hijri": "1449-01-01" } },
+        { "wrongMethod": "map the missing 30 Dhu al-Hijjah 1448 to the next day (HWL-07 alternative)", "wrongAnniversary": { "gregorian": "2027-06-06", "hijri": "1449-01-01" } }
+      ],
+      "alternatives": [
+        { "rule": "CAL-02 alternative: Hijri day begins at sunset", "expected": { "hawlStart": { "hijri": "1448-01-01" }, "anniversary": { "gregorian": "2027-06-06", "hijri": "1449-01-01" } } }
+      ]
+    },
+    {
+      "id": "FX-13",
+      "title": "Thai 96.5% baht-weight bar quote conversion and one-satang boundary",
+      "rules": ["NIS-03", "NIS-05", "NIS-06"],
+      "prdTrace": ["FR-06 quote unit and purity", "§8 exactly at nisab"],
+      "asOf": { "gregorian": "2026-03-10", "hijri": "1447-09-21" },
+      "accounts": [{ "id": "bank", "type": "bank", "currency": "THB" }],
+      "selections": [{ "account": "bank", "effective": "2026-02-01", "mode": "full" }],
+      "benchmarks": [
+        { "date": "2026-02-01", "priceMinor": 5897000, "unit": "thaiBar965", "source": "synthetic" },
+        { "date": "2026-03-01", "priceMinor": 5897000, "unit": "thaiBar965", "source": "synthetic" }
+      ],
+      "fxRates": [],
+      "events": [
+        { "date": "2026-02-01", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 30000000 },
+        { "date": "2026-03-01", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 4074053 },
+        { "date": "2026-03-10", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 1 }
+      ],
+      "assertions": [],
+      "thresholdDerivation": {
+        "exact": { "numerator": 25062250000000, "denominator": 735523 },
+        "approxMinor": "34074053.4286",
+        "ceilingMinor": 34074054,
+        "bahtWeightFactorApprox": "5.7782",
+        "prdIllustrative566FactorMinor": 33377020,
+        "prdIllustrativeAdopted": false
+      },
+      "expectedTimeline": [
+        { "gregorian": "2026-02-01", "hijri": "1447-08-13", "baseMinor": 30000000, "thresholdMinor": 34074054, "classification": "below" },
+        { "gregorian": "2026-03-01", "hijri": "1447-09-12", "baseMinor": 34074053, "thresholdMinor": 34074054, "classification": "below" },
+        { "gregorian": "2026-03-10", "hijri": "1447-09-21", "baseMinor": 34074054, "thresholdMinor": 34074054, "classification": "meets", "transition": "start", "benchmarkUsed": "2026-03-01", "benchmarkAgeDays": 9 }
+      ],
+      "expected": {
+        "status": "hawlRunning",
+        "evidence": "supportedByRecords",
+        "reasons": [],
+        "selectedBaseMinor": 34074054,
+        "nisabThresholdMinor": 34074054,
+        "hawlStart": { "gregorian": "2026-03-10", "hijri": "1447-09-21" },
+        "anniversary": { "gregorian": "2027-02-28", "hijri": "1448-09-21" },
+        "interruptedOn": null,
+        "zakatMinor": null,
+        "assessments": []
+      }
+    },
+    {
+      "id": "FX-14",
+      "title": "Declared investment valuation causes the crossing (planning estimate only)",
+      "rules": ["INV-01", "INV-02", "MIX-02", "HWL-06"],
+      "prdTrace": ["§3 declared investment boundary", "§8 DCA transfers", "Journey D"],
+      "asOf": { "gregorian": "2026-03-15", "hijri": "1447-09-26" },
+      "accounts": [
+        { "id": "bank", "type": "bank", "currency": "THB" },
+        { "id": "fund", "type": "investment", "subtype": "mutualFund", "currency": "THB" }
+      ],
+      "selections": [
+        { "account": "bank", "effective": "2026-02-01", "mode": "full" },
+        { "account": "fund", "effective": "2026-02-01", "mode": "full" }
+      ],
+      "benchmarks": [
+        { "date": "2026-02-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2026-03-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2026-03-15", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" }
+      ],
+      "fxRates": [],
+      "events": [
+        { "date": "2026-02-01", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 30000000 },
+        { "date": "2026-02-01", "precision": "dateOnly", "kind": "opening", "account": "fund", "amountMinor": 3000000 },
+        { "date": "2026-03-01", "precision": "dateOnly", "kind": "transfer", "from": "bank", "to": "fund", "amountMinor": 500000 },
+        { "date": "2026-03-15", "precision": "dateOnly", "kind": "valuation", "account": "fund", "targetMinor": 4500000, "derivedAdjustmentMinor": 1000000 }
+      ],
+      "assertions": [],
+      "expectedTimeline": [
+        { "gregorian": "2026-02-01", "hijri": "1447-08-13", "baseMinor": 33000000, "baseWithoutInvestmentsMinor": 30000000, "thresholdMinor": 34000000, "classification": "below" },
+        { "gregorian": "2026-03-01", "hijri": "1447-09-12", "baseMinor": 33000000, "baseWithoutInvestmentsMinor": 29500000, "thresholdMinor": 34000000, "classification": "below", "note": "transfer: no hawl effect" },
+        { "gregorian": "2026-03-15", "hijri": "1447-09-26", "baseMinor": 34500000, "baseWithoutInvestmentsMinor": 29500000, "thresholdMinor": 34000000, "classification": "meets", "transition": "review", "causeTest": { "baseHeldMinor": 33000000, "classificationHeld": "below" } }
+      ],
+      "expected": {
+        "status": "needsReview",
+        "evidence": "incomplete",
+        "reasons": ["declaredInvestment"],
+        "selectedBaseMinor": 34500000,
+        "nisabThresholdMinor": 34000000,
+        "hawlStart": null,
+        "anniversary": null,
+        "interruptedOn": null,
+        "zakatMinor": null,
+        "assessments": []
+      },
+      "alternatives": [
+        { "rule": "INV-02 alternative (a): declared investments treated like cash", "expected": { "status": "hawlRunning", "hawlStart": { "gregorian": "2026-03-15", "hijri": "1447-09-26" }, "anniversary": { "gregorian": "2027-03-05", "hijri": "1448-09-26" } } }
+      ]
+    },
+    {
+      "id": "FX-15",
+      "title": "Inclusion toggle alone drops the selected base below nisab",
+      "rules": ["SCO-02", "HWL-06"],
+      "prdTrace": ["§3 inclusion toggle", "§10 user excludes an account"],
+      "asOf": { "gregorian": "2025-06-01", "hijri": "1446-12-04" },
+      "accounts": [
+        { "id": "bank", "type": "bank", "currency": "THB" },
+        { "id": "savings", "type": "bank", "currency": "THB" }
+      ],
+      "selections": [
+        { "account": "bank", "effective": "2025-01-05", "mode": "full" },
+        { "account": "savings", "effective": "2025-01-05", "mode": "full" },
+        { "account": "savings", "effective": "2025-06-01", "mode": "excluded", "reason": "user preference" }
+      ],
+      "benchmarks": [
+        { "date": "2025-01-05", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-02-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-06-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" }
+      ],
+      "fxRates": [],
+      "events": [
+        { "date": "2025-01-05", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 25000000 },
+        { "date": "2025-01-05", "precision": "dateOnly", "kind": "opening", "account": "savings", "amountMinor": 5000000 },
+        { "date": "2025-02-01", "precision": "dateOnly", "kind": "income", "account": "savings", "amountMinor": 10000000 }
+      ],
+      "assertions": [],
+      "expectedTimeline": [
+        { "gregorian": "2025-01-05", "hijri": "1446-07-05", "baseMinor": 30000000, "thresholdMinor": 34000000, "classification": "below" },
+        { "gregorian": "2025-02-01", "hijri": "1446-08-02", "baseMinor": 40000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "start" },
+        { "gregorian": "2025-06-01", "hijri": "1446-12-04", "baseMinor": 25000000, "ownedWealthMinor": 40000000, "thresholdMinor": 34000000, "classification": "below", "transition": "review", "causeTest": { "baseHeldMinor": 40000000, "classificationHeld": "meets" } }
+      ],
+      "expected": {
+        "status": "needsReview",
+        "evidence": "incomplete",
+        "reasons": ["scopeChangeOnly"],
+        "selectedBaseMinor": 25000000,
+        "nisabThresholdMinor": 34000000,
+        "hawlStart": { "gregorian": "2025-02-01", "hijri": "1446-08-02" },
+        "anniversary": null,
+        "interruptedOn": null,
+        "zakatMinor": null,
+        "assessments": []
+      }
+    },
+    {
+      "id": "FX-16",
+      "title": "Same-day date-only movements with unknown order",
+      "rules": ["CHR-01", "HWL-03"],
+      "prdTrace": ["FR-05 unknown same-day ordering", "§10 date-only scenario"],
+      "asOf": { "gregorian": "2025-06-15", "hijri": "1446-12-18" },
+      "accounts": [{ "id": "bank", "type": "bank", "currency": "THB" }],
+      "selections": [{ "account": "bank", "effective": "2025-01-05", "mode": "full" }],
+      "benchmarks": [
+        { "date": "2025-01-05", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-02-01", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" },
+        { "date": "2025-06-15", "priceMinor": 400000, "unit": "fineGram", "source": "synthetic" }
+      ],
+      "fxRates": [],
+      "events": [
+        { "date": "2025-01-05", "precision": "dateOnly", "kind": "opening", "account": "bank", "amountMinor": 30000000 },
+        { "date": "2025-02-01", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 6000000 },
+        { "date": "2025-06-15", "precision": "dateOnly", "kind": "expense", "account": "bank", "amountMinor": 3000000 },
+        { "date": "2025-06-15", "precision": "dateOnly", "kind": "income", "account": "bank", "amountMinor": 2000000 }
+      ],
+      "assertions": [],
+      "expectedTimeline": [
+        { "gregorian": "2025-01-05", "hijri": "1446-07-05", "baseMinor": 30000000, "thresholdMinor": 34000000, "classification": "below" },
+        { "gregorian": "2025-02-01", "hijri": "1446-08-02", "baseMinor": 36000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "start" },
+        { "gregorian": "2025-06-15", "hijri": "1446-12-18", "baseMinor": 35000000, "baseMinMinor": 33000000, "thresholdMinor": 34000000, "classification": "ambiguous", "transition": "review" }
+      ],
+      "expected": {
+        "status": "needsReview",
+        "evidence": "incomplete",
+        "reasons": ["chronologyUnknown"],
+        "selectedBaseMinor": 35000000,
+        "nisabThresholdMinor": 34000000,
+        "hawlStart": { "gregorian": "2025-02-01", "hijri": "1446-08-02" },
+        "anniversary": null,
+        "interruptedOn": null,
+        "zakatMinor": null,
+        "assessments": []
+      },
+      "variants": [
+        {
+          "change": "both 2025-06-15 movements have confirmed instants: income 09:00, expense 18:00 Asia/Bangkok",
+          "expected": {
+            "status": "hawlRunning",
+            "evidence": "supportedByRecords",
+            "intradaySequenceMinor": [36000000, 38000000, 35000000],
+            "hawlStart": { "gregorian": "2025-02-01", "hijri": "1446-08-02" },
+            "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" }
+          }
+        }
+      ]
+    }
+  ]
+}
