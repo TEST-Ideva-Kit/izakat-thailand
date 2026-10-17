@@ -2,7 +2,7 @@
 
 **Feature:** 005-capture-recovery  
 **Generated:** 2026-10-17  
-**Status:** In progress. T001 is complete (host only); 30 tasks are unchecked. No dependency is installed or approved by this document.
+**Status:** In progress. T001, T005 and T006 are complete (host only); 28 tasks are unchecked. No dependency is installed or approved by this document.
 
 **Inputs:**
 
@@ -98,7 +98,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 
 ### Story 1 — Review a slip before it becomes an entry (P1)
 
-- [ ] T005 [US1] Implement capture item, field states and state machine.
+- [x] T005 [US1] Implement capture item, field states and state machine.
   - Files: `apps/mobile/lib/features/capture/domain/capture_item.dart`, `apps/mobile/lib/features/capture/domain/slip_fields.dart`, `apps/mobile/test/domain/capture_item_test.dart`.
   - Depends: T004. Trace: FR-003, FR-004, FR-007, FR-009; ACC-01, ACC-02.
   - Verify / done: write table-driven tests first. They cover:
@@ -110,8 +110,18 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - a posted item cannot be deleted until its operation is voided.
 
     Done when the domain has no Flutter, DB or network import.
+  - Evidence (2026-10-17): **host only**. Built as pure domain code ahead of T002–T004 by user direction; `EntrySource.slip` (T003) and the ports (T004) are untouched. Test-first: `flutter test test/domain/capture_item_test.dart` first failed to load (no domain files), then passed 31/31. The full host suite passed 886/886, and `flutter analyze` is clean. Covered:
+    - an 8-action × 4-state transition table;
+    - sealed field states, so `notRead` has no value, and persisted-row restore rejects invalid parts;
+    - `userCorrected` keeps the original read value;
+    - confirmation is refused without a direction, an account or transfer endpoints, or a confirmed date;
+    - no direction is derived from the amount;
+    - there is no balance field;
+    - a posted item cannot be deleted until its operation is voided.
 
-- [ ] T006 [US1] Implement the template registry and Thai/Latin slip parsing.
+    `confirming` items cannot be deleted; launch recovery settles them first. A source scan shows no Flutter, IO, DB or network import. Details: `validation/capture-domain.md`.
+
+- [x] T006 [US1] Implement the template registry and Thai/Latin slip parsing.
   - Files: `apps/mobile/lib/features/capture/domain/slip_templates.dart`, `apps/mobile/lib/features/capture/domain/slip_parsing.dart`, `apps/mobile/test/fixtures/capture_cases.dart`, `apps/mobile/test/domain/slip_parsing_test.dart`.
   - Depends: T005. Trace: FR-002, FR-003; ACC-02.
   - Verify / done: write synthetic OCR-text fixtures first for templates `SYNTHETIC-A`/`SYNTHETIC-B`. Use no real bank names or numbers. Test:
@@ -126,6 +136,18 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - the production registry is empty.
 
     Done with no `double` in parsing.
+  - Evidence (2026-10-17): **host only**. Test-first: `flutter test test/domain/slip_parsing_test.dart` first failed to load, then passed 21/21. Every listed case passes:
+    - `1,250.00 บาท` → 125000;
+    - Thai digits;
+    - excess decimals and an unknown currency give `notRead`;
+    - `17 ต.ค. 69` → 2026-10-17 (BE) or 2069-10-17 (CE), with no suggestion;
+    - `17/10/2569` → BE 2026-10-17;
+    - `03/04/26` → both orders, never resolved;
+    - unmatched text gives no values, and so does a slip matching two templates;
+    - a misread 1,520.00 is corrected to 1,250.00 as `userCorrected` and confirms as 125000;
+    - `SlipTemplateRegistry.production` is empty.
+
+    Balance-like lines are dropped before rules run (`SYNTHETIC-LOOSE`). The source scan finds no `double`. The fixtures are `SYNTHETIC-A`/`-B`/`-LOOSE` only. Details: `validation/capture-domain.md`.
 
 ### Story 2 — Avoid importing the same slip twice (P1)
 
