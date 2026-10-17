@@ -11,6 +11,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/app/storage_lifecycle.dart';
+import 'package:mobile/features/ledger/data/migrations.dart';
 import 'package:mobile/features/ledger/domain/entries.dart';
 import 'package:mobile/features/ledger/domain/ledger_command.dart';
 import 'package:mobile/features/ledger/domain/ledger_models.dart';
@@ -114,18 +115,23 @@ void main() {
     final manifest = result.manifest!;
     final marker = (await h.marker())!;
     expect(manifest.ledgerRevision, revision);
-    expect(manifest.schemaVersion, 1);
+    expect(manifest.schemaVersion, LedgerMigrationPlan.current.targetVersion);
     expect(manifest.originDatasetId, marker.datasetId);
     expect(manifest.appVersion, testAppVersion);
     expect(manifest.prototype, isTrue);
     expect(manifest.policyIds, isEmpty);
     expect(manifest.createdAtUtc, DateTime.utc(2026, 4, 1, 9));
+    expect(manifestCountTables.keys.toSet(), BackupManifest.recordCountKeys);
     expect(manifest.recordCounts, {
-      for (final table in BackupManifest.recordCountKeys)
-        if (dumpBefore.containsKey(table)) table: dumpBefore[table]!.length,
+      for (final key in BackupManifest.recordCountKeys)
+        if (dumpBefore[manifestCountTables[key]] case final rows?)
+          key: rows.length,
     });
     expect(manifest.recordCounts['accounts'], 2);
     expect(manifest.recordCounts['templates'], 1);
+    // Schema v2: the 004 tables exist (empty in this ledger-only fixture).
+    expect(manifest.recordCounts['assessments'], 0);
+    expect(manifest.recordCounts['payments'], 0);
 
     // Restore validation accepts it with the same manifest.
     final restore = restoreKey();
@@ -148,7 +154,7 @@ void main() {
     expect(entry.kind, BackupHistoryKind.backup);
     expect(entry.outcome, BackupOutcome.verified);
     expect(entry.containerVersion, backupContainerVersion);
-    expect(entry.schemaVersion, 1);
+    expect(entry.schemaVersion, LedgerMigrationPlan.current.targetVersion);
     expect(entry.ledgerRevision, revision);
     expect(entry.verifiedAtUtc, isNotNull);
     expect(entry.outboxName, result.name);

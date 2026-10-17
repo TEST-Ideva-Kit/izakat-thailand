@@ -397,7 +397,25 @@ bool keyBackupConnection(Database db, Uint8List passphrase, {int? kdfIter}) {
   return true;
 }
 
-/// Row counts of the manifest's `record_counts` tables present in [db].
+/// The table counted for each manifest `record_counts` key. 004
+/// assessments are saved snapshots (`assessment_snapshots`, schema v2) and
+/// payments are payment heads (`zakat_payments`, one row per payment; its
+/// revisions are history).
+const Map<String, String> manifestCountTables = {
+  'accounts': 'accounts',
+  'operations': 'operations',
+  'operation_revisions': 'operation_revisions',
+  'attachments': 'attachments',
+  'capture_items': 'capture_items',
+  'templates': 'templates',
+  'assessments': 'assessment_snapshots',
+  'payments': 'zakat_payments',
+};
+
+/// Row counts of the manifest's `record_counts` tables present in [db],
+/// keyed by [BackupManifest.recordCountKeys] entry. A key whose table the
+/// payload's schema lacks (for example 004 tables in a v1 payload) is
+/// absent.
 Map<String, int> countManifestTables(Database db) {
   final present = {
     for (final row in db.select(
@@ -406,9 +424,9 @@ Map<String, int> countManifestTables(Database db) {
       row['name'] as String,
   };
   return {
-    for (final table in BackupManifest.recordCountKeys.toList()..sort())
-      if (present.contains(table))
-        table:
-            db.select('SELECT count(*) AS c FROM "$table"').single['c'] as int,
+    for (final key in BackupManifest.recordCountKeys.toList()..sort())
+      if (manifestCountTables[key] case final table?
+          when present.contains(table))
+        key: db.select('SELECT count(*) AS c FROM "$table"').single['c'] as int,
   };
 }

@@ -34,7 +34,14 @@ Future<void> _probeStep(LedgerDatabase db, Migrator m) => db.customStatement(
   'CREATE TABLE upgrade_probe (id TEXT PRIMARY KEY) STRICT',
 );
 
-const _v2 = LedgerMigrationPlan(targetVersion: 2, steps: {2: _probeStep});
+/// A test-only step one version above the shipped schema, so a backup made
+/// by this build is "older" than the probe build (as in migrations_test).
+final int _current = LedgerMigrationPlan.current.targetVersion;
+final int _next = _current + 1;
+final _vNext = LedgerMigrationPlan(
+  targetVersion: _next,
+  steps: {...LedgerMigrationPlan.current.steps, _next: _probeStep},
+);
 
 Map<String, List<String>> _withoutIdentity(Map<String, List<String>> dump) => {
   for (final entry in dump.entries)
@@ -175,19 +182,19 @@ void main() {
   test(
     'an older staged schema is migrated forward during preparation',
     () async {
-      final h = await open(plan: _v2);
+      final h = await open(plan: _vNext);
       addTearDown(h.dispose);
       final service = h.restoreService(
-        stager: h.stager(currentSchemaVersion: _v2.targetVersion),
+        stager: h.stager(currentSchemaVersion: _vNext.targetVersion),
       );
       final staged = await stage(h, service: service);
-      expect(staged.manifest.schemaVersion, 1);
+      expect(staged.manifest.schemaVersion, _current);
       final result = await replace(h, staged, service: service);
       expect(result, isA<RestoreCompleted>(), reason: '$result');
       expect(h.lifecycle.status.phase, StoragePhase.open);
       final dump = await h.dumpLive();
       expect(dump.containsKey('upgrade_probe'), isTrue);
-      expect(dump['dataset_meta']!.single, contains('schema_version: 2'));
+      expect(dump['dataset_meta']!.single, contains('schema_version: $_next'));
       expect(dump['accounts'], backedUp['accounts']);
     },
   );

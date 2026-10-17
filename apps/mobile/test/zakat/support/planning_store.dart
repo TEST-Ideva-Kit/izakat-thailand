@@ -87,13 +87,26 @@ String describePlanning(PlanningCommandResult r) => switch (r) {
 final class PlanningHarness {
   PlanningHarness._(this.ds, this.store);
 
+  /// Planning commands over a dataset another harness owns and keeps open
+  /// (the 005 recovery suites): [ledger] seeds the ledger and [repository]
+  /// is the open session's DB owner. [db], [ledgerRepository], [reopen],
+  /// [close] and [dispose] belong to the owning harness and are not used.
+  PlanningHarness.attached(this.ledger, LedgerRepository repository)
+    : ds = null,
+      store = null {
+    planning = PlanningRepository(
+      repository,
+      faultInjector: (p, id) => planningFaults?.call(p, id),
+    );
+  }
+
   static Future<PlanningHarness> open([String prefix = 'izakat_p004_']) async {
     final h = PlanningHarness._(await TempDataset.create(prefix), null);
     await h.reopen();
     return h;
   }
 
-  final TempDataset ds;
+  final TempDataset? ds;
   TestStore? store;
   late LedgerService ledger;
   late PlanningRepository planning;
@@ -105,7 +118,7 @@ final class PlanningHarness {
   LedgerRepository get ledgerRepository => store!.session!.repository;
 
   Future<void> reopen() async {
-    final s = TestStore(ds)..faults = (p, id) => ledgerFaults?.call(p, id);
+    final s = TestStore(ds!)..faults = (p, id) => ledgerFaults?.call(p, id);
     await s.open();
     store = s;
     ledger = LedgerService(store: s, clock: FixedClock(), ids: CounterIds());
@@ -122,7 +135,7 @@ final class PlanningHarness {
 
   Future<void> dispose() async {
     await close();
-    await ds.delete();
+    await ds!.delete();
   }
 
   Future<LedgerRevision> ledgerRevision() => ledger.currentRevision();

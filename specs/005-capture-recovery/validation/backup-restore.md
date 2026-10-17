@@ -54,7 +54,7 @@ All are well inside the plan target of 10 s, which is set for the emulator. The 
 
 | Criterion | Evidence (`backup_service_test.dart`) |
 |---|---|
-| Full synthetic fixture | `RecoveryHarness.seed` writes accounts (marker in a name), an opening, 24 entries (marker in notes), a category, a template, a draft and a setting through `LedgerService`. **Not covered:** capture items and attachments. They need schema v2 (T003/T008), which has not landed. The manifest counts only tables present in the payload. |
+| Full synthetic fixture | `RecoveryHarness.seed` writes accounts (marker in a name), an opening, 24 entries (marker in notes), a category, a template, a draft and a setting through `LedgerService`. 004 planning rows are covered in `restore_planning_test` (see "Schema v2 integration"). **Not covered:** capture items and attachments. They need the 005 schema step (T003, now v3, then T008), which has not landed. The manifest counts only tables present in the payload. |
 | Snapshot under the write gate; a concurrent write waits | The copy runs inside `LedgerRepository.exclusiveLocal`. A write submitted from outside during the snapshot is still pending 150 ms later. The manifest records the pre-write revision, and the write commits afterwards (revision + 1). |
 | Manifest records the revision and counts | `ledger_revision` equals `currentRevision`. `schema_version`, `origin_dataset_id`, `app_version`, `created_at_utc` and `prototype` are checked. `record_counts` equals the live row counts of every count table present. |
 | Renamed only after flush | `writeContainer` writes the header with a zero digest, then the payload, then the final header, then `flush`. The work file is then verified, and only after that renamed. A kill after `container` or `verify` lists nothing. A kill after `rename` lists one container that stages OK. |
@@ -76,7 +76,7 @@ All are well inside the plan target of 10 s, which is set for the emulator. The 
 | Truncation at several offsets | `damaged` at 8, 40, 79, 80, 81, 4,176 and length − 1 bytes |
 | Zero-length file, plain SQLite file, the 002 live DB file | `notABackup` |
 | Container v2, unknown scheme, schema v99 | `incompatibleNewer`, `incompatibleFormat` and `incompatibleNewer`. A newer manifest format also gives `incompatibleNewer`. |
-| Below the minimum schema | `incompatibleOlder` (stager minimum 2) |
+| Below the minimum schema | `incompatibleOlder` (stager minimum one above the current schema; was 2 before the v2 integration) |
 | An older schema than the build | Staged, then migrated forward during preparation (T015) |
 | Unknown 004 policy IDs | Restorable and reported in `unknownPolicyIds` for read-only display, per 004 D-09 ("005 may treat unknown policy IDs as compatible"). This supersedes the task line "`incompatibleNewer` until 004 defines otherwise", because 004 has now defined it. |
 | Decrypted-content checks (V5) | Missing manifest, an extra `note` key, manifest schema ≠ `user_version`, counts ≠ payload, origin ≠ `dataset_meta` and a foreign `application_id` each give `damaged`. |
@@ -89,7 +89,7 @@ All are well inside the plan target of 10 s, which is set for the emulator. The 
 |---|---|
 | Marker: format 1 reads as 2 | The 002 JSON decodes with no journal and re-encodes byte-identical. |
 | Strict validation of `restore`/`cleanup` | 17 refusals (`restore_swap_test`): format 2 without a journal, format 1 with one, format 3, both journals, a journal while `initializing`, a traversal or uppercase restore ID, a new ID equal to the current one, generation 2, a foreign or mismatched new alias, an unknown phase, extra fields, a foreign or traversal retired alias, and a retired alias equal to the current one. |
-| Preparation | A new 32-byte key is written under `(newId, 1)`. `restored.db` is built from the payload by the backup API under that key at the default KDF. In one transaction, the identity trigger is dropped and re-created from its stored SQL, `dataset_meta` gets the new ID and generation 1, and `backup_manifest` is dropped. The file is then opened through `NativeEncryptedDatabaseOpener(openExisting)` and `LedgerDatabase.verifyOpen` under the new identity. An older staged schema runs the existing migrations: a v1 backup restored with a test v2 plan gets `upgrade_probe` and `schema_version: 2`. |
+| Preparation | A new 32-byte key is written under `(newId, 1)`. `restored.db` is built from the payload by the backup API under that key at the default KDF. In one transaction, the identity trigger is dropped and re-created from its stored SQL, `dataset_meta` gets the new ID and generation 1, and `backup_manifest` is dropped. The file is then opened through `NativeEncryptedDatabaseOpener(openExisting)` and `LedgerDatabase.verifyOpen` under the new identity. An older staged schema runs the existing migrations: a backup of the current schema restored with a test plan one version above it gets `upgrade_probe` and that version (since the v2 integration: a v2 backup under a test v3 plan). A real v1 backup restored into the v2 build is in "Schema v2 integration" below. |
 | Fault injection: S0–S5 and inside each rename, including sidecars | A real restore reports 13 boundaries: `s0`, `prepare:key`, `prepare:copy`, `prepare:verify`, `s1`, `swapping`, `s2:-journal`, `s2:main`, `s3`, `s4`, `s5:key`, `s5:staging` and `s5:marker`. An empty `ledger.db-journal` is created after S1 so that the sidecar rename is exercised. The run is killed after each boundary and relaunched. A kill before `s3` gives exactly the old dataset (dump and hash); from `s3` on it gives exactly the restored one (tables equal except `dataset_meta`). Neither is ever empty or mixed. Only the marker's key remains, `staging/` is empty and the outbox is intact. |
 | Every resume-table row reached | `prepared` (kills from `s0` to `s1`), `swapping` with only the live file plus `restored.db` (`swapping`, `s2:-journal`), `swapping` with `previous.db` plus `restored.db` (`s2:main`), `swapping` swapped (`s3`, verified with the new key, then rolled forward), and `cleanup` (`s4` to `s5:staging`). |
 | Interrupted resume | For kills after `s1`, `s2:main`, `s3` and `s5:key`, the resume itself is killed after each of its steps, then relaunched; it still settles. |
@@ -133,8 +133,52 @@ All are well inside the plan target of 10 s, which is set for the emulator. The 
 12. **Storage-full detection** uses errno 28 (ENOSPC), which is the same on Android, iOS, macOS and Linux, and `SQLITE_FULL`. It never reads message text.
 13. **Production wiring.** `AppDependencies.production` now passes a `RestoreSwap` as the bootstrap's maintenance, so an interrupted restore resumes and transient files are swept on device. No backup or restore entry point is reachable from the UI until T017.
 
+## Schema v2 integration (2026-10-18)
+
+**Branch:** `002-core-ledger`, after merging the 005 backup work (`b044974`, `f7c9617`) onto the 004 planning schema v2 (`f56e909`). Host only, synthetic data only. No Drift schema, migration, UI, ARB or `pubspec.yaml` change.
+
+**Diagnosis.** After the merge, about 45 tests failed with `Expected: <1> Actual: <2>` (count reported by the merge run, not re-measured here). They were not separate defects:
+
+- `restore_validation_test`: the first test asserted `schemaVersion == 1` and failed before discarding its staged copy. Every later `tearDown` then failed `staging/ isEmpty` (about 40 follow-on failures). Two cases also hard-coded 2, which is now the current schema. "Below the minimum schema" (minimum 2) staged the v2 backup instead of refusing it. "An older schema than the build" (build 2) still passed but no longer tested an older schema.
+- `backup_service_test` asserted `schema_version` 1 for both the manifest and the history entry.
+- `restore_roundtrip_test` used a test-only "v2 plan" that now collides with the real v2. It was renumbered to current + 1, carrying the shipped steps, as 004 did in `migrations_test.dart`.
+
+The production restore path already used `LedgerMigrationPlan.current` (stager, swap, verifying open). No code in `lib/features/recovery/**` or `lib/platform/**` assumed v1, and the identity rewrite touches only `dataset_meta_identity`. `planning_meta` carries no dataset identity, so nothing else needs rewriting.
+
+**Production changes** (`lib/features/recovery/**` only):
+
+- **`policy_ids`:** `BackupService` now reads the 004 policy IDs that saved assessments reference (`referencedPolicyIdsOf`, the query behind 004's `referencedPolicyIds()` port). It reads them inside the same write gate as the snapshot, so they describe exactly the snapshot, and sorts them. A session below the planning schema has no assessment table and gives `[]`. The constructor's `policyIds` parameter ("empty until 004") is removed.
+- **`record_counts`:** the manifest keys now map to their tables (`manifestCountTables`): `assessments` counts `assessment_snapshots` (saved estimates), `payments` counts `zakat_payments` (one row per payment; its revisions are history). Before this, both keys were looked up as table names that do not exist, so they were never counted. A key whose table the payload lacks is still absent, so a v1 payload has neither key. The stager's V5 check uses the same function.
+
+**Tests.**
+
+| Suite | Change |
+|---|---|
+| `restore_validation_test` | Expects the current schema, derived from `LedgerMigrationPlan.current`. The minimum-schema and newer-build cases use current + 1. New: a payload claiming exactly current + 1 (manifest, `dataset_meta`, `user_version`) gives `incompatibleNewer`, next to the existing v99 case. |
+| `backup_service_test` | Expects the current schema for the manifest and the history entry. `record_counts` is checked through `manifestCountTables`, whose keys must equal `BackupManifest.recordCountKeys`. `assessments` and `payments` are 0 in the ledger-only fixture. |
+| `restore_roundtrip_test` | The probe plan is current + 1 with the shipped steps. The staged backup is at the current schema and is migrated to current + 1. |
+| `restore_planning_test` (new, 4 tests) | **v2 with planning rows:** the FX-03 ledger, three benchmark prices, a saved snapshot and a payment are written through `PlanningRepository` (`PlanningHarness.attached` over the recovery harness's open session). The manifest has `policy_ids = [provisional-2026.1]`, `assessments` 1 and `payments` 1. A clone then records a later price, and the restore replaces it. After the restore: every table, planning included, equals the backup except the identity row. The snapshot tables are byte-identical (raw column values, blobs as bytes, in rowid order). `user_version` is 2. The trigger map (name to stored SQL) equals the source's exactly, so the identity rewrite re-created only `dataset_meta_identity` with its original SQL. All 32 planning triggers match `planningSchemaTriggers`. The planning revision equals the backed-up one. The saved estimate decodes to the same canonical fields and `reevaluateSnapshot` gives `Reproduced`. A new planning command commits at the next revision. A relaunch opens through the production opener and the v2 `beforeOpen`. On the closed file, `dataset_meta_identity`, `planning_meta_identity` and the sealed-child append-only triggers still abort. **v1 backup:** the real v1 fixture (`schema_v1_fixture.dart`, rows in every v1 table) is adopted into a v1-plan installation and backed up. The manifest has `schema_version` 1, `policy_ids []` and no 004 count keys. It is then restored over a v2 dataset. The preparation migrates it to v2: every v1 table equals the source, the planning tables exist with only `planning_meta` (revision 0), and the trigger set equals `schemaTriggersFor(2)` with every v1 trigger's SQL unchanged. A first planning command commits at revision 1. |
+
+Test support: `RecoveryHarness.stager` passes the build's `knownPolicies` as known policy IDs, as the restore wiring (T017) should. `PlanningHarness.attached` runs planning commands over a dataset that another harness owns.
+
+**Mutation checks,** each restored afterwards. Each made `restore_planning_test` fail:
+
+- writing `policy_ids` as `[]`;
+- also dropping `planning_meta_identity` during the identity rewrite.
+
+**Commands** (from `apps/mobile`, vendored Flutter 3.47.7):
+
+| Command | Result |
+|---|---|
+| The four recovery suites after the fix | 65/65 passed (`backup_service_test` 13, `restore_validation_test` 42, `restore_roundtrip_test` 6, `restore_planning_test` 4) |
+| `flutter test` (full host suite) | **1385/1385 passed** (the 1380 existing tests + 5 new) |
+| `flutter analyze` | No issues found |
+| `dart format --output=none --set-exit-if-changed lib test integration_test` | 0 changed |
+
 ## Not covered (open)
 
 - Device and emulator force-stop at each backup and swap step, and emulator KDF timing (T018, deferred).
-- Capture items and attachments in the fixture, persistent `backup_history`, and the `restore_provenance` row (schema step T003, then T008 and T022).
+- Capture items and attachments in the fixture, persistent `backup_history`, and the `restore_provenance` row. These come with the 005 schema step (T003, now **v3** above 004's v2, upgrading a real v2 fixture), then T008 and T022.
+- The 004 payment and assessment report adapters (T022). Their backup half is done above: 004 tables are in the round trip and their policy IDs in the manifest.
+- Production restore wiring (T017) must pass the build's known policy IDs to `RestoreStager` (`knownPolicies` keys). Otherwise every saved policy is reported as unknown.
 - The deletion wording (T017).

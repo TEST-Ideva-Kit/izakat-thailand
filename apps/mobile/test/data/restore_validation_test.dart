@@ -7,6 +7,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mobile/features/ledger/data/migrations.dart';
 import 'package:mobile/features/recovery/application/backup_service.dart';
 import 'package:mobile/features/recovery/data/restore_stager.dart';
 import 'package:mobile/features/recovery/domain/backup_container.dart';
@@ -16,6 +17,9 @@ import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
 
 import '../support/recovery_harness.dart';
+
+/// The schema this build writes and opens; backups made here carry it.
+final int _current = LedgerMigrationPlan.current.targetVersion;
 
 void main() {
   late RecoveryHarness h;
@@ -118,7 +122,7 @@ void main() {
     expect(staged.restoreId, matches(RegExp(r'^[0-9a-f]{32}$')));
     expect(p.isWithin(h.datasetDir, staged.directory), isTrue);
     expect(staged.header.kdfIter, fastKdfIter);
-    expect(staged.manifest.schemaVersion, 1);
+    expect(staged.manifest.schemaVersion, _current);
     expect(staged.manifest.recordCounts['accounts'], 2);
     expect(staged.unknownPolicyIds, isEmpty);
     // Only the encrypted payload stays staged; no plaintext marker in it.
@@ -217,6 +221,16 @@ void main() {
       expect(await outcomeOf(bytes), RecoveryOutcome.incompatibleNewer);
     });
 
+    test('schema one above this build -> incompatibleNewer', () async {
+      final newer = _current + 1;
+      final bytes = craft((db) {
+        setManifest(db, 'schema_version', '$newer');
+        db.execute('UPDATE dataset_meta SET schema_version = $newer');
+        db.execute('PRAGMA user_version = $newer');
+      });
+      expect(await outcomeOf(bytes), RecoveryOutcome.incompatibleNewer);
+    });
+
     test('newer manifest format -> incompatibleNewer', () async {
       final bytes = craft(
         (db) => setManifest(
@@ -230,7 +244,10 @@ void main() {
 
     test('below the minimum supported schema -> incompatibleOlder', () async {
       expect(
-        await outcomeOf(good, stager: h.stager(minimumSchemaVersion: 2)),
+        await outcomeOf(
+          good,
+          stager: h.stager(minimumSchemaVersion: _current + 1),
+        ),
         RecoveryOutcome.incompatibleOlder,
       );
     });
@@ -238,7 +255,7 @@ void main() {
     test('an older schema than the build is accepted for migration', () async {
       final result = await stageBytes(
         good,
-        stager: h.stager(currentSchemaVersion: 2),
+        stager: h.stager(currentSchemaVersion: _current + 1),
       );
       expect(result, isA<StageOk>());
       await h.stager().discard((result as StageOk).staged);

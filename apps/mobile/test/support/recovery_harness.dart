@@ -26,6 +26,8 @@ import 'package:mobile/features/recovery/data/restore_stager.dart';
 import 'package:mobile/features/recovery/data/restore_swap.dart';
 import 'package:mobile/features/recovery/domain/backup_container.dart';
 import 'package:mobile/features/recovery/domain/passphrase_policy.dart';
+import 'package:mobile/features/zakat/application/policy_evaluator.dart'
+    show knownPolicies;
 import 'package:mobile/platform/dataset_bootstrap.dart';
 import 'package:mobile/platform/dataset_deletion.dart';
 import 'package:mobile/platform/key_store.dart';
@@ -174,6 +176,8 @@ final class RecoveryHarness {
     currentSchemaVersion:
         currentSchemaVersion ?? LedgerMigrationPlan.current.targetVersion,
     minimumSchemaVersion: minimumSchemaVersion,
+    // The policies this build implements (004), as restore will be wired.
+    knownPolicyIds: knownPolicies.keys.toSet(),
     onStep: onStep,
   );
 

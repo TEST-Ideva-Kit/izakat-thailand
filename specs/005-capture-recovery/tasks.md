@@ -275,6 +275,13 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - persistent `backup_history`: only the `BackupHistoryLog` port and code-only entries exist, because the table arrives with T003.
 
     Details: `validation/backup-restore.md`.
+  - Evidence (2026-10-18, schema v2 integration): **host only**. This follows the merge onto 004's planning schema v2.
+    - The manifest's `policy_ids` are now read under the snapshot's write gate from 004's `referencedPolicyIdsOf`, sorted. A session below v2 gives `[]`.
+    - `record_counts` now counts `assessments` (`assessment_snapshots`) and `payments` (`zakat_payments`) through `manifestCountTables`. Before, these keys were looked up as table names that do not exist.
+    - Tests expect `LedgerMigrationPlan.current` instead of a hard-coded v1. `backup_service_test` passed 13/13.
+    - `restore_planning_test` backs up a v2 dataset with prices, a saved snapshot and a payment: `policy_ids = [provisional-2026.1]`, one assessment, one payment.
+
+    Details: `validation/backup-restore.md`, "Schema v2 integration".
 
 ### Story 4 — Restore my records safely (P1)
 
@@ -301,6 +308,10 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - ENOSPC/other IO at each step (`storageFull`/`ioFailure`).
 
     The live dump and hash are unchanged and `staging/` is empty after every case. **Unknown 004 policy IDs are restorable**, reported as `unknownPolicyIds` for read-only display, per 004 D-09, which now defines this. Details: `validation/backup-restore.md`.
+  - Evidence (2026-10-18, schema v2 integration): **host only**. `flutter test test/data/restore_validation_test.dart` passed 42/42.
+    - The schema cases are now derived from `LedgerMigrationPlan.current`: below the minimum (current + 1) and older than the build (current + 1).
+    - New: a payload claiming exactly current + 1 gives `incompatibleNewer`.
+    - The test harness passes the build's `knownPolicies` as known IDs. The production restore wiring (T017) must do the same.
 
 - [x] T015 [US4] Implement marker format 2, re-keyed preparation, the resumable swap and bootstrap resume.
   - Files: `apps/mobile/lib/platform/dataset_bootstrap.dart`, `apps/mobile/lib/features/recovery/data/restore_swap.dart`, `apps/mobile/lib/features/recovery/application/restore_service.dart`, `apps/mobile/test/platform/restore_swap_test.dart`, `apps/mobile/test/data/restore_roundtrip_test.dart`.
@@ -321,6 +332,11 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - **Reset confirmation:** a restore over an unavailable dataset requires it for the matching identity.
 
     Timing for 10,000 operations: staging takes 0.6 s and the restore 1.6 s. The `restore_provenance` row is deferred to the schema step. Details and the step-order refinements: `validation/backup-restore.md`.
+  - Evidence (2026-10-18, schema v2 integration): **host only**. `test/data/restore_roundtrip_test.dart` passed 6/6. Its probe plan was renumbered to current + 1, as in 004's `migrations_test.dart`, and a v2 backup migrates to it. New `test/data/restore_planning_test.dart` passed 4/4:
+    - **v2 with planning rows:** every planning row, `planning_meta` and the revision are restored. The sealed snapshot is byte-identical and still reproduces. The trigger map equals the source's, including all 32 planning triggers, so the identity rewrite re-creates only `dataset_meta_identity`. The file reopens through the v2 `beforeOpen`, and `dataset_meta_identity` and `planning_meta_identity` still abort.
+    - **v1 backup:** a real v1 fixture backup restored into the v2 build migrates to v2 with every v1 row and trigger unchanged, and accepts planning commands.
+
+    Full host suite: 1385/1385. `flutter analyze` is clean, and `dart format` changed 0 files. Details: `validation/backup-restore.md`, "Schema v2 integration".
 
 - [x] T016 Extend deletion and lifecycle to the new directories.
   - Files: `apps/mobile/lib/platform/dataset_deletion.dart`, `apps/mobile/lib/app/storage_lifecycle.dart`, `apps/mobile/test/platform/deletion_subdirectories_test.dart`.
@@ -426,6 +442,12 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
   - Files: `apps/mobile/lib/features/reports/adapters/zakat_payment_history_source.dart`, `apps/mobile/lib/features/reports/adapters/zakat_assessment_report_source.dart`, `apps/mobile/test/data/zakat_report_sources_test.dart`.
   - Depends: T021 and the 004 tasks that deliver payment records, assessment snapshots and policy identifiers (IDs to be taken from `specs/004-zakat-planning/tasks.md` once published). Trace: FR-011, FR-022, FR-023; ACC-09, ACC-10.
   - Verify / done: map 004's actual schema to the port without changing it. Add 004 tables to the backup round-trip (T015 test) and their policy IDs to the manifest. `csvPayments` columns follow 004. Done when payment and assessment reports and their backup round-trip pass with 004 fixtures and respect 004's approval labelling.
+  - Progress (2026-10-18, schema v2 integration): the backup half is done, and the task stays unchecked.
+    - 004 tables are in the backup round trip (`test/data/restore_planning_test.dart`).
+    - Their policy IDs are in the manifest (`referencedPolicyIdsOf` under the snapshot gate).
+    - `assessments` and `payments` are in `record_counts`.
+
+    The report adapters and `csvPayments` are still open.
 
 ## Phase 5 — Validation, blocked adapters and handoff
 

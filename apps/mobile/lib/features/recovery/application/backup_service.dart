@@ -4,7 +4,9 @@
 /// 1. Preflight: an open session, the retention limit, the device key of the
 ///    marker's dataset.
 /// 2. Snapshot under the ledger write gate (the repository's serial queue):
-///    concurrent writes wait; the live file is only read.
+///    concurrent writes wait; the live file is only read. The manifest's
+///    `policy_ids` are the 004 policy IDs saved assessments reference,
+///    read under the same gate, so they describe exactly the snapshot.
 /// 3. Container written and flushed as `outbox/<id>.izkbak.part`.
 /// 4. Verify: the work file is staged and passes restore validation V1–V7,
 ///    and its manifest equals the one written. Only then does it get its
@@ -29,7 +31,9 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import '../../../platform/dataset_bootstrap.dart';
 import '../../../platform/key_store.dart';
 import '../../ledger/application/ports.dart';
+import '../../ledger/data/ledger_database.dart';
 import '../../ledger/data/migrations.dart';
+import '../../zakat/data/planning_queries.dart' show referencedPolicyIdsOf;
 import '../data/backup_writer.dart';
 import '../data/outbox_store.dart';
 import '../data/restore_stager.dart';
@@ -143,12 +147,10 @@ class BackupService {
     required this._clock,
     required this._appVersion,
     this._history,
-    List<String> policyIds = const [],
     this._kdfIter = defaultKdfIter,
     Random? random,
     @visibleForTesting this._onStep,
-  }) : _policyIds = List.unmodifiable(policyIds),
-       _random = random ?? Random.secure();
+  }) : _random = random ?? Random.secure();
 
   final LedgerStoreAccess _store;
   final DatasetFileSystem _files;
@@ -158,9 +160,6 @@ class BackupService {
   /// Build name and number, such as `1.0.0+1`.
   final String _appVersion;
   final BackupHistoryLog? _history;
-
-  /// 004 policy IDs referenced by stored assessments; empty until 004.
-  final List<String> _policyIds;
 
   /// PBKDF2 iterations written; 600,000 (D-05). Tests of procedure
   /// boundaries use the minimum accepted value to stay fast.
@@ -214,8 +213,9 @@ class BackupService {
       final PayloadResult written;
       try {
         final target = payloadPath;
-        written = await session.repository.exclusiveLocal((_) async {
+        written = await session.repository.exclusiveLocal((db) async {
           await _step('snapshot');
+          final policyIds = await _policyIdsOf(db);
           return writeBackupPayload(
             sourcePath: _files.databasePath,
             deviceKey: deviceKey,
@@ -225,7 +225,7 @@ class BackupService {
             inputs: ManifestInputs(
               appVersion: _appVersion,
               createdAtUtc: createdAt,
-              policyIds: _policyIds,
+              policyIds: policyIds,
               prototype: true,
             ),
           );
@@ -292,6 +292,14 @@ class BackupService {
         createdAt,
       );
     }
+  }
+
+  /// The 004 policy IDs saved assessments reference, sorted; none below
+  /// the planning schema (v2), which has no assessment table.
+  static Future<List<String>> _policyIdsOf(LedgerDatabase db) async {
+    final meta = await db.select(db.datasetMeta).getSingle();
+    if (meta.schemaVersion < planningSchemaVersion) return const [];
+    return (await referencedPolicyIdsOf(db)).toList()..sort();
   }
 
   /// Restore validation on the exact bytes that will be renamed.
