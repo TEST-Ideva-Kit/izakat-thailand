@@ -152,11 +152,13 @@ The ledger operation and the inbox update are two transactions joined by the dur
 
 If none produces an authenticated, passphrase-keyed file that fails under the wrong password or wrong iteration count, mark backup/restore **blocked** and return to the user. Do not substitute an unreviewed cipher.
 
-**Passphrase policy (D-06).**
+**Passphrase policy (D-06).** **Status: OPEN.** The rules below are the engineering proposal implemented by T012 (`recovery/domain/passphrase_policy.dart`); the user has not confirmed D-06, and changing it changes only that file and its tests.
 
-- 12–128 Unicode scalar values.
-- Allowed characters: printable ASCII U+0020–U+007E and Thai U+0E01–U+0E5B. Other scripts, emoji and combining Latin marks are rejected with an explanation. Without a normalisation package this avoids byte-differing but visually identical passphrases; Thai has no canonical decompositions, so NFC is not needed for it.
-- The sequence U+0E4D U+0E32 is canonicalised to U+0E33 (SARA AM).
+- 12–128 Unicode scalar values, counted after canonicalisation.
+- Allowed characters: printable ASCII U+0020–U+007E and Thai U+0E01–U+0E5B, excluding the unassigned U+0E3B–U+0E3E. Other scripts, emoji, controls and combining Latin marks are rejected with an explanation. Without a normalisation package this avoids byte-differing but visually identical passphrases; Thai has no canonical decompositions, so NFC is not needed for it.
+- The sequence U+0E4D U+0E32 is canonicalised to U+0E33 (SARA AM). Every rule applies to the canonical form.
+- **Raw-key syntax is rejected (T001 finding, 2026-10-17; a safety rule, not part of the open D-06 choice).** A canonical passphrase beginning `raw:` (case-sensitive), `x'` or `X'` is refused, at creation and at restore. SQLite3MultipleCiphers 2.5.0 (`sqlite3mcExtractRawKey`) treats such key bytes as a raw key and skips PBKDF2, and with `raw:` plus 48 characters the salt also comes from the passphrase. Rejecting the whole prefix is simpler and stricter than matching the library's exact lengths. Evidence: [validation/crypto-spike.md](validation/crypto-spike.md#keying-semantics).
+- Restore applies only the safety rules (non-empty, no raw-key syntax), so a later D-06 change never strands an existing backup; a wrong passphrase still fails at V4.
 - No storage, no logging. The byte buffer is zero-filled after keying. Dart strings cannot be zeroised, as already documented in 002.
 
 ## Backup container and procedure
@@ -178,7 +180,7 @@ Termination at any step leaves only `.part` files or scratch staging, removed at
 
 | Step | Check | Outcome on failure |
 |---|---|---|
-| V1 | Size ≥ header, magic | `notABackup` |
+| V1 | Size ≥ 8 bytes, magic (a correct magic in a file shorter than the header is a truncation: `damaged`) | `notABackup` |
 | V2 | Container version, scheme ID, KDF ID; `kdf_iter` in range; payload length equals file size minus header | `incompatibleNewer` / `incompatibleFormat` / `damaged` |
 | V3 | SHA-256 digest over header and payload (streaming) | `damaged` |
 | V4 | Extract the payload to `payload.db`; open with the passphrase. Page-1 decryption fails | `wrongPassword` (the digest already passed, so damage is excluded) |

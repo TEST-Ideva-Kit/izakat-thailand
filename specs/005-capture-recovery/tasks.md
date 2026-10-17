@@ -2,7 +2,7 @@
 
 **Feature:** 005-capture-recovery  
 **Generated:** 2026-10-17  
-**Status:** In progress. T001, T005 and T006 are complete (host only); 28 tasks are unchecked. No dependency is installed or approved by this document.
+**Status:** In progress. T001, T002, T005, T006, T007 and T012 are complete (host only); 25 tasks are unchecked. No dependency is installed or approved by this document.
 
 **Inputs:**
 
@@ -57,7 +57,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 
     Page size is 4096 with 32 reserved bytes in both files. Host `kdf_iter=600000` open takes 305–410 ms (median). Keying finding for T012: passphrases beginning `raw:` or `x'`/`X'` bypass PBKDF2 and must be rejected. Also use `nPage: -1`, because the default step sleeps 250 ms per 5 pages. Details: `validation/crypto-spike.md`.
 
-- [ ] T002 Implement streaming SHA-256 without a dependency.
+- [x] T002 Implement streaming SHA-256 without a dependency.
   - Files: `apps/mobile/lib/core/crypto/sha256.dart`, `apps/mobile/test/domain/sha256_test.dart`.
   - Depends: T001. Trace: FR-006, FR-013; ACC-03, ACC-05.
   - Verify / done: write failing tests first, covering:
@@ -68,6 +68,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 
     Done when all vectors pass, the code has no Flutter, IO or network imports and the code comment says it is for integrity and fingerprints only. If the user approves `crypto` (D-11), replace the code behind the same function and keep the tests.
     - Evidence (2026-10-17, from 004 T009 under D-10): `apps/mobile/lib/core/crypto/sha256.dart` implements this contract (streaming `Sha256`, `sha256`, `sha256Hex`, `sha256Padding`; no imports; documented as for integrity and fingerprints only). `flutter test test/core/sha256_test.dart` 15 passed: NIST empty, `abc`, 448-bit, 896-bit and one million `a`; lengths 0–130 against digests generated once with Python `hashlib` and committed; random chunk splits equal one-shot; length fields above 2³² bits. The shared test lives at `test/core/sha256_test.dart`, not `test/domain/`. See [004 validation/domain.md](../004-zakat-planning/validation/domain.md). Left unchecked here: 005 completion is recorded by the 005 owner (T001 is open).
+  - Evidence (2026-10-17): **host only**. Verified by the 005 owner against the criteria above with no code change. `flutter test test/core/sha256_test.dart` passed 15/15. The test stays at `test/core/sha256_test.dart`, shared with 004, rather than `test/domain/sha256_test.dart`. T007 fingerprints and the T012 container digest use it. Details: `validation/backup-domain.md`.
 
 - [ ] T003 Add schema v2 with capture, attachment, history and provenance tables.
   - Files: `apps/mobile/lib/features/ledger/data/ledger_database.dart`, `apps/mobile/lib/features/ledger/data/migrations.dart`, `apps/mobile/lib/features/ledger/domain/ledger_models.dart`, `apps/mobile/test/fixtures/schema_v1_fixture.dart`, `apps/mobile/test/data/migrations_v2_test.dart`.
@@ -151,7 +152,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 
 ### Story 2 — Avoid importing the same slip twice (P1)
 
-- [ ] T007 [US2] Implement fingerprint and probable-duplicate rules.
+- [x] T007 [US2] Implement fingerprint and probable-duplicate rules.
   - Files: `apps/mobile/lib/features/capture/domain/duplicates.dart`, `apps/mobile/test/domain/duplicates_test.dart`.
   - Depends: T006. Trace: FR-006, FR-007; ACC-03.
   - Verify / done: write tests first. They cover:
@@ -161,6 +162,16 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - flags are evidence only, with no merge or dismissal;
     - two intentional identical purchases can both be confirmed after explicit `confirmedDistinct`;
     - a dismissed fingerprint still matches, while a deleted one does not.
+  - Evidence (2026-10-17): **host only**. Test-first: `flutter test test/domain/duplicates_test.dart` first failed to load, then passed 22/22. Every listed case passes:
+    - an exact byte match reopens the item, and a change to the first, middle or last byte does not;
+    - ±1 day matches across month, year and leap-day ends, ±2 does not, and a different currency or amount does not;
+    - amounts compare in minor units;
+    - identical non-empty references match (candidates and operations), while blank or different ones do not;
+    - flags start `open` and change no item, and only an explicit decision resolves one, once;
+    - two identical purchases both reach `confirming` after `confirmedDistinct`;
+    - a dismissed fingerprint matches, and a deleted one does not.
+
+    Ambiguous dates match on any offered reading. Posted items are represented by their active operation (data-model note). The source scan finds no Flutter, IO, DB or network import and no `double`. Details: `validation/capture-domain.md`.
 
 - [ ] T008 [US1] Implement the capture repository on the encrypted DB.
   - Files: `apps/mobile/lib/features/capture/data/capture_repository.dart`, `apps/mobile/test/data/capture_repository_test.dart`.
@@ -211,7 +222,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 
 ### Story 3 — Keep an encrypted backup I can trust (P1)
 
-- [ ] T012 [US3] Implement the container codec, manifest model and passphrase policy.
+- [x] T012 [US3] Implement the container codec, manifest model and passphrase policy.
   - Files: `apps/mobile/lib/features/recovery/domain/backup_container.dart`, `apps/mobile/lib/features/recovery/domain/backup_manifest.dart`, `apps/mobile/lib/features/recovery/domain/passphrase_policy.dart`, `apps/mobile/lib/features/recovery/domain/recovery_outcomes.dart`, `apps/mobile/test/domain/backup_container_test.dart`, `apps/mobile/test/domain/passphrase_policy_test.dart`.
   - Depends: T001, T002. Trace: FR-012, FR-013, FR-016; ACC-05, ACC-07.
   - Verify / done: test first.
@@ -219,6 +230,16 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - **Digest:** covers header and payload.
     - **Manifest:** rejects any key outside the allowlist and any value that is an amount, name or note.
     - **Passphrase:** 11 characters are rejected and 12 accepted; ASCII and Thai are accepted; emoji and Latin combining marks are rejected; U+0E4D U+0E32 is canonicalised to U+0E33; the confirmation mismatch is rejected; key bytes are UTF-8 of the canonical form; the buffer is zero-filled after use.
+  - Evidence (2026-10-17): **host only**. Test-first: both suites first failed to load. Then `backup_container_test.dart` passed 50/50 and `passphrase_policy_test.dart` passed 19/19.
+    - **Header:** every field is checked at its offset.
+    - **Malformed containers:** 27 cases give typed `ContainerError`s, covering every error. Each maps to a V1–V3 outcome (`notABackup`, `damaged`, `incompatibleNewer` or `incompatibleFormat`).
+    - **Digest:** it covers bytes 0–47 and the payload, a single bit flip at 13 positions is detected, and streaming equals one-shot.
+    - **Manifest:** keys outside the allowlist, missing keys and amount/name/note values are rejected, including inside the JSON values. `policy_ids` is a plain list with no 004 dependency.
+    - **Passphrase:** every listed case passes.
+    - **Raw-key syntax (T001 finding):** a passphrase beginning `raw:`, `x'` or `X'` is rejected at creation and at restore.
+    - **`PRAGMA kdf_iter`:** its text value is parsed.
+
+    D-06 stays **OPEN**. The rule is recorded in the plan and data-model. Full host suite: 1130/1130. `flutter analyze` is clean, and `dart format` changed 0 files. Details: `validation/backup-domain.md`.
 
 - [ ] T013 [US3] Implement the backup writer and service with verification and termination safety.
   - Files: `apps/mobile/lib/features/recovery/data/backup_writer.dart`, `apps/mobile/lib/features/recovery/data/outbox_store.dart`, `apps/mobile/lib/features/recovery/application/backup_service.dart`, `apps/mobile/test/data/backup_service_test.dart`.

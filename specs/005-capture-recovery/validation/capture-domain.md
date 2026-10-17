@@ -53,3 +53,25 @@ Test-first: both suites were written first and failed to load because the domain
 | No `double` in parsing | Source scan of `lib/features/capture/domain/` |
 
 Fixtures (`test/fixtures/capture_cases.dart`) define `SYNTHETIC-A`, `SYNTHETIC-B` and `SYNTHETIC-LOOSE`. They contain no real bank name, account number or person.
+
+## T007 fingerprint and probable-duplicate rules
+
+**Recorded:** 2026-10-17, host only, synthetic data only. File: `apps/mobile/lib/features/capture/domain/duplicates.dart`. It uses the shared SHA-256 (`lib/core/crypto/sha256.dart`, T002) and changes no T005/T006 file, schema or port.
+
+Test-first: `flutter test test/domain/duplicates_test.dart` first failed to load (no `duplicates.dart`), then passed 22/22. Mutation check: widening ±1 day to ±2 made the suite fail.
+
+| Criterion | Evidence (`duplicates_test.dart`) |
+|---|---|
+| Identical bytes give `exactDuplicate`; a single changed byte does not | "identical bytes give exactDuplicate of the existing item"; "a single changed byte is not an exact duplicate" (first, middle and last byte) |
+| Amount+currency with date ±1 day matches, ±2 does not, different currency does not | "date within ±1 day matches, ±2 days does not"; "±1 day is a calendar day across month and year ends" (year end, leap day); "a different currency or amount does not match"; "amounts compare in minor units, not text" |
+| Identical non-empty references match; empty never | "identical non-empty references match regardless of amount" (candidate and operation); "empty or missing references never match"; "different references do not match" |
+| Flags are evidence only, with no merge or dismissal | "computing flags changes no item and merges or dismisses nothing"; "resolution is an explicit user decision made once" |
+| Two intentional identical purchases both confirm after explicit `confirmedDistinct` | Same-named test: open flags need a decision, and after `confirmedDistinct` both items reach `confirming` |
+| Dismissed fingerprint still matches; deleted does not | "a dismissed fingerprint still matches; a deleted one does not" |
+
+Design notes, also recorded in [data-model.md](../data-model.md):
+
+- Ambiguous dates match on any offered reading.
+- Posted items are represented by their active operation.
+- The amount must be settled.
+- `PostedOperationFacts` is the plain input that the T008 repository builds from active confirmed operations.

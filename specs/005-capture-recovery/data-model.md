@@ -1,6 +1,6 @@
 # Capture and recovery data model
 
-**Status:** Proposed implementation design, 2026-10-17. No schema, file format or marker change has been implemented.  
+**Status:** Proposed implementation design, 2026-10-17. No schema or marker change has been implemented. The backup container codec, manifest model and passphrase policy exist as pure domain code (T012); nothing writes a container yet.  
 **Sources:** [Feature specification](spec.md), [plan](plan.md), [002 data model](../002-core-ledger/data-model.md), [PRD](../PRD.md).
 
 All money, date and identity rules of the 002 data model apply unchanged:
@@ -77,6 +77,14 @@ If the app terminates between steps 3 and 4, the item keeps `ocr_status = notRun
 
 **Probable-duplicate query (evidence only):** same currency and minor units, plus an effective date within ±1 calendar day, against other non-deleted items with a `read`/`user*` amount and date and against active confirmed operations. Separately, an identical non-empty `reference` value. Date-only comparison never uses audit time.
 
+T007 implementation notes (2026-10-17, `capture/domain/duplicates.dart`):
+
+- Amounts must be settled (`read`/`user*`) and are compared in minor units after parsing, not as text.
+- A date may be settled or `ambiguous`; any offered reading within ±1 day counts. Otherwise most Thai slips, whose dates stay ambiguous until confirmation, could never be flagged.
+- Posted items are not compared as candidates. Their active operation represents them, so a voided operation stops matching.
+- References are compared after trimming; blank references never match.
+- One flag per counterpart and rule. Flags start `open`; only an explicit user decision resolves one, once. Posting an item with open flags needs that decision (`confirmedDistinct`), and nothing is merged, dismissed or blocked automatically.
+
 ## Slip template contract
 
 `SlipTemplate { id, version, displayName, matches(OcrText) → bool, extract(OcrText) → Map<Field, FieldResult> }`
@@ -110,6 +118,22 @@ Binary file, extension `.izkbak`, media type `application/octet-stream`. All int
 | 48 | 32 | `digest` | SHA-256 over bytes 0–47 followed by the entire payload |
 | 80 | n | payload | SQLite3MultipleCiphers database encrypted under the passphrase |
 
+**Decode order (T012).** The first failure wins, with these outcomes:
+
+1. A file under 8 bytes or a wrong magic gives `notABackup`.
+2. A correct magic in a file under 80 bytes is a truncated header and gives `damaged`.
+3. `container_version` above 1 gives `incompatibleNewer`, and 0 gives `incompatibleFormat`.
+4. `header_length` other than 80 gives `damaged`.
+5. An unknown `cipher_scheme` or `kdf` gives `incompatibleFormat`.
+6. Nonzero reserved bytes give `damaged`.
+7. An unknown `flags` bit gives `incompatibleFormat`.
+8. `kdf_iter` out of range gives `damaged`.
+9. `page_size` other than 4096 gives `incompatibleFormat`.
+10. A `payload_length` other than file size − 80 gives `damaged`.
+11. A digest mismatch gives `damaged`.
+
+`PRAGMA kdf_iter` returns text (`'600000'`), so readers parse it before comparing.
+
 The plaintext header deliberately has no dataset ID, timestamp, app version, counts or file names. The digest detects accidental damage and truncation, so V3 can separate *damaged* from *wrong password*. It is not an authenticity claim, because an attacker can recompute it. Authenticity comes from the per-page Poly1305 tags plus `integrity_check`, `application_id` and manifest validation after decryption.
 
 ## Backup manifest
@@ -128,7 +152,15 @@ Table `backup_manifest(key TEXT PRIMARY KEY, value TEXT NOT NULL)` exists only i
 | `record_counts` | JSON object of table to row count (accounts, operations, revisions, attachments, capture items, templates, assessments, payments) |
 | `prototype` | `true` while the app is a synthetic-data prototype |
 
+Value shapes (T012, `recovery/domain/backup_manifest.dart`): versions and counts are plain decimal integers, `app_version` is `x.y.z+n`, `created_at_utc` is an ISO-8601 instant ending in `Z`, `origin_dataset_id` is 32 lowercase hex, and `prototype` is `true`/`false`. `policy_ids` is a plain JSON array of unique lowercase IDs that start with a letter (such as `provisional-2026.1`), with no dependency on 004 code. `record_counts` keys come from `accounts`, `operations`, `operation_revisions`, `attachments`, `capture_items`, `templates`, `assessments` and `payments`, and its values are non-negative JSON integers. Restore requires exactly the keys above. An unknown or missing key, or a value outside its shape, gives `damaged`; a newer `backup_format_version` gives `incompatibleNewer`.
+
 There are no amounts, account names, notes, categories, OCR text or dates of financial events. The manifest is shown to the user only after V4 succeeds.
+
+## Backup passphrase
+
+**D-06 is OPEN.** T012 implements the plan proposal: canonical form with U+0E4D U+0E32 → U+0E33, then 12–128 scalar values of printable ASCII or assigned Thai (U+0E01–U+0E3A, U+0E3F–U+0E5B). Key bytes are UTF-8 of the canonical form, supplied with `PRAGMA hexkey` and zero-filled after keying.
+
+Regardless of D-06, a canonical passphrase beginning `raw:`, `x'` or `X'` is rejected at creation and at restore. SQLite3MultipleCiphers skips the KDF for those shapes (T001, [crypto-spike](validation/crypto-spike.md#keying-semantics)). Nothing about the passphrase is stored in the container, the manifest or `backup_history`.
 
 ## Directory layout
 
