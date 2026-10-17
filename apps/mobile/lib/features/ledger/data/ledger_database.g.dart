@@ -30501,28 +30501,30 @@ typedef $$DatasetMetaTableProcessedTableManager =
       DatasetMetaRow,
       PrefetchHooks Function()
     >;
-typedef $$AccountsTableCreateCompanionBuilder = AccountsCompanion Function({
-  required String id,
-  required String name,
-  required String type,
-  required String currency,
-  required bool archived,
-  Value<String?> investmentSubtype,
-  Value<String?> tickerLabel,
-  required int currentRevision,
-  Value<int> rowid,
-});
-typedef $$AccountsTableUpdateCompanionBuilder = AccountsCompanion Function({
-  Value<String> id,
-  Value<String> name,
-  Value<String> type,
-  Value<String> currency,
-  Value<bool> archived,
-  Value<String?> investmentSubtype,
-  Value<String?> tickerLabel,
-  Value<int> currentRevision,
-  Value<int> rowid,
-});
+typedef $$AccountsTableCreateCompanionBuilder =
+    AccountsCompanion Function({
+      required String id,
+      required String name,
+      required String type,
+      required String currency,
+      required bool archived,
+      Value<String?> investmentSubtype,
+      Value<String?> tickerLabel,
+      required int currentRevision,
+      Value<int> rowid,
+    });
+typedef $$AccountsTableUpdateCompanionBuilder =
+    AccountsCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<String> type,
+      Value<String> currency,
+      Value<bool> archived,
+      Value<String?> investmentSubtype,
+      Value<String?> tickerLabel,
+      Value<int> currentRevision,
+      Value<int> rowid,
+    });
 
 class $$AccountsTableFilterComposer
     extends Composer<_$LedgerDatabase, $AccountsTable> {
@@ -31329,16 +31331,18 @@ typedef $$AccountRevisionsTableProcessedTableManager =
       AccountRevisionRow,
       PrefetchHooks Function()
     >;
-typedef $$OperationsTableCreateCompanionBuilder = OperationsCompanion Function({
-  required String id,
-  required int currentRevision,
-  Value<int> rowid,
-});
-typedef $$OperationsTableUpdateCompanionBuilder = OperationsCompanion Function({
-  Value<String> id,
-  Value<int> currentRevision,
-  Value<int> rowid,
-});
+typedef $$OperationsTableCreateCompanionBuilder =
+    OperationsCompanion Function({
+      required String id,
+      required int currentRevision,
+      Value<int> rowid,
+    });
+typedef $$OperationsTableUpdateCompanionBuilder =
+    OperationsCompanion Function({
+      Value<String> id,
+      Value<int> currentRevision,
+      Value<int> rowid,
+    });
 
 class $$OperationsTableFilterComposer
     extends Composer<_$LedgerDatabase, $OperationsTable> {
@@ -31472,20 +31476,22 @@ typedef $$OperationsTableProcessedTableManager =
       OperationRow,
       PrefetchHooks Function()
     >;
-typedef $$CategoriesTableCreateCompanionBuilder = CategoriesCompanion Function({
-  required String id,
-  required String name,
-  required bool archived,
-  required int createdAtUtc,
-  Value<int> rowid,
-});
-typedef $$CategoriesTableUpdateCompanionBuilder = CategoriesCompanion Function({
-  Value<String> id,
-  Value<String> name,
-  Value<bool> archived,
-  Value<int> createdAtUtc,
-  Value<int> rowid,
-});
+typedef $$CategoriesTableCreateCompanionBuilder =
+    CategoriesCompanion Function({
+      required String id,
+      required String name,
+      required bool archived,
+      required int createdAtUtc,
+      Value<int> rowid,
+    });
+typedef $$CategoriesTableUpdateCompanionBuilder =
+    CategoriesCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<bool> archived,
+      Value<int> createdAtUtc,
+      Value<int> rowid,
+    });
 
 class $$CategoriesTableFilterComposer
     extends Composer<_$LedgerDatabase, $CategoriesTable> {
@@ -32347,26 +32353,28 @@ typedef $$OperationRevisionsTableProcessedTableManager =
       OperationRevisionRow,
       PrefetchHooks Function()
     >;
-typedef $$MovementsTableCreateCompanionBuilder = MovementsCompanion Function({
-  required String operationId,
-  required int revision,
-  required int position,
-  required String accountId,
-  required int amountMinor,
-  required String amountCurrency,
-  required String role,
-  Value<int> rowid,
-});
-typedef $$MovementsTableUpdateCompanionBuilder = MovementsCompanion Function({
-  Value<String> operationId,
-  Value<int> revision,
-  Value<int> position,
-  Value<String> accountId,
-  Value<int> amountMinor,
-  Value<String> amountCurrency,
-  Value<String> role,
-  Value<int> rowid,
-});
+typedef $$MovementsTableCreateCompanionBuilder =
+    MovementsCompanion Function({
+      required String operationId,
+      required int revision,
+      required int position,
+      required String accountId,
+      required int amountMinor,
+      required String amountCurrency,
+      required String role,
+      Value<int> rowid,
+    });
+typedef $$MovementsTableUpdateCompanionBuilder =
+    MovementsCompanion Function({
+      Value<String> operationId,
+      Value<int> revision,
+      Value<int> position,
+      Value<String> accountId,
+      Value<int> amountMinor,
+      Value<String> amountCurrency,
+      Value<String> role,
+      Value<int> rowid,
+    });
 
 class $$MovementsTableFilterComposer
     extends Composer<_$LedgerDatabase, $MovementsTable> {
@@ -32589,36 +32597,38 @@ typedef $$MovementsTableProcessedTableManager =
       MovementRow,
       PrefetchHooks Function()
     >;
-typedef $$FxEvidenceTableCreateCompanionBuilder = FxEvidenceCompanion Function({
-  required String id,
-  required String base,
-  required String quote,
-  required String rateNumerator,
-  required String rateDenominator,
-  required String asOf,
-  required String origin,
-  required String source,
-  required bool userSupplied,
-  required int recordedAtUtc,
-  required int ledgerRevision,
-  Value<String?> replacesId,
-  Value<int> rowid,
-});
-typedef $$FxEvidenceTableUpdateCompanionBuilder = FxEvidenceCompanion Function({
-  Value<String> id,
-  Value<String> base,
-  Value<String> quote,
-  Value<String> rateNumerator,
-  Value<String> rateDenominator,
-  Value<String> asOf,
-  Value<String> origin,
-  Value<String> source,
-  Value<bool> userSupplied,
-  Value<int> recordedAtUtc,
-  Value<int> ledgerRevision,
-  Value<String?> replacesId,
-  Value<int> rowid,
-});
+typedef $$FxEvidenceTableCreateCompanionBuilder =
+    FxEvidenceCompanion Function({
+      required String id,
+      required String base,
+      required String quote,
+      required String rateNumerator,
+      required String rateDenominator,
+      required String asOf,
+      required String origin,
+      required String source,
+      required bool userSupplied,
+      required int recordedAtUtc,
+      required int ledgerRevision,
+      Value<String?> replacesId,
+      Value<int> rowid,
+    });
+typedef $$FxEvidenceTableUpdateCompanionBuilder =
+    FxEvidenceCompanion Function({
+      Value<String> id,
+      Value<String> base,
+      Value<String> quote,
+      Value<String> rateNumerator,
+      Value<String> rateDenominator,
+      Value<String> asOf,
+      Value<String> origin,
+      Value<String> source,
+      Value<bool> userSupplied,
+      Value<int> recordedAtUtc,
+      Value<int> ledgerRevision,
+      Value<String?> replacesId,
+      Value<int> rowid,
+    });
 
 class $$FxEvidenceTableFilterComposer
     extends Composer<_$LedgerDatabase, $FxEvidenceTable> {
@@ -36179,38 +36189,40 @@ typedef $$FxEvidenceRetirementsTableProcessedTableManager =
       FxRetirementRow,
       PrefetchHooks Function()
     >;
-typedef $$TemplatesTableCreateCompanionBuilder = TemplatesCompanion Function({
-  required String id,
-  required String name,
-  required String type,
-  Value<String?> accountId,
-  Value<int?> amountMinor,
-  Value<String?> amountCurrency,
-  Value<String?> categoryId,
-  Value<String?> note,
-  Value<int?> recurrenceDay,
-  Value<String?> recurrenceStartsOn,
-  Value<String?> recurrenceEndsOn,
-  required bool archived,
-  required int updatedAtUtc,
-  Value<int> rowid,
-});
-typedef $$TemplatesTableUpdateCompanionBuilder = TemplatesCompanion Function({
-  Value<String> id,
-  Value<String> name,
-  Value<String> type,
-  Value<String?> accountId,
-  Value<int?> amountMinor,
-  Value<String?> amountCurrency,
-  Value<String?> categoryId,
-  Value<String?> note,
-  Value<int?> recurrenceDay,
-  Value<String?> recurrenceStartsOn,
-  Value<String?> recurrenceEndsOn,
-  Value<bool> archived,
-  Value<int> updatedAtUtc,
-  Value<int> rowid,
-});
+typedef $$TemplatesTableCreateCompanionBuilder =
+    TemplatesCompanion Function({
+      required String id,
+      required String name,
+      required String type,
+      Value<String?> accountId,
+      Value<int?> amountMinor,
+      Value<String?> amountCurrency,
+      Value<String?> categoryId,
+      Value<String?> note,
+      Value<int?> recurrenceDay,
+      Value<String?> recurrenceStartsOn,
+      Value<String?> recurrenceEndsOn,
+      required bool archived,
+      required int updatedAtUtc,
+      Value<int> rowid,
+    });
+typedef $$TemplatesTableUpdateCompanionBuilder =
+    TemplatesCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<String> type,
+      Value<String?> accountId,
+      Value<int?> amountMinor,
+      Value<String?> amountCurrency,
+      Value<String?> categoryId,
+      Value<String?> note,
+      Value<int?> recurrenceDay,
+      Value<String?> recurrenceStartsOn,
+      Value<String?> recurrenceEndsOn,
+      Value<bool> archived,
+      Value<int> updatedAtUtc,
+      Value<int> rowid,
+    });
 
 class $$TemplatesTableFilterComposer
     extends Composer<_$LedgerDatabase, $TemplatesTable> {
@@ -36543,34 +36555,36 @@ typedef $$TemplatesTableProcessedTableManager =
       TemplateRow,
       PrefetchHooks Function()
     >;
-typedef $$DraftsTableCreateCompanionBuilder = DraftsCompanion Function({
-  required String id,
-  required String commandId,
-  required String kind,
-  required int formatVersion,
-  required String body,
-  required String missingFields,
-  required String reviewCodes,
-  Value<String?> templateId,
-  Value<String?> occurrenceId,
-  required int createdAtUtc,
-  required int updatedAtUtc,
-  Value<int> rowid,
-});
-typedef $$DraftsTableUpdateCompanionBuilder = DraftsCompanion Function({
-  Value<String> id,
-  Value<String> commandId,
-  Value<String> kind,
-  Value<int> formatVersion,
-  Value<String> body,
-  Value<String> missingFields,
-  Value<String> reviewCodes,
-  Value<String?> templateId,
-  Value<String?> occurrenceId,
-  Value<int> createdAtUtc,
-  Value<int> updatedAtUtc,
-  Value<int> rowid,
-});
+typedef $$DraftsTableCreateCompanionBuilder =
+    DraftsCompanion Function({
+      required String id,
+      required String commandId,
+      required String kind,
+      required int formatVersion,
+      required String body,
+      required String missingFields,
+      required String reviewCodes,
+      Value<String?> templateId,
+      Value<String?> occurrenceId,
+      required int createdAtUtc,
+      required int updatedAtUtc,
+      Value<int> rowid,
+    });
+typedef $$DraftsTableUpdateCompanionBuilder =
+    DraftsCompanion Function({
+      Value<String> id,
+      Value<String> commandId,
+      Value<String> kind,
+      Value<int> formatVersion,
+      Value<String> body,
+      Value<String> missingFields,
+      Value<String> reviewCodes,
+      Value<String?> templateId,
+      Value<String?> occurrenceId,
+      Value<int> createdAtUtc,
+      Value<int> updatedAtUtc,
+      Value<int> rowid,
+    });
 
 class $$DraftsTableFilterComposer
     extends Composer<_$LedgerDatabase, $DraftsTable> {
@@ -37736,16 +37750,18 @@ typedef $$ReviewItemsTableProcessedTableManager =
       ReviewItemRow,
       PrefetchHooks Function()
     >;
-typedef $$SettingsTableCreateCompanionBuilder = SettingsCompanion Function({
-  required String key,
-  required String value,
-  Value<int> rowid,
-});
-typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
-  Value<String> key,
-  Value<String> value,
-  Value<int> rowid,
-});
+typedef $$SettingsTableCreateCompanionBuilder =
+    SettingsCompanion Function({
+      required String key,
+      required String value,
+      Value<int> rowid,
+    });
+typedef $$SettingsTableUpdateCompanionBuilder =
+    SettingsCompanion Function({
+      Value<String> key,
+      Value<String> value,
+      Value<int> rowid,
+    });
 
 class $$SettingsTableFilterComposer
     extends Composer<_$LedgerDatabase, $SettingsTable> {
@@ -37832,16 +37848,22 @@ class $$SettingsTableTableManager
               $$SettingsTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$SettingsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<String> key = const Value.absent(),
-            Value<String> value = const Value.absent(),
-            Value<int> rowid = const Value.absent(),
-          }) => SettingsCompanion(key: key, value: value, rowid: rowid),
-          createCompanionCallback: ({
-            required String key,
-            required String value,
-            Value<int> rowid = const Value.absent(),
-          }) => SettingsCompanion.insert(key: key, value: value, rowid: rowid),
+          updateCompanionCallback:
+              ({
+                Value<String> key = const Value.absent(),
+                Value<String> value = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SettingsCompanion(key: key, value: value, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String key,
+                required String value,
+                Value<int> rowid = const Value.absent(),
+              }) => SettingsCompanion.insert(
+                key: key,
+                value: value,
+                rowid: rowid,
+              ),
           withReferenceMapper: (p0) => p0
               .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
               .toList(),
