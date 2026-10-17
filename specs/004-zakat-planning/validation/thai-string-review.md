@@ -2,6 +2,8 @@
 
 **Snapshot:** extracted on 2026-10-18 from `apps/mobile/lib/l10n/app_th.arb` (sha256 `dd049c4462586162e7271e80c2a89f2f3be7a54c240939588887091cbd9b4b9a`) and `app_en.arb` (sha256 `49015f8db88fcbc385c1f2c8ab62b42e72802bcd5b084004a888328a34c35e5d`). 290 new `zakatPlanning*` keys plus the revised 002 key `noCalculationNotice`. Thai and English define the same keys. **Re-extract before the review session** if either hash has changed.
 
+**Update (T024 review, 2026-10-18):** the release-scope guard was hardened (see [release-scope-change.md](release-scope-change.md), "T024 independent review"). One Thai string changed: `zakatPlanningPaymentLine` (row in P2 below). Current hashes: `app_th.arb` `2546f7bd71c004147842eecb73d669107d5df11f6027db5a02d641b19f4937c8`, `app_en.arb` `151b023d64c0872740072aa54e3364b00baf3a1d733a872c47f5dea2d78b1a3f` (both also include the 005 capture/recovery keys).
+
 **Status:** not reviewed. The Thai text was written by the developer (not a native speaker review). No native Thai speaker has reviewed any planning string. This is the deferred human gate T026 (D-15, D-16); T026 stays unchecked. Record the reviewer as a role (for example "native Thai speaker, Muslim, finance-literate, not on the build team").
 
 ## How to review
@@ -11,7 +13,12 @@ Follow the procedure of the 002 sheet ([../../002-core-ledger/validation/thai-st
 ## Cross-cutting questions (answer once)
 
 1. **Planning terms.** Thai uses นิศอบ (nisab), ฮาวล์ (hawl) and ครบรอบปี / วันครบรอบปี (anniversary). The release-scope test allows only นิศอบ, นิสาบ, ฮาวล์, ฮัวล์ and ครบรอบ inside the namespace. Are these the terms Thai Muslim readers use? If another spelling is preferred, the release-scope `_planningTerms` and `_forbiddenWording` lists change with it (a reviewed release-scope change, T024).
-2. **Obligation-claim list (release-scope rule 3).** The Thai phrases the test rejects in every planning string except the three labels: คุณต้องจ่าย, ต้องจ่าย, ต้องชำระ, ค้างจ่าย, ค้างชำระ, จ่ายทันที, ชำระทันที, จ่ายครบ, ชำระครบ, ได้รับการยอมรับ, ได้รับการรับรอง, รับรองแล้ว, ภาระ, หนี้. Are there other common ways to say "you owe", "must pay", "pay now", "settled", "accepted by" or "certified obligation" that must be added? Is any listed phrase too broad?
+2. **Obligation-claim list (release-scope rules 1 and 3).** The Thai phrases the test rejects, after removing zero-width characters and collapsing whitespace and dashes, in every planning string except the three labels **and, since the T024 review, in every non-planning string** (including the 005 inbox, backup and restore strings) except two pinned negated disclaimers (`noCalculationNotice`, `selectionExplanation`, below):
+   - T015 list: คุณต้องจ่าย, ต้องจ่าย, ต้องชำระ, ค้างจ่าย, ค้างชำระ, จ่ายทันที, ชำระทันที, จ่ายครบ, ชำระครบ, ได้รับการยอมรับ, ได้รับการรับรอง, รับรองแล้ว, ภาระ, หนี้.
+   - Added by the T024 review: ควรจ่าย, ควรชำระ, ต้องออก, ออกซะกาต, ครบกำหนด, กำหนดจ่าย, วาญิบ, วาจิบ, ฟัรฎู, ค้าง (any use, which covers ยอดค้าง), ครบถ้วน within 20 characters after จ่าย / ชำระ / ออก (for example จ่ายซะกาตแล้วครบถ้วน), ชำระเรียบร้อย, and จ่าย or ชำระ directly followed by an amount (a digit, ฿ or a `{placeholder}`, optionally after one space).
+   - ครบกำหนด was also added to the global forbidden wording (no string used it).
+
+   Questions for the reviewer: are there other common ways to say "you owe", "must pay", "pay now", "due", "settled", "accepted by", "obligatory" or "certified obligation" that must be added? Is any listed phrase too broad (ค้าง and ต้องออก in particular: no current string uses them, but "ต้องออกจากแอป" or "ค้างอยู่" in a future non-planning string would be rejected and need rewording)? The English list is in `apps/mobile/test/support/scope_wording.dart`.
 3. **Labels.** The provisional label says ประมาณการเพื่อการวางแผนแบบชั่วคราว — ไม่ใช่คำวินิจฉัยทางศาสนา และไม่ใช่ภาระที่ได้รับการรับรอง. Does "ภาระที่ได้รับการรับรอง" carry "certified obligation" without sounding like the user owes something? The three label texts are fixed in `test/release_scope_test.dart`; a change updates the test with them.
 4. **Zakat spelling** (open from 002): ซะกาต is used throughout. Keep one spelling.
 5. **Hijri month names and "ฮ.ศ."** (`zakatPlanningHijriMonth1`–`12`, `zakatPlanningHijriDate`): check the transliterations used by Thai Muslim calendars (for example ชะอ์บาน, ซุลฮิจญะฮ์).
@@ -22,7 +29,7 @@ Follow the procedure of the 002 sheet ([../../002-core-ledger/validation/thai-st
 
 | Key | English source | Thai (current) | Reviewer question | Verdict |
 |---|---|---|---|---|
-| `noCalculationNotice` | Ledger screens only record what you enter. Zakat planning is provisional and does not decide what is zakatable. | หน้าบัญชีเงินบันทึกเฉพาะสิ่งที่คุณกรอก การวางแผนซะกาตเป็นเพียงการประมาณการชั่วคราว และไม่ได้ตัดสินว่าทรัพย์สินใดต้องจ่ายซะกาต | Revised by 004 T015 so it stays true now that planning exists. "ต้องจ่ายซะกาต" here is a negated scope statement outside the planning namespace (the obligation list applies only inside it). | |
+| `noCalculationNotice` | Ledger screens only record what you enter. Zakat planning is provisional and does not decide what is zakatable. | หน้าบัญชีเงินบันทึกเฉพาะสิ่งที่คุณกรอก การวางแผนซะกาตเป็นเพียงการประมาณการชั่วคราว และไม่ได้ตัดสินว่าทรัพย์สินใดต้องจ่ายซะกาต | Revised by 004 T015 so it stays true now that planning exists. "ต้องจ่ายซะกาต" here is a negated scope statement ("does not decide what is zakatable"). Since the T024 review the obligation list applies outside the namespace too; this Thai text and the 002 `selectionExplanation` (นี่เป็นการเลือกของคุณเอง ไม่ใช่การวินิจฉัยว่าทรัพย์สินใดต้องจ่ายซะกาต) are the only exemptions, pinned to their exact text in `test/release_scope_test.dart`. Does "ต้องจ่ายซะกาต" read as negated in both? A reworded text that avoids ต้องจ่าย (for example "…ว่าทรัพย์สินใดเข้าข่ายซะกาต") would remove the exemption. | | |
 
 ## P0: scope, labels, status and money meaning (44 keys)
 
@@ -318,7 +325,7 @@ Follow the procedure of the 002 sheet ([../../002-core-ledger/validation/thai-st
 | `zakatPlanningDatedAmount` | {date}: {amount} | {date}: {amount} | |
 | `zakatPlanningSavePaymentAction` | Save payment | บันทึกการจ่าย | |
 | `zakatPlanningVoided` | Voided: {reason} | ยกเลิกแล้ว: {reason} | |
-| `zakatPlanningPaymentLine` | Paid {amount} on {date} | จ่าย {amount} วันที่ {date} | |
+| `zakatPlanningPaymentLine` | Paid {amount} on {date} | จ่ายแล้ว {amount} วันที่ {date} (T024 review: was จ่าย {amount} วันที่ {date}, which can read as the imperative "pay {amount}"; the past-tense แล้ว makes it a record of the user's own payment) | |
 | `zakatPlanningNoPayments` | No payments recorded yet. | ยังไม่มีการจ่ายที่บันทึกไว้ | |
 | `zakatPlanningAllocateAction` | Allocate to a saved estimate | จัดสรรให้ประมาณการที่บันทึกไว้ | |
 | `zakatPlanningAllocateHeading` | Allocate {amount} | จัดสรร {amount} | |

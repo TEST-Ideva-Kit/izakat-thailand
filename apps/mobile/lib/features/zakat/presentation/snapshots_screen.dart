@@ -348,7 +348,11 @@ class _SnapshotsScreenState extends State<SnapshotsScreen> {
           icon: Icons.new_releases_outlined,
           text: l10n.zakatPlanningRevisedAvailable,
         ),
-        for (final c in notice.causes) Text('• ${revisionCauseText(l10n, c)}'),
+        for (final c in notice.causes)
+          PlanningStatusLine(
+            icon: Icons.arrow_right,
+            text: revisionCauseText(l10n, c),
+          ),
         Text(
           l10n.zakatPlanningRevisedAmount(
             _amount(context, l10n, notice.preview),

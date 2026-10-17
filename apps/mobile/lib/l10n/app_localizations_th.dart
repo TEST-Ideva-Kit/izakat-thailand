@@ -2899,7 +2899,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String zakatPlanningPaymentLine(String amount, String date) {
-    return 'จ่าย $amount วันที่ $date';
+    return 'จ่ายแล้ว $amount วันที่ $date';
   }
 
   @override

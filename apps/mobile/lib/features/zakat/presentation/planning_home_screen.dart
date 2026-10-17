@@ -129,8 +129,10 @@ class _PlanningHomeScreenState extends State<PlanningHomeScreen> {
                       : () => widget.onReview!(task.anniversary.gregorian),
                   icon: const Icon(Icons.event_available),
                   label: Text(
-                    '${l10n.zakatPlanningTaskAnniversaryReached}\n'
-                    '${planningDateText(context, task.anniversary)}',
+                    [
+                      l10n.zakatPlanningTaskAnniversaryReached,
+                      planningDateText(context, task.anniversary),
+                    ].join('\n'),
                   ),
                 ),
               ),

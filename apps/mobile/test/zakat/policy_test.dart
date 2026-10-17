@@ -24,6 +24,33 @@ ApprovalRecord _record({
   approvedFixtureIds: fixtures,
 );
 
+/// The only lines outside lib/features/zakat/ that may mention
+/// `features/zakat`: the composition root's imports (004 plan; T016 wiring,
+/// gap G7, narrowed after the T024 review). routes.dart builds the planning
+/// screens and passes the service; dependencies.dart creates the service
+/// and its availability guard, and reads the known policy versions.
+final Map<String, RegExp> _compositionRootImports = {
+  'lib/app/routes.dart': RegExp(
+    r"^import '\.\./features/zakat/(?:presentation/\w+_screen\.dart|"
+    r"application/planning_service\.dart)';$",
+  ),
+  'lib/app/dependencies.dart': RegExp(
+    r"^import '\.\./features/zakat/(?:application/planning_"
+    r"(?:service|availability)\.dart'|application/policy_evaluator\.dart' "
+    r'show knownPolicies);$',
+  ),
+};
+
+/// Every line of [files] (path to content) that mentions `features/zakat`
+/// and is not an allowed composition-root import.
+List<String> _zakatMentions(Map<String, String> files) => [
+  for (final MapEntry(key: path, value: content) in files.entries)
+    for (final line in content.split('\n'))
+      if (line.contains('features/zakat') &&
+          !(_compositionRootImports[path]?.hasMatch(line.trim()) ?? false))
+        '$path: ${line.trim()}',
+];
+
 void main() {
   final document = loadFixtureDocument();
 
@@ -208,26 +235,43 @@ void main() {
     });
 
     test('no route, ARB key or widget references the zakat domain', () {
-      final outside = Directory('lib')
-          .listSync(recursive: true)
-          .whereType<File>()
-          .where(
-            (f) =>
-                (f.path.endsWith('.dart') || f.path.endsWith('.arb')) &&
-                !f.path.startsWith('lib/features/zakat/') &&
-                // 004 plan: the composition root wires the planning service
-                // and the /zakat-planning routes (004 T016, gap G7).
-                !{
-                  'lib/app/routes.dart',
-                  'lib/app/dependencies.dart',
-                }.contains(f.path),
-          );
-      for (final file in outside) {
-        expect(
-          file.readAsStringSync(),
-          isNot(contains('features/zakat')),
-          reason: file.path,
-        );
+      final outside = {
+        for (final f in Directory('lib').listSync(recursive: true))
+          if (f is File &&
+              (f.path.endsWith('.dart') || f.path.endsWith('.arb')) &&
+              !f.path.startsWith('lib/features/zakat/'))
+            f.path: f.readAsStringSync(),
+      };
+      expect(outside, contains('lib/app/routes.dart'));
+      expect(_zakatMentions(outside), isEmpty);
+    });
+
+    test('the composition-root exemption rejects anything but its '
+        'imports', () {
+      for (final (path, line) in [
+        (
+          'lib/app/routes.dart',
+          "import '../features/zakat/domain/hijri_calendar.dart';",
+        ),
+        (
+          'lib/app/routes.dart',
+          "import '../features/zakat/application/planning_availability.dart';",
+        ),
+        (
+          'lib/app/dependencies.dart',
+          "import '../features/zakat/presentation/timeline_screen.dart';",
+        ),
+        (
+          'lib/app/dependencies.dart',
+          "import '../features/zakat/application/policy_evaluator.dart';",
+        ),
+        ('lib/app/dependencies.dart', '// see features/zakat/domain'),
+        (
+          'lib/features/ledger/presentation/overview_screen.dart',
+          "import '../../../features/zakat/presentation/timeline_screen.dart';",
+        ),
+      ]) {
+        expect(_zakatMentions({path: line}), ['$path: $line'], reason: line);
       }
     });
   });

@@ -808,7 +808,7 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
               contentPadding: EdgeInsets.zero,
               title: Text(a.name),
               subtitle: Text(
-                '${accountTypeText(l10n, a.type)} · ${a.currency.code}',
+                [accountTypeText(l10n, a.type), a.currency.code].join(' · '),
               ),
             ),
         ],

@@ -813,7 +813,7 @@
   "zakatPlanningReflected": "บันทึกเป็นรายจ่ายในบัญชีเงินแล้ว",
   "zakatPlanningLinkedVoided": "รายจ่ายที่เชื่อมไว้ถูกยกเลิกแล้ว",
   "zakatPlanningVoided": "ยกเลิกแล้ว: {reason}",
-  "zakatPlanningPaymentLine": "จ่าย {amount} วันที่ {date}",
+  "zakatPlanningPaymentLine": "จ่ายแล้ว {amount} วันที่ {date}",
   "zakatPlanningNoPayments": "ยังไม่มีการจ่ายที่บันทึกไว้",
   "zakatPlanningAllocateAction": "จัดสรรให้ประมาณการที่บันทึกไว้",
   "zakatPlanningAllocateHeading": "จัดสรร {amount}",

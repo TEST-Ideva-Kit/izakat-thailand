@@ -350,6 +350,7 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - the negative self-checks fail as intended.
 
     The product owner signs off the deviation from 002 ACC-15. Done when the review and sign-off are recorded; findings are fixed or listed.
+  - Status (2026-10-18): **independent review findings resolved, pending re-review + product-owner sign-off.** The first independent review raised 4 MAJOR and 6 MINOR findings (obligation list gaps, no whitespace/zero-width normalization, obligation claims unchecked outside the namespace, presentation scan too narrow, G7 wholesale exemption, diverging widget-test regex, typed route constants and no reverse route check, weak banner heuristic, timeline policy line, missing self-checks). All are fixed test-first with shared matchers in `apps/mobile/test/support/scope_wording.dart`; `flutter test test/release_scope_test.dart` 20 passed; `flutter analyze` no issues; full `flutter test` 1613 passed. Findings, resolutions, the two pinned Thai disclaimers and residual risks in [validation/release-scope-change.md](validation/release-scope-change.md); the extended Thai list is queued for T026. Stays unchecked.
 
 - [ ] T025 [DEFERRED — emulator] Run the planning journeys and privacy inspection on emulators.
   - Files: `apps/mobile/integration_test/zakat_planning_test.dart`, `specs/004-zakat-planning/validation/emulator.md`.

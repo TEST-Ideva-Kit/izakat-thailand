@@ -3,50 +3,36 @@
 // closure, the release Android manifest and network imports in lib/.
 //
 // 004 T015 (D-13) deliberately narrows the 002 wording rule for the Zakat
-// planning feature only (plan.md, "Release-scope test update"):
+// planning feature only (plan.md, "Release-scope test update"); hardened
+// after the T024 independent review
+// (specs/004-zakat-planning/validation/release-scope-change.md):
 //  1. every ARB key outside the `zakatPlanning` namespace, its value and
-//     every route still fail on [_forbiddenWording];
-//  2. `zakatPlanning` values may use only [_planningTerms] from it;
+//     every route still fail on [forbiddenWording]; no such value or route
+//     makes an obligation claim ([obligationClaims]) except the pinned
+//     negated disclaimers in [_negatedDisclaimers];
+//  2. `zakatPlanning` values may use only [planningTerms] from it;
 //  3. no `zakatPlanning` value makes an obligation claim, except the three
 //     label keys, which must equal their approved texts exactly;
 //  4. both ARB files contain the three labels;
 //  5. outside lib/features/zakat/presentation/, no Dart file uses a
 //     `zakatPlanning` getter except the two entry-tile keys on the overview;
-//  6. every planning screen is built with PlanningScaffold, which renders
+//  6. every planning screen's build returns PlanningScaffold, which renders
 //     ProvisionalBanner;
-//  7. every /zakat-planning route maps to a screen in that directory.
-// The checks are pure functions so that a negative self-check can prove
-// each matcher rejects an injected sample. Host-only (reads the
-// repository); runs with `flutter test`.
+//  7. every /zakat-planning route maps to a screen in that directory, and
+//     every screen in that directory is built only by those routes.
+// Values and routes are matched after [normalizeWording] (zero-width
+// characters removed, whitespace and dash runs collapsed). The matchers
+// live in test/support/scope_wording.dart, shared with the rendered-text
+// checks of test/presentation/zakat_planning_test.dart. The checks are
+// pure functions so that a negative self-check can prove each matcher
+// rejects an injected sample. Host-only (reads the repository); runs with
+// `flutter test`.
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// No obligation status, eligibility claim or account/login wording.
-final RegExp _forbiddenWording = RegExp(
-  r'nisab|hawl|haul|zakat due|is due|due date|eligib|login|log in|sign in|'
-  r'sign up|password|account login|นิศอบ|นิสาบ|ฮาวล์|ฮัวล์|ถึงกำหนด|ครบรอบ|'
-  r'เข้าสู่ระบบ|รหัสผ่าน|สมัครสมาชิก|มีสิทธิ์',
-  caseSensitive: false,
-);
-
-/// The planning subset of [_forbiddenWording], allowed only inside the
-/// `zakatPlanning` ARB namespace (D-13).
-final RegExp _planningTerms = RegExp(
-  r'nisab|hawl|haul|นิศอบ|นิสาบ|ฮาวล์|ฮัวล์|ครบรอบ',
-  caseSensitive: false,
-);
-
-/// Obligation, settlement or certification claims. The Thai list is fixed
-/// by 004 T015 and awaits the native reviewer (T026,
-/// specs/004-zakat-planning/validation/thai-string-review.md).
-final RegExp _obligationClaims = RegExp(
-  r'you owe|owed|must pay|pay now|settled|accepted by|certified|obligation|'
-  r'คุณต้องจ่าย|ต้องจ่าย|ต้องชำระ|ค้างจ่าย|ค้างชำระ|จ่ายทันที|ชำระทันที|'
-  r'จ่ายครบ|ชำระครบ|ได้รับการยอมรับ|ได้รับการรับรอง|รับรองแล้ว|ภาระ|หนี้',
-  caseSensitive: false,
-);
+import 'support/scope_wording.dart';
 
 const String _namespace = 'zakatPlanning';
 
@@ -80,6 +66,20 @@ const Set<String> _entryTileGetters = {
 const String _entryTileFile =
     'lib/features/ledger/presentation/overview_screen.dart';
 const String _planningPresentation = 'lib/features/zakat/presentation/';
+
+/// Values outside the namespace that match [obligationClaims] only because
+/// they negate a claim ("does not decide what is zakatable"). Each is
+/// pinned to its exact text, so any edit is checked again; the
+/// justification for each is in release-scope-change.md (T024 finding 3).
+const Map<String, Map<String, String>> _negatedDisclaimers = {
+  'app_th.arb': {
+    'noCalculationNotice':
+        'หน้าบัญชีเงินบันทึกเฉพาะสิ่งที่คุณกรอก การวางแผนซะกาตเป็นเพียง'
+        'การประมาณการชั่วคราว และไม่ได้ตัดสินว่าทรัพย์สินใดต้องจ่ายซะกาต',
+    'selectionExplanation':
+        'นี่เป็นการเลือกของคุณเอง ไม่ใช่การวินิจฉัยว่าทรัพย์สินใดต้องจ่ายซะกาต',
+  },
+};
 
 /// Package names that would mean a network, analytics, crash-reporting,
 /// remote-auth or backend client in the shipped closure.
@@ -129,29 +129,34 @@ List<String> _wordingViolations(
   final violations = <String>[];
   for (final MapEntry(key: file, value: messages) in arbs.entries) {
     final labels = _labels[file] ?? const <String, String>{};
+    final disclaimers = _negatedDisclaimers[file] ?? const <String, String>{};
     for (final MapEntry(:key, :value) in messages.entries) {
+      final text = normalizeWording(value);
       if (!key.startsWith(_namespace)) {
-        // Rule 1: the 002 rule, unchanged.
-        if (_forbiddenWording.hasMatch(value)) {
+        // Rule 1: the 002 rule, and no obligation claim (T024 finding 3).
+        if (forbiddenWording.hasMatch(text)) {
           violations.add('$file $key: forbidden wording');
         }
-        if (_forbiddenWording.hasMatch(key)) {
+        if (forbiddenWording.hasMatch(key)) {
           violations.add('$file $key: forbidden key name');
+        }
+        if (obligationClaims.hasMatch(text) && disclaimers[key] != value) {
+          violations.add('$file $key: obligation claim');
         }
         continue;
       }
       // Rule 2: only the planning terms are allowed in the namespace.
-      if (_forbiddenWording.hasMatch(value.replaceAll(_planningTerms, ' '))) {
+      if (forbiddenWording.hasMatch(text.replaceAll(planningTerms, ' '))) {
         violations.add('$file $key: non-planning forbidden wording');
       }
-      if (_forbiddenWording.hasMatch(key.replaceAll(_planningTerms, ' '))) {
+      if (forbiddenWording.hasMatch(key.replaceAll(planningTerms, ' '))) {
         violations.add('$file $key: forbidden key name');
       }
       // Rule 3: no obligation claim; the labels are exact.
       final approved = labels[key];
       if (approved != null) {
         if (value != approved) violations.add('$file $key: label text');
-      } else if (_obligationClaims.hasMatch(value)) {
+      } else if (obligationClaims.hasMatch(text)) {
         violations.add('$file $key: obligation claim');
       }
     }
@@ -165,11 +170,15 @@ List<String> _wordingViolations(
   return violations;
 }
 
-/// Rule 1 for route names.
+/// A route name literal in routes.dart, single- or double-quoted.
+final RegExp _routeLiteral = RegExp(r"""(['"])(/[^'"]*)\1""");
+
+/// Rule 1 for route names: no forbidden wording and no obligation claim.
 List<String> _routeWordingViolations(String routesCode) => [
-  for (final route in RegExp(r"'(/[^']*)'").allMatches(routesCode))
-    if (_forbiddenWording.hasMatch(route.group(1)!.replaceAll('/', ' ')))
-      'route ${route.group(1)}',
+  for (final route in _routeLiteral.allMatches(routesCode))
+    if (normalizeWording(route.group(2)!.replaceAll('/', ' ')) case final name
+        when forbiddenWording.hasMatch(name) || obligationClaims.hasMatch(name))
+      'route ${route.group(2)}',
 ];
 
 /// Rule 5 over Dart files under lib/ (path to code without comments) and
@@ -196,7 +205,7 @@ List<String> _getterViolations(
   }
   for (final MapEntry(key: file, value: messages) in arbs.entries) {
     for (final key in _entryTileGetters) {
-      if (_planningTerms.hasMatch(messages[key] ?? '')) {
+      if (planningTerms.hasMatch(normalizeWording(messages[key] ?? ''))) {
         violations.add('$file $key: planning term on the ledger overview');
       }
     }
@@ -204,12 +213,51 @@ List<String> _getterViolations(
   return violations;
 }
 
-/// Rules 6 and 7 over the planning presentation files (file name to code)
-/// and routes.dart.
+/// The body of the first class in [code] whose declaration matches
+/// [header], without its outer braces, or null.
+String? _classBody(String code, RegExp header) {
+  final match = header.firstMatch(code);
+  if (match == null) return null;
+  final open = code.indexOf('{', match.end);
+  if (open < 0) return null;
+  var depth = 0;
+  for (var i = open; i < code.length; i++) {
+    if (code[i] == '{') depth++;
+    if (code[i] == '}' && --depth == 0) return code.substring(open + 1, i);
+  }
+  return null;
+}
+
+/// Whether the `build` method in [classBody] returns PlanningScaffold as
+/// its first top-level statement that returns (`=> PlanningScaffold(`, or
+/// `return PlanningScaffold(` preceded only by unconditional, balanced
+/// statements such as `final l10n = …;`).
+bool _buildReturnsScaffold(String classBody) {
+  final build = RegExp(r'Widget build\(\s*BuildContext\s+\w+\s*\)\s*')
+      .firstMatch(classBody);
+  if (build == null) return false;
+  final rest = classBody.substring(build.end);
+  if (rest.startsWith('=>')) {
+    return RegExp(r'^=>\s*PlanningScaffold\(').hasMatch(rest);
+  }
+  final at = rest.indexOf('return PlanningScaffold(');
+  if (!rest.startsWith('{') || at < 0) return false;
+  final prefix = rest.substring(1, at);
+  int count(String char) => char.allMatches(prefix).length;
+  return count('{') == count('}') &&
+      count('(') == count(')') &&
+      !RegExp(r'\b(?:return|if|else|switch|for|while|do|try|catch)\b')
+          .hasMatch(prefix);
+}
+
+/// Rules 6 and 7 over the planning presentation files (file name to code),
+/// routes.dart and, for the reverse of rule 7, the other Dart files under
+/// lib/ (path to code).
 List<String> _screenViolations(
   Map<String, String> presentation,
-  String routesCode,
-) {
+  String routesCode, {
+  Map<String, String> lib = const {},
+}) {
   final violations = <String>[];
   final screens = {
     for (final e in presentation.entries)
@@ -217,9 +265,29 @@ List<String> _screenViolations(
   };
   if (screens.isEmpty) violations.add('no planning screen');
   final directScaffold = RegExp(r'(^|[^A-Za-z0-9_])Scaffold\(');
+  final widgetClass = RegExp(r'class (\w+) extends State(less|ful)Widget');
+  final screenClasses = <String>{};
   for (final MapEntry(key: name, value: code) in screens.entries) {
     if (!code.contains('PlanningScaffold(')) {
       violations.add('$name: no PlanningScaffold');
+    }
+    // Rule 6: each screen widget's build returns the scaffold.
+    for (final m in widgetClass.allMatches(code)) {
+      final screen = m.group(1)!;
+      screenClasses.add(screen);
+      final body = _classBody(
+        code,
+        m.group(2) == 'less'
+            ? RegExp('class $screen extends StatelessWidget')
+            : RegExp(
+                r'class \w+ extends State<'
+                '$screen'
+                r'>',
+              ),
+      );
+      if (body == null || !_buildReturnsScaffold(body)) {
+        violations.add('$name: $screen build does not return PlanningScaffold');
+      }
     }
     if (directScaffold.hasMatch(code)) {
       violations.add('$name: direct Scaffold');
@@ -230,28 +298,53 @@ List<String> _screenViolations(
   )) {
     violations.add('planning_scaffold.dart: no ProvisionalBanner');
   }
-  final screenClasses = {
-    for (final code in screens.values)
-      for (final m in RegExp(
-        r'class (\w+) extends State(?:less|ful)Widget',
-      ).allMatches(code))
-        m.group(1)!,
-  };
-  final built = {
+  // Rule 7: route constants (typed or not) and the screen each arm builds.
+  final paths = {
     for (final m in RegExp(
-      r'AppRoutes\.(\w+)(?:\s+when[^=]*)?\s*=>\s*page\(\s*\(\w*\)\s*=>\s*'
-      r'(\w+)\(',
+      r"""static (?:const|final) (?:String\s+)?(\w+)\s*=\s*(['"])(/[^'"]*)\2""",
     ).allMatches(routesCode))
-      m.group(1)!: m.group(2)!,
+      m.group(1)!: m.group(3)!,
   };
-  final planningRoutes = RegExp(
-    r"static const (\w+) = '(/zakat-planning[^']*)';",
-  ).allMatches(routesCode);
+  final arms = [
+    for (final m in RegExp(
+      r'AppRoutes\.(\w+)(?:\s+when(?:[^=]|=(?!>))*)?\s*=>\s*page\(\s*'
+      r'\(\w*\)\s*=>\s*(\w+)\(',
+    ).allMatches(routesCode))
+      (route: m.group(1)!, screen: m.group(2)!),
+  ];
+  bool planning(String route) =>
+      paths[route]?.startsWith('/zakat-planning') ?? false;
+  final planningRoutes = paths.keys.where(planning).toList();
   if (planningRoutes.isEmpty) violations.add('no /zakat-planning route');
   for (final route in planningRoutes) {
-    final screen = built[route.group(1)!];
-    if (screen == null || !screenClasses.contains(screen)) {
-      violations.add('route ${route.group(2)} -> $screen');
+    final built = [
+      for (final arm in arms)
+        if (arm.route == route) arm.screen,
+    ];
+    for (final screen in built.isEmpty ? const [null] : built) {
+      if (!screenClasses.contains(screen)) {
+        violations.add('route ${paths[route]} -> $screen');
+      }
+    }
+  }
+  // Reverse: a planning screen is built only by /zakat-planning arms and
+  // named nowhere else under lib/.
+  for (final screen in screenClasses) {
+    final uses = RegExp('\\b$screen\\(').allMatches(routesCode).length;
+    final planningArms = arms
+        .where((arm) => arm.screen == screen && planning(arm.route))
+        .length;
+    if (uses != planningArms) {
+      violations.add('$screen built outside a /zakat-planning route');
+    }
+    for (final MapEntry(key: path, value: code) in lib.entries) {
+      if (path.startsWith(_planningPresentation) ||
+          path == 'lib/app/routes.dart') {
+        continue;
+      }
+      if (RegExp('\\b$screen\\b').hasMatch(code)) {
+        violations.add('$path uses $screen');
+      }
     }
   }
   return violations;
@@ -282,7 +375,7 @@ void main() {
     };
     expect(outside.values.every((m) => m.isNotEmpty), isTrue);
     expect(_wordingViolations(outside, requireLabels: false), isEmpty);
-    expect(RegExp(r"'(/[^']*)'").allMatches(routesCode), isNotEmpty);
+    expect(_routeLiteral.allMatches(routesCode), isNotEmpty);
     expect(_routeWordingViolations(routesCode), isEmpty);
   });
 
@@ -309,7 +402,11 @@ void main() {
   test('every planning screen renders the provisional banner and every '
       '/zakat-planning route maps to one (rules 6 and 7)', () {
     expect(
-      _screenViolations(_planningPresentationFiles(), routesCode),
+      _screenViolations(
+        _planningPresentationFiles(),
+        routesCode,
+        lib: _libFiles(),
+      ),
       isEmpty,
     );
   });
@@ -336,17 +433,22 @@ void main() {
     });
 
     test('other forbidden wording inside the namespace', () {
-      for (final sample in [
-        'Zakat due today',
-        'Is due',
-        'Eligible',
-        'ถึงกำหนด',
+      const forbidden =
+          'app_en.arb zakatPlanningSample: non-planning forbidden wording';
+      // "due" is also an obligation claim since the T024 review.
+      const claim = 'app_en.arb zakatPlanningSample: obligation claim';
+      for (final (sample, expected) in [
+        ('Zakat due today', [forbidden, claim]),
+        ('Is due', [forbidden, claim]),
+        ('Eligible', [forbidden]),
+        ('ถึงกำหนด', [forbidden]),
+        ('Log-in to continue', [forbidden]),
       ]) {
         expect(
           _wordingViolations(
             withMessage('app_en.arb', 'zakatPlanningSample', sample),
           ),
-          ['app_en.arb zakatPlanningSample: non-planning forbidden wording'],
+          expected,
           reason: sample,
         );
       }
@@ -424,6 +526,8 @@ void main() {
         }, routesCode),
         [
           'sample_screen.dart: no PlanningScaffold',
+          'sample_screen.dart: SampleScreen build does not return '
+              'PlanningScaffold',
           'sample_screen.dart: direct Scaffold',
         ],
       );
@@ -437,6 +541,276 @@ void main() {
       expect(_routeWordingViolations("'/zakat-planning/hawl'"), [
         'route /zakat-planning/hawl',
       ]);
+    });
+
+    // T024 review findings 1, 2, 3 and 10.
+    test('obligation phrasings beyond the T015 list, inside the '
+        'namespace', () {
+      for (final (file, sample) in [
+        ('app_en.arb', 'Amount due'),
+        ('app_en.arb', 'Due: 2,500 THB'),
+        ('app_en.arb', 'Total due'),
+        ('app_en.arb', 'Due now'),
+        ('app_en.arb', 'Zakat payable'),
+        ('app_en.arb', 'Zakat is payable'),
+        ('app_en.arb', "You'll owe 2,500"),
+        ('app_en.arb', 'Owing'),
+        ('app_en.arb', 'Owed to the poor'),
+        ('app_en.arb', 'Outstanding zakat'),
+        ('app_en.arb', 'Obligatory'),
+        ('app_en.arb', 'Wajib'),
+        ('app_en.arb', 'Fard upon you'),
+        ('app_en.arb', 'Mandatory zakat'),
+        ('app_en.arb', 'You should pay'),
+        ('app_en.arb', 'You need to pay'),
+        ('app_en.arb', 'Zakat to pay: {amount}'),
+        ('app_en.arb', 'Pay 2,500 THB'),
+        ('app_en.arb', 'Pay {amount}'),
+        ('app_en.arb', 'Paid in full'),
+        ('app_en.arb', 'Fully paid'),
+        ('app_en.arb', 'Required zakat'),
+        ('app_th.arb', 'ควรจ่าย 2,500 บาท'),
+        ('app_th.arb', 'ควรชำระซะกาต'),
+        ('app_th.arb', 'ซะกาตที่ต้องออก'),
+        ('app_th.arb', 'ต้องออกซะกาต 2,500 บาท'),
+        ('app_th.arb', 'ถึงเวลาออกซะกาต'),
+        ('app_th.arb', 'กำหนดจ่ายซะกาต'),
+        ('app_th.arb', 'ซะกาตเป็นวาญิบ'),
+        ('app_th.arb', 'ซะกาตเป็นวาจิบ'),
+        ('app_th.arb', 'ซะกาตเป็นฟัรฎู'),
+        ('app_th.arb', 'ยอดค้าง'),
+        ('app_th.arb', 'จ่ายซะกาตแล้วครบถ้วน'),
+        ('app_th.arb', 'ชำระเรียบร้อย'),
+        ('app_th.arb', 'จ่าย 2,500 บาท'),
+        ('app_th.arb', 'ชำระ {amount}'),
+      ]) {
+        expect(
+          _wordingViolations(withMessage(file, 'zakatPlanningSample', sample)),
+          ['$file zakatPlanningSample: obligation claim'],
+          reason: sample,
+        );
+      }
+      // ครบกำหนด ("due date reached") is also global forbidden wording.
+      expect(
+        _wordingViolations(
+          withMessage('app_th.arb', 'zakatPlanningSample', 'ครบกำหนดจ่ายซะกาต'),
+        ),
+        [
+          'app_th.arb zakatPlanningSample: non-planning forbidden wording',
+          'app_th.arb zakatPlanningSample: obligation claim',
+        ],
+      );
+      expect(
+        _wordingViolations(
+          withMessage('app_th.arb', 'ledgerSample', 'ครบกำหนด'),
+        ),
+        [
+          'app_th.arb ledgerSample: forbidden wording',
+          'app_th.arb ledgerSample: obligation claim',
+        ],
+      );
+    });
+
+    test('words that only contain an obligation term are not claims', () {
+      for (final sample in [
+        'Allowed',
+        'Unsettled',
+        'Showing',
+        'Following',
+        'Borrowing',
+        'Payment',
+        'Repay later',
+      ]) {
+        expect(
+          _wordingViolations(
+            withMessage('app_en.arb', 'zakatPlanningSample', sample),
+          ),
+          isEmpty,
+          reason: sample,
+        );
+      }
+    });
+
+    test('an obligation claim outside the namespace, and a changed negated '
+        'disclaimer', () {
+      for (final (file, sample) in [
+        ('app_en.arb', 'Amount due'),
+        ('app_en.arb', 'You owe 10,000.00 THB'),
+        ('app_th.arb', 'ต้องจ่ายซะกาต'),
+        ('app_th.arb', 'ยอดค้าง'),
+      ]) {
+        expect(_wordingViolations(withMessage(file, 'ledgerSample', sample)), [
+          '$file ledgerSample: obligation claim',
+        ], reason: sample);
+      }
+      expect(
+        _wordingViolations(
+          withMessage(
+            'app_th.arb',
+            'selectionExplanation',
+            'ทรัพย์สินนี้ต้องจ่ายซะกาต',
+          ),
+        ),
+        ['app_th.arb selectionExplanation: obligation claim'],
+      );
+    });
+
+    test('whitespace, dash and zero-width variants', () {
+      for (final sample in [
+        'zakat\u00A0due',
+        'zakat  due',
+        'Zakat-due',
+        'Zakat\u2013due',
+        'Za\u00ADkat\u200B due',
+      ]) {
+        expect(
+          _wordingViolations(
+            withMessage('app_en.arb', 'zakatPlanningSample', sample),
+          ),
+          [
+            'app_en.arb zakatPlanningSample: non-planning forbidden wording',
+            'app_en.arb zakatPlanningSample: obligation claim',
+          ],
+          reason: sample,
+        );
+        expect(
+          _wordingViolations(withMessage('app_en.arb', 'ledgerSample', sample)),
+          [
+            'app_en.arb ledgerSample: forbidden wording',
+            'app_en.arb ledgerSample: obligation claim',
+          ],
+          reason: sample,
+        );
+      }
+      for (final (file, sample) in [
+        ('app_en.arb', 'must\npay'),
+        ('app_en.arb', 'must\u00A0pay'),
+        ('app_en.arb', 'pay\u2011now'),
+        ('app_th.arb', 'ต้อง\u200Bจ่าย'),
+        ('app_th.arb', 'ต้อง\u2060ชำระ'),
+        ('app_th.arb', 'ค้าง\uFEFFจ่าย'),
+      ]) {
+        expect(
+          _wordingViolations(withMessage(file, 'zakatPlanningSample', sample)),
+          ['$file zakatPlanningSample: obligation claim'],
+          reason: sample,
+        );
+      }
+      expect(
+        _wordingViolations(
+          withMessage('app_en.arb', 'zakatPlanningSample', 'Hawl is\u202Fdue'),
+        ),
+        [
+          'app_en.arb zakatPlanningSample: non-planning forbidden wording',
+          'app_en.arb zakatPlanningSample: obligation claim',
+        ],
+      );
+      for (final route in ["'/zakat-due'", "'/log-in'", "'/pay-now'"]) {
+        expect(_routeWordingViolations(route), [
+          'route ${route.replaceAll("'", '')}',
+        ]);
+      }
+      expect(_routeWordingViolations('"/login"'), ['route /login']);
+    });
+
+    test('a forbidden key name inside the namespace and a changed Thai '
+        'label', () {
+      expect(
+        _wordingViolations(
+          withMessage('app_en.arb', 'zakatPlanningLoginHint', 'Hint'),
+        ),
+        ['app_en.arb zakatPlanningLoginHint: forbidden key name'],
+      );
+      expect(
+        _wordingViolations(
+          withMessage(
+            'app_th.arb',
+            'zakatPlanningProvisionalLabel',
+            'ประมาณการเพื่อการวางแผนแบบชั่วคราว',
+          ),
+        ),
+        ['app_th.arb zakatPlanningProvisionalLabel: label text'],
+      );
+    });
+
+    test('a planning route mapped to a non-planning screen, and a typed '
+        'route constant', () {
+      final files = _planningPresentationFiles();
+      expect(
+        _screenViolations(
+          files,
+          routesCode.replaceFirst(
+            'SnapshotsScreen(planning: planning)',
+            'HistoryScreen(planning: planning)',
+          ),
+        ),
+        ['route /zakat-planning/estimates -> HistoryScreen'],
+      );
+      expect(
+        _screenViolations(
+          files,
+          "$routesCode\nstatic const String sample = '/zakat-planning/sample';",
+        ),
+        ['route /zakat-planning/sample -> null'],
+      );
+      // Reverse: a planning screen built by a non-planning route or named
+      // by a file outside planning presentation.
+      expect(
+        _screenViolations(
+          files,
+          '$routesCode\nAppRoutes.history => page((_) => '
+          'SnapshotsScreen(planning: p)),',
+        ),
+        ['SnapshotsScreen built outside a /zakat-planning route'],
+      );
+      expect(
+        _screenViolations(
+          files,
+          routesCode,
+          lib: {
+            'lib/features/recovery/presentation/backup_screen.dart':
+                'Navigator.push(c, MaterialPageRoute(builder: (_) => '
+                'SnapshotsScreen(planning: p)));',
+          },
+        ),
+        [
+          'lib/features/recovery/presentation/backup_screen.dart uses '
+              'SnapshotsScreen',
+        ],
+      );
+    });
+
+    test('a planning screen whose build does not return the scaffold', () {
+      final files = _planningPresentationFiles();
+      expect(
+        _screenViolations({
+          ...files,
+          'sample_screen.dart':
+              'class SampleScreen extends StatefulWidget {} '
+              'class _SampleScreenState extends State<SampleScreen> { '
+              'Widget build(BuildContext context) { '
+              "if (busy) return const Text(''); "
+              'return PlanningScaffold(title: t, policyId: p, body: b); } }',
+        }, routesCode),
+        [
+          'sample_screen.dart: SampleScreen build does not return '
+              'PlanningScaffold',
+        ],
+      );
+      expect(
+        _screenViolations({
+          ...files,
+          'sample_screen.dart':
+              'class SampleScreen extends StatelessWidget { '
+              'Widget build(BuildContext context) => const Column(); '
+              'Widget unused() => PlanningScaffold(title: t, policyId: p, '
+              'body: b); }',
+        }, routesCode),
+        [
+          'sample_screen.dart: SampleScreen build does not return '
+              'PlanningScaffold',
+        ],
+      );
     });
   });
 

@@ -179,8 +179,10 @@ class _TimelineScreenState extends State<TimelineScreen> {
                 : () => widget.onReview!(task.anniversary.gregorian),
             icon: const Icon(Icons.event_available),
             label: Text(
-              '${l10n.zakatPlanningTaskAnniversaryReached}\n'
-              '${planningDateText(context, task.anniversary)}',
+              [
+                l10n.zakatPlanningTaskAnniversaryReached,
+                planningDateText(context, task.anniversary),
+              ].join('\n'),
             ),
           ),
         ],
@@ -267,19 +269,25 @@ class _TimelineScreenState extends State<TimelineScreen> {
   ) {
     final snapshot = s.stored.snapshot;
     final zakat = snapshot.zakatMinor;
-    return Text(
-      l10n.zakatPlanningSavedOn(
-        planningDateText(context, snapshot.anniversary),
-        zakat == null
-            ? amountKindText(l10n, snapshot.amountKind)
-            : l10n.zakatPlanningEstimateAmount(
-                amountKindText(l10n, snapshot.amountKind),
-                formatMoney(
-                  context,
-                  Money(snapshot.currency, minorUnits: zakat),
-                ),
-              ),
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          l10n.zakatPlanningSavedOn(
+            planningDateText(context, snapshot.anniversary),
+            zakat == null
+                ? amountKindText(l10n, snapshot.amountKind)
+                : l10n.zakatPlanningEstimateAmount(
+                    amountKindText(l10n, snapshot.amountKind),
+                    formatMoney(
+                      context,
+                      Money(snapshot.currency, minorUnits: zakat),
+                    ),
+                  ),
+          ),
+        ),
+        Text(l10n.zakatPlanningPolicyLine(snapshot.policyId)),
+      ],
     );
   }
 

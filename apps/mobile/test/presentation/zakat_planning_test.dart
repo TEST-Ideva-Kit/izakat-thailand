@@ -58,6 +58,7 @@ import 'package:mobile/platform/dataset_bootstrap.dart';
 import 'package:mobile/platform/dataset_deletion.dart';
 
 import '../support/presentation_harness.dart';
+import '../support/scope_wording.dart';
 import '../support/storage_fakes.dart';
 
 CalendarDate _d(String iso) => CalendarDate.tryParseIso(iso)!;
@@ -401,18 +402,6 @@ String _dual(AppLocalizations l10n, Locale locale, String iso) {
   );
 }
 
-/// Wording no planning screen may show (FR-001).
-final RegExp _obligation = RegExp(
-  r'you owe|pay now|\bdue\b|settled|accepted by|eligib',
-  caseSensitive: false,
-);
-
-/// Planning terms the ledger overview may not show.
-final RegExp _planningTerms = RegExp(
-  r'nisab|hawl|haul|นิศอบ|นิสาบ|ฮาวล์|ฮัวล์|ครบรอบ',
-  caseSensitive: false,
-);
-
 const List<(String, Locale)> _languages = [
   ('English', Locale('en')),
   ('Thai', Locale('th')),
@@ -462,10 +451,26 @@ void _expectBanner(WidgetTester tester, AppLocalizations l10n) {
   }
 }
 
-void _expectNoObligation(WidgetTester tester) {
+/// No rendered text makes an obligation claim or uses non-planning
+/// forbidden wording (FR-001), with the shared release-scope matchers
+/// (test/support/scope_wording.dart) in both languages; only the three
+/// label texts of the active locale are exempt, as in release-scope
+/// rule 3.
+void _expectNoObligation(WidgetTester tester, AppLocalizations l10n) {
+  final labels = {
+    l10n.zakatPlanningSelectedScopeLabel,
+    l10n.zakatPlanningProvisionalLabel,
+    l10n.zakatPlanningUnapprovedPolicyLabel('provisional-2026.1'),
+  };
   for (final text in visibleTexts(tester)) {
-    if (text == en.zakatPlanningProvisionalLabel) continue;
-    expect(_obligation.hasMatch(text), isFalse, reason: text);
+    if (labels.contains(text)) continue;
+    final normalized = normalizeWording(text);
+    expect(obligationClaims.hasMatch(normalized), isFalse, reason: text);
+    expect(
+      forbiddenWording.hasMatch(normalized.replaceAll(planningTerms, ' ')),
+      isFalse,
+      reason: text,
+    );
   }
 }
 
@@ -502,7 +507,7 @@ void main() {
           );
           expect(tester.takeException(), isNull, reason: route);
           _expectBanner(tester, l10n);
-          _expectNoObligation(tester);
+          _expectNoObligation(tester, l10n);
         }
         semantics.dispose();
       });
@@ -577,7 +582,11 @@ void main() {
           l10n.zakatPlanningResultProvisional,
         };
         for (final text in visibleTexts(tester)) {
-          expect(_planningTerms.hasMatch(text), isFalse, reason: text);
+          expect(
+            planningTerms.hasMatch(normalizeWording(text)),
+            isFalse,
+            reason: text,
+          );
           expect(statuses.contains(text), isFalse, reason: text);
         }
         expect(find.byType(ProvisionalBanner), findsNothing);
@@ -825,7 +834,7 @@ void main() {
             reason: prefix,
           );
         }
-        _expectNoObligation(tester);
+        _expectNoObligation(tester, l10n);
 
         // "Anniversary reached—review values" opens the review.
         final task = find.byKey(TimelineKeys.task(_d('2026-01-21')));
@@ -1675,7 +1684,7 @@ void main() {
           find.text(l10n.zakatPlanningPolicyLine('provisional-2026.1')),
           findsOneWidget,
         );
-        _expectNoObligation(tester);
+        _expectNoObligation(tester, l10n);
       });
 
       testWidgets('$language: an unconfirmed investment offers to record a '
@@ -1808,6 +1817,17 @@ void main() {
         // A price for the backdated record's date below.
         await world.price(tester, '2025-06-01');
         final original = await world.saveEstimate(tester, '2026-01-21');
+        // The timeline lists it with its policy (T024 review finding 9).
+        await _pumpRoute(
+          tester,
+          world,
+          AppRoutes.planningTimeline,
+          locale: locale,
+        );
+        expect(
+          find.text(l10n.zakatPlanningPolicyLine('provisional-2026.1')),
+          findsOneWidget,
+        );
         await world.expense(tester, bank, 300000, '2026-02-10');
         await _pumpRoute(
           tester,
@@ -1854,7 +1874,7 @@ void main() {
         final revised = find.byKey(SnapshotsKeys.revised(original.id));
         for (final text in [
           l10n.zakatPlanningRevisedAvailable,
-          '• ${l10n.zakatPlanningCauseLedgerCorrection}',
+          l10n.zakatPlanningCauseLedgerCorrection,
           l10n.zakatPlanningRevisedAmount(
             l10n.zakatPlanningEstimateAmount(
               l10n.zakatPlanningResultProvisional,
@@ -1915,7 +1935,7 @@ void main() {
           ),
           findsOneWidget,
         );
-        _expectNoObligation(tester);
+        _expectNoObligation(tester, l10n);
       });
     }
   });
@@ -1963,7 +1983,7 @@ void main() {
           ),
           findsOneWidget,
         );
-        _expectNoObligation(tester);
+        _expectNoObligation(tester, l10n);
       });
 
       testWidgets('$language: allocation offers same-currency estimates only, '
@@ -2064,7 +2084,7 @@ void main() {
             reason: text,
           );
         }
-        _expectNoObligation(tester);
+        _expectNoObligation(tester, l10n);
       });
     }
 

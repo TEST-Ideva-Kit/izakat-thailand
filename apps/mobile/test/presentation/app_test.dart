@@ -839,12 +839,28 @@ void main() {
 
     test('shell code has no logging, analytics, network or literal UI '
         'strings', () {
+      // Every feature's presentation directory (ledger, capture, recovery,
+      // zakat and any added later; reports has none), T024 review.
+      final presentation = [
+        for (final feature in Directory('lib/features').listSync())
+          if (Directory('${feature.path}/presentation') case final dir
+              when dir.existsSync())
+            dir,
+      ];
+      expect(
+        presentation.map((d) => d.path.replaceAll(r'\', '/')),
+        containsAll([
+          'lib/features/ledger/presentation',
+          'lib/features/capture/presentation',
+          'lib/features/recovery/presentation',
+          'lib/features/zakat/presentation',
+        ]),
+      );
       final files = [
         File('lib/main.dart'),
         ...Directory('lib/app').listSync().whereType<File>(),
-        ...Directory('lib/features/ledger/presentation')
-            .listSync()
-            .whereType<File>(),
+        for (final dir in presentation)
+          ...dir.listSync(recursive: true).whereType<File>(),
       ].where((f) => f.path.endsWith('.dart'));
       final banned = RegExp(
         r'\bprint\(|debugPrint\(|dart:developer|\blog\(|dart:io|'
