@@ -12,7 +12,7 @@
 
 ## Planning status
 
-The superseded web constitution, specifications, plan, tasks, deployment recommendation, and generated agent guide have been removed. Existing application code is retained as legacy implementation, not the target architecture.
+The superseded web constitution, specifications, plan, tasks, deployment recommendation, and generated agent guide have been removed in the working tree (these deletions and the replacement constitution are not yet committed as of 2026-10-18). Existing application code is retained as legacy implementation, not the target architecture.
 
 The replacement [engineering constitution](../.specify/memory/constitution.md) defines the Flutter, on-device privacy, ledger integrity, and policy boundaries.
 

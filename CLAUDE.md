@@ -26,7 +26,7 @@ The repo is mid-pivot and contains two unrelated generations of code:
 - **Target: `apps/mobile/`** — Flutter (iOS + Android) ledger prototype, now committed on branch `002-core-ledger`. On-device encrypted storage; no backend for financial data.
   - **Layout:** `lib/core/{money,time}`, `lib/features/{ledger,zakat,capture,recovery,reports}/` (ledger has `{domain,application,data,presentation}`), `lib/platform/` (bootstrap, key store, deletion, privacy cover), `lib/app/`, `lib/l10n/` (EN/TH ARB).
   - **Tests:** `test/{domain,data,platform,presentation,support,fixtures}`, `integration_test/` (story 1–5, lifecycle, storage, fault-injection and performance suites) and `tool/device/*.sh` (device-evidence scripts).
-  - **Status:** all five 002 stories are built, with schema v3 and 1632 host tests (HEAD 541fcf6). The 002 suites also pass on the Android API 36/24 emulators and the iOS 18.6 simulator. Features 003–005 have host evidence only.
+  - **Status:** all five 002 stories are built, with schema v3 and 1645 host tests (HEAD 56b21ec, 2026-10-18). The 002 suites also pass on the Android API 36/24 emulators and the iOS 18.6 simulator. Features 003–005 have host evidence only.
   - **Gates still open (002):** iOS 15, accessibility, baseline performance and the usability study. The Phase 1 device gate (T003–T005) is still open. Only T001–T002 are checked.
   - **Gates still open (003–005):** all three handoffs are INCOMPLETE. The policy `provisional-2026.1` is unapproved (no scholar approval, no certified obligation). Open items: 003 T001–T003; 004 T002, T024–T028; 005 T011, T018, T023–T030 (OCR, picker, delivery, PDF packages are unapproved). Device and human gates are deferred under the 2026-10-17 device policy.
   - **Device policy (2026-10-17):** emulator/simulator evidence, labelled emulator-substituted, replaces physical devices for the prototype (`specs/002-core-ledger/plan.md` Phase 1). A physical run is still required before any distributable build.
@@ -43,7 +43,7 @@ flutter pub get
 flutter gen-l10n
 dart run build_runner build      # Drift codegen; never hand-edit generated files
 flutter analyze
-flutter test                                       # all host tests (1632 at HEAD 541fcf6; 704 at the 002 handoff)
+flutter test                                       # all host tests (1645 at HEAD 56b21ec; 704 at the 002 handoff)
 flutter test test/path/to/file_test.dart           # single test file
 flutter test --plain-name "substring of test name" # single test by name
 flutter test integration_test/ledger_lifecycle_test.dart -d DEVICE_ID   # device test (debug)
@@ -63,7 +63,7 @@ Legacy web stack (only when explicitly touching it), from the repo root: `npm ru
 - **Layering** (`apps/mobile/lib/`): `core/money`, `core/time`, `features/ledger/{domain,application,data,presentation}`, `platform/`, `app/`, `l10n/`. Domain is pure Dart (integer minor units, rational FX, checked arithmetic); view models use SDK `ChangeNotifier` with constructor injection — no extra state-management package.
 - **Writes** go through `LedgerService` → one `LedgerRepository` transaction: look up command receipt first (idempotent retry), check expected dataset revision, append immutable revisions, write all paired legs and fees, invalidate projections, persist receipt, bump revision. Transfers/DCA are linked atomic movements, never income/spending. Corrections preserve audit trail.
 - **Failure behavior:** missing/wrong key, corruption, or I/O error enters a recoverable *unavailable* state; never create a replacement empty DB, never fall back to plaintext SQLite, never reset automatically.
-- **Policy boundary:** no nisab/hawl/Zakat result may be computed under an unapproved policy (requires a named qualified Shafi'i reviewer per the PRD). Prototype uses clearly labelled synthetic fixtures only.
+- **Policy boundary:** nisab/hawl/Zakat results may be computed only as labelled provisional estimates under the unapproved policy `provisional-2026.1`, in the synthetic-prototype build behind `PlanningAvailability` (user decision 2026-10-17, PRD §3 "provisional prototype"). Results are never certified (`isCertified` is always false) and always carry the policy id and status. Non-provisional or distributable results need an approved policy version with a named qualified Shafi'i reviewer. Note: `.specify/memory/constitution.md` still states the stricter rule; reconciling it is an open user decision.
 
 ## Working rules
 
