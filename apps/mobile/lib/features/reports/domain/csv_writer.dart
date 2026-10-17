@@ -66,6 +66,26 @@ const List<String> csvHistoryColumns = [
   'operation_id_short',
 ];
 
+/// Report columns of `csvPayments`, from 004's `PaymentRecordView` (T022):
+/// the PRD FR-09 minimum plus the payment state, ledger link and review
+/// flag. No column holds an amount still to be paid (FR-023).
+const List<String> csvPaymentsColumns = [
+  'payment_id_short',
+  'effective_date',
+  'date_precision',
+  'currency',
+  'amount',
+  'payment_state',
+  'linked_assessment_short',
+  'receipt_attached',
+  'also_recorded_as_spending',
+  'linked_expense_voided',
+  'ledger_link',
+  'operation_id_short',
+  'advance_payment_review',
+  'note',
+];
+
 /// `meta` row keys, in output order. `prototype_notice` is present only
 /// while [ExportMeta.prototype] is true.
 const List<String> csvMetaKeys = [

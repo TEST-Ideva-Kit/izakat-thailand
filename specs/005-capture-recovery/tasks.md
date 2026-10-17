@@ -2,7 +2,7 @@
 
 **Feature:** 005-capture-recovery  
 **Generated:** 2026-10-17  
-**Status:** In progress. T001–T010, T012–T017 and T020 are complete (host only); 14 tasks are unchecked. No dependency is installed or approved by this document.
+**Status:** In progress. T001–T010, T012–T017, T019, T020 and T022 are complete (host only); 12 tasks are unchecked. No dependency is installed or approved by this document.
 
 **Inputs:**
 
@@ -449,7 +449,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 
 ### Story 5 — Review reports and payment history and export them deliberately (P2)
 
-- [ ] T019 [US5] Implement report models and the report service over 002 queries and 004 ports.
+- [x] T019 [US5] Implement report models and the report service over 002 queries and 004 ports.
   - Files: `apps/mobile/lib/features/reports/domain/report_models.dart`, `apps/mobile/lib/features/reports/application/report_service.dart`, `apps/mobile/test/support/fake_report_sources.dart`, `apps/mobile/test/data/report_service_test.dart`.
   - Depends: T004, T016. Trace: FR-020, FR-022, FR-023; ACC-10.
   - Verify / done: on the 002 fixtures, test first:
@@ -465,6 +465,14 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - assessment content without approval is labelled provisional or omitted.
 
     Done with no new money arithmetic outside 002 projections.
+  - Evidence (2026-10-18): **host only**. Test-first: `flutter test test/data/report_service_test.dart` first failed to load, then passed 19/19 on a real encrypted DB seeded through `LedgerService`, with fake 004 sources.
+    - **Summary:** as of 20 March, recorded wealth is 469,000.00 (complete) and the selected subtotal 340,000.00 (incomplete, `userSelected`). Stocks are listed excluded and the fund undecided, with the fund's valuation date 15 March. CSV cells for undecided or excluded values are empty with a status, never `0`.
+    - **History:** every `queryHistory` page is returned in order for six filters.
+    - **Payments:** lines have their fields, an `also_recorded_as_spending` flag and no balance field or column. The summary is unchanged by a wired payment source.
+    - **Assessments:** lines are provisional, never certified, and carry the policy ID and status. Required label keys are enforced, and there is no remaining amount without approved allocation rules.
+    - **Arithmetic:** totals are the 002 `AggregateView` values.
+  - Also built here: the service side of export. CSV is built in memory only after an acknowledgement, handed to `ExportDeliveryPort` and zero-filled; no file is written. `export_history` rows hold outcome codes only (`reports/data/export_history_store.dart`, outside the file list). T021 keeps the UI, wiring and widget tests.
+  - Mutation checks (labels, remaining amount, zero-fill, acknowledgement) each fail the suite. Full host suite: 1473/1473. `flutter analyze` is clean, and `dart format` changed 0 files. Details and decisions: `validation/ports-and-csv.md`, "T019 report service and T022".
 
 - [x] T020 [US5] Implement the CSV writer.
   - Files: `apps/mobile/lib/features/reports/domain/csv_writer.dart`, `apps/mobile/test/domain/csv_writer_test.dart`.
@@ -500,7 +508,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - payment and assessment sections show "available after Zakat planning" when no 004 source is wired;
     - Thai/English, semantics and large text.
 
-- [ ] T022 [US5] **Blocked (spec 004)** — Implement the 004 payment-history and assessment-report adapters.
+- [x] T022 [US5] (Was blocked on spec 004; unblocked by 004 T014.) Implement the 004 payment-history and assessment-report adapters.
   - Files: `apps/mobile/lib/features/reports/adapters/zakat_payment_history_source.dart`, `apps/mobile/lib/features/reports/adapters/zakat_assessment_report_source.dart`, `apps/mobile/test/data/zakat_report_sources_test.dart`.
   - Depends: T021 and the 004 tasks that deliver payment records, assessment snapshots and policy identifiers (IDs to be taken from `specs/004-zakat-planning/tasks.md` once published). Trace: FR-011, FR-022, FR-023; ACC-09, ACC-10.
   - Verify / done: map 004's actual schema to the port without changing it. Add 004 tables to the backup round-trip (T015 test) and their policy IDs to the manifest. `csvPayments` columns follow 004. Done when payment and assessment reports and their backup round-trip pass with 004 fixtures and respect 004's approval labelling.
@@ -510,6 +518,14 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - `assessments` and `payments` are in `record_counts`.
 
     The report adapters and `csvPayments` are still open.
+  - Evidence (2026-10-18): **host only**. `flutter test test/data/zakat_report_sources_test.dart` passed 4/4 against 004's real adapters on an FX-03 dataset.
+    - **No adapter files:** 004 T014 shipped and owns `LedgerPaymentHistorySource`/`LedgerAssessmentReportSource` in `zakat/data/planning_sources.dart`. 005 consumes them unchanged and adds no `reports/adapters/zakat_*_source.dart` copies (decision recorded).
+    - **Payments:** payment lines follow 004 order and fields. `also_recorded_as_spending` is set only for active linked expenses. Payment-only records leave recorded wealth unchanged, and a payment created with a 500.00 expense lowers it by exactly 500.00, so it is counted once.
+    - **`csvPayments`:** columns follow 004's `PaymentRecordView` (`csvPaymentsColumns`, data-model).
+    - **Assessments:** `provisional-2026.1`, `unapproved`, not certified, 004's three label keys and no remaining amount.
+    - **Round trip:** the payments CSV bytes and assessment lines are identical after a backup and a restore over a clone that had a later payment.
+
+    Its `Depends: T021` concerns the UI only, so it is ticked ahead of T021. The suite was written after the T019 service, which holds the mapping. Details: `validation/ports-and-csv.md`, "T019 report service and T022".
 
 ## Phase 5 — Validation, blocked adapters and handoff
 
@@ -586,7 +602,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 | US2 (P1) | T007, T008 | T010, T011 (deferred) | Exact reimports reopen existing items; probable duplicates are flagged, never merged. |
 | US3 (P1) | T012, T013 | T017, T018 (deferred) | Verified passphrase-encrypted backup; termination-safe. |
 | US4 (P1) | T014, T015, T016 | T017, T018 (deferred) | Validated, confirmed, resumable replace-only restore under a fresh key. |
-| US5 (P2) | T019, T020, T022 (blocked on 004) | T021 | Local reports; plaintext CSV only by warned explicit action. |
+| US5 (P2) | T019, T020, T022 | T021 | Local reports; plaintext CSV only by warned explicit action. |
 | US6 (P3) | — | T027–T030 (blocked) | Real OCR, pick, share, discovery, delivery and PDF after approval. |
 
 | Acceptance | Primary implementation | Final evidence |

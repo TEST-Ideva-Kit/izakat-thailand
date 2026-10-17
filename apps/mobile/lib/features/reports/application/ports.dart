@@ -1,10 +1,12 @@
 /// Ports of the reports feature.
 ///
 /// `PaymentHistorySource` and `AssessmentReportSource` are owned by 004
-/// (`specs/004-zakat-planning/contracts/planning.md`, 004 T014) and are
-/// consumed from there once they land; they are deliberately not declared
-/// here, so 005 assumes no 004 schema (D-10). Until then the reports show
-/// "available after Zakat planning" for those sections.
+/// (`specs/004-zakat-planning/contracts/planning.md`, 004 T014): the types
+/// live in `zakat/application/planning_ports.dart` and the adapters in
+/// `zakat/data/planning_sources.dart`. They are deliberately not declared
+/// here, so 005 assumes no 004 schema (D-10). `ReportService` consumes
+/// them; while none is wired the reports show "available after Zakat
+/// planning" for those sections.
 /// Pure Dart: no Flutter, IO or network dependency.
 library;
 

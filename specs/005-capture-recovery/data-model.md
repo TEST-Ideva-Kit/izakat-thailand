@@ -241,6 +241,7 @@ Header row of stable IDs; display-language text appears only in values.
 - **`csvSummary`:** `account_id_short`, `account_name`, `account_type`, `currency`, `recorded_amount`, `recorded_status`, `selection_mode` (`full`/`specified`/`excluded`/`undecided`), `selected_amount`, `selected_status`, `as_of`, `last_valuation_date`, `issues`.
 - **`csvHistory`:** `effective_date`, `date_precision`, `entry_type`, `direction`, `account_name`, `counterpart_account_name`, `currency`, `amount`, `fee_amount`, `category`, `note`, `source` (`manual`/`template`/`pasted`/`slip`), `revision_state` (`active`/`void`), `operation_id_short`.
 - **`csvPayments`:** columns defined from 004's payment record when available. The minimum from PRD FR-09 is `effective_date`, `currency`, `amount`, `linked_assessment_short`, `receipt_attached` (`yes`/`no`), `also_recorded_as_spending` (`yes`/`no`).
+  - T022 (2026-10-18), from 004's `PaymentRecordView`: `payment_id_short`, `effective_date`, `date_precision`, `currency`, `amount`, `payment_state` (`confirmed`/`void`), `linked_assessment_short` (active allocations' snapshots, space-separated), `receipt_attached`, `also_recorded_as_spending` (004 `reflectedInBalances`), `linked_expense_voided`, `ledger_link` (`none`/`existingExpense`/`createdExpense`), `operation_id_short`, `advance_payment_review` (`yes`/`no`), `note`. No column holds an amount still to be paid.
 - **`meta` rows:**
   - `scope_statement`: the "user-selected inputs" text from PRD FR-09;
   - `selection_label`: "Based on the assets and amounts you selected.";
