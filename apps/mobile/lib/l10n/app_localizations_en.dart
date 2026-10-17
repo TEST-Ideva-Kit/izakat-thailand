@@ -3597,4 +3597,246 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsBackupHeading => 'Backups';
+
+  @override
+  String get reportsTitle => 'Reports';
+
+  @override
+  String get reportsEntryAction => 'Reports and CSV export';
+
+  @override
+  String get reportsIntro =>
+      'Reports are built on this phone from your records. Nothing is sent anywhere.';
+
+  @override
+  String get reportsSummaryTitle => 'Ledger summary';
+
+  @override
+  String get reportsHistoryTitle => 'Transaction history';
+
+  @override
+  String get reportsPaymentsTitle => 'Recorded Zakat payments';
+
+  @override
+  String get reportsAssessmentsTitle => 'Saved planning estimates';
+
+  @override
+  String get reportsAsOfLabel => 'As of';
+
+  @override
+  String reportsRecorded(String amount) {
+    return 'Recorded: $amount';
+  }
+
+  @override
+  String reportsSelectedAmount(String amount) {
+    return 'Selected: $amount';
+  }
+
+  @override
+  String get reportsSelectedStale =>
+      'Specified amount out of date: the balance changed. Confirm it again.';
+
+  @override
+  String reportsLastValuation(String date) {
+    return 'Last value recorded for $date';
+  }
+
+  @override
+  String reportsUndecided(String names) {
+    return 'Not decided yet: $names';
+  }
+
+  @override
+  String get reportsIssuesHeading => 'Needs review';
+
+  @override
+  String get reportsDirectionIn => 'In';
+
+  @override
+  String get reportsDirectionOut => 'Out';
+
+  @override
+  String get reportsDirectionObserved => 'Recorded value';
+
+  @override
+  String reportsHistoryMovement(
+    String direction,
+    String account,
+    String amount,
+  ) {
+    return '$direction: $account, $amount';
+  }
+
+  @override
+  String reportsHistoryFee(String amount) {
+    return 'Fee: $amount';
+  }
+
+  @override
+  String reportsHistoryCounterpart(String name) {
+    return 'Other side: $name';
+  }
+
+  @override
+  String reportsHistoryShowing(String shown, String total) {
+    return 'Showing $shown of $total lines';
+  }
+
+  @override
+  String get reportsPaymentsNotice =>
+      'Payments are listed as you recorded them in Zakat planning. iZakat does not work out a remaining balance.';
+
+  @override
+  String reportsPaymentTitle(String amount, String date) {
+    return '$amount · $date';
+  }
+
+  @override
+  String get reportsPaymentAlsoSpending =>
+      'Also recorded as spending in your ledger, so it is counted once.';
+
+  @override
+  String get reportsPaymentExpenseVoided =>
+      'The linked ledger expense was voided.';
+
+  @override
+  String reportsPaymentLinked(String count) {
+    return 'Linked saved estimates: $count';
+  }
+
+  @override
+  String get reportsPaymentReceipt => 'Receipt attached';
+
+  @override
+  String get reportsPaymentNoReceipt => 'No receipt attached';
+
+  @override
+  String get reportsPaymentAdvance =>
+      'Recorded before its estimate\'s date. Review it in Zakat planning.';
+
+  @override
+  String get reportsPaymentsEmpty => 'No recorded payments.';
+
+  @override
+  String get reportsBannerTitle => 'Provisional planning output';
+
+  @override
+  String get reportsProvisionalLabel =>
+      'Provisional planning estimate — not a religious ruling and not a confirmed amount.';
+
+  @override
+  String reportsUnapprovedPolicyLabel(String policyId) {
+    return 'Policy $policyId: not approved by a qualified Shafi\'i reviewer.';
+  }
+
+  @override
+  String get reportsBannerReadOnly =>
+      'Saved estimates are shown for reading only. Each one shows the policy it was made under.';
+
+  @override
+  String reportsAssessmentFor(String date) {
+    return 'Saved estimate for $date';
+  }
+
+  @override
+  String reportsAssessmentPolicy(String policyId) {
+    return 'Policy: $policyId';
+  }
+
+  @override
+  String get reportsPolicyUnknownToBuild =>
+      'This build does not include this policy. The estimate is shown for reading only.';
+
+  @override
+  String reportsAssessmentProvisionalAmount(String amount) {
+    return 'Provisional estimate: $amount';
+  }
+
+  @override
+  String reportsAssessmentIllustrativeAmount(String amount) {
+    return 'Illustrative estimate, needs review: $amount';
+  }
+
+  @override
+  String get reportsAssessmentNoAmount => 'No estimate amount was produced.';
+
+  @override
+  String reportsAssessmentAllocated(String amount) {
+    return 'Your allocations: $amount';
+  }
+
+  @override
+  String reportsAssessmentRemaining(String amount) {
+    return 'Remaining after your allocations (provisional): $amount';
+  }
+
+  @override
+  String get reportsAssessmentRevises => 'Replaces an earlier estimate.';
+
+  @override
+  String get reportsAssessmentRevisedLater => 'Replaced by a later estimate.';
+
+  @override
+  String reportsAssessmentWithdrawn(String reason) {
+    return 'Withdrawn: $reason';
+  }
+
+  @override
+  String get reportsAssessmentsEmpty => 'No saved estimates.';
+
+  @override
+  String get reportsUnavailableChanged =>
+      'Your records kept changing while the report was read. Try again.';
+
+  @override
+  String get reportsPlanningNotWired =>
+      'Available after Zakat planning is installed.';
+
+  @override
+  String get reportsPlanningNotInstalled =>
+      'Zakat planning has not been set up in these records yet.';
+
+  @override
+  String get reportsExportAction => 'Export as CSV';
+
+  @override
+  String get reportsExportWarningTitle => 'This file is not encrypted';
+
+  @override
+  String get reportsExportWarning =>
+      'The CSV file is plain text. Anyone who can open it can read these records. iZakat does not keep a copy.';
+
+  @override
+  String get reportsExportAcknowledge =>
+      'I understand this file is not encrypted';
+
+  @override
+  String get reportsExportConfirm => 'Export';
+
+  @override
+  String get reportsExportClose => 'Close';
+
+  @override
+  String get reportsExportWorking => 'Preparing the file…';
+
+  @override
+  String get reportsExportDelivered =>
+      'The file was handed over. iZakat kept no copy.';
+
+  @override
+  String get reportsExportNotAvailable =>
+      'Save or share is not available in this build. No file was written.';
+
+  @override
+  String get reportsExportFailed =>
+      'Saving or sharing failed. iZakat kept no copy.';
+
+  @override
+  String get reportsExportNeedsAcknowledgement =>
+      'Confirm that you understand the file is not encrypted.';
+
+  @override
+  String get reportsExportScope =>
+      'Based only on records and choices entered in iZakat.';
 }

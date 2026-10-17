@@ -20,6 +20,7 @@
 /// Results carry codes only; nothing is logged. No Flutter import.
 library;
 
+import 'dart:async';
 import 'dart:typed_data';
 
 import '../../../core/money/currency_registry.dart';
@@ -34,6 +35,7 @@ import '../../ledger/domain/ledger_models.dart';
 import '../../ledger/domain/selections.dart';
 import '../../recovery/application/ports.dart';
 import '../../zakat/application/planning_ports.dart';
+import '../../zakat/data/planning_sources.dart';
 import '../domain/csv_writer.dart';
 import '../domain/report_models.dart';
 
@@ -184,6 +186,24 @@ class ReportService {
     this._attempts = 3,
   });
 
+  /// The production wiring: 004's own read-only adapters over [store] (004
+  /// T014, `zakat/data/planning_sources.dart`), so the composition root
+  /// imports nothing from the planning feature for reports (004 G7).
+  factory ReportService.withPlanningSources({
+    required LedgerService ledger,
+    required LedgerStoreAccess store,
+    required Clock clock,
+    required ExportDeliveryPort delivery,
+    ExportHistoryLog? exportHistory,
+  }) => ReportService(
+    ledger: ledger,
+    clock: clock,
+    delivery: delivery,
+    payments: LedgerPaymentHistorySource(store, clock: clock),
+    assessments: LedgerAssessmentReportSource(store, clock: clock),
+    exportHistory: exportHistory,
+  );
+
   final LedgerService _ledger;
   final Clock _clock;
   final ExportDeliveryPort _delivery;
@@ -210,11 +230,9 @@ class ReportService {
       final OverviewState overview;
       final LedgerView view;
       try {
-        overview = await _ledger
-            .watchOverview(
-              OverviewQuery(asOf: asOf, reportingCurrency: reportingCurrency),
-            )
-            .firstWhere((s) => !s.pending);
+        overview = await _settledOverview(
+          OverviewQuery(asOf: asOf, reportingCurrency: reportingCurrency),
+        );
         view = await _ledger.readLedgerView(asOf: asOf);
       } on Object {
         return const ReportUnavailable(
@@ -445,6 +463,36 @@ class ReportService {
       ),
     );
     return ExportAttempted(outcome);
+  }
+
+  /// The first overview state that is not pending. The subscription is
+  /// released without waiting, as the 002 screens do: `firstWhere` would
+  /// also wait for the shared projection runner to finish any rebuild and
+  /// close before the report could be shown (T021).
+  Future<OverviewState> _settledOverview(OverviewQuery query) {
+    final settled = Completer<OverviewState>();
+    late final StreamSubscription<OverviewState> subscription;
+    void release() => unawaited(subscription.cancel());
+    subscription = _ledger
+        .watchOverview(query)
+        .listen(
+          (state) {
+            if (state.pending || settled.isCompleted) return;
+            settled.complete(state);
+            release();
+          },
+          onError: (Object error, StackTrace stack) {
+            if (settled.isCompleted) return;
+            settled.completeError(error, stack);
+            release();
+          },
+          onDone: () {
+            if (!settled.isCompleted) {
+              settled.completeError(const LedgerStoreUnavailable());
+            }
+          },
+        );
+    return settled.future;
   }
 
   static ReportUnavailableReason _planningReason(

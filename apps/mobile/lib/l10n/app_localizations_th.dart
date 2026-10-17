@@ -3562,4 +3562,243 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsBackupHeading => 'ข้อมูลสำรอง';
+
+  @override
+  String get reportsTitle => 'รายงาน';
+
+  @override
+  String get reportsEntryAction => 'รายงานและการส่งออก CSV';
+
+  @override
+  String get reportsIntro =>
+      'รายงานสร้างขึ้นบนโทรศัพท์เครื่องนี้จากรายการของคุณ ไม่มีการส่งข้อมูลไปที่ใด';
+
+  @override
+  String get reportsSummaryTitle => 'สรุปบัญชี';
+
+  @override
+  String get reportsHistoryTitle => 'ประวัติรายการ';
+
+  @override
+  String get reportsPaymentsTitle => 'การจ่ายซะกาตที่บันทึกไว้';
+
+  @override
+  String get reportsAssessmentsTitle => 'ประมาณการวางแผนที่บันทึกไว้';
+
+  @override
+  String get reportsAsOfLabel => 'ณ วันที่';
+
+  @override
+  String reportsRecorded(String amount) {
+    return 'บันทึกไว้: $amount';
+  }
+
+  @override
+  String reportsSelectedAmount(String amount) {
+    return 'ที่เลือก: $amount';
+  }
+
+  @override
+  String get reportsSelectedStale =>
+      'จำนวนที่ระบุไม่เป็นปัจจุบัน ยอดเงินเปลี่ยนไปแล้ว โปรดยืนยันอีกครั้ง';
+
+  @override
+  String reportsLastValuation(String date) {
+    return 'บันทึกมูลค่าล่าสุดของวันที่ $date';
+  }
+
+  @override
+  String reportsUndecided(String names) {
+    return 'ยังไม่ได้ตัดสินใจ: $names';
+  }
+
+  @override
+  String get reportsIssuesHeading => 'ต้องตรวจสอบ';
+
+  @override
+  String get reportsDirectionIn => 'เงินเข้า';
+
+  @override
+  String get reportsDirectionOut => 'เงินออก';
+
+  @override
+  String get reportsDirectionObserved => 'มูลค่าที่บันทึก';
+
+  @override
+  String reportsHistoryMovement(
+    String direction,
+    String account,
+    String amount,
+  ) {
+    return '$direction: $account, $amount';
+  }
+
+  @override
+  String reportsHistoryFee(String amount) {
+    return 'ค่าธรรมเนียม: $amount';
+  }
+
+  @override
+  String reportsHistoryCounterpart(String name) {
+    return 'อีกฝั่ง: $name';
+  }
+
+  @override
+  String reportsHistoryShowing(String shown, String total) {
+    return 'แสดง $shown จาก $total บรรทัด';
+  }
+
+  @override
+  String get reportsPaymentsNotice =>
+      'รายการจ่ายแสดงตามที่คุณบันทึกไว้ในการวางแผนซะกาต iZakat ไม่คำนวณยอดคงเหลือ';
+
+  @override
+  String reportsPaymentTitle(String amount, String date) {
+    return '$amount · $date';
+  }
+
+  @override
+  String get reportsPaymentAlsoSpending =>
+      'บันทึกเป็นรายจ่ายในบัญชีด้วย จึงนับเพียงครั้งเดียว';
+
+  @override
+  String get reportsPaymentExpenseVoided =>
+      'รายจ่ายในบัญชีที่เชื่อมไว้ถูกยกเลิกแล้ว';
+
+  @override
+  String reportsPaymentLinked(String count) {
+    return 'ประมาณการที่บันทึกไว้ที่เชื่อมโยง: $count';
+  }
+
+  @override
+  String get reportsPaymentReceipt => 'แนบใบเสร็จแล้ว';
+
+  @override
+  String get reportsPaymentNoReceipt => 'ไม่ได้แนบใบเสร็จ';
+
+  @override
+  String get reportsPaymentAdvance =>
+      'บันทึกไว้ก่อนวันที่ของประมาณการ โปรดตรวจสอบในการวางแผนซะกาต';
+
+  @override
+  String get reportsPaymentsEmpty => 'ไม่มีการจ่ายที่บันทึกไว้';
+
+  @override
+  String get reportsBannerTitle => 'ผลการวางแผนแบบชั่วคราว';
+
+  @override
+  String get reportsProvisionalLabel =>
+      'ประมาณการเพื่อการวางแผนแบบชั่วคราว — ไม่ใช่คำวินิจฉัยทางศาสนา และไม่ใช่จำนวนเงินที่ยืนยันแล้ว';
+
+  @override
+  String reportsUnapprovedPolicyLabel(String policyId) {
+    return 'นโยบาย $policyId: ยังไม่ได้รับการอนุมัติจากผู้ทรงคุณวุฒิในมัซฮับชาฟิอี';
+  }
+
+  @override
+  String get reportsBannerReadOnly =>
+      'ประมาณการที่บันทึกไว้แสดงเพื่ออ่านเท่านั้น แต่ละรายการแสดงนโยบายที่ใช้';
+
+  @override
+  String reportsAssessmentFor(String date) {
+    return 'ประมาณการที่บันทึกไว้สำหรับวันที่ $date';
+  }
+
+  @override
+  String reportsAssessmentPolicy(String policyId) {
+    return 'นโยบาย: $policyId';
+  }
+
+  @override
+  String get reportsPolicyUnknownToBuild =>
+      'แอปรุ่นนี้ไม่มีนโยบายนี้ ประมาณการนี้แสดงเพื่ออ่านเท่านั้น';
+
+  @override
+  String reportsAssessmentProvisionalAmount(String amount) {
+    return 'ประมาณการชั่วคราว: $amount';
+  }
+
+  @override
+  String reportsAssessmentIllustrativeAmount(String amount) {
+    return 'ประมาณการเพื่อประกอบ ต้องตรวจสอบ: $amount';
+  }
+
+  @override
+  String get reportsAssessmentNoAmount => 'ไม่มีจำนวนประมาณการ';
+
+  @override
+  String reportsAssessmentAllocated(String amount) {
+    return 'ที่คุณจัดสรรไว้: $amount';
+  }
+
+  @override
+  String reportsAssessmentRemaining(String amount) {
+    return 'คงเหลือหลังการจัดสรรของคุณ (ชั่วคราว): $amount';
+  }
+
+  @override
+  String get reportsAssessmentRevises => 'แทนประมาณการก่อนหน้า';
+
+  @override
+  String get reportsAssessmentRevisedLater => 'ถูกแทนด้วยประมาณการที่ใหม่กว่า';
+
+  @override
+  String reportsAssessmentWithdrawn(String reason) {
+    return 'ถอนแล้ว: $reason';
+  }
+
+  @override
+  String get reportsAssessmentsEmpty => 'ไม่มีประมาณการที่บันทึกไว้';
+
+  @override
+  String get reportsUnavailableChanged =>
+      'รายการของคุณเปลี่ยนแปลงระหว่างอ่านรายงาน โปรดลองอีกครั้ง';
+
+  @override
+  String get reportsPlanningNotWired => 'ใช้ได้หลังจากติดตั้งการวางแผนซะกาต';
+
+  @override
+  String get reportsPlanningNotInstalled =>
+      'ยังไม่ได้ตั้งค่าการวางแผนซะกาตในรายการเหล่านี้';
+
+  @override
+  String get reportsExportAction => 'ส่งออกเป็น CSV';
+
+  @override
+  String get reportsExportWarningTitle => 'ไฟล์นี้ไม่ได้เข้ารหัส';
+
+  @override
+  String get reportsExportWarning =>
+      'ไฟล์ CSV เป็นข้อความธรรมดา ใครก็ตามที่เปิดไฟล์ได้จะอ่านรายการเหล่านี้ได้ iZakat ไม่เก็บสำเนาไว้';
+
+  @override
+  String get reportsExportAcknowledge => 'ฉันเข้าใจว่าไฟล์นี้ไม่ได้เข้ารหัส';
+
+  @override
+  String get reportsExportConfirm => 'ส่งออก';
+
+  @override
+  String get reportsExportClose => 'ปิด';
+
+  @override
+  String get reportsExportWorking => 'กำลังเตรียมไฟล์…';
+
+  @override
+  String get reportsExportDelivered => 'ส่งไฟล์แล้ว iZakat ไม่เก็บสำเนาไว้';
+
+  @override
+  String get reportsExportNotAvailable =>
+      'การบันทึกหรือแชร์ยังไม่พร้อมใช้งานในรุ่นนี้ ไม่มีการเขียนไฟล์';
+
+  @override
+  String get reportsExportFailed =>
+      'การบันทึกหรือแชร์ล้มเหลว iZakat ไม่เก็บสำเนาไว้';
+
+  @override
+  String get reportsExportNeedsAcknowledgement =>
+      'โปรดยืนยันว่าคุณเข้าใจว่าไฟล์ไม่ได้เข้ารหัส';
+
+  @override
+  String get reportsExportScope =>
+      'อิงจากรายการและตัวเลือกที่บันทึกใน iZakat เท่านั้น';
 }

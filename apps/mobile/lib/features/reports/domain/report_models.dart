@@ -298,6 +298,18 @@ final class PaymentHistoryReport {
 // ---------------------------------------------------------------------------
 // Assessments (004)
 
+/// A label an assessment line must show (004 "Presentation and wording").
+enum AssessmentLabel {
+  /// "Based on the assets and amounts you selected."
+  selectedScope,
+
+  /// A provisional planning estimate, not a ruling.
+  provisional,
+
+  /// The line's policy is not approved by a qualified reviewer.
+  unapprovedPolicy,
+}
+
 /// One saved 004 assessment as reported (FR-022): always attributed to its
 /// policy, labelled, and provisional unless certified under an approved
 /// policy.
@@ -327,6 +339,19 @@ final class AssessmentReportLine {
 
   /// 004 label keys plus any required one the source left out.
   final List<String> labelKeys;
+
+  /// [labelKeys] as the reports-owned labels the screens render, in order
+  /// (presentation reads no 004 label key; T021). A key this build does not
+  /// know is left out: the required three are always known.
+  List<AssessmentLabel> get labels => [
+    for (final key in labelKeys)
+      ?switch (key) {
+        selectedScopeLabelKey => AssessmentLabel.selectedScope,
+        provisionalLabelKey => AssessmentLabel.provisional,
+        unapprovedPolicyLabelKey => AssessmentLabel.unapprovedPolicy,
+        _ => null,
+      },
+  ];
 
   /// True unless certified under an approved policy: true for every
   /// assessment in this increment.

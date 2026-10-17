@@ -42,6 +42,7 @@ abstract final class OverviewKeys {
   /// The entry tile of the Zakat planning section (004).
   static const planning = ValueKey<String>('overview-planning');
   static const inbox = ValueKey<String>('overview-inbox');
+  static const reports = ValueKey<String>('overview-reports');
 
   static ValueKey<String> account(AccountId id) =>
       ValueKey<String>('overview-account-${id.value}');
@@ -215,6 +216,7 @@ class OverviewScreen extends StatefulWidget {
     this.onSettings,
     this.onZakatPlanning,
     this.onInbox,
+    this.onReports,
   });
 
   final LedgerService service;
@@ -238,6 +240,9 @@ class OverviewScreen extends StatefulWidget {
 
   /// Opens the slip inbox (005).
   final VoidCallback? onInbox;
+
+  /// Opens the reports and CSV export (005).
+  final VoidCallback? onReports;
 
   @override
   State<OverviewScreen> createState() => _OverviewScreenState();
@@ -387,6 +392,15 @@ class _OverviewScreenState extends State<OverviewScreen> {
                 onPressed: onInbox,
                 icon: const Icon(Icons.receipt_long_outlined),
                 label: Text(l10n.captureInboxTitle),
+              ),
+              const SizedBox(height: 8),
+            ],
+            if (widget.onReports case final onReports?) ...[
+              OutlinedButton.icon(
+                key: OverviewKeys.reports,
+                onPressed: onReports,
+                icon: const Icon(Icons.summarize_outlined),
+                label: Text(l10n.reportsEntryAction),
               ),
               const SizedBox(height: 8),
             ],

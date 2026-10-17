@@ -49,6 +49,7 @@ class _IzakatAppState extends State<IzakatApp> {
     restore: widget.dependencies.restore,
     outbox: widget.dependencies.outbox,
     delivery: widget.dependencies.delivery,
+    reports: widget.dependencies.reports,
   );
   bool _sessionOpen = false;
 

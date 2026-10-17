@@ -221,3 +221,77 @@ Follow the procedure of the 002 sheet ([../../002-core-ledger/validation/thai-st
 | `restoreBackupCompleted` | Records restored from the backup. | กู้คืนรายการจากข้อมูลสำรองแล้ว | |
 | `restoreBackupChooseOther` | Choose another backup | เลือกข้อมูลสำรองอื่น | |
 | `settingsBackupHeading` | Backups | ข้อมูลสำรอง | |
+
+## Reports and CSV export (T021)
+
+**Snapshot:** extracted on 2026-10-18 after T021 from `app_th.arb` (sha256 `03b6588ab3a783e0fe9cfef8236f871c20e417407f7b67930fd3e5bbbe90116b`) and `app_en.arb` (sha256 `5a0c92c19524a18b538a7623d6057e4cf8e9163e822bd1f6ca4e4a87ddda2e5d`). 61 new `reports*` keys; no existing key changed. The reports screens also reuse 002 and 005 keys (`selectedLabel`, `wealth*`, `selected*`, `selectionStatus*`, `history*`, `storageReadFailed`, `deliveryCancelled`, `prototypeNotice`), already on their sheets. **Status:** not reviewed (T025).
+
+Questions for the reviewer:
+
+7. **Provisional label outside the planning namespace.** Release-scope rule 1 forbids certification and obligation words (ภาระ, ได้รับการรับรอง, "certified", "obligation") outside `zakatPlanning`, so `reportsProvisionalLabel` says "not a confirmed amount" / ไม่ใช่จำนวนเงินที่ยืนยันแล้ว instead of 004's "not a certified obligation". Does it still read clearly as "not a ruling and not something you must pay"?
+8. **Plaintext warning.** Do `reportsExportWarningTitle` and `reportsExportWarning` make it plain that anyone holding the file can read it, and that iZakat keeps no copy?
+9. **Direction words.** เงินเข้า / เงินออก / มูลค่าที่บันทึก for history lines: natural?
+
+| Key | English | Thai | Verdict |
+|---|---|---|---|
+| `reportsTitle` | Reports | รายงาน | |
+| `reportsEntryAction` | Reports and CSV export | รายงานและการส่งออก CSV | |
+| `reportsIntro` | Reports are built on this phone from your records. Nothing is sent anywhere. | รายงานสร้างขึ้นบนโทรศัพท์เครื่องนี้จากรายการของคุณ ไม่มีการส่งข้อมูลไปที่ใด | |
+| `reportsSummaryTitle` | Ledger summary | สรุปบัญชี | |
+| `reportsHistoryTitle` | Transaction history | ประวัติรายการ | |
+| `reportsPaymentsTitle` | Recorded Zakat payments | การจ่ายซะกาตที่บันทึกไว้ | |
+| `reportsAssessmentsTitle` | Saved planning estimates | ประมาณการวางแผนที่บันทึกไว้ | |
+| `reportsAsOfLabel` | As of | ณ วันที่ | |
+| `reportsRecorded` | Recorded: {amount} | บันทึกไว้: {amount} | |
+| `reportsSelectedAmount` | Selected: {amount} | ที่เลือก: {amount} | |
+| `reportsSelectedStale` | Specified amount out of date: the balance changed. Confirm it again. | จำนวนที่ระบุไม่เป็นปัจจุบัน ยอดเงินเปลี่ยนไปแล้ว โปรดยืนยันอีกครั้ง | |
+| `reportsLastValuation` | Last value recorded for {date} | บันทึกมูลค่าล่าสุดของวันที่ {date} | |
+| `reportsUndecided` | Not decided yet: {names} | ยังไม่ได้ตัดสินใจ: {names} | |
+| `reportsIssuesHeading` | Needs review | ต้องตรวจสอบ | |
+| `reportsDirectionIn` | In | เงินเข้า | |
+| `reportsDirectionOut` | Out | เงินออก | |
+| `reportsDirectionObserved` | Recorded value | มูลค่าที่บันทึก | |
+| `reportsHistoryMovement` | {direction}: {account}, {amount} | {direction}: {account}, {amount} | |
+| `reportsHistoryFee` | Fee: {amount} | ค่าธรรมเนียม: {amount} | |
+| `reportsHistoryCounterpart` | Other side: {name} | อีกฝั่ง: {name} | |
+| `reportsHistoryShowing` | Showing {shown} of {total} lines | แสดง {shown} จาก {total} บรรทัด | |
+| `reportsPaymentsNotice` | Payments are listed as you recorded them in Zakat planning. iZakat does not work out a remaining balance. | รายการจ่ายแสดงตามที่คุณบันทึกไว้ในการวางแผนซะกาต iZakat ไม่คำนวณยอดคงเหลือ | |
+| `reportsPaymentTitle` | {amount} · {date} | {amount} · {date} | |
+| `reportsPaymentAlsoSpending` | Also recorded as spending in your ledger, so it is counted once. | บันทึกเป็นรายจ่ายในบัญชีด้วย จึงนับเพียงครั้งเดียว | |
+| `reportsPaymentExpenseVoided` | The linked ledger expense was voided. | รายจ่ายในบัญชีที่เชื่อมไว้ถูกยกเลิกแล้ว | |
+| `reportsPaymentLinked` | Linked saved estimates: {count} | ประมาณการที่บันทึกไว้ที่เชื่อมโยง: {count} | |
+| `reportsPaymentReceipt` | Receipt attached | แนบใบเสร็จแล้ว | |
+| `reportsPaymentNoReceipt` | No receipt attached | ไม่ได้แนบใบเสร็จ | |
+| `reportsPaymentAdvance` | Recorded before its estimate's date. Review it in Zakat planning. | บันทึกไว้ก่อนวันที่ของประมาณการ โปรดตรวจสอบในการวางแผนซะกาต | |
+| `reportsPaymentsEmpty` | No recorded payments. | ไม่มีการจ่ายที่บันทึกไว้ | |
+| `reportsBannerTitle` | Provisional planning output | ผลการวางแผนแบบชั่วคราว | |
+| `reportsProvisionalLabel` | Provisional planning estimate — not a religious ruling and not a confirmed amount. | ประมาณการเพื่อการวางแผนแบบชั่วคราว — ไม่ใช่คำวินิจฉัยทางศาสนา และไม่ใช่จำนวนเงินที่ยืนยันแล้ว | |
+| `reportsUnapprovedPolicyLabel` | Policy {policyId}: not approved by a qualified Shafi'i reviewer. | นโยบาย {policyId}: ยังไม่ได้รับการอนุมัติจากผู้ทรงคุณวุฒิในมัซฮับชาฟิอี | |
+| `reportsBannerReadOnly` | Saved estimates are shown for reading only. Each one shows the policy it was made under. | ประมาณการที่บันทึกไว้แสดงเพื่ออ่านเท่านั้น แต่ละรายการแสดงนโยบายที่ใช้ | |
+| `reportsAssessmentFor` | Saved estimate for {date} | ประมาณการที่บันทึกไว้สำหรับวันที่ {date} | |
+| `reportsAssessmentPolicy` | Policy: {policyId} | นโยบาย: {policyId} | |
+| `reportsPolicyUnknownToBuild` | This build does not include this policy. The estimate is shown for reading only. | แอปรุ่นนี้ไม่มีนโยบายนี้ ประมาณการนี้แสดงเพื่ออ่านเท่านั้น | |
+| `reportsAssessmentProvisionalAmount` | Provisional estimate: {amount} | ประมาณการชั่วคราว: {amount} | |
+| `reportsAssessmentIllustrativeAmount` | Illustrative estimate, needs review: {amount} | ประมาณการเพื่อประกอบ ต้องตรวจสอบ: {amount} | |
+| `reportsAssessmentNoAmount` | No estimate amount was produced. | ไม่มีจำนวนประมาณการ | |
+| `reportsAssessmentAllocated` | Your allocations: {amount} | ที่คุณจัดสรรไว้: {amount} | |
+| `reportsAssessmentRemaining` | Remaining after your allocations (provisional): {amount} | คงเหลือหลังการจัดสรรของคุณ (ชั่วคราว): {amount} | |
+| `reportsAssessmentRevises` | Replaces an earlier estimate. | แทนประมาณการก่อนหน้า | |
+| `reportsAssessmentRevisedLater` | Replaced by a later estimate. | ถูกแทนด้วยประมาณการที่ใหม่กว่า | |
+| `reportsAssessmentWithdrawn` | Withdrawn: {reason} | ถอนแล้ว: {reason} | |
+| `reportsAssessmentsEmpty` | No saved estimates. | ไม่มีประมาณการที่บันทึกไว้ | |
+| `reportsUnavailableChanged` | Your records kept changing while the report was read. Try again. | รายการของคุณเปลี่ยนแปลงระหว่างอ่านรายงาน โปรดลองอีกครั้ง | |
+| `reportsPlanningNotWired` | Available after Zakat planning is installed. | ใช้ได้หลังจากติดตั้งการวางแผนซะกาต | |
+| `reportsPlanningNotInstalled` | Zakat planning has not been set up in these records yet. | ยังไม่ได้ตั้งค่าการวางแผนซะกาตในรายการเหล่านี้ | |
+| `reportsExportAction` | Export as CSV | ส่งออกเป็น CSV | |
+| `reportsExportWarningTitle` | This file is not encrypted | ไฟล์นี้ไม่ได้เข้ารหัส | |
+| `reportsExportWarning` | The CSV file is plain text. Anyone who can open it can read these records. iZakat does not keep a copy. | ไฟล์ CSV เป็นข้อความธรรมดา ใครก็ตามที่เปิดไฟล์ได้จะอ่านรายการเหล่านี้ได้ iZakat ไม่เก็บสำเนาไว้ | |
+| `reportsExportAcknowledge` | I understand this file is not encrypted | ฉันเข้าใจว่าไฟล์นี้ไม่ได้เข้ารหัส | |
+| `reportsExportConfirm` | Export | ส่งออก | |
+| `reportsExportClose` | Close | ปิด | |
+| `reportsExportWorking` | Preparing the file… | กำลังเตรียมไฟล์… | |
+| `reportsExportDelivered` | The file was handed over. iZakat kept no copy. | ส่งไฟล์แล้ว iZakat ไม่เก็บสำเนาไว้ | |
+| `reportsExportNotAvailable` | Save or share is not available in this build. No file was written. | การบันทึกหรือแชร์ยังไม่พร้อมใช้งานในรุ่นนี้ ไม่มีการเขียนไฟล์ | |
+| `reportsExportFailed` | Saving or sharing failed. iZakat kept no copy. | การบันทึกหรือแชร์ล้มเหลว iZakat ไม่เก็บสำเนาไว้ | |
+| `reportsExportNeedsAcknowledgement` | Confirm that you understand the file is not encrypted. | โปรดยืนยันว่าคุณเข้าใจว่าไฟล์ไม่ได้เข้ารหัส | |
+| `reportsExportScope` | Based only on records and choices entered in iZakat. | อิงจากรายการและตัวเลือกที่บันทึกใน iZakat เท่านั้น | |

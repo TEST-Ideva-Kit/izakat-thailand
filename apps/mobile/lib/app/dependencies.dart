@@ -21,6 +21,8 @@ import '../features/recovery/data/backup_history_store.dart';
 import '../features/recovery/data/outbox_store.dart';
 import '../features/recovery/data/restore_stager.dart';
 import '../features/recovery/data/restore_swap.dart';
+import '../features/reports/application/report_service.dart';
+import '../features/reports/data/export_history_store.dart';
 import '../features/ledger/data/migrations.dart';
 import '../features/zakat/application/policy_evaluator.dart' show knownPolicies;
 import '../features/zakat/application/planning_availability.dart';
@@ -43,6 +45,7 @@ final class AppDependencies {
     required this.editors,
     required this.planning,
     required this.capture,
+    required this.reports,
     this.imageSource = const UnavailableImageSource(),
     this.delivery = const AppPrivateDelivery(),
     this.documentImport = const UnavailableDocumentImport(),
@@ -89,6 +92,15 @@ final class AppDependencies {
         templates: SlipTemplateRegistry.production,
         clock: clock,
         ids: ids,
+      ),
+      // Reports read 004 through its own adapters; plaintext CSV goes only
+      // to the delivery port, which in this build reports "not available".
+      reports: ReportService.withPlanningSources(
+        ledger: service,
+        store: lifecycle,
+        clock: clock,
+        delivery: const AppPrivateDelivery(),
+        exportHistory: LedgerExportHistoryLog(lifecycle),
       ),
       backup: recovery
           ? BackupService(
@@ -162,6 +174,9 @@ final class AppDependencies {
 
   /// The slip inbox (005) with the manual-entry OCR placeholder.
   final CaptureService capture;
+
+  /// On-device reports and the CSV export (005).
+  final ReportService reports;
 
   /// The photo picker port; unavailable until an adapter is approved.
   final ImageSourcePort imageSource;

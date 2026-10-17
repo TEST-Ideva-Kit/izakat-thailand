@@ -45,6 +45,8 @@ import '../features/recovery/application/restore_service.dart';
 import '../features/recovery/data/outbox_store.dart';
 import '../features/recovery/presentation/backup_screen.dart';
 import '../features/recovery/presentation/restore_screen.dart';
+import '../features/reports/application/report_service.dart';
+import '../features/reports/presentation/reports_screen.dart';
 import '../features/zakat/application/planning_service.dart';
 import '../features/zakat/presentation/anniversary_review_screen.dart';
 import '../features/zakat/presentation/benchmark_screen.dart';
@@ -54,6 +56,7 @@ import '../features/zakat/presentation/scope_history_screen.dart';
 import '../features/zakat/presentation/snapshots_screen.dart';
 import '../features/zakat/presentation/start_date_screen.dart';
 import '../features/zakat/presentation/timeline_screen.dart';
+import 'dependencies.dart' show appBuildVersion;
 
 /// Named routes of the shell.
 abstract final class AppRoutes {
@@ -105,6 +108,13 @@ abstract final class AppRoutes {
   static const backup = '/settings/backup';
   static const restore = '/settings/restore';
 
+  // Reports and CSV export (005).
+  static const reports = '/reports';
+  static const reportsSummary = '/reports/summary';
+  static const reportsHistory = '/reports/history';
+  static const reportsPayments = '/reports/payments';
+  static const reportsEstimates = '/reports/estimates';
+
   // Zakat planning (004). Every route renders the provisional banner
   // (release-scope rules 6 and 7); no route name uses planning terms.
   static const planningHome = '/zakat-planning';
@@ -145,6 +155,7 @@ final class AppRouter {
     this.restore,
     this.outbox,
     this.delivery = const AppPrivateDelivery(),
+    this.reports,
   });
 
   final StorageViewModel storage;
@@ -163,6 +174,10 @@ final class AppRouter {
   final RestoreService? restore;
   final OutboxStore? outbox;
   final ExportDeliveryPort delivery;
+
+  /// Reports and CSV export (005); their routes fall back home when not
+  /// wired.
+  final ReportService? reports;
 
   /// The screen that edits a draft of this kind.
   Future<String> _draftRoute(String draftId) async {
@@ -308,6 +323,42 @@ final class AppRouter {
                     .pushNamed<void>(AppRoutes.operationAudit, arguments: id),
           ),
         ),
+      AppRoutes.reports when reports != null => page(
+        (context) => ReportsScreen(
+          onSummary: () =>
+              Navigator.of(context).pushNamed<void>(AppRoutes.reportsSummary),
+          onHistory: () =>
+              Navigator.of(context).pushNamed<void>(AppRoutes.reportsHistory),
+          onPayments: () =>
+              Navigator.of(context).pushNamed<void>(AppRoutes.reportsPayments),
+          onAssessments: () =>
+              Navigator.of(context).pushNamed<void>(AppRoutes.reportsEstimates),
+        ),
+      ),
+      AppRoutes.reportsSummary when reports != null => page(
+        (_) => SummaryReportScreen(
+          reports: reports!,
+          clock: clock,
+          appVersion: appBuildVersion,
+        ),
+      ),
+      AppRoutes.reportsHistory when reports != null => page(
+        (_) => HistoryReportScreen(
+          reports: reports!,
+          clock: clock,
+          appVersion: appBuildVersion,
+        ),
+      ),
+      AppRoutes.reportsPayments when reports != null => page(
+        (_) => PaymentReportScreen(
+          reports: reports!,
+          clock: clock,
+          appVersion: appBuildVersion,
+        ),
+      ),
+      AppRoutes.reportsEstimates when reports != null => page(
+        (_) => AssessmentReportScreen(reports: reports!),
+      ),
       AppRoutes.newAccount => page(
         (_) => AccountScreen(service: service, clock: clock),
       ),
@@ -546,6 +597,9 @@ final class AppRouter {
             onInbox: capture == null
                 ? null
                 : () => Navigator.of(context).pushNamed(AppRoutes.inbox),
+            onReports: reports == null
+                ? null
+                : () => Navigator.of(context).pushNamed(AppRoutes.reports),
           ),
         ),
       ),

@@ -89,3 +89,79 @@ Launch recovery (`recoverOnLaunch`) runs when the inbox first loads, before the 
 - Emulator runs of both stories with force-stop (T011, T018), screen-reader walkthroughs and native Thai review (T025, [thai-string-review.md](thai-string-review.md)), usability (T026) and the privacy inspection, including `FLAG_SECURE` on the new screens (T024).
 - Real OCR, image picking, share intake, delivery and import adapters (T027–T029, blocked on package approval). Until then, backups stay in the app on this phone, and restore offers only those.
 - "Read again" has no button: no recognizer is wired in this build.
+
+# T021: reports screens and the CSV export flow — evidence
+
+**Recorded:** 2026-10-18
+**Branch:** `002-core-ledger` (based on `9a8809f`)
+**Scope:** host only, synthetic data only. Widget tests run in English and Thai over the real `ReportService` and `LedgerService` on an in-memory ledger database, with the 004 report-port fakes (`test/support/fake_report_sources.dart`) and `FakeDelivery`/`AppPrivateDelivery`. One case runs over real SQLite3MultipleCiphers files (`RecoveryHarness`) to scan app storage. No Drift schema, package, PRD, constitution or `AGENTS.md` change. Emulator, screen-reader, native Thai and privacy runs stay deferred (T024, T025).
+
+## Files
+
+| Kind | Files |
+|---|---|
+| Screens | `lib/features/reports/presentation/reports_screen.dart` (hub, ledger summary, transaction history, recorded Zakat payments, saved planning estimates), `lib/features/reports/presentation/export_sheet.dart` |
+| Tests | `test/presentation/reports_test.dart` (19 cases) |
+| Shared | `lib/l10n/app_en.arb`, `lib/l10n/app_th.arb` (61 new `reports*` keys, none revised) and the regenerated `app_localizations*.dart`; `lib/app/dependencies.dart`, `lib/app/routes.dart`, `lib/app/app.dart` (wiring); `lib/features/ledger/presentation/overview_screen.dart` ("Reports and CSV export" button) |
+| Service support | `lib/features/reports/application/report_service.dart`: `ReportService.withPlanningSources` (production wiring) and a non-blocking first overview read (decision 4); `lib/features/reports/domain/report_models.dart`: `AssessmentLabel` and `AssessmentReportLine.labels` |
+| Guard | `test/presentation/app_test.dart`: the presentation scan now names `lib/features/reports/presentation` too (stricter, not weaker) |
+| Thai review | [thai-string-review.md](thai-string-review.md), "Reports and CSV export (T021)" |
+
+## Commands and results
+
+Run from `apps/mobile` with the vendored Flutter 3.47.7 on `PATH`.
+
+| Command | Result |
+|---|---|
+| `flutter test test/presentation/reports_test.dart` before the screens existed | Failed to load (missing `reports_screen.dart`, `export_sheet.dart`). |
+| `flutter test test/presentation/reports_test.dart` | 19/19 passed |
+| `flutter test test/data/report_service_test.dart` | 19/19 passed (unchanged suite, after decision 4) |
+| `flutter test test/release_scope_test.dart test/zakat/policy_test.dart test/presentation/app_test.dart test/presentation/zakat_planning_test.dart test/presentation/overview_test.dart test/presentation/recovery_test.dart` | 177/177 passed |
+| `flutter gen-l10n` | regenerated |
+| `flutter analyze` | No issues found |
+| `dart format --output=none --set-exit-if-changed lib test integration_test` | Every hand-written file is clean. The one reported file is `lib/features/ledger/data/ledger_database.g.dart`, Drift output that is not formatter-clean at `9a8809f` (untouched). |
+| `flutter test` (full host suite) | **1632/1632 passed** (1613 before + 19) |
+
+Mutation checks, each restored afterwards; each made `reports_test` fail (English and Thai):
+
+- the export sheet keeping the acknowledgement after an export (no fresh acknowledgement);
+- the export button enabled without the acknowledgement;
+- an estimate line rendering only its first label;
+- an estimate line rendering a "remaining after your allocations" line from another amount.
+
+## T021 done criteria (`reports_test.dart`, each in English and Thai unless noted)
+
+| Criterion | Evidence |
+|---|---|
+| No export without a fresh acknowledgement of the "not encrypted" warning | The sheet shows "This file is not encrypted" and the plain-text warning first. "Export" is disabled and a tap delivers and records nothing until "I understand this file is not encrypted" is ticked. The tick is consumed by each export: afterwards the box is clear and "Export" disabled again, and the second export needs a new tick. Each `export_history` acknowledgement instant is UTC. |
+| Bytes go to `FakeDelivery`; no file under app storage (directory scan) | The summary CSV reaches `FakeDelivery` as `izakat-summary-2026-03-31.csv` (`ExportMediaType.csv`, UTF-8 BOM first). History and payments use `izakat-history-…` and `izakat-payments-…`. Over a real dataset (not per language), the recursive file listing of the app root is identical before and after exports delivered, cancelled, failed and through `AppPrivateDelivery`. |
+| Delivery cancelled or failed leaves no file | Cancelled shows "Nothing was saved or shared."; failed shows "Saving or sharing failed. iZakat kept no copy."; the storage scan above covers both. |
+| `AppPrivateDelivery` shows "not available in this build" | "Save or share is not available in this build. No file was written."; `export_history` records `notAvailableInThisBuild`. |
+| `export_history` stores the outcome only | Rows read back as kind, outcome and instants only (`csvSummary`/`csvHistory`/`csvPayments` with `delivered`, `cancelled`, `failed`, `notAvailableInThisBuild`); the table has no content column (T019). |
+| Payment and estimate sections show "available after Zakat planning" without a 004 source | Both screens show `reportsPlanningNotWired` and no export button; the estimates screen still shows its banner. |
+| Ledger summary (FR-020) | As of 31 March: the selection label, recorded wealth 469,000.00 THB marked complete, the "Known selected subtotal (incomplete)" of 340,000.00 THB, "Excluded by your choice …: Synthetic stocks", "Not decided yet: Synthetic fund", the fund's "Last value recorded for 15 March", and undecided/excluded as words, never `0.00`. |
+| History filters and paging | Eight lines (three openings, a valuation, four expenses) shown three at a time with "Show more"; the expense filter leaves four "Out" lines; a voided expense appears, marked "Voided", only with "Show voided records". |
+| Payments (FR-023) | Each 004 record shows amount and date, "Also recorded as spending in your ledger, so it is counted once.", the voided linked expense, the linked-estimate count, the advance-review note and the receipt state. No total, balance or remaining amount (2,500 + 500 never appears). "Show voided records" passes `includeVoided`. |
+| Saved estimates (FR-022) | The banner (title, selected-scope and provisional labels, read-only note). Every line shows the selected-scope label, the provisional label, "Policy {id}: not approved by a qualified Shafi'i reviewer." and "Policy: {id}", including a line whose source omitted the label keys and a `unknownToBuild` line ("This build does not include this policy …"). The source's remaining 8,000.00 and any "remaining after your allocations" line are absent. No export (data-model: no assessment CSV). |
+| Release-scope wording on screen | Every rendered text of the summary, history, payments and estimates screens passes `forbiddenWording` and `obligationClaims` after `normalizeWording` (shared `test/support/scope_wording.dart`). |
+| Thai/English, semantics and large text | Text scale 2.0 with no exception on all four reports and the sheet; the acknowledgement is found by its semantics label; Android, labelled and iOS tap-target guidelines pass on the hub, and Android and labelled on the sheet. |
+| Wiring (not per language) | `AppDependencies.compose` over a real v3 dataset gives a `ReportService` whose payments and estimates read through 004's adapters (`ReportReady`, not `planningNotWired`), and `delivery` is `AppPrivateDelivery`. The overview shows "Reports and CSV export" when reports are wired. |
+
+**Routes:** `/reports`, `/reports/summary`, `/reports/history`, `/reports/payments`, `/reports/estimates` (no planning term; route wording checked by `release_scope_test`). Each falls back home when reports are not wired. Entry point: the overview's "Reports and CSV export" button.
+
+## Decisions (T021)
+
+1. **Reports-owned banner and labels, not 004 presentation.** Code outside `lib/features/zakat/` (other than `routes.dart`) must not import `zakat/presentation` (coordinator constraint from the T024 re-review), and release-scope rule 5 keeps `zakatPlanning` getters in planning presentation. The estimates screen therefore has its own non-dismissible banner and renders each line's labels from reports-namespace keys. Rule 6 (`PlanningScaffold`) governs `lib/features/zakat/presentation` only and is not applied here.
+2. **Label wording outside the planning namespace.** Rule 1 forbids "certified", "obligation", ภาระ and ได้รับการรับรอง outside `zakatPlanning`, so the 004 provisional label cannot be copied. `reportsProvisionalLabel` reads "Provisional planning estimate — not a religious ruling and not a confirmed amount."; `reportsUnapprovedPolicyLabel` keeps 004's text with the line's policy ID; the selected-scope label reuses the 002 `selectedLabel` (same English text as 004's). No allowlist or negated disclaimer was added; Thai is queued for T025 (question 7).
+3. **004 data through ports and `ReportService` only.** Presentation imports 004's `planning_ports.dart` (query types and enums it re-exports) and nothing else from `zakat/`. The label keys are mapped to the reports-owned `AssessmentLabel` in `report_models.dart` (`AssessmentReportLine.labels`); an unknown key is skipped, while the three required keys are always present (T019).
+4. **Non-blocking overview read.** `readSummary` used `watchOverview(...).firstWhere`, which waits on cancel for the shared projection runner to finish any rebuild and close. That never settled in the widget tester's fake async zone (probe: a manual listen returned, `firstWhere` did not) and would delay a report while a rebuild runs. The service now takes the first non-pending state and releases the subscription without waiting, as the 002 screens do. The T019 suite (19/19, including the consistent-revision retries) is unchanged.
+5. **Wiring without a new zakat import (G7).** `ReportService.withPlanningSources` (reports application layer) builds 004's `LedgerPaymentHistorySource`/`LedgerAssessmentReportSource`, so `dependencies.dart` and `routes.dart` gain only reports imports and the policy_test G7 allowlist is unchanged. `routes.dart` reads `appBuildVersion` from `dependencies.dart` for the CSV `app_version` row.
+6. **Export `meta` rows.** Scope "Based only on records and choices entered in iZakat.", the 002 selection label, `prototype: true` with the 002 `prototypeNotice`, the encryption notice "This file is not encrypted", the UI language code and the build version; `as_of` is the summary date, the history "To" date, or today for payments.
+7. **History paging** is display paging over one consistent `readHistory` read (all pages at one revision, T019), so "Show more" never mixes revisions.
+8. **Acknowledgement instant** is the time the box was ticked (`Clock.nowUtc`), passed as `warningAcknowledgedAtUtc`; the tick is cleared when an export starts.
+
+## Not covered (open)
+
+- Emulator runs, screen-reader walkthroughs and native Thai review of the reports (T024, T025); usability (T026).
+- A real save/share adapter (T029, blocked on D-04) and PDF (T030, D-09). Until then every export ends "not available in this build" in the app.
+- `receiptAttached` stays false until 004 T028.

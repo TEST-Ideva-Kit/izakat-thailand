@@ -2,7 +2,7 @@
 
 **Feature:** 005-capture-recovery  
 **Generated:** 2026-10-17  
-**Status:** In progress. T001–T010, T012–T017, T019, T020 and T022 are complete (host only); 12 tasks are unchecked. No dependency is installed or approved by this document.
+**Status:** In progress. T001–T010, T012–T017 and T019–T022 are complete (host only); 11 tasks are unchecked. No dependency is installed or approved by this document.
 
 **Inputs:**
 
@@ -496,7 +496,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 
     The writer streams one chunk per record into a `Sink<List<int>>`; `encodeCsv` builds bytes in memory and nothing writes a file. A mutation check (guard without CR, no BOM, CR unquoted) fails the suite. Decisions on the guard, the BOM and `prototype_notice`: `validation/ports-and-csv.md`.
 
-- [ ] T021 [US5] Build the reports screens and the export flow with warning and delivery port.
+- [x] T021 [US5] Build the reports screens and the export flow with warning and delivery port.
   - Files: `apps/mobile/lib/features/reports/presentation/reports_screen.dart`, `apps/mobile/lib/features/reports/presentation/export_sheet.dart`, `apps/mobile/lib/l10n/app_en.arb`, `apps/mobile/lib/l10n/app_th.arb`, `apps/mobile/test/presentation/reports_test.dart`.
   - Depends: T020. Trace: FR-020, FR-021, FR-022, FR-023, FR-026; ACC-10, ACC-11.
   - Verify / done: write widget and service tests first. They cover:
@@ -507,6 +507,18 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - `export_history` stores outcome only;
     - payment and assessment sections show "available after Zakat planning" when no 004 source is wired;
     - Thai/English, semantics and large text.
+  - Evidence (2026-10-18): **host only**; emulator, screen-reader, native Thai and privacy runs (T024, T025) are deferred. Test-first: `test/presentation/reports_test.dart` first failed to load (no screens), then passed 19/19 over the real `ReportService` and `LedgerService` (in-memory ledger; 004 port fakes; `FakeDelivery`/`AppPrivateDelivery`), each case in English and Thai:
+    - "Export" stays disabled and nothing is delivered or recorded until "I understand this file is not encrypted" is ticked; the tick is consumed by each export, so the next one needs a new tick;
+    - the CSV reaches `FakeDelivery` in memory as `izakat-<kind>-<date>.csv` with a BOM; over a real dataset, the recursive file listing of app storage is unchanged after delivered, cancelled, failed and `AppPrivateDelivery` exports;
+    - cancelled, failed and "not available in this build" each have their own message, and `export_history` holds kind, outcome and instants only;
+    - without a 004 source, payments and saved estimates say "Available after Zakat planning is installed" and offer no export;
+    - the summary shows the selection label, 469,000.00 recorded (complete), the known selected subtotal 340,000.00 labelled incomplete, exclusions, undecided accounts and the valuation date, never `0` for a status;
+    - history filters by type and voided state and pages with "Show more";
+    - payments show 004 records, "counted once" for spending, and no total or remaining amount;
+    - saved estimates show a reports-owned provisional banner and, on every line, the policy ID with the selected-scope, provisional and unapproved-policy labels; the remaining amount is hidden while allocation rules are unapproved;
+    - every rendered report text passes the shared release-scope matchers; text scale 2.0, semantics labels and the tap-target guidelines pass.
+
+    Wired in `AppDependencies.compose` through `ReportService.withPlanningSources` (no new zakat import, so the policy_test G7 allowlist is unchanged), with routes `/reports/*` and an overview button. `readSummary` now releases the overview subscription without waiting (decision recorded). Four mutation checks each fail the suite. `release_scope_test` passes on 61 new `reports*` keys. Full host suite: 1632/1632. `flutter analyze` is clean, and `dart format` reports only the untouched Drift output. Details and decisions: `validation/presentation.md`, "T021"; Thai sheet: `validation/thai-string-review.md`.
 
 - [x] T022 [US5] (Was blocked on spec 004; unblocked by 004 T014.) Implement the 004 payment-history and assessment-report adapters.
   - Files: `apps/mobile/lib/features/reports/adapters/zakat_payment_history_source.dart`, `apps/mobile/lib/features/reports/adapters/zakat_assessment_report_source.dart`, `apps/mobile/test/data/zakat_report_sources_test.dart`.

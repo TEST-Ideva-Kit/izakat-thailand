@@ -185,4 +185,4 @@ The writer streams. The constructor emits the BOM, header and `meta` rows, and e
    - Required keys are added, never removed.
 10. **Buffer.** It is zero-filled after the port returns. Adapters must copy any bytes they keep.
 
-Open: T021 screens, wiring and widget tests; `receiptAttached` waits for 004 T028; emulator, device, accessibility and privacy runs are deferred.
+Open: `receiptAttached` waits for 004 T028; emulator, device, accessibility and privacy runs are deferred. T021 (screens, wiring, widget tests and the app-storage scan) was completed on 2026-10-18; it also changed how `readSummary` takes the first non-pending overview state (see `presentation.md`, "T021", decision 4).

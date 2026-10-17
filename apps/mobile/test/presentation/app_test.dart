@@ -840,7 +840,7 @@ void main() {
     test('shell code has no logging, analytics, network or literal UI '
         'strings', () {
       // Every feature's presentation directory (ledger, capture, recovery,
-      // zakat and any added later; reports has none), T024 review.
+      // zakat, reports and any added later), T024 review.
       final presentation = [
         for (final feature in Directory('lib/features').listSync())
           if (Directory('${feature.path}/presentation') case final dir
@@ -854,6 +854,7 @@ void main() {
           'lib/features/capture/presentation',
           'lib/features/recovery/presentation',
           'lib/features/zakat/presentation',
+          'lib/features/reports/presentation',
         ]),
       );
       final files = [

@@ -2266,5 +2266,204 @@
   "restoreRefusalIdentityConflict": "The records on this phone changed. Open the backup again.",
   "restoreRefusalNotReplaceable": "The records on this phone can't be replaced right now. Use the reset on the start screen instead.",
   "restoreRefusalCancelled": "The restore stopped because iZakat was closed or locked. Nothing changed.",
-  "settingsBackupHeading": "Backups"
+  "settingsBackupHeading": "Backups",
+  "reportsTitle": "Reports",
+  "reportsEntryAction": "Reports and CSV export",
+  "reportsIntro": "Reports are built on this phone from your records. Nothing is sent anywhere.",
+  "reportsSummaryTitle": "Ledger summary",
+  "reportsHistoryTitle": "Transaction history",
+  "reportsPaymentsTitle": "Recorded Zakat payments",
+  "reportsAssessmentsTitle": "Saved planning estimates",
+  "reportsAsOfLabel": "As of",
+  "reportsRecorded": "Recorded: {amount}",
+  "@reportsRecorded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsSelectedAmount": "Selected: {amount}",
+  "@reportsSelectedAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsSelectedStale": "Specified amount out of date: the balance changed. Confirm it again.",
+  "reportsLastValuation": "Last value recorded for {date}",
+  "@reportsLastValuation": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsUndecided": "Not decided yet: {names}",
+  "@reportsUndecided": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsIssuesHeading": "Needs review",
+  "reportsDirectionIn": "In",
+  "reportsDirectionOut": "Out",
+  "reportsDirectionObserved": "Recorded value",
+  "reportsHistoryMovement": "{direction}: {account}, {amount}",
+  "@reportsHistoryMovement": {
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsHistoryFee": "Fee: {amount}",
+  "@reportsHistoryFee": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsHistoryCounterpart": "Other side: {name}",
+  "@reportsHistoryCounterpart": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsHistoryShowing": "Showing {shown} of {total} lines",
+  "@reportsHistoryShowing": {
+    "placeholders": {
+      "shown": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsPaymentsNotice": "Payments are listed as you recorded them in Zakat planning. iZakat does not work out a remaining balance.",
+  "reportsPaymentTitle": "{amount} · {date}",
+  "@reportsPaymentTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsPaymentAlsoSpending": "Also recorded as spending in your ledger, so it is counted once.",
+  "reportsPaymentExpenseVoided": "The linked ledger expense was voided.",
+  "reportsPaymentLinked": "Linked saved estimates: {count}",
+  "@reportsPaymentLinked": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsPaymentReceipt": "Receipt attached",
+  "reportsPaymentNoReceipt": "No receipt attached",
+  "reportsPaymentAdvance": "Recorded before its estimate's date. Review it in Zakat planning.",
+  "reportsPaymentsEmpty": "No recorded payments.",
+  "reportsBannerTitle": "Provisional planning output",
+  "reportsProvisionalLabel": "Provisional planning estimate — not a religious ruling and not a confirmed amount.",
+  "reportsUnapprovedPolicyLabel": "Policy {policyId}: not approved by a qualified Shafi'i reviewer.",
+  "@reportsUnapprovedPolicyLabel": {
+    "placeholders": {
+      "policyId": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsBannerReadOnly": "Saved estimates are shown for reading only. Each one shows the policy it was made under.",
+  "reportsAssessmentFor": "Saved estimate for {date}",
+  "@reportsAssessmentFor": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsAssessmentPolicy": "Policy: {policyId}",
+  "@reportsAssessmentPolicy": {
+    "placeholders": {
+      "policyId": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsPolicyUnknownToBuild": "This build does not include this policy. The estimate is shown for reading only.",
+  "reportsAssessmentProvisionalAmount": "Provisional estimate: {amount}",
+  "@reportsAssessmentProvisionalAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsAssessmentIllustrativeAmount": "Illustrative estimate, needs review: {amount}",
+  "@reportsAssessmentIllustrativeAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsAssessmentNoAmount": "No estimate amount was produced.",
+  "reportsAssessmentAllocated": "Your allocations: {amount}",
+  "@reportsAssessmentAllocated": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsAssessmentRemaining": "Remaining after your allocations (provisional): {amount}",
+  "@reportsAssessmentRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsAssessmentRevises": "Replaces an earlier estimate.",
+  "reportsAssessmentRevisedLater": "Replaced by a later estimate.",
+  "reportsAssessmentWithdrawn": "Withdrawn: {reason}",
+  "@reportsAssessmentWithdrawn": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsAssessmentsEmpty": "No saved estimates.",
+  "reportsUnavailableChanged": "Your records kept changing while the report was read. Try again.",
+  "reportsPlanningNotWired": "Available after Zakat planning is installed.",
+  "reportsPlanningNotInstalled": "Zakat planning has not been set up in these records yet.",
+  "reportsExportAction": "Export as CSV",
+  "reportsExportWarningTitle": "This file is not encrypted",
+  "reportsExportWarning": "The CSV file is plain text. Anyone who can open it can read these records. iZakat does not keep a copy.",
+  "reportsExportAcknowledge": "I understand this file is not encrypted",
+  "reportsExportConfirm": "Export",
+  "reportsExportClose": "Close",
+  "reportsExportWorking": "Preparing the file…",
+  "reportsExportDelivered": "The file was handed over. iZakat kept no copy.",
+  "reportsExportNotAvailable": "Save or share is not available in this build. No file was written.",
+  "reportsExportFailed": "Saving or sharing failed. iZakat kept no copy.",
+  "reportsExportNeedsAcknowledgement": "Confirm that you understand the file is not encrypted.",
+  "reportsExportScope": "Based only on records and choices entered in iZakat."
 }

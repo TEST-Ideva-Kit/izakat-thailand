@@ -6100,6 +6100,376 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Backups'**
   String get settingsBackupHeading;
+
+  /// No description provided for @reportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reportsTitle;
+
+  /// No description provided for @reportsEntryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports and CSV export'**
+  String get reportsEntryAction;
+
+  /// No description provided for @reportsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports are built on this phone from your records. Nothing is sent anywhere.'**
+  String get reportsIntro;
+
+  /// No description provided for @reportsSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger summary'**
+  String get reportsSummaryTitle;
+
+  /// No description provided for @reportsHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction history'**
+  String get reportsHistoryTitle;
+
+  /// No description provided for @reportsPaymentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded Zakat payments'**
+  String get reportsPaymentsTitle;
+
+  /// No description provided for @reportsAssessmentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved planning estimates'**
+  String get reportsAssessmentsTitle;
+
+  /// No description provided for @reportsAsOfLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'As of'**
+  String get reportsAsOfLabel;
+
+  /// No description provided for @reportsRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded: {amount}'**
+  String reportsRecorded(String amount);
+
+  /// No description provided for @reportsSelectedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected: {amount}'**
+  String reportsSelectedAmount(String amount);
+
+  /// No description provided for @reportsSelectedStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Specified amount out of date: the balance changed. Confirm it again.'**
+  String get reportsSelectedStale;
+
+  /// No description provided for @reportsLastValuation.
+  ///
+  /// In en, this message translates to:
+  /// **'Last value recorded for {date}'**
+  String reportsLastValuation(String date);
+
+  /// No description provided for @reportsUndecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Not decided yet: {names}'**
+  String reportsUndecided(String names);
+
+  /// No description provided for @reportsIssuesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review'**
+  String get reportsIssuesHeading;
+
+  /// No description provided for @reportsDirectionIn.
+  ///
+  /// In en, this message translates to:
+  /// **'In'**
+  String get reportsDirectionIn;
+
+  /// No description provided for @reportsDirectionOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get reportsDirectionOut;
+
+  /// No description provided for @reportsDirectionObserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded value'**
+  String get reportsDirectionObserved;
+
+  /// No description provided for @reportsHistoryMovement.
+  ///
+  /// In en, this message translates to:
+  /// **'{direction}: {account}, {amount}'**
+  String reportsHistoryMovement(
+    String direction,
+    String account,
+    String amount,
+  );
+
+  /// No description provided for @reportsHistoryFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee: {amount}'**
+  String reportsHistoryFee(String amount);
+
+  /// No description provided for @reportsHistoryCounterpart.
+  ///
+  /// In en, this message translates to:
+  /// **'Other side: {name}'**
+  String reportsHistoryCounterpart(String name);
+
+  /// No description provided for @reportsHistoryShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total} lines'**
+  String reportsHistoryShowing(String shown, String total);
+
+  /// No description provided for @reportsPaymentsNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments are listed as you recorded them in Zakat planning. iZakat does not work out a remaining balance.'**
+  String get reportsPaymentsNotice;
+
+  /// No description provided for @reportsPaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · {date}'**
+  String reportsPaymentTitle(String amount, String date);
+
+  /// No description provided for @reportsPaymentAlsoSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Also recorded as spending in your ledger, so it is counted once.'**
+  String get reportsPaymentAlsoSpending;
+
+  /// No description provided for @reportsPaymentExpenseVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'The linked ledger expense was voided.'**
+  String get reportsPaymentExpenseVoided;
+
+  /// No description provided for @reportsPaymentLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked saved estimates: {count}'**
+  String reportsPaymentLinked(String count);
+
+  /// No description provided for @reportsPaymentReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt attached'**
+  String get reportsPaymentReceipt;
+
+  /// No description provided for @reportsPaymentNoReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'No receipt attached'**
+  String get reportsPaymentNoReceipt;
+
+  /// No description provided for @reportsPaymentAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded before its estimate\'s date. Review it in Zakat planning.'**
+  String get reportsPaymentAdvance;
+
+  /// No description provided for @reportsPaymentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No recorded payments.'**
+  String get reportsPaymentsEmpty;
+
+  /// No description provided for @reportsBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional planning output'**
+  String get reportsBannerTitle;
+
+  /// No description provided for @reportsProvisionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional planning estimate — not a religious ruling and not a confirmed amount.'**
+  String get reportsProvisionalLabel;
+
+  /// No description provided for @reportsUnapprovedPolicyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy {policyId}: not approved by a qualified Shafi\'i reviewer.'**
+  String reportsUnapprovedPolicyLabel(String policyId);
+
+  /// No description provided for @reportsBannerReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved estimates are shown for reading only. Each one shows the policy it was made under.'**
+  String get reportsBannerReadOnly;
+
+  /// No description provided for @reportsAssessmentFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved estimate for {date}'**
+  String reportsAssessmentFor(String date);
+
+  /// No description provided for @reportsAssessmentPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy: {policyId}'**
+  String reportsAssessmentPolicy(String policyId);
+
+  /// No description provided for @reportsPolicyUnknownToBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'This build does not include this policy. The estimate is shown for reading only.'**
+  String get reportsPolicyUnknownToBuild;
+
+  /// No description provided for @reportsAssessmentProvisionalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional estimate: {amount}'**
+  String reportsAssessmentProvisionalAmount(String amount);
+
+  /// No description provided for @reportsAssessmentIllustrativeAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrative estimate, needs review: {amount}'**
+  String reportsAssessmentIllustrativeAmount(String amount);
+
+  /// No description provided for @reportsAssessmentNoAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'No estimate amount was produced.'**
+  String get reportsAssessmentNoAmount;
+
+  /// No description provided for @reportsAssessmentAllocated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your allocations: {amount}'**
+  String reportsAssessmentAllocated(String amount);
+
+  /// No description provided for @reportsAssessmentRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining after your allocations (provisional): {amount}'**
+  String reportsAssessmentRemaining(String amount);
+
+  /// No description provided for @reportsAssessmentRevises.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces an earlier estimate.'**
+  String get reportsAssessmentRevises;
+
+  /// No description provided for @reportsAssessmentRevisedLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced by a later estimate.'**
+  String get reportsAssessmentRevisedLater;
+
+  /// No description provided for @reportsAssessmentWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn: {reason}'**
+  String reportsAssessmentWithdrawn(String reason);
+
+  /// No description provided for @reportsAssessmentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved estimates.'**
+  String get reportsAssessmentsEmpty;
+
+  /// No description provided for @reportsUnavailableChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records kept changing while the report was read. Try again.'**
+  String get reportsUnavailableChanged;
+
+  /// No description provided for @reportsPlanningNotWired.
+  ///
+  /// In en, this message translates to:
+  /// **'Available after Zakat planning is installed.'**
+  String get reportsPlanningNotWired;
+
+  /// No description provided for @reportsPlanningNotInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat planning has not been set up in these records yet.'**
+  String get reportsPlanningNotInstalled;
+
+  /// No description provided for @reportsExportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Export as CSV'**
+  String get reportsExportAction;
+
+  /// No description provided for @reportsExportWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not encrypted'**
+  String get reportsExportWarningTitle;
+
+  /// No description provided for @reportsExportWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The CSV file is plain text. Anyone who can open it can read these records. iZakat does not keep a copy.'**
+  String get reportsExportWarning;
+
+  /// No description provided for @reportsExportAcknowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand this file is not encrypted'**
+  String get reportsExportAcknowledge;
+
+  /// No description provided for @reportsExportConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get reportsExportConfirm;
+
+  /// No description provided for @reportsExportClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get reportsExportClose;
+
+  /// No description provided for @reportsExportWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the file…'**
+  String get reportsExportWorking;
+
+  /// No description provided for @reportsExportDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'The file was handed over. iZakat kept no copy.'**
+  String get reportsExportDelivered;
+
+  /// No description provided for @reportsExportNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Save or share is not available in this build. No file was written.'**
+  String get reportsExportNotAvailable;
+
+  /// No description provided for @reportsExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving or sharing failed. iZakat kept no copy.'**
+  String get reportsExportFailed;
+
+  /// No description provided for @reportsExportNeedsAcknowledgement.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm that you understand the file is not encrypted.'**
+  String get reportsExportNeedsAcknowledgement;
+
+  /// No description provided for @reportsExportScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Based only on records and choices entered in iZakat.'**
+  String get reportsExportScope;
 }
 
 class _AppLocalizationsDelegate
