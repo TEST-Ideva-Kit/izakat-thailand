@@ -115,8 +115,9 @@ enum MovementRole {
 /// A confirmed revision is active; a void is an auditable revision too.
 enum RecordState { confirmed, voided }
 
-/// How the entry's content was supplied.
-enum EntrySource { manual, template, pasted }
+/// How the entry's content was supplied. `slip` is a confirmed capture-inbox
+/// candidate (005); it needs schema v3.
+enum EntrySource { manual, template, pasted, slip }
 
 /// One signed effect on an owned account.
 final class Movement {

@@ -215,7 +215,8 @@ class OperationRevisions extends Table {
         "('gregorian', 'buddhistEra'))",
     "CHECK (interpretation_order IS NULL OR interpretation_order IN "
         "('yearMonthDay', 'dayMonthYear', 'monthDayYear'))",
-    "CHECK (entry_source IN ('manual', 'template', 'pasted'))",
+    // 'slip' since schema v3 (005), which rebuilds this table.
+    "CHECK (entry_source IN ('manual', 'template', 'pasted', 'slip'))",
     "CHECK (offsets_entry_type IS NULL OR offsets_entry_type IN ('opening', "
         "'income', 'expense', 'transfer', 'refund', 'reversal', 'valuation', "
         "'reconciliation', 'ownershipAdjustment'))",
@@ -949,10 +950,12 @@ class Settings extends Table {
   @override
   bool get isStrict => true;
 
+  // The last two keys since schema v3 (005), which rebuilds this table.
   @override
   List<String> get customConstraints => [
     "CHECK (\"key\" IN ('language', 'displayCurrency', 'lastAccountId', "
-        "'lastCategoryId'))",
+        "'lastCategoryId', 'backupReminderLastVerifiedAt', "
+        "'captureDiscoveryEnabled'))",
   ];
 }
 
@@ -1530,6 +1533,330 @@ class PaymentAllocations extends Table {
   ];
 }
 
+// ---------------------------------------------------------------------------
+// Schema v3: 005 capture and recovery. New tables plus two rebuilt v1
+// tables whose CHECK gains values (`operation_revisions.entry_source` gains
+// `slip`; `settings` gains two keys). No 004 table is altered;
+// `payment_attachments` (owned by 004) is created here because it needs
+// both `zakat_payments` (v2) and `attachments` (v3). A capture item never
+// contributes to a balance: only a confirmed 002 command does, linked
+// afterwards through `capture_links`.
+
+/// Image bytes of a slip, stored only inside the encrypted database. No
+/// file path, original file name or EXIF data.
+@DataClassName('AttachmentRow')
+class Attachments extends Table {
+  TextColumn get id => text()();
+  TextColumn get mediaType => text()();
+  IntColumn get byteLength => integer()();
+  TextColumn get sha256 => text().unique()();
+  BlobColumn get bytes => blob()();
+  IntColumn get createdAtUtc => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (length(id) BETWEEN 1 AND 64 AND id NOT GLOB '*[^A-Za-z0-9_-]*')",
+    "CHECK (media_type IN ('image/jpeg', 'image/png', 'image/heic', "
+        "'image/webp'))",
+    'CHECK (byte_length BETWEEN 1 AND 15728640)',
+    'CHECK (length(bytes) = byte_length)',
+    "CHECK (length(sha256) = 64 AND sha256 NOT GLOB '*[^0-9a-f]*')",
+  ];
+}
+
+/// An inbox candidate. `confirming` holds exactly the pending command;
+/// `posted` names exactly one operation.
+@DataClassName('CaptureItemRow')
+class CaptureItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get source => text()();
+  TextColumn get state => text()();
+  TextColumn get attachmentId => text().nullable()();
+
+  /// Copy of the attachment's SHA-256; dropped with the item on deletion.
+  TextColumn get fingerprint => text().nullable().unique()();
+  TextColumn get ocrStatus => text()();
+  TextColumn get ocrEngineId => text().nullable()();
+  TextColumn get ocrEngineVersion => text().nullable()();
+  TextColumn get ocrText => text().nullable()();
+  TextColumn get templateId => text().nullable()();
+  IntColumn get templateVersion => integer().nullable()();
+  TextColumn get pendingCommandId => text().nullable()();
+
+  /// Serialized command snapshot resubmitted unchanged by launch recovery.
+  TextColumn get pendingCommand => text().nullable()();
+  TextColumn get postedOperationId => text().nullable()();
+  IntColumn get createdAtUtc => integer()();
+  IntColumn get updatedAtUtc => integer()();
+  IntColumn get rowVersion => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (length(id) BETWEEN 1 AND 64 AND id NOT GLOB '*[^A-Za-z0-9_-]*')",
+    "CHECK (source IN ('manual', 'imagePick', 'share', 'discovery'))",
+    "CHECK (state IN ('awaitingReview', 'confirming', 'posted', "
+        "'dismissed'))",
+    "CHECK (ocr_status IN ('notRun', 'recognized', 'unavailable', "
+        "'unsupportedImage', 'failed'))",
+    "CHECK (fingerprint IS NULL OR (length(fingerprint) = 64 AND "
+        "fingerprint NOT GLOB '*[^0-9a-f]*'))",
+    'CHECK ((attachment_id IS NULL) = (fingerprint IS NULL))',
+    'CHECK ((ocr_engine_id IS NULL) = (ocr_engine_version IS NULL))',
+    "CHECK (ocr_status = 'recognized' OR (ocr_text IS NULL AND "
+        'template_id IS NULL))',
+    'CHECK ((template_id IS NULL) = (template_version IS NULL))',
+    'CHECK (template_version IS NULL OR template_version >= 1)',
+    "CHECK ((state = 'confirming') = (pending_command_id IS NOT NULL) AND "
+        "(state = 'confirming') = (pending_command IS NOT NULL))",
+    'CHECK (pending_command_id IS NULL OR (length(pending_command_id) '
+        "BETWEEN 1 AND 64 AND pending_command_id NOT GLOB "
+        "'*[^A-Za-z0-9_-]*'))",
+    'CHECK (pending_command IS NULL OR json_valid(pending_command))',
+    "CHECK ((state = 'posted') = (posted_operation_id IS NOT NULL))",
+    'CHECK (updated_at_utc >= created_at_utc)',
+    'CHECK (row_version >= 1)',
+    'FOREIGN KEY (attachment_id) REFERENCES attachments (id)',
+    'FOREIGN KEY (posted_operation_id) REFERENCES operations (id)',
+  ];
+}
+
+/// One slip field of a capture item, with its provenance state.
+@DataClassName('CaptureFieldRow')
+class CaptureFields extends Table {
+  TextColumn get itemId => text()();
+  TextColumn get field => text()();
+  TextColumn get state => text()();
+
+  /// The verbatim OCR span the value came from.
+  TextColumn get sourceText => text().nullable()();
+
+  /// Canonical value: decimal amount, ISO code or date, or verbatim text.
+  TextColumn get value => text().nullable()();
+
+  /// JSON array of canonical readings, for `ambiguous` only.
+  TextColumn get candidates => text().nullable()();
+  TextColumn get originalReadValue => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {itemId, field};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (field IN ('amount', 'currency', 'date', 'time', 'reference', "
+        "'counterparty_text', 'fee'))",
+    "CHECK (state IN ('read', 'notRead', 'ambiguous', 'userEntered', "
+        "'userCorrected'))",
+    "CHECK ((state IN ('read', 'userEntered', 'userCorrected')) = "
+        '(value IS NOT NULL))',
+    "CHECK (value IS NULL OR length(value) > 0)",
+    "CHECK ((state = 'ambiguous') = (candidates IS NOT NULL))",
+    "CHECK (candidates IS NULL OR (json_valid(candidates) AND "
+        "json_type(candidates) = 'array' AND "
+        'json_array_length(candidates) > 0))',
+    "CHECK ((state = 'userCorrected') = (original_read_value IS NOT NULL))",
+    "CHECK (state <> 'notRead' OR source_text IS NULL)",
+    'FOREIGN KEY (item_id) REFERENCES capture_items (id)',
+  ];
+}
+
+/// A probable-duplicate link: evidence only, never acted on automatically.
+@DataClassName('CaptureDuplicateFlagRow')
+class CaptureDuplicateFlags extends Table {
+  TextColumn get itemId => text()();
+  IntColumn get position => integer()();
+  TextColumn get kind => text()();
+  TextColumn get rule => text()();
+  TextColumn get otherItemId => text().nullable()();
+  TextColumn get otherOperationId => text().nullable()();
+  TextColumn get resolved => text()();
+
+  @override
+  Set<Column> get primaryKey => {itemId, position};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK (position >= 0)',
+    "CHECK (kind IN ('probableCandidate', 'probableOperation'))",
+    "CHECK (rule IN ('amountDate', 'reference'))",
+    "CHECK (resolved IN ('open', 'confirmedDistinct', "
+        "'dismissedAsDuplicate'))",
+    "CHECK ((kind = 'probableCandidate') = (other_item_id IS NOT NULL) AND "
+        "(kind = 'probableOperation') = (other_operation_id IS NOT NULL))",
+    'CHECK (other_item_id IS NULL OR other_item_id <> item_id)',
+    'FOREIGN KEY (item_id) REFERENCES capture_items (id)',
+    'FOREIGN KEY (other_item_id) REFERENCES capture_items (id)',
+    'FOREIGN KEY (other_operation_id) REFERENCES operations (id)',
+  ];
+}
+
+/// The operation a capture item posted, written after the ledger receipt.
+/// Kept as audit after the item is deleted, so the item ID carries no
+/// foreign key. Append-only (triggers).
+@DataClassName('CaptureLinkRow')
+class CaptureLinks extends Table {
+  TextColumn get captureItemId => text()();
+  TextColumn get operationId => text()();
+  TextColumn get attachmentId => text().nullable()();
+  IntColumn get linkedAtUtc => integer()();
+
+  @override
+  Set<Column> get primaryKey => {captureItemId};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK (length(capture_item_id) BETWEEN 1 AND 64 AND '
+        "capture_item_id NOT GLOB '*[^A-Za-z0-9_-]*')",
+    'FOREIGN KEY (operation_id) REFERENCES operations (id)',
+    'FOREIGN KEY (attachment_id) REFERENCES attachments (id)',
+  ];
+}
+
+/// An image a manual entry carries (an unsupported slip).
+@DataClassName('OperationAttachmentRow')
+class OperationAttachments extends Table {
+  TextColumn get operationId => text()();
+  TextColumn get attachmentId => text()();
+
+  @override
+  Set<Column> get primaryKey => {operationId, attachmentId};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    'FOREIGN KEY (operation_id) REFERENCES operations (id)',
+    'FOREIGN KEY (attachment_id) REFERENCES attachments (id)',
+  ];
+}
+
+/// A receipt image of a 004 payment (004 data model; created in the step
+/// that lands second, ordering rule 4).
+@DataClassName('PaymentAttachmentRow')
+class PaymentAttachments extends Table {
+  TextColumn get paymentId => text()();
+  TextColumn get attachmentId => text()();
+
+  @override
+  Set<Column> get primaryKey => {paymentId, attachmentId};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    'FOREIGN KEY (payment_id) REFERENCES zakat_payments (id)',
+    'FOREIGN KEY (attachment_id) REFERENCES attachments (id)',
+  ];
+}
+
+/// Backup and restore outcomes: codes, versions, instants and the outbox
+/// name only. No path, passphrase or amount. Append-only (triggers).
+@DataClassName('BackupHistoryRow')
+class BackupHistory extends Table {
+  TextColumn get id => text()();
+  TextColumn get kind => text()();
+  TextColumn get outcome => text()();
+  IntColumn get containerVersion => integer()();
+  IntColumn get schemaVersion => integer().nullable()();
+  IntColumn get ledgerRevision => integer().nullable()();
+  IntColumn get createdAtUtc => integer()();
+  IntColumn get verifiedAtUtc => integer().nullable()();
+  TextColumn get outboxName => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (length(id) BETWEEN 1 AND 64 AND id NOT GLOB '*[^A-Za-z0-9_-]*')",
+    "CHECK (kind IN ('backup', 'restore', 'restoreSource'))",
+    "CHECK (length(outcome) BETWEEN 1 AND 32 AND "
+        "outcome NOT GLOB '*[^A-Za-z]*')",
+    'CHECK (container_version >= 1)',
+    'CHECK (schema_version IS NULL OR schema_version >= 1)',
+    'CHECK (ledger_revision IS NULL OR ledger_revision >= 0)',
+    "CHECK (outbox_name IS NULL OR (length(outbox_name) <= 64 AND "
+        "outbox_name GLOB 'izakat-backup-*.izkbak' AND "
+        "outbox_name NOT GLOB '*[^A-Za-z0-9._-]*'))",
+  ];
+}
+
+/// Plaintext export outcomes; never the exported content. Append-only.
+@DataClassName('ExportHistoryRow')
+class ExportHistory extends Table {
+  TextColumn get id => text()();
+  TextColumn get kind => text()();
+  IntColumn get warningAcknowledgedAtUtc => integer()();
+  TextColumn get outcome => text()();
+  IntColumn get createdAtUtc => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (length(id) BETWEEN 1 AND 64 AND id NOT GLOB '*[^A-Za-z0-9_-]*')",
+    "CHECK (kind IN ('csvSummary', 'csvHistory', 'csvPayments', "
+        "'pdfSummary', 'pdfHistory', 'pdfPayments'))",
+    "CHECK (outcome IN ('delivered', 'cancelled', "
+        "'notAvailableInThisBuild', 'failed'))",
+  ];
+}
+
+/// One row per completed restore, carried by later backups. Append-only.
+@DataClassName('RestoreProvenanceRow')
+class RestoreProvenance extends Table {
+  TextColumn get restoreId => text()();
+  IntColumn get restoredAtUtc => integer()();
+  TextColumn get originDatasetId => text()();
+  IntColumn get backupCreatedAtUtc => integer()();
+  IntColumn get containerVersion => integer()();
+  IntColumn get sourceSchemaVersion => integer()();
+
+  @override
+  Set<Column> get primaryKey => {restoreId};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (length(restore_id) = 32 AND restore_id NOT GLOB '*[^0-9a-f]*')",
+    "CHECK (length(origin_dataset_id) = 32 AND "
+        "origin_dataset_id NOT GLOB '*[^0-9a-f]*')",
+    'CHECK (container_version >= 1)',
+    'CHECK (source_schema_version >= 1)',
+  ];
+}
+
 /// Identity the database must belong to: the non-financial bootstrap
 /// marker's dataset ID and generation.
 final class LedgerDatasetIdentity {
@@ -1580,6 +1907,17 @@ final class LedgerDatasetIdentity {
     ZakatPayments,
     ZakatPaymentRevisions,
     PaymentAllocations,
+    // Schema v3 (005 capture and recovery).
+    Attachments,
+    CaptureItems,
+    CaptureFields,
+    CaptureDuplicateFlags,
+    CaptureLinks,
+    OperationAttachments,
+    PaymentAttachments,
+    BackupHistory,
+    ExportHistory,
+    RestoreProvenance,
   ],
 )
 class LedgerDatabase extends _$LedgerDatabase {
@@ -1625,6 +1963,21 @@ class LedgerDatabase extends _$LedgerDatabase {
     zakatPayments,
     zakatPaymentRevisions,
     paymentAllocations,
+  ];
+
+  /// The schema-v3 tables (005 capture and recovery), created by
+  /// `captureSchemaStep` or by fresh creation at v3, in dependency order.
+  List<TableInfo<Table, Object?>> get captureTables => [
+    attachments,
+    captureItems,
+    captureFields,
+    captureDuplicateFlags,
+    captureLinks,
+    operationAttachments,
+    paymentAttachments,
+    backupHistory,
+    exportHistory,
+    restoreProvenance,
   ];
 
   /// The injected clock as UTC microseconds (audit time only).

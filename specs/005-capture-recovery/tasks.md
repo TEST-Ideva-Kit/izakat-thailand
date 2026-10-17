@@ -2,7 +2,7 @@
 
 **Feature:** 005-capture-recovery  
 **Generated:** 2026-10-17  
-**Status:** In progress. T001, T002, T004, T005, T006, T007, T012, T013, T014, T015, T016 and T020 are complete (host only); 19 tasks are unchecked. No dependency is installed or approved by this document.
+**Status:** In progress. T001–T009, T012–T016 and T020 are complete (host only); 16 tasks are unchecked. No dependency is installed or approved by this document.
 
 **Inputs:**
 
@@ -70,7 +70,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - Evidence (2026-10-17, from 004 T009 under D-10): `apps/mobile/lib/core/crypto/sha256.dart` implements this contract (streaming `Sha256`, `sha256`, `sha256Hex`, `sha256Padding`; no imports; documented as for integrity and fingerprints only). `flutter test test/core/sha256_test.dart` 15 passed: NIST empty, `abc`, 448-bit, 896-bit and one million `a`; lengths 0–130 against digests generated once with Python `hashlib` and committed; random chunk splits equal one-shot; length fields above 2³² bits. The shared test lives at `test/core/sha256_test.dart`, not `test/domain/`. See [004 validation/domain.md](../004-zakat-planning/validation/domain.md). Left unchecked here: 005 completion is recorded by the 005 owner (T001 is open).
   - Evidence (2026-10-17): **host only**. Verified by the 005 owner against the criteria above with no code change. `flutter test test/core/sha256_test.dart` passed 15/15. The test stays at `test/core/sha256_test.dart`, shared with 004, rather than `test/domain/sha256_test.dart`. T007 fingerprints and the T012 container digest use it. Details: `validation/backup-domain.md`.
 
-- [ ] T003 Add schema v2 with capture, attachment, history and provenance tables.
+- [x] T003 Add schema v2 with capture, attachment, history and provenance tables. Landed as **schema v3**, because 004 landed v2 first (004 data-model "Schema version ordering").
   - Files: `apps/mobile/lib/features/ledger/data/ledger_database.dart`, `apps/mobile/lib/features/ledger/data/migrations.dart`, `apps/mobile/lib/features/ledger/domain/ledger_models.dart`, `apps/mobile/test/fixtures/schema_v1_fixture.dart`, `apps/mobile/test/data/migrations_v2_test.dart`.
   - Depends: T002. Trace: FR-004, FR-010, FR-011; ACC-01, ACC-09.
   - Verify / done: fix a real v1 database fixture first, created with the current v1 code and synthetic rows. Then test:
@@ -81,6 +81,16 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - injected failure mid-migration rolling back to an openable v1.
 
     Done with no destructive fallback, regenerated Drift code and all 002 host suites still green.
+  - Evidence (2026-10-18): **host only**. The step is v3 and upgrades a real **v2** fixture (`test/fixtures/schema_v2_fixture.dart`): the captured v2 DDL (38 tables, 4 indexes, 78 triggers at `c689e25`), seeded with 002 rows and 004 planning rows of every single kind through the services. It also upgrades the real v1 fixture through every step. `flutter test test/data/migrations_capture_test.dart` passed 21/21:
+    - fresh v3 creation;
+    - v2→v3 preserving every row in rowid order and all 78 triggers and 4 indexes byte for byte (002 and 004, including the triggers that read `operation_revisions`), with `foreign_key_check` clean and the result equal to a fresh v3 schema;
+    - v1→v3 equal to fresh v3;
+    - the rebuilt `operation_revisions` accepting and decoding `slip` (`EntrySource.slip`), and `settings` accepting its two new keys;
+    - every capture CHECK and trigger, and `beforeOpen` failing closed for each missing capture trigger;
+    - injected failures inside the rebuild and after the step rolling back to an openable v2;
+    - a dangling reference refused before commit.
+
+    `payment_attachments` (004) is created here. Upgrades now run with foreign-key enforcement off and `foreign_key_check` before commit, which SQLite requires for the rebuild. `ledger_database.g.dart` is regenerated, and the 004 suite runs its v1→v2 tests under the v2 plan (19/19). Full host suite: 1450/1450. The T003 suite was written right after the schema code, not before it. Details and deviations: `validation/capture-persistence.md`.
 
 - [x] T004 Define ports, production placeholder adapters and test fakes.
   - Files: `apps/mobile/lib/features/capture/application/ports.dart`, `apps/mobile/lib/features/capture/adapters/manual_entry_ocr.dart`, `apps/mobile/lib/features/capture/adapters/unavailable_image_source.dart`, `apps/mobile/lib/features/recovery/application/ports.dart`, `apps/mobile/lib/features/recovery/adapters/app_private_delivery.dart`, `apps/mobile/lib/features/reports/application/ports.dart`, `apps/mobile/test/support/fake_capture_ports.dart`, `apps/mobile/test/support/fake_recovery_ports.dart`, `apps/mobile/test/domain/ports_contract_test.dart`.
@@ -180,7 +190,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 
     Ambiguous dates match on any offered reading. Posted items are represented by their active operation (data-model note). The source scan finds no Flutter, IO, DB or network import and no `double`. Details: `validation/capture-domain.md`.
 
-- [ ] T008 [US1] Implement the capture repository on the encrypted DB.
+- [x] T008 [US1] Implement the capture repository on the encrypted DB.
   - Files: `apps/mobile/lib/features/capture/data/capture_repository.dart`, `apps/mobile/test/data/capture_repository_test.dart`.
   - Depends: T007. Trace: FR-001, FR-006, FR-007, FR-010; ACC-01, ACC-03, ACC-12.
   - Verify / done: on real encrypted files, test first:
@@ -191,8 +201,16 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - dismissal keeps the fingerprint, and deletion removes item, fields, flags, fingerprint and the unlinked attachment;
     - the probable-duplicate query covers both candidates and active operations;
     - a byte search of the DB file finds no OCR marker text.
+  - Evidence (2026-10-18): **host only**. Test-first: `flutter test test/data/capture_repository_test.dart` first failed to load, then passed 13/13 on real encrypted files.
+    - **Import:** a failure injected between the attachment and the item writes nothing. An exact reimport, also after dismissal, returns the existing item and writes nothing. Oversized, empty and non-allowlisted input is refused before any write, and exactly 15 MiB is accepted.
+    - **Persistence:** every field state and the flags round-trip, including a `confirmedDistinct` decision, and a stale row version writes nothing.
+    - **Deletion:** it removes the item, its fields, flags in both directions, its fingerprint and the unlinked attachment. A `confirming` item, and a posted item with an active operation, are refused. After the void, the item goes and its link and attachment stay.
+    - **Duplicate query:** it covers candidates and active operations, never voided ones.
+    - **Privacy:** a byte search finds no OCR or reference marker, and errors are codes only.
 
-- [ ] T009 [US1] Implement the capture service with idempotent posting and launch recovery.
+    Details: `validation/capture-persistence.md`.
+
+- [x] T009 [US1] Implement the capture service with idempotent posting and launch recovery.
   - Files: `apps/mobile/lib/features/capture/application/capture_service.dart`, `apps/mobile/test/data/capture_service_test.dart`.
   - Depends: T008. Trace: FR-001, FR-002, FR-004, FR-005, FR-008, FR-009, FR-010; ACC-01, ACC-02, ACC-04.
   - Verify / done: test first against the real `LedgerService` and repository with `FakeOcr`/`FakeImageSource`:
@@ -203,6 +221,16 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - Every port outcome leaves manual entry available.
     - `capture_tmp/` is swept at launch.
     - Logs and exceptions carry no OCR text or amounts.
+  - Evidence (2026-10-18): **host only**. Test-first: `flutter test test/data/capture_service_test.dart` first failed to load, then passed 27/27 against the real `LedgerService`, repository and storage lifecycle.
+    - **Posting:** import → OCR → review → confirm posts one `slip` operation with its date text and reading and one capture link. The ledger revision and balance are unchanged before confirmation.
+    - **Crashes:** a crash at `confirmingPersisted`, `ledgerCommitted` or `settled`, then a relaunch, gives exactly one operation and a posted item. Storage closing mid-submit stays `confirming` and posts once on the next launch.
+    - **Definitive non-commits:** `validationFailed` (unknown account), `needsReview` (future reading) and `conflict` (stale resubmission) return the item to review with the command cleared.
+    - **Termination before OCR:** the item stays `notRun`, and "Read again" recognizes the stored bytes or re-parses stored text.
+    - **Ports:** every image-source and OCR outcome keeps manual entry available, and an off-device OCR port is refused.
+    - **Sweep and gate:** `capture_tmp/` is swept at launch, and the duplicate gate needs an explicit `confirmedDistinct`.
+    - **Privacy:** nothing is printed, and no result or error contains slip text or an amount.
+
+    Own-account transfer slips post with `TransferPayload.entrySource = slip`; existing transfer digests are unchanged. Details: `validation/capture-persistence.md`.
 
 - [ ] T010 [US1] Build the inbox and review screens.
   - Files: `apps/mobile/lib/features/capture/presentation/inbox_screen.dart`, `apps/mobile/lib/features/capture/presentation/capture_review_screen.dart`, `apps/mobile/lib/l10n/app_en.arb`, `apps/mobile/lib/l10n/app_th.arb`, `apps/mobile/test/presentation/capture_test.dart`.
@@ -282,6 +310,11 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - `restore_planning_test` backs up a v2 dataset with prices, a saved snapshot and a payment: `policy_ids = [provisional-2026.1]`, one assessment, one payment.
 
     Details: `validation/backup-restore.md`, "Schema v2 integration".
+  - Evidence (2026-10-18, schema v3 carry-overs): **host only**. The two items "not covered" above are now covered. In `test/data/restore_capture_test.dart`, passing 4/4:
+    - the fixture holds capture items, attachments and a posted slip, and the manifest counts `attachments` 2, `capture_items` 3 and `templates` 1, with the header's attachments flag set;
+    - `backup_history` is persisted by `LedgerBackupHistoryLog` with codes, versions and the outbox name only, and earlier rows travel with later backups.
+
+    Production wiring of the history log is T017. Details: `validation/capture-persistence.md`.
 
 ### Story 4 — Restore my records safely (P1)
 
@@ -337,6 +370,11 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - **v1 backup:** a real v1 fixture backup restored into the v2 build migrates to v2 with every v1 row and trigger unchanged, and accepts planning commands.
 
     Full host suite: 1385/1385. `flutter analyze` is clean, and `dart format` changed 0 files. Details: `validation/backup-restore.md`, "Schema v2 integration".
+  - Evidence (2026-10-18, schema v3 carry-overs): **host only**. The deferred `restore_provenance` row is now written. Preparation appends one row after any migration: restore ID, restore time, origin dataset, backup creation time, container and schema versions. Earlier rows travel with later backups: two restores give two rows. In `test/data/restore_capture_test.dart`, 4/4:
+    - the v3 round trip keeps every capture row and attachment byte;
+    - a **v2** backup (the real v2 fixture with 002 and 004 rows) restored into the v3 build migrates to v3 with every v2 row and all 78 triggers unchanged, and then posts a slip.
+
+    The existing round-trip comparisons now also exclude `restore_provenance`, a documented difference, and `restore_roundtrip_test` asserts the row. Full host suite: 1450/1450. Details: `validation/capture-persistence.md`.
 
 - [x] T016 Extend deletion and lifecycle to the new directories.
   - Files: `apps/mobile/lib/platform/dataset_deletion.dart`, `apps/mobile/lib/app/storage_lifecycle.dart`, `apps/mobile/test/platform/deletion_subdirectories_test.dart`.

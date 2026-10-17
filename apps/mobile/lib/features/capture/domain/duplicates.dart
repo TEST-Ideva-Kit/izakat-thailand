@@ -86,12 +86,45 @@ final class DuplicateFlag {
     this.otherOperationId,
   });
 
+  /// Restores a persisted flag; returns null when the counterpart does not
+  /// match [kind] (exactly one of [otherItemId] and [otherOperationId]).
+  static DuplicateFlag? restore({
+    required CaptureItemId itemId,
+    required DuplicateKind kind,
+    required DuplicateRule rule,
+    required DuplicateResolution resolution,
+    CaptureItemId? otherItemId,
+    OperationId? otherOperationId,
+  }) {
+    final candidate = kind == DuplicateKind.probableCandidate;
+    if (candidate != (otherItemId != null) ||
+        candidate == (otherOperationId != null) ||
+        otherItemId == itemId) {
+      return null;
+    }
+    return DuplicateFlag._(
+      itemId: itemId,
+      kind: kind,
+      rule: rule,
+      resolution: resolution,
+      otherItemId: otherItemId,
+      otherOperationId: otherOperationId,
+    );
+  }
+
   final CaptureItemId itemId;
   final DuplicateKind kind;
   final DuplicateRule rule;
   final DuplicateResolution resolution;
   final CaptureItemId? otherItemId;
   final OperationId? otherOperationId;
+
+  /// True when [other] links the same counterpart by the same rule.
+  bool sameLink(DuplicateFlag other) =>
+      other.kind == kind &&
+      other.rule == rule &&
+      other.otherItemId == otherItemId &&
+      other.otherOperationId == otherOperationId;
 
   /// Records the user's explicit decision. Only an open flag can be resolved,
   /// and only to a decision.

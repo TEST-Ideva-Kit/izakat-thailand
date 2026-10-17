@@ -294,9 +294,13 @@ Future<void> createSchemaV1Database(
 int encodeMicros(DateTime t) => t.toUtc().microsecondsSinceEpoch;
 
 /// Fills every v1 table with synthetic rows through the 002 code path. The
-/// database must be at schema v1; it is opened under [schemaV1Plan].
-Future<void> seedSchemaV1Database(TempDataset ds) async {
-  final ledger = (await ds.open(plan: schemaV1Plan))!;
+/// database must be at schema v1; it is opened under [schemaV1Plan]. The
+/// v2 fixture passes its own [plan] to seed the same 002 rows at v2.
+Future<void> seedSchemaV1Database(
+  TempDataset ds, {
+  LedgerMigrationPlan plan = schemaV1Plan,
+}) async {
+  final ledger = (await ds.open(plan: plan))!;
   final repository = LedgerRepository(ledger.db);
   final session = LedgerSession(
     repository: repository,

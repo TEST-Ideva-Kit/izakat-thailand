@@ -1,6 +1,6 @@
 # Capture and recovery data model
 
-**Status:** Proposed implementation design, 2026-10-17. No schema change has been implemented. The backup container codec, manifest model and passphrase policy exist as pure domain code (T012). Since 2026-10-18 (T013–T016, host only), backups are written and verified, restores are staged and swapped, and bootstrap marker format 2 is in use; see the implementation notes below.  
+**Status:** Proposed implementation design, 2026-10-17. The backup container codec, manifest model and passphrase policy exist as pure domain code (T012). Since 2026-10-18 (T013–T016, host only), backups are written and verified, restores are staged and swapped, and bootstrap marker format 2 is in use. Also since 2026-10-18 (T003, T008, T009, host only), the schema step below is implemented as **schema v3**, together with the capture repository and service. See the implementation notes below.  
 **Sources:** [Feature specification](spec.md), [plan](plan.md), [002 data model](../002-core-ledger/data-model.md), [PRD](../PRD.md).
 
 All money, date and identity rules of the 002 data model apply unchanged:
@@ -27,7 +27,7 @@ The first real upgrade step. It is added to `migrations.dart` as `version: 2` an
 | `operation_attachments` | `operation_id` FK, `attachment_id` FK. Lets a manual entry carry an "unsupported slip" image. 004 adds its own payment-attachment link table. |
 | `backup_history` | `id`, `kind` (`backup`, `restore`, `restoreSource`), `outcome` code, `container_version`, `schema_version`, `ledger_revision`, `created_at_utc`, `verified_at_utc` nullable, `outbox_name` nullable. No path, passphrase or amounts. |
 | `export_history` | `id`, `kind` (`csvSummary`, `csvHistory`, `csvPayments`, `pdf*` reserved), `warning_acknowledged_at_utc`, `outcome` (`delivered`, `cancelled`, `notAvailableInThisBuild`, `failed`), `created_at_utc`. Never stores the exported content. |
-| `restore_provenance` | `restored_at_utc`, `origin_dataset_id`, `backup_created_at_utc`, `container_version`, `source_schema_version`. One row per completed restore, carried by later backups. Not written yet: T015 landed before the schema step, so it is added with the table. |
+| `restore_provenance` | `restored_at_utc`, `origin_dataset_id`, `backup_created_at_utc`, `container_version`, `source_schema_version`. One row per completed restore, carried by later backups. Written by restore preparation after any migration (T003, 2026-10-18). |
 
 Changes to existing v1 tables:
 
@@ -35,6 +35,29 @@ Changes to existing v1 tables:
 - `settings` gains keys `backup_reminder_last_verified_at` and `capture_discovery_enabled` (default `false`, unused until D-08).
 
 Size note: attachments make the DB and its backups larger. The 15 MiB per-image cap and the explicit delete action are the controls (D-07).
+
+T003 implementation notes (2026-10-18, `ledger/data/ledger_database.dart`, `ledger/data/migrations.dart`; evidence and the full list in [validation/capture-persistence.md](validation/capture-persistence.md#decisions-and-deviations-recorded-for-review)):
+
+- **Version.** The step is **schema v3** (`captureSchemaVersion`). It upgrades a real v2 fixture (004 planning) and, through every step, the v1 fixture. `payment_attachments` (004) is created here, per 004's ordering rule 4.
+- **Upgrade transaction.** Every upgrade runs with foreign-key enforcement off, as SQLite's table rebuild requires, and must pass `PRAGMA foreign_key_check` before commit. `beforeOpen` checks again that enforcement is on.
+- **Rebuilds.** `operation_revisions` and `settings` are rebuilt by Drift's `alterTable`: copy every row, drop, rename, then re-create the table's own indexes and triggers from their stored SQL. Every 002 and 004 trigger keeps its exact SQL.
+- **Settings keys.** The new keys are camelCase (`backupReminderLastVerifiedAt`, `captureDiscoveryEnabled`), like the existing keys.
+- **Keys and links.**
+  - `capture_duplicate_flags` has PK `(item_id, position)`.
+  - `capture_links` has PK `capture_item_id` with no foreign key to the item, because the link outlives a deleted item.
+  - `restore_provenance` has a `restore_id` PK.
+- **Extra CHECKs.**
+  - `capture_items`: `(attachment_id IS NULL) = (fingerprint IS NULL)`, and OCR text and template only when recognized.
+  - `backup_history.outcome`: letter-only codes. `outbox_name` must look like `izakat-backup-*.izkbak`.
+  - `export_history.kind`: reserves `pdfSummary`, `pdfHistory` and `pdfPayments`.
+- **Triggers** (12, `captureSchemaTriggers`):
+  - links, backup history, export history and provenance are append-only;
+  - `capture_items.row_version` advances by one per update;
+  - a posted item is final;
+  - a `confirming` item, or a posted item whose operation is not voided, cannot be deleted;
+  - a duplicate decision is made once.
+- **Fields.** `capture_fields` holds all seven fields per item. `pending_command` is JSON `{format: 1, expectedRevision, payload}` using the 002 draft payload codec, so the canonical digest is preserved.
+- **Transfers.** An own-account transfer slip posts through `TransferPayload.entrySource = slip`. It is encoded only when not `manual`, so existing transfer digests are unchanged.
 
 ## Capture item state and invariants
 

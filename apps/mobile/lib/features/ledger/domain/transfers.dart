@@ -49,6 +49,7 @@ final class TransferPayload extends CommandPayload {
     this.suppliedRate,
     this.note,
     this.confirmRebaseAccounts = const {},
+    this.entrySource = EntrySource.manual,
   });
 
   final TransferEndpoint source;
@@ -69,6 +70,9 @@ final class TransferPayload extends CommandPayload {
   /// this transfer's leg dated before it. Only those legs are absorbed.
   final Set<AccountId> confirmRebaseAccounts;
 
+  /// How the transfer was supplied: `slip` for a confirmed capture (005).
+  final EntrySource entrySource;
+
   @override
   OperationKind get kind => OperationKind.transfer;
 
@@ -85,6 +89,9 @@ final class TransferPayload extends CommandPayload {
     _rateFields(suppliedRate),
     note,
     [for (final id in confirmRebaseAccounts) id.value]..sort(),
+    // Only a non-manual source is encoded, so every existing transfer
+    // keeps its digest (receipts and retries still match).
+    if (entrySource != EntrySource.manual) entrySource,
   ];
 }
 
@@ -271,7 +278,7 @@ CommandPlan buildTransferRevision(
       state: RecordState.confirmed,
       effectiveDate: payload.effectiveDate,
       movements: movements,
-      source: EntrySource.manual,
+      source: payload.entrySource,
       recordedAtUtc: context.recordedAtUtc,
       categoryId: payload.feeCategoryId,
       note: payload.note,

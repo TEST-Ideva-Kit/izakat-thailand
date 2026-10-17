@@ -25446,6 +25446,4680 @@ class PaymentAllocationsCompanion
   }
 }
 
+class $AttachmentsTable extends Attachments
+    with TableInfo<$AttachmentsTable, AttachmentRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AttachmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _mediaTypeMeta = const VerificationMeta(
+    'mediaType',
+  );
+  @override
+  late final GeneratedColumn<String> mediaType = GeneratedColumn<String>(
+    'media_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _byteLengthMeta = const VerificationMeta(
+    'byteLength',
+  );
+  @override
+  late final GeneratedColumn<int> byteLength = GeneratedColumn<int>(
+    'byte_length',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sha256Meta = const VerificationMeta('sha256');
+  @override
+  late final GeneratedColumn<String> sha256 = GeneratedColumn<String>(
+    'sha256',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _bytesMeta = const VerificationMeta('bytes');
+  @override
+  late final GeneratedColumn<Uint8List> bytes = GeneratedColumn<Uint8List>(
+    'bytes',
+    aliasedName,
+    false,
+    type: DriftSqlType.blob,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    mediaType,
+    byteLength,
+    sha256,
+    bytes,
+    createdAtUtc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'attachments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AttachmentRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('media_type')) {
+      context.handle(
+        _mediaTypeMeta,
+        mediaType.isAcceptableOrUnknown(data['media_type']!, _mediaTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mediaTypeMeta);
+    }
+    if (data.containsKey('byte_length')) {
+      context.handle(
+        _byteLengthMeta,
+        byteLength.isAcceptableOrUnknown(data['byte_length']!, _byteLengthMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_byteLengthMeta);
+    }
+    if (data.containsKey('sha256')) {
+      context.handle(
+        _sha256Meta,
+        sha256.isAcceptableOrUnknown(data['sha256']!, _sha256Meta),
+      );
+    } else if (isInserting) {
+      context.missing(_sha256Meta);
+    }
+    if (data.containsKey('bytes')) {
+      context.handle(
+        _bytesMeta,
+        bytes.isAcceptableOrUnknown(data['bytes']!, _bytesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bytesMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AttachmentRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AttachmentRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      mediaType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}media_type'],
+      )!,
+      byteLength: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}byte_length'],
+      )!,
+      sha256: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sha256'],
+      )!,
+      bytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}bytes'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+    );
+  }
+
+  @override
+  $AttachmentsTable createAlias(String alias) {
+    return $AttachmentsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class AttachmentRow extends DataClass implements Insertable<AttachmentRow> {
+  final String id;
+  final String mediaType;
+  final int byteLength;
+  final String sha256;
+  final Uint8List bytes;
+  final int createdAtUtc;
+  const AttachmentRow({
+    required this.id,
+    required this.mediaType,
+    required this.byteLength,
+    required this.sha256,
+    required this.bytes,
+    required this.createdAtUtc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['media_type'] = Variable<String>(mediaType);
+    map['byte_length'] = Variable<int>(byteLength);
+    map['sha256'] = Variable<String>(sha256);
+    map['bytes'] = Variable<Uint8List>(bytes);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    return map;
+  }
+
+  AttachmentsCompanion toCompanion(bool nullToAbsent) {
+    return AttachmentsCompanion(
+      id: Value(id),
+      mediaType: Value(mediaType),
+      byteLength: Value(byteLength),
+      sha256: Value(sha256),
+      bytes: Value(bytes),
+      createdAtUtc: Value(createdAtUtc),
+    );
+  }
+
+  factory AttachmentRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AttachmentRow(
+      id: serializer.fromJson<String>(json['id']),
+      mediaType: serializer.fromJson<String>(json['mediaType']),
+      byteLength: serializer.fromJson<int>(json['byteLength']),
+      sha256: serializer.fromJson<String>(json['sha256']),
+      bytes: serializer.fromJson<Uint8List>(json['bytes']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'mediaType': serializer.toJson<String>(mediaType),
+      'byteLength': serializer.toJson<int>(byteLength),
+      'sha256': serializer.toJson<String>(sha256),
+      'bytes': serializer.toJson<Uint8List>(bytes),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+    };
+  }
+
+  AttachmentRow copyWith({
+    String? id,
+    String? mediaType,
+    int? byteLength,
+    String? sha256,
+    Uint8List? bytes,
+    int? createdAtUtc,
+  }) => AttachmentRow(
+    id: id ?? this.id,
+    mediaType: mediaType ?? this.mediaType,
+    byteLength: byteLength ?? this.byteLength,
+    sha256: sha256 ?? this.sha256,
+    bytes: bytes ?? this.bytes,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+  );
+  AttachmentRow copyWithCompanion(AttachmentsCompanion data) {
+    return AttachmentRow(
+      id: data.id.present ? data.id.value : this.id,
+      mediaType: data.mediaType.present ? data.mediaType.value : this.mediaType,
+      byteLength: data.byteLength.present
+          ? data.byteLength.value
+          : this.byteLength,
+      sha256: data.sha256.present ? data.sha256.value : this.sha256,
+      bytes: data.bytes.present ? data.bytes.value : this.bytes,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AttachmentRow(')
+          ..write('id: $id, ')
+          ..write('mediaType: $mediaType, ')
+          ..write('byteLength: $byteLength, ')
+          ..write('sha256: $sha256, ')
+          ..write('bytes: $bytes, ')
+          ..write('createdAtUtc: $createdAtUtc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    mediaType,
+    byteLength,
+    sha256,
+    $driftBlobEquality.hash(bytes),
+    createdAtUtc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AttachmentRow &&
+          other.id == this.id &&
+          other.mediaType == this.mediaType &&
+          other.byteLength == this.byteLength &&
+          other.sha256 == this.sha256 &&
+          $driftBlobEquality.equals(other.bytes, this.bytes) &&
+          other.createdAtUtc == this.createdAtUtc);
+}
+
+class AttachmentsCompanion extends UpdateCompanion<AttachmentRow> {
+  final Value<String> id;
+  final Value<String> mediaType;
+  final Value<int> byteLength;
+  final Value<String> sha256;
+  final Value<Uint8List> bytes;
+  final Value<int> createdAtUtc;
+  final Value<int> rowid;
+  const AttachmentsCompanion({
+    this.id = const Value.absent(),
+    this.mediaType = const Value.absent(),
+    this.byteLength = const Value.absent(),
+    this.sha256 = const Value.absent(),
+    this.bytes = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AttachmentsCompanion.insert({
+    required String id,
+    required String mediaType,
+    required int byteLength,
+    required String sha256,
+    required Uint8List bytes,
+    required int createdAtUtc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       mediaType = Value(mediaType),
+       byteLength = Value(byteLength),
+       sha256 = Value(sha256),
+       bytes = Value(bytes),
+       createdAtUtc = Value(createdAtUtc);
+  static Insertable<AttachmentRow> custom({
+    Expression<String>? id,
+    Expression<String>? mediaType,
+    Expression<int>? byteLength,
+    Expression<String>? sha256,
+    Expression<Uint8List>? bytes,
+    Expression<int>? createdAtUtc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (mediaType != null) 'media_type': mediaType,
+      if (byteLength != null) 'byte_length': byteLength,
+      if (sha256 != null) 'sha256': sha256,
+      if (bytes != null) 'bytes': bytes,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AttachmentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? mediaType,
+    Value<int>? byteLength,
+    Value<String>? sha256,
+    Value<Uint8List>? bytes,
+    Value<int>? createdAtUtc,
+    Value<int>? rowid,
+  }) {
+    return AttachmentsCompanion(
+      id: id ?? this.id,
+      mediaType: mediaType ?? this.mediaType,
+      byteLength: byteLength ?? this.byteLength,
+      sha256: sha256 ?? this.sha256,
+      bytes: bytes ?? this.bytes,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (mediaType.present) {
+      map['media_type'] = Variable<String>(mediaType.value);
+    }
+    if (byteLength.present) {
+      map['byte_length'] = Variable<int>(byteLength.value);
+    }
+    if (sha256.present) {
+      map['sha256'] = Variable<String>(sha256.value);
+    }
+    if (bytes.present) {
+      map['bytes'] = Variable<Uint8List>(bytes.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AttachmentsCompanion(')
+          ..write('id: $id, ')
+          ..write('mediaType: $mediaType, ')
+          ..write('byteLength: $byteLength, ')
+          ..write('sha256: $sha256, ')
+          ..write('bytes: $bytes, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CaptureItemsTable extends CaptureItems
+    with TableInfo<$CaptureItemsTable, CaptureItemRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CaptureItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _attachmentIdMeta = const VerificationMeta(
+    'attachmentId',
+  );
+  @override
+  late final GeneratedColumn<String> attachmentId = GeneratedColumn<String>(
+    'attachment_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fingerprintMeta = const VerificationMeta(
+    'fingerprint',
+  );
+  @override
+  late final GeneratedColumn<String> fingerprint = GeneratedColumn<String>(
+    'fingerprint',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _ocrStatusMeta = const VerificationMeta(
+    'ocrStatus',
+  );
+  @override
+  late final GeneratedColumn<String> ocrStatus = GeneratedColumn<String>(
+    'ocr_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ocrEngineIdMeta = const VerificationMeta(
+    'ocrEngineId',
+  );
+  @override
+  late final GeneratedColumn<String> ocrEngineId = GeneratedColumn<String>(
+    'ocr_engine_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ocrEngineVersionMeta = const VerificationMeta(
+    'ocrEngineVersion',
+  );
+  @override
+  late final GeneratedColumn<String> ocrEngineVersion = GeneratedColumn<String>(
+    'ocr_engine_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ocrTextMeta = const VerificationMeta(
+    'ocrText',
+  );
+  @override
+  late final GeneratedColumn<String> ocrText = GeneratedColumn<String>(
+    'ocr_text',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _templateIdMeta = const VerificationMeta(
+    'templateId',
+  );
+  @override
+  late final GeneratedColumn<String> templateId = GeneratedColumn<String>(
+    'template_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _templateVersionMeta = const VerificationMeta(
+    'templateVersion',
+  );
+  @override
+  late final GeneratedColumn<int> templateVersion = GeneratedColumn<int>(
+    'template_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pendingCommandIdMeta = const VerificationMeta(
+    'pendingCommandId',
+  );
+  @override
+  late final GeneratedColumn<String> pendingCommandId = GeneratedColumn<String>(
+    'pending_command_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pendingCommandMeta = const VerificationMeta(
+    'pendingCommand',
+  );
+  @override
+  late final GeneratedColumn<String> pendingCommand = GeneratedColumn<String>(
+    'pending_command',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _postedOperationIdMeta = const VerificationMeta(
+    'postedOperationId',
+  );
+  @override
+  late final GeneratedColumn<String> postedOperationId =
+      GeneratedColumn<String>(
+        'posted_operation_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUtcMeta = const VerificationMeta(
+    'updatedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUtc = GeneratedColumn<int>(
+    'updated_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rowVersionMeta = const VerificationMeta(
+    'rowVersion',
+  );
+  @override
+  late final GeneratedColumn<int> rowVersion = GeneratedColumn<int>(
+    'row_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    source,
+    state,
+    attachmentId,
+    fingerprint,
+    ocrStatus,
+    ocrEngineId,
+    ocrEngineVersion,
+    ocrText,
+    templateId,
+    templateVersion,
+    pendingCommandId,
+    pendingCommand,
+    postedOperationId,
+    createdAtUtc,
+    updatedAtUtc,
+    rowVersion,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'capture_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CaptureItemRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('attachment_id')) {
+      context.handle(
+        _attachmentIdMeta,
+        attachmentId.isAcceptableOrUnknown(
+          data['attachment_id']!,
+          _attachmentIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('fingerprint')) {
+      context.handle(
+        _fingerprintMeta,
+        fingerprint.isAcceptableOrUnknown(
+          data['fingerprint']!,
+          _fingerprintMeta,
+        ),
+      );
+    }
+    if (data.containsKey('ocr_status')) {
+      context.handle(
+        _ocrStatusMeta,
+        ocrStatus.isAcceptableOrUnknown(data['ocr_status']!, _ocrStatusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ocrStatusMeta);
+    }
+    if (data.containsKey('ocr_engine_id')) {
+      context.handle(
+        _ocrEngineIdMeta,
+        ocrEngineId.isAcceptableOrUnknown(
+          data['ocr_engine_id']!,
+          _ocrEngineIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('ocr_engine_version')) {
+      context.handle(
+        _ocrEngineVersionMeta,
+        ocrEngineVersion.isAcceptableOrUnknown(
+          data['ocr_engine_version']!,
+          _ocrEngineVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('ocr_text')) {
+      context.handle(
+        _ocrTextMeta,
+        ocrText.isAcceptableOrUnknown(data['ocr_text']!, _ocrTextMeta),
+      );
+    }
+    if (data.containsKey('template_id')) {
+      context.handle(
+        _templateIdMeta,
+        templateId.isAcceptableOrUnknown(data['template_id']!, _templateIdMeta),
+      );
+    }
+    if (data.containsKey('template_version')) {
+      context.handle(
+        _templateVersionMeta,
+        templateVersion.isAcceptableOrUnknown(
+          data['template_version']!,
+          _templateVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('pending_command_id')) {
+      context.handle(
+        _pendingCommandIdMeta,
+        pendingCommandId.isAcceptableOrUnknown(
+          data['pending_command_id']!,
+          _pendingCommandIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('pending_command')) {
+      context.handle(
+        _pendingCommandMeta,
+        pendingCommand.isAcceptableOrUnknown(
+          data['pending_command']!,
+          _pendingCommandMeta,
+        ),
+      );
+    }
+    if (data.containsKey('posted_operation_id')) {
+      context.handle(
+        _postedOperationIdMeta,
+        postedOperationId.isAcceptableOrUnknown(
+          data['posted_operation_id']!,
+          _postedOperationIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    if (data.containsKey('updated_at_utc')) {
+      context.handle(
+        _updatedAtUtcMeta,
+        updatedAtUtc.isAcceptableOrUnknown(
+          data['updated_at_utc']!,
+          _updatedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUtcMeta);
+    }
+    if (data.containsKey('row_version')) {
+      context.handle(
+        _rowVersionMeta,
+        rowVersion.isAcceptableOrUnknown(data['row_version']!, _rowVersionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_rowVersionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CaptureItemRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CaptureItemRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      attachmentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}attachment_id'],
+      ),
+      fingerprint: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fingerprint'],
+      ),
+      ocrStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ocr_status'],
+      )!,
+      ocrEngineId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ocr_engine_id'],
+      ),
+      ocrEngineVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ocr_engine_version'],
+      ),
+      ocrText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ocr_text'],
+      ),
+      templateId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}template_id'],
+      ),
+      templateVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}template_version'],
+      ),
+      pendingCommandId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pending_command_id'],
+      ),
+      pendingCommand: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pending_command'],
+      ),
+      postedOperationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}posted_operation_id'],
+      ),
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+      updatedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_utc'],
+      )!,
+      rowVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}row_version'],
+      )!,
+    );
+  }
+
+  @override
+  $CaptureItemsTable createAlias(String alias) {
+    return $CaptureItemsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class CaptureItemRow extends DataClass implements Insertable<CaptureItemRow> {
+  final String id;
+  final String source;
+  final String state;
+  final String? attachmentId;
+
+  /// Copy of the attachment's SHA-256; dropped with the item on deletion.
+  final String? fingerprint;
+  final String ocrStatus;
+  final String? ocrEngineId;
+  final String? ocrEngineVersion;
+  final String? ocrText;
+  final String? templateId;
+  final int? templateVersion;
+  final String? pendingCommandId;
+
+  /// Serialized command snapshot resubmitted unchanged by launch recovery.
+  final String? pendingCommand;
+  final String? postedOperationId;
+  final int createdAtUtc;
+  final int updatedAtUtc;
+  final int rowVersion;
+  const CaptureItemRow({
+    required this.id,
+    required this.source,
+    required this.state,
+    this.attachmentId,
+    this.fingerprint,
+    required this.ocrStatus,
+    this.ocrEngineId,
+    this.ocrEngineVersion,
+    this.ocrText,
+    this.templateId,
+    this.templateVersion,
+    this.pendingCommandId,
+    this.pendingCommand,
+    this.postedOperationId,
+    required this.createdAtUtc,
+    required this.updatedAtUtc,
+    required this.rowVersion,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['source'] = Variable<String>(source);
+    map['state'] = Variable<String>(state);
+    if (!nullToAbsent || attachmentId != null) {
+      map['attachment_id'] = Variable<String>(attachmentId);
+    }
+    if (!nullToAbsent || fingerprint != null) {
+      map['fingerprint'] = Variable<String>(fingerprint);
+    }
+    map['ocr_status'] = Variable<String>(ocrStatus);
+    if (!nullToAbsent || ocrEngineId != null) {
+      map['ocr_engine_id'] = Variable<String>(ocrEngineId);
+    }
+    if (!nullToAbsent || ocrEngineVersion != null) {
+      map['ocr_engine_version'] = Variable<String>(ocrEngineVersion);
+    }
+    if (!nullToAbsent || ocrText != null) {
+      map['ocr_text'] = Variable<String>(ocrText);
+    }
+    if (!nullToAbsent || templateId != null) {
+      map['template_id'] = Variable<String>(templateId);
+    }
+    if (!nullToAbsent || templateVersion != null) {
+      map['template_version'] = Variable<int>(templateVersion);
+    }
+    if (!nullToAbsent || pendingCommandId != null) {
+      map['pending_command_id'] = Variable<String>(pendingCommandId);
+    }
+    if (!nullToAbsent || pendingCommand != null) {
+      map['pending_command'] = Variable<String>(pendingCommand);
+    }
+    if (!nullToAbsent || postedOperationId != null) {
+      map['posted_operation_id'] = Variable<String>(postedOperationId);
+    }
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    map['updated_at_utc'] = Variable<int>(updatedAtUtc);
+    map['row_version'] = Variable<int>(rowVersion);
+    return map;
+  }
+
+  CaptureItemsCompanion toCompanion(bool nullToAbsent) {
+    return CaptureItemsCompanion(
+      id: Value(id),
+      source: Value(source),
+      state: Value(state),
+      attachmentId: attachmentId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(attachmentId),
+      fingerprint: fingerprint == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fingerprint),
+      ocrStatus: Value(ocrStatus),
+      ocrEngineId: ocrEngineId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ocrEngineId),
+      ocrEngineVersion: ocrEngineVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ocrEngineVersion),
+      ocrText: ocrText == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ocrText),
+      templateId: templateId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(templateId),
+      templateVersion: templateVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(templateVersion),
+      pendingCommandId: pendingCommandId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pendingCommandId),
+      pendingCommand: pendingCommand == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pendingCommand),
+      postedOperationId: postedOperationId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(postedOperationId),
+      createdAtUtc: Value(createdAtUtc),
+      updatedAtUtc: Value(updatedAtUtc),
+      rowVersion: Value(rowVersion),
+    );
+  }
+
+  factory CaptureItemRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CaptureItemRow(
+      id: serializer.fromJson<String>(json['id']),
+      source: serializer.fromJson<String>(json['source']),
+      state: serializer.fromJson<String>(json['state']),
+      attachmentId: serializer.fromJson<String?>(json['attachmentId']),
+      fingerprint: serializer.fromJson<String?>(json['fingerprint']),
+      ocrStatus: serializer.fromJson<String>(json['ocrStatus']),
+      ocrEngineId: serializer.fromJson<String?>(json['ocrEngineId']),
+      ocrEngineVersion: serializer.fromJson<String?>(json['ocrEngineVersion']),
+      ocrText: serializer.fromJson<String?>(json['ocrText']),
+      templateId: serializer.fromJson<String?>(json['templateId']),
+      templateVersion: serializer.fromJson<int?>(json['templateVersion']),
+      pendingCommandId: serializer.fromJson<String?>(json['pendingCommandId']),
+      pendingCommand: serializer.fromJson<String?>(json['pendingCommand']),
+      postedOperationId: serializer.fromJson<String?>(
+        json['postedOperationId'],
+      ),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+      updatedAtUtc: serializer.fromJson<int>(json['updatedAtUtc']),
+      rowVersion: serializer.fromJson<int>(json['rowVersion']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'source': serializer.toJson<String>(source),
+      'state': serializer.toJson<String>(state),
+      'attachmentId': serializer.toJson<String?>(attachmentId),
+      'fingerprint': serializer.toJson<String?>(fingerprint),
+      'ocrStatus': serializer.toJson<String>(ocrStatus),
+      'ocrEngineId': serializer.toJson<String?>(ocrEngineId),
+      'ocrEngineVersion': serializer.toJson<String?>(ocrEngineVersion),
+      'ocrText': serializer.toJson<String?>(ocrText),
+      'templateId': serializer.toJson<String?>(templateId),
+      'templateVersion': serializer.toJson<int?>(templateVersion),
+      'pendingCommandId': serializer.toJson<String?>(pendingCommandId),
+      'pendingCommand': serializer.toJson<String?>(pendingCommand),
+      'postedOperationId': serializer.toJson<String?>(postedOperationId),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+      'updatedAtUtc': serializer.toJson<int>(updatedAtUtc),
+      'rowVersion': serializer.toJson<int>(rowVersion),
+    };
+  }
+
+  CaptureItemRow copyWith({
+    String? id,
+    String? source,
+    String? state,
+    Value<String?> attachmentId = const Value.absent(),
+    Value<String?> fingerprint = const Value.absent(),
+    String? ocrStatus,
+    Value<String?> ocrEngineId = const Value.absent(),
+    Value<String?> ocrEngineVersion = const Value.absent(),
+    Value<String?> ocrText = const Value.absent(),
+    Value<String?> templateId = const Value.absent(),
+    Value<int?> templateVersion = const Value.absent(),
+    Value<String?> pendingCommandId = const Value.absent(),
+    Value<String?> pendingCommand = const Value.absent(),
+    Value<String?> postedOperationId = const Value.absent(),
+    int? createdAtUtc,
+    int? updatedAtUtc,
+    int? rowVersion,
+  }) => CaptureItemRow(
+    id: id ?? this.id,
+    source: source ?? this.source,
+    state: state ?? this.state,
+    attachmentId: attachmentId.present ? attachmentId.value : this.attachmentId,
+    fingerprint: fingerprint.present ? fingerprint.value : this.fingerprint,
+    ocrStatus: ocrStatus ?? this.ocrStatus,
+    ocrEngineId: ocrEngineId.present ? ocrEngineId.value : this.ocrEngineId,
+    ocrEngineVersion: ocrEngineVersion.present
+        ? ocrEngineVersion.value
+        : this.ocrEngineVersion,
+    ocrText: ocrText.present ? ocrText.value : this.ocrText,
+    templateId: templateId.present ? templateId.value : this.templateId,
+    templateVersion: templateVersion.present
+        ? templateVersion.value
+        : this.templateVersion,
+    pendingCommandId: pendingCommandId.present
+        ? pendingCommandId.value
+        : this.pendingCommandId,
+    pendingCommand: pendingCommand.present
+        ? pendingCommand.value
+        : this.pendingCommand,
+    postedOperationId: postedOperationId.present
+        ? postedOperationId.value
+        : this.postedOperationId,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+    rowVersion: rowVersion ?? this.rowVersion,
+  );
+  CaptureItemRow copyWithCompanion(CaptureItemsCompanion data) {
+    return CaptureItemRow(
+      id: data.id.present ? data.id.value : this.id,
+      source: data.source.present ? data.source.value : this.source,
+      state: data.state.present ? data.state.value : this.state,
+      attachmentId: data.attachmentId.present
+          ? data.attachmentId.value
+          : this.attachmentId,
+      fingerprint: data.fingerprint.present
+          ? data.fingerprint.value
+          : this.fingerprint,
+      ocrStatus: data.ocrStatus.present ? data.ocrStatus.value : this.ocrStatus,
+      ocrEngineId: data.ocrEngineId.present
+          ? data.ocrEngineId.value
+          : this.ocrEngineId,
+      ocrEngineVersion: data.ocrEngineVersion.present
+          ? data.ocrEngineVersion.value
+          : this.ocrEngineVersion,
+      ocrText: data.ocrText.present ? data.ocrText.value : this.ocrText,
+      templateId: data.templateId.present
+          ? data.templateId.value
+          : this.templateId,
+      templateVersion: data.templateVersion.present
+          ? data.templateVersion.value
+          : this.templateVersion,
+      pendingCommandId: data.pendingCommandId.present
+          ? data.pendingCommandId.value
+          : this.pendingCommandId,
+      pendingCommand: data.pendingCommand.present
+          ? data.pendingCommand.value
+          : this.pendingCommand,
+      postedOperationId: data.postedOperationId.present
+          ? data.postedOperationId.value
+          : this.postedOperationId,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+      updatedAtUtc: data.updatedAtUtc.present
+          ? data.updatedAtUtc.value
+          : this.updatedAtUtc,
+      rowVersion: data.rowVersion.present
+          ? data.rowVersion.value
+          : this.rowVersion,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CaptureItemRow(')
+          ..write('id: $id, ')
+          ..write('source: $source, ')
+          ..write('state: $state, ')
+          ..write('attachmentId: $attachmentId, ')
+          ..write('fingerprint: $fingerprint, ')
+          ..write('ocrStatus: $ocrStatus, ')
+          ..write('ocrEngineId: $ocrEngineId, ')
+          ..write('ocrEngineVersion: $ocrEngineVersion, ')
+          ..write('ocrText: $ocrText, ')
+          ..write('templateId: $templateId, ')
+          ..write('templateVersion: $templateVersion, ')
+          ..write('pendingCommandId: $pendingCommandId, ')
+          ..write('pendingCommand: $pendingCommand, ')
+          ..write('postedOperationId: $postedOperationId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('rowVersion: $rowVersion')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    source,
+    state,
+    attachmentId,
+    fingerprint,
+    ocrStatus,
+    ocrEngineId,
+    ocrEngineVersion,
+    ocrText,
+    templateId,
+    templateVersion,
+    pendingCommandId,
+    pendingCommand,
+    postedOperationId,
+    createdAtUtc,
+    updatedAtUtc,
+    rowVersion,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CaptureItemRow &&
+          other.id == this.id &&
+          other.source == this.source &&
+          other.state == this.state &&
+          other.attachmentId == this.attachmentId &&
+          other.fingerprint == this.fingerprint &&
+          other.ocrStatus == this.ocrStatus &&
+          other.ocrEngineId == this.ocrEngineId &&
+          other.ocrEngineVersion == this.ocrEngineVersion &&
+          other.ocrText == this.ocrText &&
+          other.templateId == this.templateId &&
+          other.templateVersion == this.templateVersion &&
+          other.pendingCommandId == this.pendingCommandId &&
+          other.pendingCommand == this.pendingCommand &&
+          other.postedOperationId == this.postedOperationId &&
+          other.createdAtUtc == this.createdAtUtc &&
+          other.updatedAtUtc == this.updatedAtUtc &&
+          other.rowVersion == this.rowVersion);
+}
+
+class CaptureItemsCompanion extends UpdateCompanion<CaptureItemRow> {
+  final Value<String> id;
+  final Value<String> source;
+  final Value<String> state;
+  final Value<String?> attachmentId;
+  final Value<String?> fingerprint;
+  final Value<String> ocrStatus;
+  final Value<String?> ocrEngineId;
+  final Value<String?> ocrEngineVersion;
+  final Value<String?> ocrText;
+  final Value<String?> templateId;
+  final Value<int?> templateVersion;
+  final Value<String?> pendingCommandId;
+  final Value<String?> pendingCommand;
+  final Value<String?> postedOperationId;
+  final Value<int> createdAtUtc;
+  final Value<int> updatedAtUtc;
+  final Value<int> rowVersion;
+  final Value<int> rowid;
+  const CaptureItemsCompanion({
+    this.id = const Value.absent(),
+    this.source = const Value.absent(),
+    this.state = const Value.absent(),
+    this.attachmentId = const Value.absent(),
+    this.fingerprint = const Value.absent(),
+    this.ocrStatus = const Value.absent(),
+    this.ocrEngineId = const Value.absent(),
+    this.ocrEngineVersion = const Value.absent(),
+    this.ocrText = const Value.absent(),
+    this.templateId = const Value.absent(),
+    this.templateVersion = const Value.absent(),
+    this.pendingCommandId = const Value.absent(),
+    this.pendingCommand = const Value.absent(),
+    this.postedOperationId = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.updatedAtUtc = const Value.absent(),
+    this.rowVersion = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CaptureItemsCompanion.insert({
+    required String id,
+    required String source,
+    required String state,
+    this.attachmentId = const Value.absent(),
+    this.fingerprint = const Value.absent(),
+    required String ocrStatus,
+    this.ocrEngineId = const Value.absent(),
+    this.ocrEngineVersion = const Value.absent(),
+    this.ocrText = const Value.absent(),
+    this.templateId = const Value.absent(),
+    this.templateVersion = const Value.absent(),
+    this.pendingCommandId = const Value.absent(),
+    this.pendingCommand = const Value.absent(),
+    this.postedOperationId = const Value.absent(),
+    required int createdAtUtc,
+    required int updatedAtUtc,
+    required int rowVersion,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       source = Value(source),
+       state = Value(state),
+       ocrStatus = Value(ocrStatus),
+       createdAtUtc = Value(createdAtUtc),
+       updatedAtUtc = Value(updatedAtUtc),
+       rowVersion = Value(rowVersion);
+  static Insertable<CaptureItemRow> custom({
+    Expression<String>? id,
+    Expression<String>? source,
+    Expression<String>? state,
+    Expression<String>? attachmentId,
+    Expression<String>? fingerprint,
+    Expression<String>? ocrStatus,
+    Expression<String>? ocrEngineId,
+    Expression<String>? ocrEngineVersion,
+    Expression<String>? ocrText,
+    Expression<String>? templateId,
+    Expression<int>? templateVersion,
+    Expression<String>? pendingCommandId,
+    Expression<String>? pendingCommand,
+    Expression<String>? postedOperationId,
+    Expression<int>? createdAtUtc,
+    Expression<int>? updatedAtUtc,
+    Expression<int>? rowVersion,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (source != null) 'source': source,
+      if (state != null) 'state': state,
+      if (attachmentId != null) 'attachment_id': attachmentId,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (ocrStatus != null) 'ocr_status': ocrStatus,
+      if (ocrEngineId != null) 'ocr_engine_id': ocrEngineId,
+      if (ocrEngineVersion != null) 'ocr_engine_version': ocrEngineVersion,
+      if (ocrText != null) 'ocr_text': ocrText,
+      if (templateId != null) 'template_id': templateId,
+      if (templateVersion != null) 'template_version': templateVersion,
+      if (pendingCommandId != null) 'pending_command_id': pendingCommandId,
+      if (pendingCommand != null) 'pending_command': pendingCommand,
+      if (postedOperationId != null) 'posted_operation_id': postedOperationId,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (updatedAtUtc != null) 'updated_at_utc': updatedAtUtc,
+      if (rowVersion != null) 'row_version': rowVersion,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CaptureItemsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? source,
+    Value<String>? state,
+    Value<String?>? attachmentId,
+    Value<String?>? fingerprint,
+    Value<String>? ocrStatus,
+    Value<String?>? ocrEngineId,
+    Value<String?>? ocrEngineVersion,
+    Value<String?>? ocrText,
+    Value<String?>? templateId,
+    Value<int?>? templateVersion,
+    Value<String?>? pendingCommandId,
+    Value<String?>? pendingCommand,
+    Value<String?>? postedOperationId,
+    Value<int>? createdAtUtc,
+    Value<int>? updatedAtUtc,
+    Value<int>? rowVersion,
+    Value<int>? rowid,
+  }) {
+    return CaptureItemsCompanion(
+      id: id ?? this.id,
+      source: source ?? this.source,
+      state: state ?? this.state,
+      attachmentId: attachmentId ?? this.attachmentId,
+      fingerprint: fingerprint ?? this.fingerprint,
+      ocrStatus: ocrStatus ?? this.ocrStatus,
+      ocrEngineId: ocrEngineId ?? this.ocrEngineId,
+      ocrEngineVersion: ocrEngineVersion ?? this.ocrEngineVersion,
+      ocrText: ocrText ?? this.ocrText,
+      templateId: templateId ?? this.templateId,
+      templateVersion: templateVersion ?? this.templateVersion,
+      pendingCommandId: pendingCommandId ?? this.pendingCommandId,
+      pendingCommand: pendingCommand ?? this.pendingCommand,
+      postedOperationId: postedOperationId ?? this.postedOperationId,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      updatedAtUtc: updatedAtUtc ?? this.updatedAtUtc,
+      rowVersion: rowVersion ?? this.rowVersion,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (attachmentId.present) {
+      map['attachment_id'] = Variable<String>(attachmentId.value);
+    }
+    if (fingerprint.present) {
+      map['fingerprint'] = Variable<String>(fingerprint.value);
+    }
+    if (ocrStatus.present) {
+      map['ocr_status'] = Variable<String>(ocrStatus.value);
+    }
+    if (ocrEngineId.present) {
+      map['ocr_engine_id'] = Variable<String>(ocrEngineId.value);
+    }
+    if (ocrEngineVersion.present) {
+      map['ocr_engine_version'] = Variable<String>(ocrEngineVersion.value);
+    }
+    if (ocrText.present) {
+      map['ocr_text'] = Variable<String>(ocrText.value);
+    }
+    if (templateId.present) {
+      map['template_id'] = Variable<String>(templateId.value);
+    }
+    if (templateVersion.present) {
+      map['template_version'] = Variable<int>(templateVersion.value);
+    }
+    if (pendingCommandId.present) {
+      map['pending_command_id'] = Variable<String>(pendingCommandId.value);
+    }
+    if (pendingCommand.present) {
+      map['pending_command'] = Variable<String>(pendingCommand.value);
+    }
+    if (postedOperationId.present) {
+      map['posted_operation_id'] = Variable<String>(postedOperationId.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (updatedAtUtc.present) {
+      map['updated_at_utc'] = Variable<int>(updatedAtUtc.value);
+    }
+    if (rowVersion.present) {
+      map['row_version'] = Variable<int>(rowVersion.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CaptureItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('source: $source, ')
+          ..write('state: $state, ')
+          ..write('attachmentId: $attachmentId, ')
+          ..write('fingerprint: $fingerprint, ')
+          ..write('ocrStatus: $ocrStatus, ')
+          ..write('ocrEngineId: $ocrEngineId, ')
+          ..write('ocrEngineVersion: $ocrEngineVersion, ')
+          ..write('ocrText: $ocrText, ')
+          ..write('templateId: $templateId, ')
+          ..write('templateVersion: $templateVersion, ')
+          ..write('pendingCommandId: $pendingCommandId, ')
+          ..write('pendingCommand: $pendingCommand, ')
+          ..write('postedOperationId: $postedOperationId, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('updatedAtUtc: $updatedAtUtc, ')
+          ..write('rowVersion: $rowVersion, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CaptureFieldsTable extends CaptureFields
+    with TableInfo<$CaptureFieldsTable, CaptureFieldRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CaptureFieldsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
+    'item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fieldMeta = const VerificationMeta('field');
+  @override
+  late final GeneratedColumn<String> field = GeneratedColumn<String>(
+    'field',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceTextMeta = const VerificationMeta(
+    'sourceText',
+  );
+  @override
+  late final GeneratedColumn<String> sourceText = GeneratedColumn<String>(
+    'source_text',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<String> value = GeneratedColumn<String>(
+    'value',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _candidatesMeta = const VerificationMeta(
+    'candidates',
+  );
+  @override
+  late final GeneratedColumn<String> candidates = GeneratedColumn<String>(
+    'candidates',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _originalReadValueMeta = const VerificationMeta(
+    'originalReadValue',
+  );
+  @override
+  late final GeneratedColumn<String> originalReadValue =
+      GeneratedColumn<String>(
+        'original_read_value',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [
+    itemId,
+    field,
+    state,
+    sourceText,
+    value,
+    candidates,
+    originalReadValue,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'capture_fields';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CaptureFieldRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemIdMeta);
+    }
+    if (data.containsKey('field')) {
+      context.handle(
+        _fieldMeta,
+        field.isAcceptableOrUnknown(data['field']!, _fieldMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fieldMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('source_text')) {
+      context.handle(
+        _sourceTextMeta,
+        sourceText.isAcceptableOrUnknown(data['source_text']!, _sourceTextMeta),
+      );
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    }
+    if (data.containsKey('candidates')) {
+      context.handle(
+        _candidatesMeta,
+        candidates.isAcceptableOrUnknown(data['candidates']!, _candidatesMeta),
+      );
+    }
+    if (data.containsKey('original_read_value')) {
+      context.handle(
+        _originalReadValueMeta,
+        originalReadValue.isAcceptableOrUnknown(
+          data['original_read_value']!,
+          _originalReadValueMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {itemId, field};
+  @override
+  CaptureFieldRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CaptureFieldRow(
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      )!,
+      field: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}field'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      sourceText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_text'],
+      ),
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value'],
+      ),
+      candidates: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}candidates'],
+      ),
+      originalReadValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}original_read_value'],
+      ),
+    );
+  }
+
+  @override
+  $CaptureFieldsTable createAlias(String alias) {
+    return $CaptureFieldsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class CaptureFieldRow extends DataClass implements Insertable<CaptureFieldRow> {
+  final String itemId;
+  final String field;
+  final String state;
+
+  /// The verbatim OCR span the value came from.
+  final String? sourceText;
+
+  /// Canonical value: decimal amount, ISO code or date, or verbatim text.
+  final String? value;
+
+  /// JSON array of canonical readings, for `ambiguous` only.
+  final String? candidates;
+  final String? originalReadValue;
+  const CaptureFieldRow({
+    required this.itemId,
+    required this.field,
+    required this.state,
+    this.sourceText,
+    this.value,
+    this.candidates,
+    this.originalReadValue,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['item_id'] = Variable<String>(itemId);
+    map['field'] = Variable<String>(field);
+    map['state'] = Variable<String>(state);
+    if (!nullToAbsent || sourceText != null) {
+      map['source_text'] = Variable<String>(sourceText);
+    }
+    if (!nullToAbsent || value != null) {
+      map['value'] = Variable<String>(value);
+    }
+    if (!nullToAbsent || candidates != null) {
+      map['candidates'] = Variable<String>(candidates);
+    }
+    if (!nullToAbsent || originalReadValue != null) {
+      map['original_read_value'] = Variable<String>(originalReadValue);
+    }
+    return map;
+  }
+
+  CaptureFieldsCompanion toCompanion(bool nullToAbsent) {
+    return CaptureFieldsCompanion(
+      itemId: Value(itemId),
+      field: Value(field),
+      state: Value(state),
+      sourceText: sourceText == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceText),
+      value: value == null && nullToAbsent
+          ? const Value.absent()
+          : Value(value),
+      candidates: candidates == null && nullToAbsent
+          ? const Value.absent()
+          : Value(candidates),
+      originalReadValue: originalReadValue == null && nullToAbsent
+          ? const Value.absent()
+          : Value(originalReadValue),
+    );
+  }
+
+  factory CaptureFieldRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CaptureFieldRow(
+      itemId: serializer.fromJson<String>(json['itemId']),
+      field: serializer.fromJson<String>(json['field']),
+      state: serializer.fromJson<String>(json['state']),
+      sourceText: serializer.fromJson<String?>(json['sourceText']),
+      value: serializer.fromJson<String?>(json['value']),
+      candidates: serializer.fromJson<String?>(json['candidates']),
+      originalReadValue: serializer.fromJson<String?>(
+        json['originalReadValue'],
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'itemId': serializer.toJson<String>(itemId),
+      'field': serializer.toJson<String>(field),
+      'state': serializer.toJson<String>(state),
+      'sourceText': serializer.toJson<String?>(sourceText),
+      'value': serializer.toJson<String?>(value),
+      'candidates': serializer.toJson<String?>(candidates),
+      'originalReadValue': serializer.toJson<String?>(originalReadValue),
+    };
+  }
+
+  CaptureFieldRow copyWith({
+    String? itemId,
+    String? field,
+    String? state,
+    Value<String?> sourceText = const Value.absent(),
+    Value<String?> value = const Value.absent(),
+    Value<String?> candidates = const Value.absent(),
+    Value<String?> originalReadValue = const Value.absent(),
+  }) => CaptureFieldRow(
+    itemId: itemId ?? this.itemId,
+    field: field ?? this.field,
+    state: state ?? this.state,
+    sourceText: sourceText.present ? sourceText.value : this.sourceText,
+    value: value.present ? value.value : this.value,
+    candidates: candidates.present ? candidates.value : this.candidates,
+    originalReadValue: originalReadValue.present
+        ? originalReadValue.value
+        : this.originalReadValue,
+  );
+  CaptureFieldRow copyWithCompanion(CaptureFieldsCompanion data) {
+    return CaptureFieldRow(
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+      field: data.field.present ? data.field.value : this.field,
+      state: data.state.present ? data.state.value : this.state,
+      sourceText: data.sourceText.present
+          ? data.sourceText.value
+          : this.sourceText,
+      value: data.value.present ? data.value.value : this.value,
+      candidates: data.candidates.present
+          ? data.candidates.value
+          : this.candidates,
+      originalReadValue: data.originalReadValue.present
+          ? data.originalReadValue.value
+          : this.originalReadValue,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CaptureFieldRow(')
+          ..write('itemId: $itemId, ')
+          ..write('field: $field, ')
+          ..write('state: $state, ')
+          ..write('sourceText: $sourceText, ')
+          ..write('value: $value, ')
+          ..write('candidates: $candidates, ')
+          ..write('originalReadValue: $originalReadValue')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    itemId,
+    field,
+    state,
+    sourceText,
+    value,
+    candidates,
+    originalReadValue,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CaptureFieldRow &&
+          other.itemId == this.itemId &&
+          other.field == this.field &&
+          other.state == this.state &&
+          other.sourceText == this.sourceText &&
+          other.value == this.value &&
+          other.candidates == this.candidates &&
+          other.originalReadValue == this.originalReadValue);
+}
+
+class CaptureFieldsCompanion extends UpdateCompanion<CaptureFieldRow> {
+  final Value<String> itemId;
+  final Value<String> field;
+  final Value<String> state;
+  final Value<String?> sourceText;
+  final Value<String?> value;
+  final Value<String?> candidates;
+  final Value<String?> originalReadValue;
+  final Value<int> rowid;
+  const CaptureFieldsCompanion({
+    this.itemId = const Value.absent(),
+    this.field = const Value.absent(),
+    this.state = const Value.absent(),
+    this.sourceText = const Value.absent(),
+    this.value = const Value.absent(),
+    this.candidates = const Value.absent(),
+    this.originalReadValue = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CaptureFieldsCompanion.insert({
+    required String itemId,
+    required String field,
+    required String state,
+    this.sourceText = const Value.absent(),
+    this.value = const Value.absent(),
+    this.candidates = const Value.absent(),
+    this.originalReadValue = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : itemId = Value(itemId),
+       field = Value(field),
+       state = Value(state);
+  static Insertable<CaptureFieldRow> custom({
+    Expression<String>? itemId,
+    Expression<String>? field,
+    Expression<String>? state,
+    Expression<String>? sourceText,
+    Expression<String>? value,
+    Expression<String>? candidates,
+    Expression<String>? originalReadValue,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (itemId != null) 'item_id': itemId,
+      if (field != null) 'field': field,
+      if (state != null) 'state': state,
+      if (sourceText != null) 'source_text': sourceText,
+      if (value != null) 'value': value,
+      if (candidates != null) 'candidates': candidates,
+      if (originalReadValue != null) 'original_read_value': originalReadValue,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CaptureFieldsCompanion copyWith({
+    Value<String>? itemId,
+    Value<String>? field,
+    Value<String>? state,
+    Value<String?>? sourceText,
+    Value<String?>? value,
+    Value<String?>? candidates,
+    Value<String?>? originalReadValue,
+    Value<int>? rowid,
+  }) {
+    return CaptureFieldsCompanion(
+      itemId: itemId ?? this.itemId,
+      field: field ?? this.field,
+      state: state ?? this.state,
+      sourceText: sourceText ?? this.sourceText,
+      value: value ?? this.value,
+      candidates: candidates ?? this.candidates,
+      originalReadValue: originalReadValue ?? this.originalReadValue,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (itemId.present) {
+      map['item_id'] = Variable<String>(itemId.value);
+    }
+    if (field.present) {
+      map['field'] = Variable<String>(field.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (sourceText.present) {
+      map['source_text'] = Variable<String>(sourceText.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<String>(value.value);
+    }
+    if (candidates.present) {
+      map['candidates'] = Variable<String>(candidates.value);
+    }
+    if (originalReadValue.present) {
+      map['original_read_value'] = Variable<String>(originalReadValue.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CaptureFieldsCompanion(')
+          ..write('itemId: $itemId, ')
+          ..write('field: $field, ')
+          ..write('state: $state, ')
+          ..write('sourceText: $sourceText, ')
+          ..write('value: $value, ')
+          ..write('candidates: $candidates, ')
+          ..write('originalReadValue: $originalReadValue, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CaptureDuplicateFlagsTable extends CaptureDuplicateFlags
+    with TableInfo<$CaptureDuplicateFlagsTable, CaptureDuplicateFlagRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CaptureDuplicateFlagsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
+    'item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ruleMeta = const VerificationMeta('rule');
+  @override
+  late final GeneratedColumn<String> rule = GeneratedColumn<String>(
+    'rule',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _otherItemIdMeta = const VerificationMeta(
+    'otherItemId',
+  );
+  @override
+  late final GeneratedColumn<String> otherItemId = GeneratedColumn<String>(
+    'other_item_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _otherOperationIdMeta = const VerificationMeta(
+    'otherOperationId',
+  );
+  @override
+  late final GeneratedColumn<String> otherOperationId = GeneratedColumn<String>(
+    'other_operation_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _resolvedMeta = const VerificationMeta(
+    'resolved',
+  );
+  @override
+  late final GeneratedColumn<String> resolved = GeneratedColumn<String>(
+    'resolved',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    itemId,
+    position,
+    kind,
+    rule,
+    otherItemId,
+    otherOperationId,
+    resolved,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'capture_duplicate_flags';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CaptureDuplicateFlagRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemIdMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('rule')) {
+      context.handle(
+        _ruleMeta,
+        rule.isAcceptableOrUnknown(data['rule']!, _ruleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ruleMeta);
+    }
+    if (data.containsKey('other_item_id')) {
+      context.handle(
+        _otherItemIdMeta,
+        otherItemId.isAcceptableOrUnknown(
+          data['other_item_id']!,
+          _otherItemIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('other_operation_id')) {
+      context.handle(
+        _otherOperationIdMeta,
+        otherOperationId.isAcceptableOrUnknown(
+          data['other_operation_id']!,
+          _otherOperationIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('resolved')) {
+      context.handle(
+        _resolvedMeta,
+        resolved.isAcceptableOrUnknown(data['resolved']!, _resolvedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_resolvedMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {itemId, position};
+  @override
+  CaptureDuplicateFlagRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CaptureDuplicateFlagRow(
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      rule: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rule'],
+      )!,
+      otherItemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}other_item_id'],
+      ),
+      otherOperationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}other_operation_id'],
+      ),
+      resolved: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}resolved'],
+      )!,
+    );
+  }
+
+  @override
+  $CaptureDuplicateFlagsTable createAlias(String alias) {
+    return $CaptureDuplicateFlagsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class CaptureDuplicateFlagRow extends DataClass
+    implements Insertable<CaptureDuplicateFlagRow> {
+  final String itemId;
+  final int position;
+  final String kind;
+  final String rule;
+  final String? otherItemId;
+  final String? otherOperationId;
+  final String resolved;
+  const CaptureDuplicateFlagRow({
+    required this.itemId,
+    required this.position,
+    required this.kind,
+    required this.rule,
+    this.otherItemId,
+    this.otherOperationId,
+    required this.resolved,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['item_id'] = Variable<String>(itemId);
+    map['position'] = Variable<int>(position);
+    map['kind'] = Variable<String>(kind);
+    map['rule'] = Variable<String>(rule);
+    if (!nullToAbsent || otherItemId != null) {
+      map['other_item_id'] = Variable<String>(otherItemId);
+    }
+    if (!nullToAbsent || otherOperationId != null) {
+      map['other_operation_id'] = Variable<String>(otherOperationId);
+    }
+    map['resolved'] = Variable<String>(resolved);
+    return map;
+  }
+
+  CaptureDuplicateFlagsCompanion toCompanion(bool nullToAbsent) {
+    return CaptureDuplicateFlagsCompanion(
+      itemId: Value(itemId),
+      position: Value(position),
+      kind: Value(kind),
+      rule: Value(rule),
+      otherItemId: otherItemId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(otherItemId),
+      otherOperationId: otherOperationId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(otherOperationId),
+      resolved: Value(resolved),
+    );
+  }
+
+  factory CaptureDuplicateFlagRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CaptureDuplicateFlagRow(
+      itemId: serializer.fromJson<String>(json['itemId']),
+      position: serializer.fromJson<int>(json['position']),
+      kind: serializer.fromJson<String>(json['kind']),
+      rule: serializer.fromJson<String>(json['rule']),
+      otherItemId: serializer.fromJson<String?>(json['otherItemId']),
+      otherOperationId: serializer.fromJson<String?>(json['otherOperationId']),
+      resolved: serializer.fromJson<String>(json['resolved']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'itemId': serializer.toJson<String>(itemId),
+      'position': serializer.toJson<int>(position),
+      'kind': serializer.toJson<String>(kind),
+      'rule': serializer.toJson<String>(rule),
+      'otherItemId': serializer.toJson<String?>(otherItemId),
+      'otherOperationId': serializer.toJson<String?>(otherOperationId),
+      'resolved': serializer.toJson<String>(resolved),
+    };
+  }
+
+  CaptureDuplicateFlagRow copyWith({
+    String? itemId,
+    int? position,
+    String? kind,
+    String? rule,
+    Value<String?> otherItemId = const Value.absent(),
+    Value<String?> otherOperationId = const Value.absent(),
+    String? resolved,
+  }) => CaptureDuplicateFlagRow(
+    itemId: itemId ?? this.itemId,
+    position: position ?? this.position,
+    kind: kind ?? this.kind,
+    rule: rule ?? this.rule,
+    otherItemId: otherItemId.present ? otherItemId.value : this.otherItemId,
+    otherOperationId: otherOperationId.present
+        ? otherOperationId.value
+        : this.otherOperationId,
+    resolved: resolved ?? this.resolved,
+  );
+  CaptureDuplicateFlagRow copyWithCompanion(
+    CaptureDuplicateFlagsCompanion data,
+  ) {
+    return CaptureDuplicateFlagRow(
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+      position: data.position.present ? data.position.value : this.position,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      rule: data.rule.present ? data.rule.value : this.rule,
+      otherItemId: data.otherItemId.present
+          ? data.otherItemId.value
+          : this.otherItemId,
+      otherOperationId: data.otherOperationId.present
+          ? data.otherOperationId.value
+          : this.otherOperationId,
+      resolved: data.resolved.present ? data.resolved.value : this.resolved,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CaptureDuplicateFlagRow(')
+          ..write('itemId: $itemId, ')
+          ..write('position: $position, ')
+          ..write('kind: $kind, ')
+          ..write('rule: $rule, ')
+          ..write('otherItemId: $otherItemId, ')
+          ..write('otherOperationId: $otherOperationId, ')
+          ..write('resolved: $resolved')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    itemId,
+    position,
+    kind,
+    rule,
+    otherItemId,
+    otherOperationId,
+    resolved,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CaptureDuplicateFlagRow &&
+          other.itemId == this.itemId &&
+          other.position == this.position &&
+          other.kind == this.kind &&
+          other.rule == this.rule &&
+          other.otherItemId == this.otherItemId &&
+          other.otherOperationId == this.otherOperationId &&
+          other.resolved == this.resolved);
+}
+
+class CaptureDuplicateFlagsCompanion
+    extends UpdateCompanion<CaptureDuplicateFlagRow> {
+  final Value<String> itemId;
+  final Value<int> position;
+  final Value<String> kind;
+  final Value<String> rule;
+  final Value<String?> otherItemId;
+  final Value<String?> otherOperationId;
+  final Value<String> resolved;
+  final Value<int> rowid;
+  const CaptureDuplicateFlagsCompanion({
+    this.itemId = const Value.absent(),
+    this.position = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.rule = const Value.absent(),
+    this.otherItemId = const Value.absent(),
+    this.otherOperationId = const Value.absent(),
+    this.resolved = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CaptureDuplicateFlagsCompanion.insert({
+    required String itemId,
+    required int position,
+    required String kind,
+    required String rule,
+    this.otherItemId = const Value.absent(),
+    this.otherOperationId = const Value.absent(),
+    required String resolved,
+    this.rowid = const Value.absent(),
+  }) : itemId = Value(itemId),
+       position = Value(position),
+       kind = Value(kind),
+       rule = Value(rule),
+       resolved = Value(resolved);
+  static Insertable<CaptureDuplicateFlagRow> custom({
+    Expression<String>? itemId,
+    Expression<int>? position,
+    Expression<String>? kind,
+    Expression<String>? rule,
+    Expression<String>? otherItemId,
+    Expression<String>? otherOperationId,
+    Expression<String>? resolved,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (itemId != null) 'item_id': itemId,
+      if (position != null) 'position': position,
+      if (kind != null) 'kind': kind,
+      if (rule != null) 'rule': rule,
+      if (otherItemId != null) 'other_item_id': otherItemId,
+      if (otherOperationId != null) 'other_operation_id': otherOperationId,
+      if (resolved != null) 'resolved': resolved,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CaptureDuplicateFlagsCompanion copyWith({
+    Value<String>? itemId,
+    Value<int>? position,
+    Value<String>? kind,
+    Value<String>? rule,
+    Value<String?>? otherItemId,
+    Value<String?>? otherOperationId,
+    Value<String>? resolved,
+    Value<int>? rowid,
+  }) {
+    return CaptureDuplicateFlagsCompanion(
+      itemId: itemId ?? this.itemId,
+      position: position ?? this.position,
+      kind: kind ?? this.kind,
+      rule: rule ?? this.rule,
+      otherItemId: otherItemId ?? this.otherItemId,
+      otherOperationId: otherOperationId ?? this.otherOperationId,
+      resolved: resolved ?? this.resolved,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (itemId.present) {
+      map['item_id'] = Variable<String>(itemId.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (rule.present) {
+      map['rule'] = Variable<String>(rule.value);
+    }
+    if (otherItemId.present) {
+      map['other_item_id'] = Variable<String>(otherItemId.value);
+    }
+    if (otherOperationId.present) {
+      map['other_operation_id'] = Variable<String>(otherOperationId.value);
+    }
+    if (resolved.present) {
+      map['resolved'] = Variable<String>(resolved.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CaptureDuplicateFlagsCompanion(')
+          ..write('itemId: $itemId, ')
+          ..write('position: $position, ')
+          ..write('kind: $kind, ')
+          ..write('rule: $rule, ')
+          ..write('otherItemId: $otherItemId, ')
+          ..write('otherOperationId: $otherOperationId, ')
+          ..write('resolved: $resolved, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CaptureLinksTable extends CaptureLinks
+    with TableInfo<$CaptureLinksTable, CaptureLinkRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CaptureLinksTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _captureItemIdMeta = const VerificationMeta(
+    'captureItemId',
+  );
+  @override
+  late final GeneratedColumn<String> captureItemId = GeneratedColumn<String>(
+    'capture_item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _operationIdMeta = const VerificationMeta(
+    'operationId',
+  );
+  @override
+  late final GeneratedColumn<String> operationId = GeneratedColumn<String>(
+    'operation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _attachmentIdMeta = const VerificationMeta(
+    'attachmentId',
+  );
+  @override
+  late final GeneratedColumn<String> attachmentId = GeneratedColumn<String>(
+    'attachment_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _linkedAtUtcMeta = const VerificationMeta(
+    'linkedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> linkedAtUtc = GeneratedColumn<int>(
+    'linked_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    captureItemId,
+    operationId,
+    attachmentId,
+    linkedAtUtc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'capture_links';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CaptureLinkRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('capture_item_id')) {
+      context.handle(
+        _captureItemIdMeta,
+        captureItemId.isAcceptableOrUnknown(
+          data['capture_item_id']!,
+          _captureItemIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_captureItemIdMeta);
+    }
+    if (data.containsKey('operation_id')) {
+      context.handle(
+        _operationIdMeta,
+        operationId.isAcceptableOrUnknown(
+          data['operation_id']!,
+          _operationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_operationIdMeta);
+    }
+    if (data.containsKey('attachment_id')) {
+      context.handle(
+        _attachmentIdMeta,
+        attachmentId.isAcceptableOrUnknown(
+          data['attachment_id']!,
+          _attachmentIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('linked_at_utc')) {
+      context.handle(
+        _linkedAtUtcMeta,
+        linkedAtUtc.isAcceptableOrUnknown(
+          data['linked_at_utc']!,
+          _linkedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_linkedAtUtcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {captureItemId};
+  @override
+  CaptureLinkRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CaptureLinkRow(
+      captureItemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}capture_item_id'],
+      )!,
+      operationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation_id'],
+      )!,
+      attachmentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}attachment_id'],
+      ),
+      linkedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}linked_at_utc'],
+      )!,
+    );
+  }
+
+  @override
+  $CaptureLinksTable createAlias(String alias) {
+    return $CaptureLinksTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class CaptureLinkRow extends DataClass implements Insertable<CaptureLinkRow> {
+  final String captureItemId;
+  final String operationId;
+  final String? attachmentId;
+  final int linkedAtUtc;
+  const CaptureLinkRow({
+    required this.captureItemId,
+    required this.operationId,
+    this.attachmentId,
+    required this.linkedAtUtc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['capture_item_id'] = Variable<String>(captureItemId);
+    map['operation_id'] = Variable<String>(operationId);
+    if (!nullToAbsent || attachmentId != null) {
+      map['attachment_id'] = Variable<String>(attachmentId);
+    }
+    map['linked_at_utc'] = Variable<int>(linkedAtUtc);
+    return map;
+  }
+
+  CaptureLinksCompanion toCompanion(bool nullToAbsent) {
+    return CaptureLinksCompanion(
+      captureItemId: Value(captureItemId),
+      operationId: Value(operationId),
+      attachmentId: attachmentId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(attachmentId),
+      linkedAtUtc: Value(linkedAtUtc),
+    );
+  }
+
+  factory CaptureLinkRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CaptureLinkRow(
+      captureItemId: serializer.fromJson<String>(json['captureItemId']),
+      operationId: serializer.fromJson<String>(json['operationId']),
+      attachmentId: serializer.fromJson<String?>(json['attachmentId']),
+      linkedAtUtc: serializer.fromJson<int>(json['linkedAtUtc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'captureItemId': serializer.toJson<String>(captureItemId),
+      'operationId': serializer.toJson<String>(operationId),
+      'attachmentId': serializer.toJson<String?>(attachmentId),
+      'linkedAtUtc': serializer.toJson<int>(linkedAtUtc),
+    };
+  }
+
+  CaptureLinkRow copyWith({
+    String? captureItemId,
+    String? operationId,
+    Value<String?> attachmentId = const Value.absent(),
+    int? linkedAtUtc,
+  }) => CaptureLinkRow(
+    captureItemId: captureItemId ?? this.captureItemId,
+    operationId: operationId ?? this.operationId,
+    attachmentId: attachmentId.present ? attachmentId.value : this.attachmentId,
+    linkedAtUtc: linkedAtUtc ?? this.linkedAtUtc,
+  );
+  CaptureLinkRow copyWithCompanion(CaptureLinksCompanion data) {
+    return CaptureLinkRow(
+      captureItemId: data.captureItemId.present
+          ? data.captureItemId.value
+          : this.captureItemId,
+      operationId: data.operationId.present
+          ? data.operationId.value
+          : this.operationId,
+      attachmentId: data.attachmentId.present
+          ? data.attachmentId.value
+          : this.attachmentId,
+      linkedAtUtc: data.linkedAtUtc.present
+          ? data.linkedAtUtc.value
+          : this.linkedAtUtc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CaptureLinkRow(')
+          ..write('captureItemId: $captureItemId, ')
+          ..write('operationId: $operationId, ')
+          ..write('attachmentId: $attachmentId, ')
+          ..write('linkedAtUtc: $linkedAtUtc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(captureItemId, operationId, attachmentId, linkedAtUtc);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CaptureLinkRow &&
+          other.captureItemId == this.captureItemId &&
+          other.operationId == this.operationId &&
+          other.attachmentId == this.attachmentId &&
+          other.linkedAtUtc == this.linkedAtUtc);
+}
+
+class CaptureLinksCompanion extends UpdateCompanion<CaptureLinkRow> {
+  final Value<String> captureItemId;
+  final Value<String> operationId;
+  final Value<String?> attachmentId;
+  final Value<int> linkedAtUtc;
+  final Value<int> rowid;
+  const CaptureLinksCompanion({
+    this.captureItemId = const Value.absent(),
+    this.operationId = const Value.absent(),
+    this.attachmentId = const Value.absent(),
+    this.linkedAtUtc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CaptureLinksCompanion.insert({
+    required String captureItemId,
+    required String operationId,
+    this.attachmentId = const Value.absent(),
+    required int linkedAtUtc,
+    this.rowid = const Value.absent(),
+  }) : captureItemId = Value(captureItemId),
+       operationId = Value(operationId),
+       linkedAtUtc = Value(linkedAtUtc);
+  static Insertable<CaptureLinkRow> custom({
+    Expression<String>? captureItemId,
+    Expression<String>? operationId,
+    Expression<String>? attachmentId,
+    Expression<int>? linkedAtUtc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (captureItemId != null) 'capture_item_id': captureItemId,
+      if (operationId != null) 'operation_id': operationId,
+      if (attachmentId != null) 'attachment_id': attachmentId,
+      if (linkedAtUtc != null) 'linked_at_utc': linkedAtUtc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CaptureLinksCompanion copyWith({
+    Value<String>? captureItemId,
+    Value<String>? operationId,
+    Value<String?>? attachmentId,
+    Value<int>? linkedAtUtc,
+    Value<int>? rowid,
+  }) {
+    return CaptureLinksCompanion(
+      captureItemId: captureItemId ?? this.captureItemId,
+      operationId: operationId ?? this.operationId,
+      attachmentId: attachmentId ?? this.attachmentId,
+      linkedAtUtc: linkedAtUtc ?? this.linkedAtUtc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (captureItemId.present) {
+      map['capture_item_id'] = Variable<String>(captureItemId.value);
+    }
+    if (operationId.present) {
+      map['operation_id'] = Variable<String>(operationId.value);
+    }
+    if (attachmentId.present) {
+      map['attachment_id'] = Variable<String>(attachmentId.value);
+    }
+    if (linkedAtUtc.present) {
+      map['linked_at_utc'] = Variable<int>(linkedAtUtc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CaptureLinksCompanion(')
+          ..write('captureItemId: $captureItemId, ')
+          ..write('operationId: $operationId, ')
+          ..write('attachmentId: $attachmentId, ')
+          ..write('linkedAtUtc: $linkedAtUtc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $OperationAttachmentsTable extends OperationAttachments
+    with TableInfo<$OperationAttachmentsTable, OperationAttachmentRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $OperationAttachmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _operationIdMeta = const VerificationMeta(
+    'operationId',
+  );
+  @override
+  late final GeneratedColumn<String> operationId = GeneratedColumn<String>(
+    'operation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _attachmentIdMeta = const VerificationMeta(
+    'attachmentId',
+  );
+  @override
+  late final GeneratedColumn<String> attachmentId = GeneratedColumn<String>(
+    'attachment_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [operationId, attachmentId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'operation_attachments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<OperationAttachmentRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('operation_id')) {
+      context.handle(
+        _operationIdMeta,
+        operationId.isAcceptableOrUnknown(
+          data['operation_id']!,
+          _operationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_operationIdMeta);
+    }
+    if (data.containsKey('attachment_id')) {
+      context.handle(
+        _attachmentIdMeta,
+        attachmentId.isAcceptableOrUnknown(
+          data['attachment_id']!,
+          _attachmentIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_attachmentIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {operationId, attachmentId};
+  @override
+  OperationAttachmentRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return OperationAttachmentRow(
+      operationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation_id'],
+      )!,
+      attachmentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}attachment_id'],
+      )!,
+    );
+  }
+
+  @override
+  $OperationAttachmentsTable createAlias(String alias) {
+    return $OperationAttachmentsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class OperationAttachmentRow extends DataClass
+    implements Insertable<OperationAttachmentRow> {
+  final String operationId;
+  final String attachmentId;
+  const OperationAttachmentRow({
+    required this.operationId,
+    required this.attachmentId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['operation_id'] = Variable<String>(operationId);
+    map['attachment_id'] = Variable<String>(attachmentId);
+    return map;
+  }
+
+  OperationAttachmentsCompanion toCompanion(bool nullToAbsent) {
+    return OperationAttachmentsCompanion(
+      operationId: Value(operationId),
+      attachmentId: Value(attachmentId),
+    );
+  }
+
+  factory OperationAttachmentRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return OperationAttachmentRow(
+      operationId: serializer.fromJson<String>(json['operationId']),
+      attachmentId: serializer.fromJson<String>(json['attachmentId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'operationId': serializer.toJson<String>(operationId),
+      'attachmentId': serializer.toJson<String>(attachmentId),
+    };
+  }
+
+  OperationAttachmentRow copyWith({
+    String? operationId,
+    String? attachmentId,
+  }) => OperationAttachmentRow(
+    operationId: operationId ?? this.operationId,
+    attachmentId: attachmentId ?? this.attachmentId,
+  );
+  OperationAttachmentRow copyWithCompanion(OperationAttachmentsCompanion data) {
+    return OperationAttachmentRow(
+      operationId: data.operationId.present
+          ? data.operationId.value
+          : this.operationId,
+      attachmentId: data.attachmentId.present
+          ? data.attachmentId.value
+          : this.attachmentId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OperationAttachmentRow(')
+          ..write('operationId: $operationId, ')
+          ..write('attachmentId: $attachmentId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(operationId, attachmentId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is OperationAttachmentRow &&
+          other.operationId == this.operationId &&
+          other.attachmentId == this.attachmentId);
+}
+
+class OperationAttachmentsCompanion
+    extends UpdateCompanion<OperationAttachmentRow> {
+  final Value<String> operationId;
+  final Value<String> attachmentId;
+  final Value<int> rowid;
+  const OperationAttachmentsCompanion({
+    this.operationId = const Value.absent(),
+    this.attachmentId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  OperationAttachmentsCompanion.insert({
+    required String operationId,
+    required String attachmentId,
+    this.rowid = const Value.absent(),
+  }) : operationId = Value(operationId),
+       attachmentId = Value(attachmentId);
+  static Insertable<OperationAttachmentRow> custom({
+    Expression<String>? operationId,
+    Expression<String>? attachmentId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (operationId != null) 'operation_id': operationId,
+      if (attachmentId != null) 'attachment_id': attachmentId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  OperationAttachmentsCompanion copyWith({
+    Value<String>? operationId,
+    Value<String>? attachmentId,
+    Value<int>? rowid,
+  }) {
+    return OperationAttachmentsCompanion(
+      operationId: operationId ?? this.operationId,
+      attachmentId: attachmentId ?? this.attachmentId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (operationId.present) {
+      map['operation_id'] = Variable<String>(operationId.value);
+    }
+    if (attachmentId.present) {
+      map['attachment_id'] = Variable<String>(attachmentId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OperationAttachmentsCompanion(')
+          ..write('operationId: $operationId, ')
+          ..write('attachmentId: $attachmentId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PaymentAttachmentsTable extends PaymentAttachments
+    with TableInfo<$PaymentAttachmentsTable, PaymentAttachmentRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PaymentAttachmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _paymentIdMeta = const VerificationMeta(
+    'paymentId',
+  );
+  @override
+  late final GeneratedColumn<String> paymentId = GeneratedColumn<String>(
+    'payment_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _attachmentIdMeta = const VerificationMeta(
+    'attachmentId',
+  );
+  @override
+  late final GeneratedColumn<String> attachmentId = GeneratedColumn<String>(
+    'attachment_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [paymentId, attachmentId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'payment_attachments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PaymentAttachmentRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('payment_id')) {
+      context.handle(
+        _paymentIdMeta,
+        paymentId.isAcceptableOrUnknown(data['payment_id']!, _paymentIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_paymentIdMeta);
+    }
+    if (data.containsKey('attachment_id')) {
+      context.handle(
+        _attachmentIdMeta,
+        attachmentId.isAcceptableOrUnknown(
+          data['attachment_id']!,
+          _attachmentIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_attachmentIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {paymentId, attachmentId};
+  @override
+  PaymentAttachmentRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PaymentAttachmentRow(
+      paymentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_id'],
+      )!,
+      attachmentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}attachment_id'],
+      )!,
+    );
+  }
+
+  @override
+  $PaymentAttachmentsTable createAlias(String alias) {
+    return $PaymentAttachmentsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class PaymentAttachmentRow extends DataClass
+    implements Insertable<PaymentAttachmentRow> {
+  final String paymentId;
+  final String attachmentId;
+  const PaymentAttachmentRow({
+    required this.paymentId,
+    required this.attachmentId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['payment_id'] = Variable<String>(paymentId);
+    map['attachment_id'] = Variable<String>(attachmentId);
+    return map;
+  }
+
+  PaymentAttachmentsCompanion toCompanion(bool nullToAbsent) {
+    return PaymentAttachmentsCompanion(
+      paymentId: Value(paymentId),
+      attachmentId: Value(attachmentId),
+    );
+  }
+
+  factory PaymentAttachmentRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PaymentAttachmentRow(
+      paymentId: serializer.fromJson<String>(json['paymentId']),
+      attachmentId: serializer.fromJson<String>(json['attachmentId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'paymentId': serializer.toJson<String>(paymentId),
+      'attachmentId': serializer.toJson<String>(attachmentId),
+    };
+  }
+
+  PaymentAttachmentRow copyWith({String? paymentId, String? attachmentId}) =>
+      PaymentAttachmentRow(
+        paymentId: paymentId ?? this.paymentId,
+        attachmentId: attachmentId ?? this.attachmentId,
+      );
+  PaymentAttachmentRow copyWithCompanion(PaymentAttachmentsCompanion data) {
+    return PaymentAttachmentRow(
+      paymentId: data.paymentId.present ? data.paymentId.value : this.paymentId,
+      attachmentId: data.attachmentId.present
+          ? data.attachmentId.value
+          : this.attachmentId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PaymentAttachmentRow(')
+          ..write('paymentId: $paymentId, ')
+          ..write('attachmentId: $attachmentId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(paymentId, attachmentId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PaymentAttachmentRow &&
+          other.paymentId == this.paymentId &&
+          other.attachmentId == this.attachmentId);
+}
+
+class PaymentAttachmentsCompanion
+    extends UpdateCompanion<PaymentAttachmentRow> {
+  final Value<String> paymentId;
+  final Value<String> attachmentId;
+  final Value<int> rowid;
+  const PaymentAttachmentsCompanion({
+    this.paymentId = const Value.absent(),
+    this.attachmentId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PaymentAttachmentsCompanion.insert({
+    required String paymentId,
+    required String attachmentId,
+    this.rowid = const Value.absent(),
+  }) : paymentId = Value(paymentId),
+       attachmentId = Value(attachmentId);
+  static Insertable<PaymentAttachmentRow> custom({
+    Expression<String>? paymentId,
+    Expression<String>? attachmentId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (paymentId != null) 'payment_id': paymentId,
+      if (attachmentId != null) 'attachment_id': attachmentId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PaymentAttachmentsCompanion copyWith({
+    Value<String>? paymentId,
+    Value<String>? attachmentId,
+    Value<int>? rowid,
+  }) {
+    return PaymentAttachmentsCompanion(
+      paymentId: paymentId ?? this.paymentId,
+      attachmentId: attachmentId ?? this.attachmentId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (paymentId.present) {
+      map['payment_id'] = Variable<String>(paymentId.value);
+    }
+    if (attachmentId.present) {
+      map['attachment_id'] = Variable<String>(attachmentId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PaymentAttachmentsCompanion(')
+          ..write('paymentId: $paymentId, ')
+          ..write('attachmentId: $attachmentId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BackupHistoryTable extends BackupHistory
+    with TableInfo<$BackupHistoryTable, BackupHistoryRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BackupHistoryTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _outcomeMeta = const VerificationMeta(
+    'outcome',
+  );
+  @override
+  late final GeneratedColumn<String> outcome = GeneratedColumn<String>(
+    'outcome',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _containerVersionMeta = const VerificationMeta(
+    'containerVersion',
+  );
+  @override
+  late final GeneratedColumn<int> containerVersion = GeneratedColumn<int>(
+    'container_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _schemaVersionMeta = const VerificationMeta(
+    'schemaVersion',
+  );
+  @override
+  late final GeneratedColumn<int> schemaVersion = GeneratedColumn<int>(
+    'schema_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ledgerRevisionMeta = const VerificationMeta(
+    'ledgerRevision',
+  );
+  @override
+  late final GeneratedColumn<int> ledgerRevision = GeneratedColumn<int>(
+    'ledger_revision',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _verifiedAtUtcMeta = const VerificationMeta(
+    'verifiedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> verifiedAtUtc = GeneratedColumn<int>(
+    'verified_at_utc',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _outboxNameMeta = const VerificationMeta(
+    'outboxName',
+  );
+  @override
+  late final GeneratedColumn<String> outboxName = GeneratedColumn<String>(
+    'outbox_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    kind,
+    outcome,
+    containerVersion,
+    schemaVersion,
+    ledgerRevision,
+    createdAtUtc,
+    verifiedAtUtc,
+    outboxName,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'backup_history';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BackupHistoryRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('outcome')) {
+      context.handle(
+        _outcomeMeta,
+        outcome.isAcceptableOrUnknown(data['outcome']!, _outcomeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_outcomeMeta);
+    }
+    if (data.containsKey('container_version')) {
+      context.handle(
+        _containerVersionMeta,
+        containerVersion.isAcceptableOrUnknown(
+          data['container_version']!,
+          _containerVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_containerVersionMeta);
+    }
+    if (data.containsKey('schema_version')) {
+      context.handle(
+        _schemaVersionMeta,
+        schemaVersion.isAcceptableOrUnknown(
+          data['schema_version']!,
+          _schemaVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('ledger_revision')) {
+      context.handle(
+        _ledgerRevisionMeta,
+        ledgerRevision.isAcceptableOrUnknown(
+          data['ledger_revision']!,
+          _ledgerRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    if (data.containsKey('verified_at_utc')) {
+      context.handle(
+        _verifiedAtUtcMeta,
+        verifiedAtUtc.isAcceptableOrUnknown(
+          data['verified_at_utc']!,
+          _verifiedAtUtcMeta,
+        ),
+      );
+    }
+    if (data.containsKey('outbox_name')) {
+      context.handle(
+        _outboxNameMeta,
+        outboxName.isAcceptableOrUnknown(data['outbox_name']!, _outboxNameMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BackupHistoryRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BackupHistoryRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      outcome: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}outcome'],
+      )!,
+      containerVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}container_version'],
+      )!,
+      schemaVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}schema_version'],
+      ),
+      ledgerRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ledger_revision'],
+      ),
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+      verifiedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}verified_at_utc'],
+      ),
+      outboxName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}outbox_name'],
+      ),
+    );
+  }
+
+  @override
+  $BackupHistoryTable createAlias(String alias) {
+    return $BackupHistoryTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class BackupHistoryRow extends DataClass
+    implements Insertable<BackupHistoryRow> {
+  final String id;
+  final String kind;
+  final String outcome;
+  final int containerVersion;
+  final int? schemaVersion;
+  final int? ledgerRevision;
+  final int createdAtUtc;
+  final int? verifiedAtUtc;
+  final String? outboxName;
+  const BackupHistoryRow({
+    required this.id,
+    required this.kind,
+    required this.outcome,
+    required this.containerVersion,
+    this.schemaVersion,
+    this.ledgerRevision,
+    required this.createdAtUtc,
+    this.verifiedAtUtc,
+    this.outboxName,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['kind'] = Variable<String>(kind);
+    map['outcome'] = Variable<String>(outcome);
+    map['container_version'] = Variable<int>(containerVersion);
+    if (!nullToAbsent || schemaVersion != null) {
+      map['schema_version'] = Variable<int>(schemaVersion);
+    }
+    if (!nullToAbsent || ledgerRevision != null) {
+      map['ledger_revision'] = Variable<int>(ledgerRevision);
+    }
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    if (!nullToAbsent || verifiedAtUtc != null) {
+      map['verified_at_utc'] = Variable<int>(verifiedAtUtc);
+    }
+    if (!nullToAbsent || outboxName != null) {
+      map['outbox_name'] = Variable<String>(outboxName);
+    }
+    return map;
+  }
+
+  BackupHistoryCompanion toCompanion(bool nullToAbsent) {
+    return BackupHistoryCompanion(
+      id: Value(id),
+      kind: Value(kind),
+      outcome: Value(outcome),
+      containerVersion: Value(containerVersion),
+      schemaVersion: schemaVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(schemaVersion),
+      ledgerRevision: ledgerRevision == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ledgerRevision),
+      createdAtUtc: Value(createdAtUtc),
+      verifiedAtUtc: verifiedAtUtc == null && nullToAbsent
+          ? const Value.absent()
+          : Value(verifiedAtUtc),
+      outboxName: outboxName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(outboxName),
+    );
+  }
+
+  factory BackupHistoryRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BackupHistoryRow(
+      id: serializer.fromJson<String>(json['id']),
+      kind: serializer.fromJson<String>(json['kind']),
+      outcome: serializer.fromJson<String>(json['outcome']),
+      containerVersion: serializer.fromJson<int>(json['containerVersion']),
+      schemaVersion: serializer.fromJson<int?>(json['schemaVersion']),
+      ledgerRevision: serializer.fromJson<int?>(json['ledgerRevision']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+      verifiedAtUtc: serializer.fromJson<int?>(json['verifiedAtUtc']),
+      outboxName: serializer.fromJson<String?>(json['outboxName']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'kind': serializer.toJson<String>(kind),
+      'outcome': serializer.toJson<String>(outcome),
+      'containerVersion': serializer.toJson<int>(containerVersion),
+      'schemaVersion': serializer.toJson<int?>(schemaVersion),
+      'ledgerRevision': serializer.toJson<int?>(ledgerRevision),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+      'verifiedAtUtc': serializer.toJson<int?>(verifiedAtUtc),
+      'outboxName': serializer.toJson<String?>(outboxName),
+    };
+  }
+
+  BackupHistoryRow copyWith({
+    String? id,
+    String? kind,
+    String? outcome,
+    int? containerVersion,
+    Value<int?> schemaVersion = const Value.absent(),
+    Value<int?> ledgerRevision = const Value.absent(),
+    int? createdAtUtc,
+    Value<int?> verifiedAtUtc = const Value.absent(),
+    Value<String?> outboxName = const Value.absent(),
+  }) => BackupHistoryRow(
+    id: id ?? this.id,
+    kind: kind ?? this.kind,
+    outcome: outcome ?? this.outcome,
+    containerVersion: containerVersion ?? this.containerVersion,
+    schemaVersion: schemaVersion.present
+        ? schemaVersion.value
+        : this.schemaVersion,
+    ledgerRevision: ledgerRevision.present
+        ? ledgerRevision.value
+        : this.ledgerRevision,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    verifiedAtUtc: verifiedAtUtc.present
+        ? verifiedAtUtc.value
+        : this.verifiedAtUtc,
+    outboxName: outboxName.present ? outboxName.value : this.outboxName,
+  );
+  BackupHistoryRow copyWithCompanion(BackupHistoryCompanion data) {
+    return BackupHistoryRow(
+      id: data.id.present ? data.id.value : this.id,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      outcome: data.outcome.present ? data.outcome.value : this.outcome,
+      containerVersion: data.containerVersion.present
+          ? data.containerVersion.value
+          : this.containerVersion,
+      schemaVersion: data.schemaVersion.present
+          ? data.schemaVersion.value
+          : this.schemaVersion,
+      ledgerRevision: data.ledgerRevision.present
+          ? data.ledgerRevision.value
+          : this.ledgerRevision,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+      verifiedAtUtc: data.verifiedAtUtc.present
+          ? data.verifiedAtUtc.value
+          : this.verifiedAtUtc,
+      outboxName: data.outboxName.present
+          ? data.outboxName.value
+          : this.outboxName,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BackupHistoryRow(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('outcome: $outcome, ')
+          ..write('containerVersion: $containerVersion, ')
+          ..write('schemaVersion: $schemaVersion, ')
+          ..write('ledgerRevision: $ledgerRevision, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('verifiedAtUtc: $verifiedAtUtc, ')
+          ..write('outboxName: $outboxName')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    kind,
+    outcome,
+    containerVersion,
+    schemaVersion,
+    ledgerRevision,
+    createdAtUtc,
+    verifiedAtUtc,
+    outboxName,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BackupHistoryRow &&
+          other.id == this.id &&
+          other.kind == this.kind &&
+          other.outcome == this.outcome &&
+          other.containerVersion == this.containerVersion &&
+          other.schemaVersion == this.schemaVersion &&
+          other.ledgerRevision == this.ledgerRevision &&
+          other.createdAtUtc == this.createdAtUtc &&
+          other.verifiedAtUtc == this.verifiedAtUtc &&
+          other.outboxName == this.outboxName);
+}
+
+class BackupHistoryCompanion extends UpdateCompanion<BackupHistoryRow> {
+  final Value<String> id;
+  final Value<String> kind;
+  final Value<String> outcome;
+  final Value<int> containerVersion;
+  final Value<int?> schemaVersion;
+  final Value<int?> ledgerRevision;
+  final Value<int> createdAtUtc;
+  final Value<int?> verifiedAtUtc;
+  final Value<String?> outboxName;
+  final Value<int> rowid;
+  const BackupHistoryCompanion({
+    this.id = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.outcome = const Value.absent(),
+    this.containerVersion = const Value.absent(),
+    this.schemaVersion = const Value.absent(),
+    this.ledgerRevision = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.verifiedAtUtc = const Value.absent(),
+    this.outboxName = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BackupHistoryCompanion.insert({
+    required String id,
+    required String kind,
+    required String outcome,
+    required int containerVersion,
+    this.schemaVersion = const Value.absent(),
+    this.ledgerRevision = const Value.absent(),
+    required int createdAtUtc,
+    this.verifiedAtUtc = const Value.absent(),
+    this.outboxName = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       kind = Value(kind),
+       outcome = Value(outcome),
+       containerVersion = Value(containerVersion),
+       createdAtUtc = Value(createdAtUtc);
+  static Insertable<BackupHistoryRow> custom({
+    Expression<String>? id,
+    Expression<String>? kind,
+    Expression<String>? outcome,
+    Expression<int>? containerVersion,
+    Expression<int>? schemaVersion,
+    Expression<int>? ledgerRevision,
+    Expression<int>? createdAtUtc,
+    Expression<int>? verifiedAtUtc,
+    Expression<String>? outboxName,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (outcome != null) 'outcome': outcome,
+      if (containerVersion != null) 'container_version': containerVersion,
+      if (schemaVersion != null) 'schema_version': schemaVersion,
+      if (ledgerRevision != null) 'ledger_revision': ledgerRevision,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (verifiedAtUtc != null) 'verified_at_utc': verifiedAtUtc,
+      if (outboxName != null) 'outbox_name': outboxName,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BackupHistoryCompanion copyWith({
+    Value<String>? id,
+    Value<String>? kind,
+    Value<String>? outcome,
+    Value<int>? containerVersion,
+    Value<int?>? schemaVersion,
+    Value<int?>? ledgerRevision,
+    Value<int>? createdAtUtc,
+    Value<int?>? verifiedAtUtc,
+    Value<String?>? outboxName,
+    Value<int>? rowid,
+  }) {
+    return BackupHistoryCompanion(
+      id: id ?? this.id,
+      kind: kind ?? this.kind,
+      outcome: outcome ?? this.outcome,
+      containerVersion: containerVersion ?? this.containerVersion,
+      schemaVersion: schemaVersion ?? this.schemaVersion,
+      ledgerRevision: ledgerRevision ?? this.ledgerRevision,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      verifiedAtUtc: verifiedAtUtc ?? this.verifiedAtUtc,
+      outboxName: outboxName ?? this.outboxName,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (outcome.present) {
+      map['outcome'] = Variable<String>(outcome.value);
+    }
+    if (containerVersion.present) {
+      map['container_version'] = Variable<int>(containerVersion.value);
+    }
+    if (schemaVersion.present) {
+      map['schema_version'] = Variable<int>(schemaVersion.value);
+    }
+    if (ledgerRevision.present) {
+      map['ledger_revision'] = Variable<int>(ledgerRevision.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (verifiedAtUtc.present) {
+      map['verified_at_utc'] = Variable<int>(verifiedAtUtc.value);
+    }
+    if (outboxName.present) {
+      map['outbox_name'] = Variable<String>(outboxName.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BackupHistoryCompanion(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('outcome: $outcome, ')
+          ..write('containerVersion: $containerVersion, ')
+          ..write('schemaVersion: $schemaVersion, ')
+          ..write('ledgerRevision: $ledgerRevision, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('verifiedAtUtc: $verifiedAtUtc, ')
+          ..write('outboxName: $outboxName, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ExportHistoryTable extends ExportHistory
+    with TableInfo<$ExportHistoryTable, ExportHistoryRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExportHistoryTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _warningAcknowledgedAtUtcMeta =
+      const VerificationMeta('warningAcknowledgedAtUtc');
+  @override
+  late final GeneratedColumn<int> warningAcknowledgedAtUtc =
+      GeneratedColumn<int>(
+        'warning_acknowledged_at_utc',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _outcomeMeta = const VerificationMeta(
+    'outcome',
+  );
+  @override
+  late final GeneratedColumn<String> outcome = GeneratedColumn<String>(
+    'outcome',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    kind,
+    warningAcknowledgedAtUtc,
+    outcome,
+    createdAtUtc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'export_history';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ExportHistoryRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('warning_acknowledged_at_utc')) {
+      context.handle(
+        _warningAcknowledgedAtUtcMeta,
+        warningAcknowledgedAtUtc.isAcceptableOrUnknown(
+          data['warning_acknowledged_at_utc']!,
+          _warningAcknowledgedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_warningAcknowledgedAtUtcMeta);
+    }
+    if (data.containsKey('outcome')) {
+      context.handle(
+        _outcomeMeta,
+        outcome.isAcceptableOrUnknown(data['outcome']!, _outcomeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_outcomeMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ExportHistoryRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExportHistoryRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      warningAcknowledgedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}warning_acknowledged_at_utc'],
+      )!,
+      outcome: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}outcome'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+    );
+  }
+
+  @override
+  $ExportHistoryTable createAlias(String alias) {
+    return $ExportHistoryTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class ExportHistoryRow extends DataClass
+    implements Insertable<ExportHistoryRow> {
+  final String id;
+  final String kind;
+  final int warningAcknowledgedAtUtc;
+  final String outcome;
+  final int createdAtUtc;
+  const ExportHistoryRow({
+    required this.id,
+    required this.kind,
+    required this.warningAcknowledgedAtUtc,
+    required this.outcome,
+    required this.createdAtUtc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['kind'] = Variable<String>(kind);
+    map['warning_acknowledged_at_utc'] = Variable<int>(
+      warningAcknowledgedAtUtc,
+    );
+    map['outcome'] = Variable<String>(outcome);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    return map;
+  }
+
+  ExportHistoryCompanion toCompanion(bool nullToAbsent) {
+    return ExportHistoryCompanion(
+      id: Value(id),
+      kind: Value(kind),
+      warningAcknowledgedAtUtc: Value(warningAcknowledgedAtUtc),
+      outcome: Value(outcome),
+      createdAtUtc: Value(createdAtUtc),
+    );
+  }
+
+  factory ExportHistoryRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExportHistoryRow(
+      id: serializer.fromJson<String>(json['id']),
+      kind: serializer.fromJson<String>(json['kind']),
+      warningAcknowledgedAtUtc: serializer.fromJson<int>(
+        json['warningAcknowledgedAtUtc'],
+      ),
+      outcome: serializer.fromJson<String>(json['outcome']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'kind': serializer.toJson<String>(kind),
+      'warningAcknowledgedAtUtc': serializer.toJson<int>(
+        warningAcknowledgedAtUtc,
+      ),
+      'outcome': serializer.toJson<String>(outcome),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+    };
+  }
+
+  ExportHistoryRow copyWith({
+    String? id,
+    String? kind,
+    int? warningAcknowledgedAtUtc,
+    String? outcome,
+    int? createdAtUtc,
+  }) => ExportHistoryRow(
+    id: id ?? this.id,
+    kind: kind ?? this.kind,
+    warningAcknowledgedAtUtc:
+        warningAcknowledgedAtUtc ?? this.warningAcknowledgedAtUtc,
+    outcome: outcome ?? this.outcome,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+  );
+  ExportHistoryRow copyWithCompanion(ExportHistoryCompanion data) {
+    return ExportHistoryRow(
+      id: data.id.present ? data.id.value : this.id,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      warningAcknowledgedAtUtc: data.warningAcknowledgedAtUtc.present
+          ? data.warningAcknowledgedAtUtc.value
+          : this.warningAcknowledgedAtUtc,
+      outcome: data.outcome.present ? data.outcome.value : this.outcome,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExportHistoryRow(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('warningAcknowledgedAtUtc: $warningAcknowledgedAtUtc, ')
+          ..write('outcome: $outcome, ')
+          ..write('createdAtUtc: $createdAtUtc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, kind, warningAcknowledgedAtUtc, outcome, createdAtUtc);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExportHistoryRow &&
+          other.id == this.id &&
+          other.kind == this.kind &&
+          other.warningAcknowledgedAtUtc == this.warningAcknowledgedAtUtc &&
+          other.outcome == this.outcome &&
+          other.createdAtUtc == this.createdAtUtc);
+}
+
+class ExportHistoryCompanion extends UpdateCompanion<ExportHistoryRow> {
+  final Value<String> id;
+  final Value<String> kind;
+  final Value<int> warningAcknowledgedAtUtc;
+  final Value<String> outcome;
+  final Value<int> createdAtUtc;
+  final Value<int> rowid;
+  const ExportHistoryCompanion({
+    this.id = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.warningAcknowledgedAtUtc = const Value.absent(),
+    this.outcome = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExportHistoryCompanion.insert({
+    required String id,
+    required String kind,
+    required int warningAcknowledgedAtUtc,
+    required String outcome,
+    required int createdAtUtc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       kind = Value(kind),
+       warningAcknowledgedAtUtc = Value(warningAcknowledgedAtUtc),
+       outcome = Value(outcome),
+       createdAtUtc = Value(createdAtUtc);
+  static Insertable<ExportHistoryRow> custom({
+    Expression<String>? id,
+    Expression<String>? kind,
+    Expression<int>? warningAcknowledgedAtUtc,
+    Expression<String>? outcome,
+    Expression<int>? createdAtUtc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (warningAcknowledgedAtUtc != null)
+        'warning_acknowledged_at_utc': warningAcknowledgedAtUtc,
+      if (outcome != null) 'outcome': outcome,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExportHistoryCompanion copyWith({
+    Value<String>? id,
+    Value<String>? kind,
+    Value<int>? warningAcknowledgedAtUtc,
+    Value<String>? outcome,
+    Value<int>? createdAtUtc,
+    Value<int>? rowid,
+  }) {
+    return ExportHistoryCompanion(
+      id: id ?? this.id,
+      kind: kind ?? this.kind,
+      warningAcknowledgedAtUtc:
+          warningAcknowledgedAtUtc ?? this.warningAcknowledgedAtUtc,
+      outcome: outcome ?? this.outcome,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (warningAcknowledgedAtUtc.present) {
+      map['warning_acknowledged_at_utc'] = Variable<int>(
+        warningAcknowledgedAtUtc.value,
+      );
+    }
+    if (outcome.present) {
+      map['outcome'] = Variable<String>(outcome.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExportHistoryCompanion(')
+          ..write('id: $id, ')
+          ..write('kind: $kind, ')
+          ..write('warningAcknowledgedAtUtc: $warningAcknowledgedAtUtc, ')
+          ..write('outcome: $outcome, ')
+          ..write('createdAtUtc: $createdAtUtc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RestoreProvenanceTable extends RestoreProvenance
+    with TableInfo<$RestoreProvenanceTable, RestoreProvenanceRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RestoreProvenanceTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _restoreIdMeta = const VerificationMeta(
+    'restoreId',
+  );
+  @override
+  late final GeneratedColumn<String> restoreId = GeneratedColumn<String>(
+    'restore_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _restoredAtUtcMeta = const VerificationMeta(
+    'restoredAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> restoredAtUtc = GeneratedColumn<int>(
+    'restored_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _originDatasetIdMeta = const VerificationMeta(
+    'originDatasetId',
+  );
+  @override
+  late final GeneratedColumn<String> originDatasetId = GeneratedColumn<String>(
+    'origin_dataset_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _backupCreatedAtUtcMeta =
+      const VerificationMeta('backupCreatedAtUtc');
+  @override
+  late final GeneratedColumn<int> backupCreatedAtUtc = GeneratedColumn<int>(
+    'backup_created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _containerVersionMeta = const VerificationMeta(
+    'containerVersion',
+  );
+  @override
+  late final GeneratedColumn<int> containerVersion = GeneratedColumn<int>(
+    'container_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceSchemaVersionMeta =
+      const VerificationMeta('sourceSchemaVersion');
+  @override
+  late final GeneratedColumn<int> sourceSchemaVersion = GeneratedColumn<int>(
+    'source_schema_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    restoreId,
+    restoredAtUtc,
+    originDatasetId,
+    backupCreatedAtUtc,
+    containerVersion,
+    sourceSchemaVersion,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'restore_provenance';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RestoreProvenanceRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('restore_id')) {
+      context.handle(
+        _restoreIdMeta,
+        restoreId.isAcceptableOrUnknown(data['restore_id']!, _restoreIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_restoreIdMeta);
+    }
+    if (data.containsKey('restored_at_utc')) {
+      context.handle(
+        _restoredAtUtcMeta,
+        restoredAtUtc.isAcceptableOrUnknown(
+          data['restored_at_utc']!,
+          _restoredAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_restoredAtUtcMeta);
+    }
+    if (data.containsKey('origin_dataset_id')) {
+      context.handle(
+        _originDatasetIdMeta,
+        originDatasetId.isAcceptableOrUnknown(
+          data['origin_dataset_id']!,
+          _originDatasetIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_originDatasetIdMeta);
+    }
+    if (data.containsKey('backup_created_at_utc')) {
+      context.handle(
+        _backupCreatedAtUtcMeta,
+        backupCreatedAtUtc.isAcceptableOrUnknown(
+          data['backup_created_at_utc']!,
+          _backupCreatedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_backupCreatedAtUtcMeta);
+    }
+    if (data.containsKey('container_version')) {
+      context.handle(
+        _containerVersionMeta,
+        containerVersion.isAcceptableOrUnknown(
+          data['container_version']!,
+          _containerVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_containerVersionMeta);
+    }
+    if (data.containsKey('source_schema_version')) {
+      context.handle(
+        _sourceSchemaVersionMeta,
+        sourceSchemaVersion.isAcceptableOrUnknown(
+          data['source_schema_version']!,
+          _sourceSchemaVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceSchemaVersionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {restoreId};
+  @override
+  RestoreProvenanceRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RestoreProvenanceRow(
+      restoreId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}restore_id'],
+      )!,
+      restoredAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}restored_at_utc'],
+      )!,
+      originDatasetId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}origin_dataset_id'],
+      )!,
+      backupCreatedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}backup_created_at_utc'],
+      )!,
+      containerVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}container_version'],
+      )!,
+      sourceSchemaVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}source_schema_version'],
+      )!,
+    );
+  }
+
+  @override
+  $RestoreProvenanceTable createAlias(String alias) {
+    return $RestoreProvenanceTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class RestoreProvenanceRow extends DataClass
+    implements Insertable<RestoreProvenanceRow> {
+  final String restoreId;
+  final int restoredAtUtc;
+  final String originDatasetId;
+  final int backupCreatedAtUtc;
+  final int containerVersion;
+  final int sourceSchemaVersion;
+  const RestoreProvenanceRow({
+    required this.restoreId,
+    required this.restoredAtUtc,
+    required this.originDatasetId,
+    required this.backupCreatedAtUtc,
+    required this.containerVersion,
+    required this.sourceSchemaVersion,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['restore_id'] = Variable<String>(restoreId);
+    map['restored_at_utc'] = Variable<int>(restoredAtUtc);
+    map['origin_dataset_id'] = Variable<String>(originDatasetId);
+    map['backup_created_at_utc'] = Variable<int>(backupCreatedAtUtc);
+    map['container_version'] = Variable<int>(containerVersion);
+    map['source_schema_version'] = Variable<int>(sourceSchemaVersion);
+    return map;
+  }
+
+  RestoreProvenanceCompanion toCompanion(bool nullToAbsent) {
+    return RestoreProvenanceCompanion(
+      restoreId: Value(restoreId),
+      restoredAtUtc: Value(restoredAtUtc),
+      originDatasetId: Value(originDatasetId),
+      backupCreatedAtUtc: Value(backupCreatedAtUtc),
+      containerVersion: Value(containerVersion),
+      sourceSchemaVersion: Value(sourceSchemaVersion),
+    );
+  }
+
+  factory RestoreProvenanceRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RestoreProvenanceRow(
+      restoreId: serializer.fromJson<String>(json['restoreId']),
+      restoredAtUtc: serializer.fromJson<int>(json['restoredAtUtc']),
+      originDatasetId: serializer.fromJson<String>(json['originDatasetId']),
+      backupCreatedAtUtc: serializer.fromJson<int>(json['backupCreatedAtUtc']),
+      containerVersion: serializer.fromJson<int>(json['containerVersion']),
+      sourceSchemaVersion: serializer.fromJson<int>(
+        json['sourceSchemaVersion'],
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'restoreId': serializer.toJson<String>(restoreId),
+      'restoredAtUtc': serializer.toJson<int>(restoredAtUtc),
+      'originDatasetId': serializer.toJson<String>(originDatasetId),
+      'backupCreatedAtUtc': serializer.toJson<int>(backupCreatedAtUtc),
+      'containerVersion': serializer.toJson<int>(containerVersion),
+      'sourceSchemaVersion': serializer.toJson<int>(sourceSchemaVersion),
+    };
+  }
+
+  RestoreProvenanceRow copyWith({
+    String? restoreId,
+    int? restoredAtUtc,
+    String? originDatasetId,
+    int? backupCreatedAtUtc,
+    int? containerVersion,
+    int? sourceSchemaVersion,
+  }) => RestoreProvenanceRow(
+    restoreId: restoreId ?? this.restoreId,
+    restoredAtUtc: restoredAtUtc ?? this.restoredAtUtc,
+    originDatasetId: originDatasetId ?? this.originDatasetId,
+    backupCreatedAtUtc: backupCreatedAtUtc ?? this.backupCreatedAtUtc,
+    containerVersion: containerVersion ?? this.containerVersion,
+    sourceSchemaVersion: sourceSchemaVersion ?? this.sourceSchemaVersion,
+  );
+  RestoreProvenanceRow copyWithCompanion(RestoreProvenanceCompanion data) {
+    return RestoreProvenanceRow(
+      restoreId: data.restoreId.present ? data.restoreId.value : this.restoreId,
+      restoredAtUtc: data.restoredAtUtc.present
+          ? data.restoredAtUtc.value
+          : this.restoredAtUtc,
+      originDatasetId: data.originDatasetId.present
+          ? data.originDatasetId.value
+          : this.originDatasetId,
+      backupCreatedAtUtc: data.backupCreatedAtUtc.present
+          ? data.backupCreatedAtUtc.value
+          : this.backupCreatedAtUtc,
+      containerVersion: data.containerVersion.present
+          ? data.containerVersion.value
+          : this.containerVersion,
+      sourceSchemaVersion: data.sourceSchemaVersion.present
+          ? data.sourceSchemaVersion.value
+          : this.sourceSchemaVersion,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RestoreProvenanceRow(')
+          ..write('restoreId: $restoreId, ')
+          ..write('restoredAtUtc: $restoredAtUtc, ')
+          ..write('originDatasetId: $originDatasetId, ')
+          ..write('backupCreatedAtUtc: $backupCreatedAtUtc, ')
+          ..write('containerVersion: $containerVersion, ')
+          ..write('sourceSchemaVersion: $sourceSchemaVersion')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    restoreId,
+    restoredAtUtc,
+    originDatasetId,
+    backupCreatedAtUtc,
+    containerVersion,
+    sourceSchemaVersion,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RestoreProvenanceRow &&
+          other.restoreId == this.restoreId &&
+          other.restoredAtUtc == this.restoredAtUtc &&
+          other.originDatasetId == this.originDatasetId &&
+          other.backupCreatedAtUtc == this.backupCreatedAtUtc &&
+          other.containerVersion == this.containerVersion &&
+          other.sourceSchemaVersion == this.sourceSchemaVersion);
+}
+
+class RestoreProvenanceCompanion extends UpdateCompanion<RestoreProvenanceRow> {
+  final Value<String> restoreId;
+  final Value<int> restoredAtUtc;
+  final Value<String> originDatasetId;
+  final Value<int> backupCreatedAtUtc;
+  final Value<int> containerVersion;
+  final Value<int> sourceSchemaVersion;
+  final Value<int> rowid;
+  const RestoreProvenanceCompanion({
+    this.restoreId = const Value.absent(),
+    this.restoredAtUtc = const Value.absent(),
+    this.originDatasetId = const Value.absent(),
+    this.backupCreatedAtUtc = const Value.absent(),
+    this.containerVersion = const Value.absent(),
+    this.sourceSchemaVersion = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  RestoreProvenanceCompanion.insert({
+    required String restoreId,
+    required int restoredAtUtc,
+    required String originDatasetId,
+    required int backupCreatedAtUtc,
+    required int containerVersion,
+    required int sourceSchemaVersion,
+    this.rowid = const Value.absent(),
+  }) : restoreId = Value(restoreId),
+       restoredAtUtc = Value(restoredAtUtc),
+       originDatasetId = Value(originDatasetId),
+       backupCreatedAtUtc = Value(backupCreatedAtUtc),
+       containerVersion = Value(containerVersion),
+       sourceSchemaVersion = Value(sourceSchemaVersion);
+  static Insertable<RestoreProvenanceRow> custom({
+    Expression<String>? restoreId,
+    Expression<int>? restoredAtUtc,
+    Expression<String>? originDatasetId,
+    Expression<int>? backupCreatedAtUtc,
+    Expression<int>? containerVersion,
+    Expression<int>? sourceSchemaVersion,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (restoreId != null) 'restore_id': restoreId,
+      if (restoredAtUtc != null) 'restored_at_utc': restoredAtUtc,
+      if (originDatasetId != null) 'origin_dataset_id': originDatasetId,
+      if (backupCreatedAtUtc != null)
+        'backup_created_at_utc': backupCreatedAtUtc,
+      if (containerVersion != null) 'container_version': containerVersion,
+      if (sourceSchemaVersion != null)
+        'source_schema_version': sourceSchemaVersion,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  RestoreProvenanceCompanion copyWith({
+    Value<String>? restoreId,
+    Value<int>? restoredAtUtc,
+    Value<String>? originDatasetId,
+    Value<int>? backupCreatedAtUtc,
+    Value<int>? containerVersion,
+    Value<int>? sourceSchemaVersion,
+    Value<int>? rowid,
+  }) {
+    return RestoreProvenanceCompanion(
+      restoreId: restoreId ?? this.restoreId,
+      restoredAtUtc: restoredAtUtc ?? this.restoredAtUtc,
+      originDatasetId: originDatasetId ?? this.originDatasetId,
+      backupCreatedAtUtc: backupCreatedAtUtc ?? this.backupCreatedAtUtc,
+      containerVersion: containerVersion ?? this.containerVersion,
+      sourceSchemaVersion: sourceSchemaVersion ?? this.sourceSchemaVersion,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (restoreId.present) {
+      map['restore_id'] = Variable<String>(restoreId.value);
+    }
+    if (restoredAtUtc.present) {
+      map['restored_at_utc'] = Variable<int>(restoredAtUtc.value);
+    }
+    if (originDatasetId.present) {
+      map['origin_dataset_id'] = Variable<String>(originDatasetId.value);
+    }
+    if (backupCreatedAtUtc.present) {
+      map['backup_created_at_utc'] = Variable<int>(backupCreatedAtUtc.value);
+    }
+    if (containerVersion.present) {
+      map['container_version'] = Variable<int>(containerVersion.value);
+    }
+    if (sourceSchemaVersion.present) {
+      map['source_schema_version'] = Variable<int>(sourceSchemaVersion.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RestoreProvenanceCompanion(')
+          ..write('restoreId: $restoreId, ')
+          ..write('restoredAtUtc: $restoredAtUtc, ')
+          ..write('originDatasetId: $originDatasetId, ')
+          ..write('backupCreatedAtUtc: $backupCreatedAtUtc, ')
+          ..write('containerVersion: $containerVersion, ')
+          ..write('sourceSchemaVersion: $sourceSchemaVersion, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$LedgerDatabase extends GeneratedDatabase {
   _$LedgerDatabase(QueryExecutor e) : super(e);
   $LedgerDatabaseManager get managers => $LedgerDatabaseManager(this);
@@ -25516,6 +30190,20 @@ abstract class _$LedgerDatabase extends GeneratedDatabase {
       $ZakatPaymentRevisionsTable(this);
   late final $PaymentAllocationsTable paymentAllocations =
       $PaymentAllocationsTable(this);
+  late final $AttachmentsTable attachments = $AttachmentsTable(this);
+  late final $CaptureItemsTable captureItems = $CaptureItemsTable(this);
+  late final $CaptureFieldsTable captureFields = $CaptureFieldsTable(this);
+  late final $CaptureDuplicateFlagsTable captureDuplicateFlags =
+      $CaptureDuplicateFlagsTable(this);
+  late final $CaptureLinksTable captureLinks = $CaptureLinksTable(this);
+  late final $OperationAttachmentsTable operationAttachments =
+      $OperationAttachmentsTable(this);
+  late final $PaymentAttachmentsTable paymentAttachments =
+      $PaymentAttachmentsTable(this);
+  late final $BackupHistoryTable backupHistory = $BackupHistoryTable(this);
+  late final $ExportHistoryTable exportHistory = $ExportHistoryTable(this);
+  late final $RestoreProvenanceTable restoreProvenance =
+      $RestoreProvenanceTable(this);
   late final Index operationRevisionsDisplay = Index(
     'operation_revisions_display',
     'CREATE INDEX operation_revisions_display ON operation_revisions (display_key)',
@@ -25575,6 +30263,16 @@ abstract class _$LedgerDatabase extends GeneratedDatabase {
     zakatPayments,
     zakatPaymentRevisions,
     paymentAllocations,
+    attachments,
+    captureItems,
+    captureFields,
+    captureDuplicateFlags,
+    captureLinks,
+    operationAttachments,
+    paymentAttachments,
+    backupHistory,
+    exportHistory,
+    restoreProvenance,
     operationRevisionsDisplay,
     operationRevisionsDate,
     movementsAccount,
@@ -37833,6 +42531,2456 @@ typedef $$PaymentAllocationsTableProcessedTableManager =
       PaymentAllocationRow,
       PrefetchHooks Function()
     >;
+typedef $$AttachmentsTableCreateCompanionBuilder =
+    AttachmentsCompanion Function({
+      required String id,
+      required String mediaType,
+      required int byteLength,
+      required String sha256,
+      required Uint8List bytes,
+      required int createdAtUtc,
+      Value<int> rowid,
+    });
+typedef $$AttachmentsTableUpdateCompanionBuilder =
+    AttachmentsCompanion Function({
+      Value<String> id,
+      Value<String> mediaType,
+      Value<int> byteLength,
+      Value<String> sha256,
+      Value<Uint8List> bytes,
+      Value<int> createdAtUtc,
+      Value<int> rowid,
+    });
+
+class $$AttachmentsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $AttachmentsTable> {
+  $$AttachmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mediaType => $composableBuilder(
+    column: $table.mediaType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get byteLength => $composableBuilder(
+    column: $table.byteLength,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sha256 => $composableBuilder(
+    column: $table.sha256,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get bytes => $composableBuilder(
+    column: $table.bytes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AttachmentsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $AttachmentsTable> {
+  $$AttachmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mediaType => $composableBuilder(
+    column: $table.mediaType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get byteLength => $composableBuilder(
+    column: $table.byteLength,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sha256 => $composableBuilder(
+    column: $table.sha256,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get bytes => $composableBuilder(
+    column: $table.bytes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AttachmentsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $AttachmentsTable> {
+  $$AttachmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get mediaType =>
+      $composableBuilder(column: $table.mediaType, builder: (column) => column);
+
+  GeneratedColumn<int> get byteLength => $composableBuilder(
+    column: $table.byteLength,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get sha256 =>
+      $composableBuilder(column: $table.sha256, builder: (column) => column);
+
+  GeneratedColumn<Uint8List> get bytes =>
+      $composableBuilder(column: $table.bytes, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+}
+
+class $$AttachmentsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $AttachmentsTable,
+          AttachmentRow,
+          $$AttachmentsTableFilterComposer,
+          $$AttachmentsTableOrderingComposer,
+          $$AttachmentsTableAnnotationComposer,
+          $$AttachmentsTableCreateCompanionBuilder,
+          $$AttachmentsTableUpdateCompanionBuilder,
+          (
+            AttachmentRow,
+            BaseReferences<_$LedgerDatabase, $AttachmentsTable, AttachmentRow>,
+          ),
+          AttachmentRow,
+          PrefetchHooks Function()
+        > {
+  $$AttachmentsTableTableManager(_$LedgerDatabase db, $AttachmentsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AttachmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AttachmentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AttachmentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> mediaType = const Value.absent(),
+                Value<int> byteLength = const Value.absent(),
+                Value<String> sha256 = const Value.absent(),
+                Value<Uint8List> bytes = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AttachmentsCompanion(
+                id: id,
+                mediaType: mediaType,
+                byteLength: byteLength,
+                sha256: sha256,
+                bytes: bytes,
+                createdAtUtc: createdAtUtc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String mediaType,
+                required int byteLength,
+                required String sha256,
+                required Uint8List bytes,
+                required int createdAtUtc,
+                Value<int> rowid = const Value.absent(),
+              }) => AttachmentsCompanion.insert(
+                id: id,
+                mediaType: mediaType,
+                byteLength: byteLength,
+                sha256: sha256,
+                bytes: bytes,
+                createdAtUtc: createdAtUtc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AttachmentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $AttachmentsTable,
+      AttachmentRow,
+      $$AttachmentsTableFilterComposer,
+      $$AttachmentsTableOrderingComposer,
+      $$AttachmentsTableAnnotationComposer,
+      $$AttachmentsTableCreateCompanionBuilder,
+      $$AttachmentsTableUpdateCompanionBuilder,
+      (
+        AttachmentRow,
+        BaseReferences<_$LedgerDatabase, $AttachmentsTable, AttachmentRow>,
+      ),
+      AttachmentRow,
+      PrefetchHooks Function()
+    >;
+typedef $$CaptureItemsTableCreateCompanionBuilder =
+    CaptureItemsCompanion Function({
+      required String id,
+      required String source,
+      required String state,
+      Value<String?> attachmentId,
+      Value<String?> fingerprint,
+      required String ocrStatus,
+      Value<String?> ocrEngineId,
+      Value<String?> ocrEngineVersion,
+      Value<String?> ocrText,
+      Value<String?> templateId,
+      Value<int?> templateVersion,
+      Value<String?> pendingCommandId,
+      Value<String?> pendingCommand,
+      Value<String?> postedOperationId,
+      required int createdAtUtc,
+      required int updatedAtUtc,
+      required int rowVersion,
+      Value<int> rowid,
+    });
+typedef $$CaptureItemsTableUpdateCompanionBuilder =
+    CaptureItemsCompanion Function({
+      Value<String> id,
+      Value<String> source,
+      Value<String> state,
+      Value<String?> attachmentId,
+      Value<String?> fingerprint,
+      Value<String> ocrStatus,
+      Value<String?> ocrEngineId,
+      Value<String?> ocrEngineVersion,
+      Value<String?> ocrText,
+      Value<String?> templateId,
+      Value<int?> templateVersion,
+      Value<String?> pendingCommandId,
+      Value<String?> pendingCommand,
+      Value<String?> postedOperationId,
+      Value<int> createdAtUtc,
+      Value<int> updatedAtUtc,
+      Value<int> rowVersion,
+      Value<int> rowid,
+    });
+
+class $$CaptureItemsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $CaptureItemsTable> {
+  $$CaptureItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get attachmentId => $composableBuilder(
+    column: $table.attachmentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fingerprint => $composableBuilder(
+    column: $table.fingerprint,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ocrStatus => $composableBuilder(
+    column: $table.ocrStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ocrEngineId => $composableBuilder(
+    column: $table.ocrEngineId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ocrEngineVersion => $composableBuilder(
+    column: $table.ocrEngineVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ocrText => $composableBuilder(
+    column: $table.ocrText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get templateId => $composableBuilder(
+    column: $table.templateId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get templateVersion => $composableBuilder(
+    column: $table.templateVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pendingCommandId => $composableBuilder(
+    column: $table.pendingCommandId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pendingCommand => $composableBuilder(
+    column: $table.pendingCommand,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get postedOperationId => $composableBuilder(
+    column: $table.postedOperationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get rowVersion => $composableBuilder(
+    column: $table.rowVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CaptureItemsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $CaptureItemsTable> {
+  $$CaptureItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get attachmentId => $composableBuilder(
+    column: $table.attachmentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fingerprint => $composableBuilder(
+    column: $table.fingerprint,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ocrStatus => $composableBuilder(
+    column: $table.ocrStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ocrEngineId => $composableBuilder(
+    column: $table.ocrEngineId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ocrEngineVersion => $composableBuilder(
+    column: $table.ocrEngineVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ocrText => $composableBuilder(
+    column: $table.ocrText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get templateId => $composableBuilder(
+    column: $table.templateId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get templateVersion => $composableBuilder(
+    column: $table.templateVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pendingCommandId => $composableBuilder(
+    column: $table.pendingCommandId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pendingCommand => $composableBuilder(
+    column: $table.pendingCommand,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get postedOperationId => $composableBuilder(
+    column: $table.postedOperationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get rowVersion => $composableBuilder(
+    column: $table.rowVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CaptureItemsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $CaptureItemsTable> {
+  $$CaptureItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<String> get attachmentId => $composableBuilder(
+    column: $table.attachmentId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fingerprint => $composableBuilder(
+    column: $table.fingerprint,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get ocrStatus =>
+      $composableBuilder(column: $table.ocrStatus, builder: (column) => column);
+
+  GeneratedColumn<String> get ocrEngineId => $composableBuilder(
+    column: $table.ocrEngineId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get ocrEngineVersion => $composableBuilder(
+    column: $table.ocrEngineVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get ocrText =>
+      $composableBuilder(column: $table.ocrText, builder: (column) => column);
+
+  GeneratedColumn<String> get templateId => $composableBuilder(
+    column: $table.templateId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get templateVersion => $composableBuilder(
+    column: $table.templateVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get pendingCommandId => $composableBuilder(
+    column: $table.pendingCommandId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get pendingCommand => $composableBuilder(
+    column: $table.pendingCommand,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get postedOperationId => $composableBuilder(
+    column: $table.postedOperationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtUtc => $composableBuilder(
+    column: $table.updatedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get rowVersion => $composableBuilder(
+    column: $table.rowVersion,
+    builder: (column) => column,
+  );
+}
+
+class $$CaptureItemsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $CaptureItemsTable,
+          CaptureItemRow,
+          $$CaptureItemsTableFilterComposer,
+          $$CaptureItemsTableOrderingComposer,
+          $$CaptureItemsTableAnnotationComposer,
+          $$CaptureItemsTableCreateCompanionBuilder,
+          $$CaptureItemsTableUpdateCompanionBuilder,
+          (
+            CaptureItemRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $CaptureItemsTable,
+              CaptureItemRow
+            >,
+          ),
+          CaptureItemRow,
+          PrefetchHooks Function()
+        > {
+  $$CaptureItemsTableTableManager(_$LedgerDatabase db, $CaptureItemsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CaptureItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CaptureItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CaptureItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<String?> attachmentId = const Value.absent(),
+                Value<String?> fingerprint = const Value.absent(),
+                Value<String> ocrStatus = const Value.absent(),
+                Value<String?> ocrEngineId = const Value.absent(),
+                Value<String?> ocrEngineVersion = const Value.absent(),
+                Value<String?> ocrText = const Value.absent(),
+                Value<String?> templateId = const Value.absent(),
+                Value<int?> templateVersion = const Value.absent(),
+                Value<String?> pendingCommandId = const Value.absent(),
+                Value<String?> pendingCommand = const Value.absent(),
+                Value<String?> postedOperationId = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> updatedAtUtc = const Value.absent(),
+                Value<int> rowVersion = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CaptureItemsCompanion(
+                id: id,
+                source: source,
+                state: state,
+                attachmentId: attachmentId,
+                fingerprint: fingerprint,
+                ocrStatus: ocrStatus,
+                ocrEngineId: ocrEngineId,
+                ocrEngineVersion: ocrEngineVersion,
+                ocrText: ocrText,
+                templateId: templateId,
+                templateVersion: templateVersion,
+                pendingCommandId: pendingCommandId,
+                pendingCommand: pendingCommand,
+                postedOperationId: postedOperationId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                rowVersion: rowVersion,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String source,
+                required String state,
+                Value<String?> attachmentId = const Value.absent(),
+                Value<String?> fingerprint = const Value.absent(),
+                required String ocrStatus,
+                Value<String?> ocrEngineId = const Value.absent(),
+                Value<String?> ocrEngineVersion = const Value.absent(),
+                Value<String?> ocrText = const Value.absent(),
+                Value<String?> templateId = const Value.absent(),
+                Value<int?> templateVersion = const Value.absent(),
+                Value<String?> pendingCommandId = const Value.absent(),
+                Value<String?> pendingCommand = const Value.absent(),
+                Value<String?> postedOperationId = const Value.absent(),
+                required int createdAtUtc,
+                required int updatedAtUtc,
+                required int rowVersion,
+                Value<int> rowid = const Value.absent(),
+              }) => CaptureItemsCompanion.insert(
+                id: id,
+                source: source,
+                state: state,
+                attachmentId: attachmentId,
+                fingerprint: fingerprint,
+                ocrStatus: ocrStatus,
+                ocrEngineId: ocrEngineId,
+                ocrEngineVersion: ocrEngineVersion,
+                ocrText: ocrText,
+                templateId: templateId,
+                templateVersion: templateVersion,
+                pendingCommandId: pendingCommandId,
+                pendingCommand: pendingCommand,
+                postedOperationId: postedOperationId,
+                createdAtUtc: createdAtUtc,
+                updatedAtUtc: updatedAtUtc,
+                rowVersion: rowVersion,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CaptureItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $CaptureItemsTable,
+      CaptureItemRow,
+      $$CaptureItemsTableFilterComposer,
+      $$CaptureItemsTableOrderingComposer,
+      $$CaptureItemsTableAnnotationComposer,
+      $$CaptureItemsTableCreateCompanionBuilder,
+      $$CaptureItemsTableUpdateCompanionBuilder,
+      (
+        CaptureItemRow,
+        BaseReferences<_$LedgerDatabase, $CaptureItemsTable, CaptureItemRow>,
+      ),
+      CaptureItemRow,
+      PrefetchHooks Function()
+    >;
+typedef $$CaptureFieldsTableCreateCompanionBuilder =
+    CaptureFieldsCompanion Function({
+      required String itemId,
+      required String field,
+      required String state,
+      Value<String?> sourceText,
+      Value<String?> value,
+      Value<String?> candidates,
+      Value<String?> originalReadValue,
+      Value<int> rowid,
+    });
+typedef $$CaptureFieldsTableUpdateCompanionBuilder =
+    CaptureFieldsCompanion Function({
+      Value<String> itemId,
+      Value<String> field,
+      Value<String> state,
+      Value<String?> sourceText,
+      Value<String?> value,
+      Value<String?> candidates,
+      Value<String?> originalReadValue,
+      Value<int> rowid,
+    });
+
+class $$CaptureFieldsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $CaptureFieldsTable> {
+  $$CaptureFieldsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get field => $composableBuilder(
+    column: $table.field,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceText => $composableBuilder(
+    column: $table.sourceText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get candidates => $composableBuilder(
+    column: $table.candidates,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get originalReadValue => $composableBuilder(
+    column: $table.originalReadValue,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CaptureFieldsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $CaptureFieldsTable> {
+  $$CaptureFieldsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get field => $composableBuilder(
+    column: $table.field,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sourceText => $composableBuilder(
+    column: $table.sourceText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get candidates => $composableBuilder(
+    column: $table.candidates,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get originalReadValue => $composableBuilder(
+    column: $table.originalReadValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CaptureFieldsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $CaptureFieldsTable> {
+  $$CaptureFieldsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get itemId =>
+      $composableBuilder(column: $table.itemId, builder: (column) => column);
+
+  GeneratedColumn<String> get field =>
+      $composableBuilder(column: $table.field, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<String> get sourceText => $composableBuilder(
+    column: $table.sourceText,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+
+  GeneratedColumn<String> get candidates => $composableBuilder(
+    column: $table.candidates,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get originalReadValue => $composableBuilder(
+    column: $table.originalReadValue,
+    builder: (column) => column,
+  );
+}
+
+class $$CaptureFieldsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $CaptureFieldsTable,
+          CaptureFieldRow,
+          $$CaptureFieldsTableFilterComposer,
+          $$CaptureFieldsTableOrderingComposer,
+          $$CaptureFieldsTableAnnotationComposer,
+          $$CaptureFieldsTableCreateCompanionBuilder,
+          $$CaptureFieldsTableUpdateCompanionBuilder,
+          (
+            CaptureFieldRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $CaptureFieldsTable,
+              CaptureFieldRow
+            >,
+          ),
+          CaptureFieldRow,
+          PrefetchHooks Function()
+        > {
+  $$CaptureFieldsTableTableManager(
+    _$LedgerDatabase db,
+    $CaptureFieldsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CaptureFieldsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CaptureFieldsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CaptureFieldsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> itemId = const Value.absent(),
+                Value<String> field = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<String?> sourceText = const Value.absent(),
+                Value<String?> value = const Value.absent(),
+                Value<String?> candidates = const Value.absent(),
+                Value<String?> originalReadValue = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CaptureFieldsCompanion(
+                itemId: itemId,
+                field: field,
+                state: state,
+                sourceText: sourceText,
+                value: value,
+                candidates: candidates,
+                originalReadValue: originalReadValue,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String itemId,
+                required String field,
+                required String state,
+                Value<String?> sourceText = const Value.absent(),
+                Value<String?> value = const Value.absent(),
+                Value<String?> candidates = const Value.absent(),
+                Value<String?> originalReadValue = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CaptureFieldsCompanion.insert(
+                itemId: itemId,
+                field: field,
+                state: state,
+                sourceText: sourceText,
+                value: value,
+                candidates: candidates,
+                originalReadValue: originalReadValue,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CaptureFieldsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $CaptureFieldsTable,
+      CaptureFieldRow,
+      $$CaptureFieldsTableFilterComposer,
+      $$CaptureFieldsTableOrderingComposer,
+      $$CaptureFieldsTableAnnotationComposer,
+      $$CaptureFieldsTableCreateCompanionBuilder,
+      $$CaptureFieldsTableUpdateCompanionBuilder,
+      (
+        CaptureFieldRow,
+        BaseReferences<_$LedgerDatabase, $CaptureFieldsTable, CaptureFieldRow>,
+      ),
+      CaptureFieldRow,
+      PrefetchHooks Function()
+    >;
+typedef $$CaptureDuplicateFlagsTableCreateCompanionBuilder =
+    CaptureDuplicateFlagsCompanion Function({
+      required String itemId,
+      required int position,
+      required String kind,
+      required String rule,
+      Value<String?> otherItemId,
+      Value<String?> otherOperationId,
+      required String resolved,
+      Value<int> rowid,
+    });
+typedef $$CaptureDuplicateFlagsTableUpdateCompanionBuilder =
+    CaptureDuplicateFlagsCompanion Function({
+      Value<String> itemId,
+      Value<int> position,
+      Value<String> kind,
+      Value<String> rule,
+      Value<String?> otherItemId,
+      Value<String?> otherOperationId,
+      Value<String> resolved,
+      Value<int> rowid,
+    });
+
+class $$CaptureDuplicateFlagsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $CaptureDuplicateFlagsTable> {
+  $$CaptureDuplicateFlagsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rule => $composableBuilder(
+    column: $table.rule,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get otherItemId => $composableBuilder(
+    column: $table.otherItemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get otherOperationId => $composableBuilder(
+    column: $table.otherOperationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get resolved => $composableBuilder(
+    column: $table.resolved,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CaptureDuplicateFlagsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $CaptureDuplicateFlagsTable> {
+  $$CaptureDuplicateFlagsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rule => $composableBuilder(
+    column: $table.rule,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get otherItemId => $composableBuilder(
+    column: $table.otherItemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get otherOperationId => $composableBuilder(
+    column: $table.otherOperationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get resolved => $composableBuilder(
+    column: $table.resolved,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CaptureDuplicateFlagsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $CaptureDuplicateFlagsTable> {
+  $$CaptureDuplicateFlagsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get itemId =>
+      $composableBuilder(column: $table.itemId, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get rule =>
+      $composableBuilder(column: $table.rule, builder: (column) => column);
+
+  GeneratedColumn<String> get otherItemId => $composableBuilder(
+    column: $table.otherItemId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get otherOperationId => $composableBuilder(
+    column: $table.otherOperationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get resolved =>
+      $composableBuilder(column: $table.resolved, builder: (column) => column);
+}
+
+class $$CaptureDuplicateFlagsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $CaptureDuplicateFlagsTable,
+          CaptureDuplicateFlagRow,
+          $$CaptureDuplicateFlagsTableFilterComposer,
+          $$CaptureDuplicateFlagsTableOrderingComposer,
+          $$CaptureDuplicateFlagsTableAnnotationComposer,
+          $$CaptureDuplicateFlagsTableCreateCompanionBuilder,
+          $$CaptureDuplicateFlagsTableUpdateCompanionBuilder,
+          (
+            CaptureDuplicateFlagRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $CaptureDuplicateFlagsTable,
+              CaptureDuplicateFlagRow
+            >,
+          ),
+          CaptureDuplicateFlagRow,
+          PrefetchHooks Function()
+        > {
+  $$CaptureDuplicateFlagsTableTableManager(
+    _$LedgerDatabase db,
+    $CaptureDuplicateFlagsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CaptureDuplicateFlagsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$CaptureDuplicateFlagsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$CaptureDuplicateFlagsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> itemId = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> rule = const Value.absent(),
+                Value<String?> otherItemId = const Value.absent(),
+                Value<String?> otherOperationId = const Value.absent(),
+                Value<String> resolved = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CaptureDuplicateFlagsCompanion(
+                itemId: itemId,
+                position: position,
+                kind: kind,
+                rule: rule,
+                otherItemId: otherItemId,
+                otherOperationId: otherOperationId,
+                resolved: resolved,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String itemId,
+                required int position,
+                required String kind,
+                required String rule,
+                Value<String?> otherItemId = const Value.absent(),
+                Value<String?> otherOperationId = const Value.absent(),
+                required String resolved,
+                Value<int> rowid = const Value.absent(),
+              }) => CaptureDuplicateFlagsCompanion.insert(
+                itemId: itemId,
+                position: position,
+                kind: kind,
+                rule: rule,
+                otherItemId: otherItemId,
+                otherOperationId: otherOperationId,
+                resolved: resolved,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CaptureDuplicateFlagsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $CaptureDuplicateFlagsTable,
+      CaptureDuplicateFlagRow,
+      $$CaptureDuplicateFlagsTableFilterComposer,
+      $$CaptureDuplicateFlagsTableOrderingComposer,
+      $$CaptureDuplicateFlagsTableAnnotationComposer,
+      $$CaptureDuplicateFlagsTableCreateCompanionBuilder,
+      $$CaptureDuplicateFlagsTableUpdateCompanionBuilder,
+      (
+        CaptureDuplicateFlagRow,
+        BaseReferences<
+          _$LedgerDatabase,
+          $CaptureDuplicateFlagsTable,
+          CaptureDuplicateFlagRow
+        >,
+      ),
+      CaptureDuplicateFlagRow,
+      PrefetchHooks Function()
+    >;
+typedef $$CaptureLinksTableCreateCompanionBuilder =
+    CaptureLinksCompanion Function({
+      required String captureItemId,
+      required String operationId,
+      Value<String?> attachmentId,
+      required int linkedAtUtc,
+      Value<int> rowid,
+    });
+typedef $$CaptureLinksTableUpdateCompanionBuilder =
+    CaptureLinksCompanion Function({
+      Value<String> captureItemId,
+      Value<String> operationId,
+      Value<String?> attachmentId,
+      Value<int> linkedAtUtc,
+      Value<int> rowid,
+    });
+
+class $$CaptureLinksTableFilterComposer
+    extends Composer<_$LedgerDatabase, $CaptureLinksTable> {
+  $$CaptureLinksTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get captureItemId => $composableBuilder(
+    column: $table.captureItemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get attachmentId => $composableBuilder(
+    column: $table.attachmentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get linkedAtUtc => $composableBuilder(
+    column: $table.linkedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CaptureLinksTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $CaptureLinksTable> {
+  $$CaptureLinksTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get captureItemId => $composableBuilder(
+    column: $table.captureItemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get attachmentId => $composableBuilder(
+    column: $table.attachmentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get linkedAtUtc => $composableBuilder(
+    column: $table.linkedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CaptureLinksTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $CaptureLinksTable> {
+  $$CaptureLinksTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get captureItemId => $composableBuilder(
+    column: $table.captureItemId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get attachmentId => $composableBuilder(
+    column: $table.attachmentId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get linkedAtUtc => $composableBuilder(
+    column: $table.linkedAtUtc,
+    builder: (column) => column,
+  );
+}
+
+class $$CaptureLinksTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $CaptureLinksTable,
+          CaptureLinkRow,
+          $$CaptureLinksTableFilterComposer,
+          $$CaptureLinksTableOrderingComposer,
+          $$CaptureLinksTableAnnotationComposer,
+          $$CaptureLinksTableCreateCompanionBuilder,
+          $$CaptureLinksTableUpdateCompanionBuilder,
+          (
+            CaptureLinkRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $CaptureLinksTable,
+              CaptureLinkRow
+            >,
+          ),
+          CaptureLinkRow,
+          PrefetchHooks Function()
+        > {
+  $$CaptureLinksTableTableManager(_$LedgerDatabase db, $CaptureLinksTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CaptureLinksTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CaptureLinksTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CaptureLinksTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> captureItemId = const Value.absent(),
+                Value<String> operationId = const Value.absent(),
+                Value<String?> attachmentId = const Value.absent(),
+                Value<int> linkedAtUtc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CaptureLinksCompanion(
+                captureItemId: captureItemId,
+                operationId: operationId,
+                attachmentId: attachmentId,
+                linkedAtUtc: linkedAtUtc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String captureItemId,
+                required String operationId,
+                Value<String?> attachmentId = const Value.absent(),
+                required int linkedAtUtc,
+                Value<int> rowid = const Value.absent(),
+              }) => CaptureLinksCompanion.insert(
+                captureItemId: captureItemId,
+                operationId: operationId,
+                attachmentId: attachmentId,
+                linkedAtUtc: linkedAtUtc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CaptureLinksTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $CaptureLinksTable,
+      CaptureLinkRow,
+      $$CaptureLinksTableFilterComposer,
+      $$CaptureLinksTableOrderingComposer,
+      $$CaptureLinksTableAnnotationComposer,
+      $$CaptureLinksTableCreateCompanionBuilder,
+      $$CaptureLinksTableUpdateCompanionBuilder,
+      (
+        CaptureLinkRow,
+        BaseReferences<_$LedgerDatabase, $CaptureLinksTable, CaptureLinkRow>,
+      ),
+      CaptureLinkRow,
+      PrefetchHooks Function()
+    >;
+typedef $$OperationAttachmentsTableCreateCompanionBuilder =
+    OperationAttachmentsCompanion Function({
+      required String operationId,
+      required String attachmentId,
+      Value<int> rowid,
+    });
+typedef $$OperationAttachmentsTableUpdateCompanionBuilder =
+    OperationAttachmentsCompanion Function({
+      Value<String> operationId,
+      Value<String> attachmentId,
+      Value<int> rowid,
+    });
+
+class $$OperationAttachmentsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $OperationAttachmentsTable> {
+  $$OperationAttachmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get attachmentId => $composableBuilder(
+    column: $table.attachmentId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$OperationAttachmentsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $OperationAttachmentsTable> {
+  $$OperationAttachmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get attachmentId => $composableBuilder(
+    column: $table.attachmentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$OperationAttachmentsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $OperationAttachmentsTable> {
+  $$OperationAttachmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get attachmentId => $composableBuilder(
+    column: $table.attachmentId,
+    builder: (column) => column,
+  );
+}
+
+class $$OperationAttachmentsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $OperationAttachmentsTable,
+          OperationAttachmentRow,
+          $$OperationAttachmentsTableFilterComposer,
+          $$OperationAttachmentsTableOrderingComposer,
+          $$OperationAttachmentsTableAnnotationComposer,
+          $$OperationAttachmentsTableCreateCompanionBuilder,
+          $$OperationAttachmentsTableUpdateCompanionBuilder,
+          (
+            OperationAttachmentRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $OperationAttachmentsTable,
+              OperationAttachmentRow
+            >,
+          ),
+          OperationAttachmentRow,
+          PrefetchHooks Function()
+        > {
+  $$OperationAttachmentsTableTableManager(
+    _$LedgerDatabase db,
+    $OperationAttachmentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$OperationAttachmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$OperationAttachmentsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$OperationAttachmentsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> operationId = const Value.absent(),
+                Value<String> attachmentId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => OperationAttachmentsCompanion(
+                operationId: operationId,
+                attachmentId: attachmentId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String operationId,
+                required String attachmentId,
+                Value<int> rowid = const Value.absent(),
+              }) => OperationAttachmentsCompanion.insert(
+                operationId: operationId,
+                attachmentId: attachmentId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$OperationAttachmentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $OperationAttachmentsTable,
+      OperationAttachmentRow,
+      $$OperationAttachmentsTableFilterComposer,
+      $$OperationAttachmentsTableOrderingComposer,
+      $$OperationAttachmentsTableAnnotationComposer,
+      $$OperationAttachmentsTableCreateCompanionBuilder,
+      $$OperationAttachmentsTableUpdateCompanionBuilder,
+      (
+        OperationAttachmentRow,
+        BaseReferences<
+          _$LedgerDatabase,
+          $OperationAttachmentsTable,
+          OperationAttachmentRow
+        >,
+      ),
+      OperationAttachmentRow,
+      PrefetchHooks Function()
+    >;
+typedef $$PaymentAttachmentsTableCreateCompanionBuilder =
+    PaymentAttachmentsCompanion Function({
+      required String paymentId,
+      required String attachmentId,
+      Value<int> rowid,
+    });
+typedef $$PaymentAttachmentsTableUpdateCompanionBuilder =
+    PaymentAttachmentsCompanion Function({
+      Value<String> paymentId,
+      Value<String> attachmentId,
+      Value<int> rowid,
+    });
+
+class $$PaymentAttachmentsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $PaymentAttachmentsTable> {
+  $$PaymentAttachmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get paymentId => $composableBuilder(
+    column: $table.paymentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get attachmentId => $composableBuilder(
+    column: $table.attachmentId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PaymentAttachmentsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $PaymentAttachmentsTable> {
+  $$PaymentAttachmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get paymentId => $composableBuilder(
+    column: $table.paymentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get attachmentId => $composableBuilder(
+    column: $table.attachmentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PaymentAttachmentsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $PaymentAttachmentsTable> {
+  $$PaymentAttachmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get paymentId =>
+      $composableBuilder(column: $table.paymentId, builder: (column) => column);
+
+  GeneratedColumn<String> get attachmentId => $composableBuilder(
+    column: $table.attachmentId,
+    builder: (column) => column,
+  );
+}
+
+class $$PaymentAttachmentsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $PaymentAttachmentsTable,
+          PaymentAttachmentRow,
+          $$PaymentAttachmentsTableFilterComposer,
+          $$PaymentAttachmentsTableOrderingComposer,
+          $$PaymentAttachmentsTableAnnotationComposer,
+          $$PaymentAttachmentsTableCreateCompanionBuilder,
+          $$PaymentAttachmentsTableUpdateCompanionBuilder,
+          (
+            PaymentAttachmentRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $PaymentAttachmentsTable,
+              PaymentAttachmentRow
+            >,
+          ),
+          PaymentAttachmentRow,
+          PrefetchHooks Function()
+        > {
+  $$PaymentAttachmentsTableTableManager(
+    _$LedgerDatabase db,
+    $PaymentAttachmentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PaymentAttachmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PaymentAttachmentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PaymentAttachmentsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> paymentId = const Value.absent(),
+                Value<String> attachmentId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PaymentAttachmentsCompanion(
+                paymentId: paymentId,
+                attachmentId: attachmentId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String paymentId,
+                required String attachmentId,
+                Value<int> rowid = const Value.absent(),
+              }) => PaymentAttachmentsCompanion.insert(
+                paymentId: paymentId,
+                attachmentId: attachmentId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PaymentAttachmentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $PaymentAttachmentsTable,
+      PaymentAttachmentRow,
+      $$PaymentAttachmentsTableFilterComposer,
+      $$PaymentAttachmentsTableOrderingComposer,
+      $$PaymentAttachmentsTableAnnotationComposer,
+      $$PaymentAttachmentsTableCreateCompanionBuilder,
+      $$PaymentAttachmentsTableUpdateCompanionBuilder,
+      (
+        PaymentAttachmentRow,
+        BaseReferences<
+          _$LedgerDatabase,
+          $PaymentAttachmentsTable,
+          PaymentAttachmentRow
+        >,
+      ),
+      PaymentAttachmentRow,
+      PrefetchHooks Function()
+    >;
+typedef $$BackupHistoryTableCreateCompanionBuilder =
+    BackupHistoryCompanion Function({
+      required String id,
+      required String kind,
+      required String outcome,
+      required int containerVersion,
+      Value<int?> schemaVersion,
+      Value<int?> ledgerRevision,
+      required int createdAtUtc,
+      Value<int?> verifiedAtUtc,
+      Value<String?> outboxName,
+      Value<int> rowid,
+    });
+typedef $$BackupHistoryTableUpdateCompanionBuilder =
+    BackupHistoryCompanion Function({
+      Value<String> id,
+      Value<String> kind,
+      Value<String> outcome,
+      Value<int> containerVersion,
+      Value<int?> schemaVersion,
+      Value<int?> ledgerRevision,
+      Value<int> createdAtUtc,
+      Value<int?> verifiedAtUtc,
+      Value<String?> outboxName,
+      Value<int> rowid,
+    });
+
+class $$BackupHistoryTableFilterComposer
+    extends Composer<_$LedgerDatabase, $BackupHistoryTable> {
+  $$BackupHistoryTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get outcome => $composableBuilder(
+    column: $table.outcome,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get containerVersion => $composableBuilder(
+    column: $table.containerVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get schemaVersion => $composableBuilder(
+    column: $table.schemaVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get ledgerRevision => $composableBuilder(
+    column: $table.ledgerRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get verifiedAtUtc => $composableBuilder(
+    column: $table.verifiedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get outboxName => $composableBuilder(
+    column: $table.outboxName,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$BackupHistoryTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $BackupHistoryTable> {
+  $$BackupHistoryTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get outcome => $composableBuilder(
+    column: $table.outcome,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get containerVersion => $composableBuilder(
+    column: $table.containerVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get schemaVersion => $composableBuilder(
+    column: $table.schemaVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get ledgerRevision => $composableBuilder(
+    column: $table.ledgerRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get verifiedAtUtc => $composableBuilder(
+    column: $table.verifiedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get outboxName => $composableBuilder(
+    column: $table.outboxName,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$BackupHistoryTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $BackupHistoryTable> {
+  $$BackupHistoryTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get outcome =>
+      $composableBuilder(column: $table.outcome, builder: (column) => column);
+
+  GeneratedColumn<int> get containerVersion => $composableBuilder(
+    column: $table.containerVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get schemaVersion => $composableBuilder(
+    column: $table.schemaVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get ledgerRevision => $composableBuilder(
+    column: $table.ledgerRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get verifiedAtUtc => $composableBuilder(
+    column: $table.verifiedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get outboxName => $composableBuilder(
+    column: $table.outboxName,
+    builder: (column) => column,
+  );
+}
+
+class $$BackupHistoryTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $BackupHistoryTable,
+          BackupHistoryRow,
+          $$BackupHistoryTableFilterComposer,
+          $$BackupHistoryTableOrderingComposer,
+          $$BackupHistoryTableAnnotationComposer,
+          $$BackupHistoryTableCreateCompanionBuilder,
+          $$BackupHistoryTableUpdateCompanionBuilder,
+          (
+            BackupHistoryRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $BackupHistoryTable,
+              BackupHistoryRow
+            >,
+          ),
+          BackupHistoryRow,
+          PrefetchHooks Function()
+        > {
+  $$BackupHistoryTableTableManager(
+    _$LedgerDatabase db,
+    $BackupHistoryTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BackupHistoryTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BackupHistoryTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BackupHistoryTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> outcome = const Value.absent(),
+                Value<int> containerVersion = const Value.absent(),
+                Value<int?> schemaVersion = const Value.absent(),
+                Value<int?> ledgerRevision = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int?> verifiedAtUtc = const Value.absent(),
+                Value<String?> outboxName = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BackupHistoryCompanion(
+                id: id,
+                kind: kind,
+                outcome: outcome,
+                containerVersion: containerVersion,
+                schemaVersion: schemaVersion,
+                ledgerRevision: ledgerRevision,
+                createdAtUtc: createdAtUtc,
+                verifiedAtUtc: verifiedAtUtc,
+                outboxName: outboxName,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String kind,
+                required String outcome,
+                required int containerVersion,
+                Value<int?> schemaVersion = const Value.absent(),
+                Value<int?> ledgerRevision = const Value.absent(),
+                required int createdAtUtc,
+                Value<int?> verifiedAtUtc = const Value.absent(),
+                Value<String?> outboxName = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BackupHistoryCompanion.insert(
+                id: id,
+                kind: kind,
+                outcome: outcome,
+                containerVersion: containerVersion,
+                schemaVersion: schemaVersion,
+                ledgerRevision: ledgerRevision,
+                createdAtUtc: createdAtUtc,
+                verifiedAtUtc: verifiedAtUtc,
+                outboxName: outboxName,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$BackupHistoryTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $BackupHistoryTable,
+      BackupHistoryRow,
+      $$BackupHistoryTableFilterComposer,
+      $$BackupHistoryTableOrderingComposer,
+      $$BackupHistoryTableAnnotationComposer,
+      $$BackupHistoryTableCreateCompanionBuilder,
+      $$BackupHistoryTableUpdateCompanionBuilder,
+      (
+        BackupHistoryRow,
+        BaseReferences<_$LedgerDatabase, $BackupHistoryTable, BackupHistoryRow>,
+      ),
+      BackupHistoryRow,
+      PrefetchHooks Function()
+    >;
+typedef $$ExportHistoryTableCreateCompanionBuilder =
+    ExportHistoryCompanion Function({
+      required String id,
+      required String kind,
+      required int warningAcknowledgedAtUtc,
+      required String outcome,
+      required int createdAtUtc,
+      Value<int> rowid,
+    });
+typedef $$ExportHistoryTableUpdateCompanionBuilder =
+    ExportHistoryCompanion Function({
+      Value<String> id,
+      Value<String> kind,
+      Value<int> warningAcknowledgedAtUtc,
+      Value<String> outcome,
+      Value<int> createdAtUtc,
+      Value<int> rowid,
+    });
+
+class $$ExportHistoryTableFilterComposer
+    extends Composer<_$LedgerDatabase, $ExportHistoryTable> {
+  $$ExportHistoryTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get warningAcknowledgedAtUtc => $composableBuilder(
+    column: $table.warningAcknowledgedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get outcome => $composableBuilder(
+    column: $table.outcome,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ExportHistoryTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $ExportHistoryTable> {
+  $$ExportHistoryTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get warningAcknowledgedAtUtc => $composableBuilder(
+    column: $table.warningAcknowledgedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get outcome => $composableBuilder(
+    column: $table.outcome,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ExportHistoryTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $ExportHistoryTable> {
+  $$ExportHistoryTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<int> get warningAcknowledgedAtUtc => $composableBuilder(
+    column: $table.warningAcknowledgedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get outcome =>
+      $composableBuilder(column: $table.outcome, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+}
+
+class $$ExportHistoryTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $ExportHistoryTable,
+          ExportHistoryRow,
+          $$ExportHistoryTableFilterComposer,
+          $$ExportHistoryTableOrderingComposer,
+          $$ExportHistoryTableAnnotationComposer,
+          $$ExportHistoryTableCreateCompanionBuilder,
+          $$ExportHistoryTableUpdateCompanionBuilder,
+          (
+            ExportHistoryRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $ExportHistoryTable,
+              ExportHistoryRow
+            >,
+          ),
+          ExportHistoryRow,
+          PrefetchHooks Function()
+        > {
+  $$ExportHistoryTableTableManager(
+    _$LedgerDatabase db,
+    $ExportHistoryTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExportHistoryTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExportHistoryTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ExportHistoryTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<int> warningAcknowledgedAtUtc = const Value.absent(),
+                Value<String> outcome = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExportHistoryCompanion(
+                id: id,
+                kind: kind,
+                warningAcknowledgedAtUtc: warningAcknowledgedAtUtc,
+                outcome: outcome,
+                createdAtUtc: createdAtUtc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String kind,
+                required int warningAcknowledgedAtUtc,
+                required String outcome,
+                required int createdAtUtc,
+                Value<int> rowid = const Value.absent(),
+              }) => ExportHistoryCompanion.insert(
+                id: id,
+                kind: kind,
+                warningAcknowledgedAtUtc: warningAcknowledgedAtUtc,
+                outcome: outcome,
+                createdAtUtc: createdAtUtc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ExportHistoryTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $ExportHistoryTable,
+      ExportHistoryRow,
+      $$ExportHistoryTableFilterComposer,
+      $$ExportHistoryTableOrderingComposer,
+      $$ExportHistoryTableAnnotationComposer,
+      $$ExportHistoryTableCreateCompanionBuilder,
+      $$ExportHistoryTableUpdateCompanionBuilder,
+      (
+        ExportHistoryRow,
+        BaseReferences<_$LedgerDatabase, $ExportHistoryTable, ExportHistoryRow>,
+      ),
+      ExportHistoryRow,
+      PrefetchHooks Function()
+    >;
+typedef $$RestoreProvenanceTableCreateCompanionBuilder =
+    RestoreProvenanceCompanion Function({
+      required String restoreId,
+      required int restoredAtUtc,
+      required String originDatasetId,
+      required int backupCreatedAtUtc,
+      required int containerVersion,
+      required int sourceSchemaVersion,
+      Value<int> rowid,
+    });
+typedef $$RestoreProvenanceTableUpdateCompanionBuilder =
+    RestoreProvenanceCompanion Function({
+      Value<String> restoreId,
+      Value<int> restoredAtUtc,
+      Value<String> originDatasetId,
+      Value<int> backupCreatedAtUtc,
+      Value<int> containerVersion,
+      Value<int> sourceSchemaVersion,
+      Value<int> rowid,
+    });
+
+class $$RestoreProvenanceTableFilterComposer
+    extends Composer<_$LedgerDatabase, $RestoreProvenanceTable> {
+  $$RestoreProvenanceTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get restoreId => $composableBuilder(
+    column: $table.restoreId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get restoredAtUtc => $composableBuilder(
+    column: $table.restoredAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get originDatasetId => $composableBuilder(
+    column: $table.originDatasetId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get backupCreatedAtUtc => $composableBuilder(
+    column: $table.backupCreatedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get containerVersion => $composableBuilder(
+    column: $table.containerVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sourceSchemaVersion => $composableBuilder(
+    column: $table.sourceSchemaVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RestoreProvenanceTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $RestoreProvenanceTable> {
+  $$RestoreProvenanceTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get restoreId => $composableBuilder(
+    column: $table.restoreId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get restoredAtUtc => $composableBuilder(
+    column: $table.restoredAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get originDatasetId => $composableBuilder(
+    column: $table.originDatasetId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get backupCreatedAtUtc => $composableBuilder(
+    column: $table.backupCreatedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get containerVersion => $composableBuilder(
+    column: $table.containerVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sourceSchemaVersion => $composableBuilder(
+    column: $table.sourceSchemaVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RestoreProvenanceTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $RestoreProvenanceTable> {
+  $$RestoreProvenanceTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get restoreId =>
+      $composableBuilder(column: $table.restoreId, builder: (column) => column);
+
+  GeneratedColumn<int> get restoredAtUtc => $composableBuilder(
+    column: $table.restoredAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get originDatasetId => $composableBuilder(
+    column: $table.originDatasetId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get backupCreatedAtUtc => $composableBuilder(
+    column: $table.backupCreatedAtUtc,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get containerVersion => $composableBuilder(
+    column: $table.containerVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sourceSchemaVersion => $composableBuilder(
+    column: $table.sourceSchemaVersion,
+    builder: (column) => column,
+  );
+}
+
+class $$RestoreProvenanceTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $RestoreProvenanceTable,
+          RestoreProvenanceRow,
+          $$RestoreProvenanceTableFilterComposer,
+          $$RestoreProvenanceTableOrderingComposer,
+          $$RestoreProvenanceTableAnnotationComposer,
+          $$RestoreProvenanceTableCreateCompanionBuilder,
+          $$RestoreProvenanceTableUpdateCompanionBuilder,
+          (
+            RestoreProvenanceRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $RestoreProvenanceTable,
+              RestoreProvenanceRow
+            >,
+          ),
+          RestoreProvenanceRow,
+          PrefetchHooks Function()
+        > {
+  $$RestoreProvenanceTableTableManager(
+    _$LedgerDatabase db,
+    $RestoreProvenanceTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RestoreProvenanceTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RestoreProvenanceTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RestoreProvenanceTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> restoreId = const Value.absent(),
+                Value<int> restoredAtUtc = const Value.absent(),
+                Value<String> originDatasetId = const Value.absent(),
+                Value<int> backupCreatedAtUtc = const Value.absent(),
+                Value<int> containerVersion = const Value.absent(),
+                Value<int> sourceSchemaVersion = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => RestoreProvenanceCompanion(
+                restoreId: restoreId,
+                restoredAtUtc: restoredAtUtc,
+                originDatasetId: originDatasetId,
+                backupCreatedAtUtc: backupCreatedAtUtc,
+                containerVersion: containerVersion,
+                sourceSchemaVersion: sourceSchemaVersion,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String restoreId,
+                required int restoredAtUtc,
+                required String originDatasetId,
+                required int backupCreatedAtUtc,
+                required int containerVersion,
+                required int sourceSchemaVersion,
+                Value<int> rowid = const Value.absent(),
+              }) => RestoreProvenanceCompanion.insert(
+                restoreId: restoreId,
+                restoredAtUtc: restoredAtUtc,
+                originDatasetId: originDatasetId,
+                backupCreatedAtUtc: backupCreatedAtUtc,
+                containerVersion: containerVersion,
+                sourceSchemaVersion: sourceSchemaVersion,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RestoreProvenanceTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $RestoreProvenanceTable,
+      RestoreProvenanceRow,
+      $$RestoreProvenanceTableFilterComposer,
+      $$RestoreProvenanceTableOrderingComposer,
+      $$RestoreProvenanceTableAnnotationComposer,
+      $$RestoreProvenanceTableCreateCompanionBuilder,
+      $$RestoreProvenanceTableUpdateCompanionBuilder,
+      (
+        RestoreProvenanceRow,
+        BaseReferences<
+          _$LedgerDatabase,
+          $RestoreProvenanceTable,
+          RestoreProvenanceRow
+        >,
+      ),
+      RestoreProvenanceRow,
+      PrefetchHooks Function()
+    >;
 
 class $LedgerDatabaseManager {
   final _$LedgerDatabase _db;
@@ -37931,4 +45079,24 @@ class $LedgerDatabaseManager {
       $$ZakatPaymentRevisionsTableTableManager(_db, _db.zakatPaymentRevisions);
   $$PaymentAllocationsTableTableManager get paymentAllocations =>
       $$PaymentAllocationsTableTableManager(_db, _db.paymentAllocations);
+  $$AttachmentsTableTableManager get attachments =>
+      $$AttachmentsTableTableManager(_db, _db.attachments);
+  $$CaptureItemsTableTableManager get captureItems =>
+      $$CaptureItemsTableTableManager(_db, _db.captureItems);
+  $$CaptureFieldsTableTableManager get captureFields =>
+      $$CaptureFieldsTableTableManager(_db, _db.captureFields);
+  $$CaptureDuplicateFlagsTableTableManager get captureDuplicateFlags =>
+      $$CaptureDuplicateFlagsTableTableManager(_db, _db.captureDuplicateFlags);
+  $$CaptureLinksTableTableManager get captureLinks =>
+      $$CaptureLinksTableTableManager(_db, _db.captureLinks);
+  $$OperationAttachmentsTableTableManager get operationAttachments =>
+      $$OperationAttachmentsTableTableManager(_db, _db.operationAttachments);
+  $$PaymentAttachmentsTableTableManager get paymentAttachments =>
+      $$PaymentAttachmentsTableTableManager(_db, _db.paymentAttachments);
+  $$BackupHistoryTableTableManager get backupHistory =>
+      $$BackupHistoryTableTableManager(_db, _db.backupHistory);
+  $$ExportHistoryTableTableManager get exportHistory =>
+      $$ExportHistoryTableTableManager(_db, _db.exportHistory);
+  $$RestoreProvenanceTableTableManager get restoreProvenance =>
+      $$RestoreProvenanceTableTableManager(_db, _db.restoreProvenance);
 }

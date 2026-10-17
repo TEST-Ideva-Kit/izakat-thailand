@@ -6,6 +6,7 @@ import 'package:mobile/features/ledger/application/ports.dart';
 import 'package:mobile/features/ledger/data/draft_repository.dart';
 import 'package:mobile/features/ledger/data/ledger_queries.dart';
 import 'package:mobile/features/ledger/data/ledger_repository.dart';
+import 'package:mobile/features/ledger/data/migrations.dart';
 
 import '../fixtures/ledger_cases.dart';
 import 'ledger_harness.dart';
@@ -31,9 +32,12 @@ final class CounterIds implements IdGenerator {
 /// Opens a session over a real encrypted file; [session] is null while
 /// "locked".
 final class TestStore implements LedgerStoreAccess {
-  TestStore(this.ds);
+  TestStore(this.ds, {this.plan = LedgerMigrationPlan.current});
 
   final TempDataset ds;
+
+  /// The schema plan the file is opened under (older-schema fixtures).
+  final LedgerMigrationPlan plan;
   OpenLedger? _ledger;
 
   OpenLedger get ledger => _ledger!;
@@ -43,7 +47,7 @@ final class TestStore implements LedgerStoreAccess {
   LedgerSession? session;
 
   Future<void> open() async {
-    _ledger = await ds.openReady();
+    _ledger = (await ds.open(plan: plan))!;
     final repo = LedgerRepository(
       _ledger!.db,
       faultInjector: (p, id) => faults?.call(p, id),

@@ -25,8 +25,10 @@
 /// atomic rename inside the dataset directory.
 ///
 /// Every path is fixed: the dataset directory plus a validated 32-hex
-/// restore ID. No `restore_provenance` row is written until the schema step
-/// that adds the table lands (T003/T022).
+/// restore ID. Preparation records one `restore_provenance` row (schema v3)
+/// in `restored.db` after any migration: the restore ID, the restore time,
+/// and the backup's origin dataset, creation time, container and schema
+/// versions. Rows from earlier restores travel with the backup.
 library;
 
 import 'dart:io';
@@ -43,6 +45,7 @@ import '../../../platform/key_store.dart';
 import '../../ledger/data/encrypted_connection.dart';
 import '../../ledger/data/ledger_database.dart';
 import '../../ledger/data/migrations.dart';
+import '../domain/backup_container.dart' show backupContainerVersion;
 import '../domain/passphrase_policy.dart';
 import '../domain/recovery_outcomes.dart';
 import 'outbox_store.dart';
@@ -126,14 +129,19 @@ class RestoreSwap implements DatasetMaintenance {
     required this._keyStore,
     this._opener = const NativeEncryptedDatabaseOpener(),
     this._plan = LedgerMigrationPlan.current,
+    DateTime Function()? clock,
     Random? random,
     @visibleForTesting this._onStep,
-  }) : _random = random ?? Random.secure();
+  }) : _clock = clock ?? DateTime.now,
+       _random = random ?? Random.secure();
 
   final DatasetFileSystem _files;
   final KeyStore _keyStore;
   final EncryptedDatabaseOpener _opener;
   final LedgerMigrationPlan _plan;
+
+  /// Restore time recorded in `restore_provenance` (audit only).
+  final DateTime Function() _clock;
   final Random _random;
 
   /// Test seam called after every durable step. An exception thrown here
@@ -353,7 +361,12 @@ class RestoreSwap implements DatasetMaintenance {
       if (copied != null) return copied;
       await _step('prepare:copy');
 
-      final verified = await _verifyRestored(restoredPath, newKey, newId);
+      final verified = await _verifyRestored(
+        restoredPath,
+        newKey,
+        newId,
+        staged,
+      );
       if (verified != null) return verified;
       for (final suffix in IoDatasetFileSystem.sidecarSuffixes) {
         if (await _exists(_restored(journal.restoreId, suffix))) {
@@ -369,11 +382,12 @@ class RestoreSwap implements DatasetMaintenance {
 
   /// Opens `restored.db` through the production opener and the ledger
   /// schema checks under the new identity, running the existing migrations
-  /// when the staged schema is older.
+  /// when the staged schema is older, then records the provenance row.
   Future<RecoveryOutcome?> _verifyRestored(
     String path,
     Uint8List key,
     String newId,
+    StagedRestore staged,
   ) async {
     final opened = await _opener.open(
       path,
@@ -393,11 +407,12 @@ class RestoreSwap implements DatasetMaintenance {
     final db = LedgerDatabase(
       handle.connection,
       identity: LedgerDatasetIdentity(newId, RestoreJournal.newGeneration),
+      clock: _clock,
       plan: _plan,
     );
     try {
       return switch (await db.verifyOpen()) {
-        LedgerOpenOutcome.ready => null,
+        LedgerOpenOutcome.ready => await _recordProvenance(db, staged),
         LedgerOpenOutcome.schemaTooNew => RecoveryOutcome.incompatibleNewer,
         LedgerOpenOutcome.migrationFailed => RecoveryOutcome.incompatibleOlder,
         LedgerOpenOutcome.ioFailure => RecoveryOutcome.ioFailure,
@@ -412,6 +427,35 @@ class RestoreSwap implements DatasetMaintenance {
         // Released by the handle close below.
       }
       await handle.close();
+    }
+  }
+
+  /// Appends this restore's `restore_provenance` row (codes, IDs and
+  /// instants only). Schemas before v3 have no table: the plan migrates the
+  /// restored file to the build's schema before this runs.
+  static Future<RecoveryOutcome?> _recordProvenance(
+    LedgerDatabase db,
+    StagedRestore staged,
+  ) async {
+    if (db.schemaVersion < captureSchemaVersion) return null;
+    try {
+      await db
+          .into(db.restoreProvenance)
+          .insert(
+            RestoreProvenanceCompanion.insert(
+              restoreId: staged.restoreId,
+              restoredAtUtc: db.nowUtcMicros(),
+              originDatasetId: staged.manifest.originDatasetId,
+              backupCreatedAtUtc: staged.manifest.createdAtUtc
+                  .toUtc()
+                  .microsecondsSinceEpoch,
+              containerVersion: backupContainerVersion,
+              sourceSchemaVersion: staged.manifest.schemaVersion,
+            ),
+          );
+      return null;
+    } on Object catch (error) {
+      return storageOutcome(error);
     }
   }
 

@@ -2,8 +2,11 @@
 // SQLite3MultipleCiphers files. The prior-schema database is a real v1
 // fixture (`test/fixtures/schema_v1_fixture.dart`): the captured v1 DDL,
 // seeded with synthetic rows in every v1 table through the 002 code path.
-// 005's step has not landed, so v1 -> latest is v1 -> v2 (ordering rule 3).
-// Synthetic data only; no financial value is logged.
+// 005's capture step has since landed as v3 (ordering rule 1), so the v1 ->
+// v2 step is run here under the v2 plan (`schemaV2Plan`) and checked
+// against the captured real v2 schema; v1 -> v3 through every step is in
+// `migrations_capture_test.dart`. Synthetic data only; no financial value
+// is logged.
 import 'dart:io';
 
 import 'package:drift/drift.dart' hide isNull, isNotNull;
@@ -17,6 +20,7 @@ import 'package:mobile/features/ledger/domain/ledger_models.dart';
 
 import '../fixtures/ledger_cases.dart';
 import '../fixtures/schema_v1_fixture.dart';
+import '../fixtures/schema_v2_fixture.dart';
 import '../support/ledger_harness.dart';
 import '../support/service_harness.dart';
 
@@ -178,14 +182,14 @@ void main() {
     );
 
     test('its DDL is byte-identical to the same objects created by the '
-        'current code (v2 is additive)', () async {
+        'current code (v2 is additive; v3 only widens two CHECKs)', () async {
       final fresh = await TempDataset.create('izakat_t011_fresh_');
       final ledger = await fresh.openReady();
       final current = await _schema(ledger.db);
       await ledger.close();
       await fresh.delete();
       for (final statement in schemaV1Statements) {
-        expect(current.values, contains(statement));
+        expect(current.values, contains(widenedForV3(statement)));
       }
     });
   });
@@ -196,10 +200,14 @@ void main() {
       final fresh = await TempDataset.create('izakat_t011_fresh_');
       final ledger = await fresh.openReady();
       final db = ledger.db;
-      expect(LedgerMigrationPlan.current.targetVersion, planningSchemaVersion);
+      final current = LedgerMigrationPlan.current.targetVersion;
       expect(planningSchemaVersion, 2);
-      expect(await _userVersion(db), 2);
-      expect((await db.select(db.datasetMeta).getSingle()).schemaVersion, 2);
+      expect(current, greaterThan(planningSchemaVersion));
+      expect(await _userVersion(db), current);
+      expect(
+        (await db.select(db.datasetMeta).getSingle()).schemaVersion,
+        current,
+      );
       final schema = await _schema(db);
       for (final table in _planningTables) {
         expect(schema.keys, contains('table $table'));
@@ -227,11 +235,14 @@ void main() {
       await fresh.delete();
     });
 
-    test('a test-only v1 plan still creates exactly the v1 schema', () async {
+    test('a test-only v1 plan still creates exactly the v1 objects (the two '
+        'tables v3 rebuilds keep their widened CHECK)', () async {
       final fresh = await TempDataset.create('izakat_t011_v1plan_');
       final ledger = (await fresh.open(plan: schemaV1Plan))!;
       final schema = await _schema(ledger.db);
-      expect(schema.values.toSet(), schemaV1Statements.toSet());
+      expect(schema.values.toSet(), {
+        for (final s in schemaV1Statements) widenedForV3(s),
+      });
       await ledger.close();
       await fresh.delete();
     });
@@ -247,7 +258,7 @@ void main() {
           (await v1.db.select(v1.db.datasetMeta).getSingle()).ledgerRevision;
       await v1.close();
 
-      final ledger = await ds.openReady();
+      final ledger = (await ds.open(plan: schemaV2Plan))!;
       final db = ledger.db;
       expect(await _userVersion(db), 2);
       final meta = await db.select(db.datasetMeta).getSingle();
@@ -271,16 +282,12 @@ void main() {
       await ledger.close();
     });
 
-    test('the upgraded schema equals a fresh v2 schema', () async {
-      final upgraded = await ds.openReady();
+    test('the upgraded schema equals the real v2 schema', () async {
+      final upgraded = (await ds.open(plan: schemaV2Plan))!;
       final a = await _schema(upgraded.db);
       await upgraded.close();
-      final fresh = await TempDataset.create('izakat_t011_fresh_');
-      final ledger = await fresh.openReady();
-      final b = await _schema(ledger.db);
-      await ledger.close();
-      await fresh.delete();
-      expect(a, b);
+      expect(a.values.toSet(), schemaV2Statements.toSet());
+      expect(a, hasLength(schemaV2Statements.length));
     });
 
     test('the 002 ledger keeps working after the upgrade', () async {
@@ -312,8 +319,8 @@ void main() {
     });
 
     test('reopening does not repeat the step', () async {
-      await (await ds.openReady()).close();
-      final ledger = await ds.openReady();
+      await (await ds.open(plan: schemaV2Plan))!.close();
+      final ledger = (await ds.open(plan: schemaV2Plan))!;
       expect(await _count(ledger.db, 'planning_meta'), 1);
       expect(await _userVersion(ledger.db), 2);
       await ledger.close();
@@ -342,14 +349,14 @@ void main() {
       }
       await _integrity(v1.db);
       await v1.close();
-      // A later normal open upgrades it.
-      final ledger = await ds.openReady();
+      // A later open upgrades it.
+      final ledger = (await ds.open(plan: schemaV2Plan))!;
       expect(await _userVersion(ledger.db), 2);
       await ledger.close();
     });
 
     test('a v2 database is refused by a v1 build, never downgraded', () async {
-      await (await ds.openReady()).close();
+      await (await ds.open(plan: schemaV2Plan))!.close();
       await ds.open(
         plan: schemaV1Plan,
         expectOutcome: LedgerOpenOutcome.schemaTooNew,

@@ -43,9 +43,12 @@ final _vNext = LedgerMigrationPlan(
   steps: {...LedgerMigrationPlan.current.steps, _next: _probeStep},
 );
 
+/// [dump] without the documented restore differences: the identity row and
+/// the provenance row each restore appends (schema v3).
 Map<String, List<String>> _withoutIdentity(Map<String, List<String>> dump) => {
   for (final entry in dump.entries)
-    if (entry.key != 'dataset_meta') entry.key: entry.value,
+    if (entry.key != 'dataset_meta' && entry.key != 'restore_provenance')
+      entry.key: entry.value,
 };
 
 void main() {
@@ -155,6 +158,14 @@ void main() {
     final dump = await h.dumpLive();
     expect(_withoutIdentity(dump), _withoutIdentity(backedUp));
     expect(dump.containsKey('backup_manifest'), isFalse);
+    // One provenance row: this restore's ID, the backup's origin and
+    // versions; no path, passphrase or amount.
+    expect(backedUp['restore_provenance'], isEmpty);
+    final provenance = dump['restore_provenance']!.single;
+    expect(provenance, contains('restore_id: ${staged.restoreId}'));
+    expect(provenance, contains('origin_dataset_id: ${old.datasetId}'));
+    expect(provenance, contains('source_schema_version: $_current'));
+    expect(provenance, contains('container_version: 1'));
     final meta = dump['dataset_meta']!.single;
     expect(meta, contains(identity.datasetId));
     expect(meta, isNot(contains(old.datasetId)));

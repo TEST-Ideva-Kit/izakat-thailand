@@ -129,6 +129,7 @@ final class RecoveryHarness {
       files: files,
       keyStore: keyStore,
       plan: plan,
+      clock: clock.nowUtc,
       onStep: swapStep,
     );
     bootstrap = DatasetBootstrap(

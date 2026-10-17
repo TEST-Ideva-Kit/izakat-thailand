@@ -11,11 +11,20 @@
 ///
 /// Schema version 1 is the first shipped schema. Version 2 adds the 004
 /// Zakat planning tables ([planningSchemaStep]); it is additive and alters no
-/// v1 table. It is tested against a real v1 database fixture
-/// (`test/fixtures/schema_v1_fixture.dart`). Migration tests inject
+/// v1 table. Version 3 adds the 005 capture, attachment, history and
+/// provenance tables ([captureSchemaStep]) and rebuilds two v1 tables whose
+/// CHECK gains values (`operation_revisions`, `settings`), preserving their
+/// rows, indexes and triggers. Each step is tested against a real database
+/// of the previous version (`test/fixtures/schema_v1_fixture.dart`,
+/// `test/fixtures/schema_v2_fixture.dart`). Migration tests inject
 /// test-only later steps to prove failure, rollback and reopen. Any future
 /// shipped upgrade must be tested against a real database created by the
 /// previous release.
+///
+/// Upgrades run with foreign-key enforcement off, as SQLite requires for a
+/// table rebuild, and `PRAGMA foreign_key_check` must be clean before the
+/// upgrade transaction commits; enforcement is switched back on afterwards
+/// and checked again by `beforeOpen`.
 library;
 
 import 'package:drift/drift.dart';
@@ -70,10 +79,14 @@ final class LedgerMigrationPlan {
     this.afterCreate,
   });
 
-  /// The shipped plan: schema v2 (v1 plus the 004 planning step).
+  /// The shipped plan: schema v3 (v1, the 004 planning step and the 005
+  /// capture step).
   static const LedgerMigrationPlan current = LedgerMigrationPlan(
-    targetVersion: planningSchemaVersion,
-    steps: {planningSchemaVersion: planningSchemaStep},
+    targetVersion: captureSchemaVersion,
+    steps: {
+      planningSchemaVersion: planningSchemaStep,
+      captureSchemaVersion: captureSchemaStep,
+    },
   );
 
   final int targetVersion;
@@ -267,10 +280,61 @@ final Map<String, String> planningSchemaTriggers = {
       "BEGIN SELECT RAISE(ABORT, 'planning_identity'); END",
 };
 
+/// The schema version that adds the 005 capture and recovery tables.
+const int captureSchemaVersion = 3;
+
+/// Schema-v3 tables that accept inserts only: audit links and outcome
+/// history.
+const List<String> _captureAppendOnlyTables = [
+  'capture_links',
+  'backup_history',
+  'export_history',
+  'restore_provenance',
+];
+
+/// Schema-v3 (capture) triggers. They make capture links and the backup,
+/// export and restore history append-only, advance a capture item's
+/// `row_version` by exactly one per update, keep a posted item final, refuse
+/// deleting a `confirming` item (launch recovery settles it first) or a
+/// posted item whose operation is still active, and let a probable-
+/// duplicate decision be made only once. Messages are fixed, non-financial
+/// codes.
+final Map<String, String> captureSchemaTriggers = {
+  for (final table in _captureAppendOnlyTables) ...{
+    '${table}_no_update':
+        'CREATE TRIGGER ${table}_no_update BEFORE UPDATE ON $table '
+        "BEGIN SELECT RAISE(ABORT, 'capture_append_only'); END",
+    '${table}_no_delete':
+        'CREATE TRIGGER ${table}_no_delete BEFORE DELETE ON $table '
+        "BEGIN SELECT RAISE(ABORT, 'capture_append_only'); END",
+  },
+  'capture_items_row_version':
+      'CREATE TRIGGER capture_items_row_version BEFORE UPDATE ON '
+      'capture_items WHEN NEW.row_version <> OLD.row_version + 1 OR '
+      'NEW.id <> OLD.id OR NEW.created_at_utc <> OLD.created_at_utc '
+      "BEGIN SELECT RAISE(ABORT, 'capture_row_version'); END",
+  'capture_items_posted_final':
+      'CREATE TRIGGER capture_items_posted_final BEFORE UPDATE ON '
+      "capture_items WHEN OLD.state = 'posted' "
+      "BEGIN SELECT RAISE(ABORT, 'capture_posted'); END",
+  'capture_items_delete_guard':
+      'CREATE TRIGGER capture_items_delete_guard BEFORE DELETE ON '
+      "capture_items WHEN OLD.state = 'confirming' OR (OLD.state = 'posted' "
+      'AND EXISTS (SELECT 1 FROM operations o JOIN operation_revisions r ON '
+      'r.operation_id = o.id AND r.revision = o.current_revision WHERE '
+      "o.id = OLD.posted_operation_id AND r.state <> 'voided')) "
+      "BEGIN SELECT RAISE(ABORT, 'capture_posted'); END",
+  'capture_duplicate_flags_resolved_once':
+      'CREATE TRIGGER capture_duplicate_flags_resolved_once BEFORE UPDATE ON '
+      "capture_duplicate_flags WHEN OLD.resolved <> 'open' "
+      "BEGIN SELECT RAISE(ABORT, 'capture_flag_resolved'); END",
+};
+
 /// The triggers a database of schema [version] must have.
 Map<String, String> schemaTriggersFor(int version) => {
   ...ledgerSchemaTriggers,
   if (version >= planningSchemaVersion) ...planningSchemaTriggers,
+  if (version >= captureSchemaVersion) ...captureSchemaTriggers,
 };
 
 /// Schema v2 (004 Zakat planning): creates the planning tables and their
@@ -284,6 +348,26 @@ Future<void> planningSchemaStep(LedgerDatabase db, Migrator m) async {
     await db.customStatement(statement);
   }
   await _insertPlanningMeta(db, db.nowUtcMicros());
+}
+
+/// Schema v3 (005 capture and recovery). First rebuilds the two v1 tables
+/// whose CHECK gains values: `operation_revisions` (`entry_source` gains
+/// `slip`) and `settings` (two keys), by SQLite's documented rebuild (new
+/// table, copy every row, drop, rename) through Drift's `alterTable`, which
+/// re-creates the rebuilt table's own indexes and triggers from their stored
+/// SQL. Triggers of other tables that read `operation_revisions` (002 and
+/// 004) are not touched. Then creates the capture tables and their
+/// triggers. Runs inside the upgrade transaction with foreign-key
+/// enforcement off; the referential check runs before commit.
+Future<void> captureSchemaStep(LedgerDatabase db, Migrator m) async {
+  await m.alterTable(TableMigration(db.operationRevisions));
+  await m.alterTable(TableMigration(db.settings));
+  for (final table in db.captureTables) {
+    await m.createTable(table);
+  }
+  for (final statement in captureSchemaTriggers.values) {
+    await db.customStatement(statement);
+  }
 }
 
 Future<void> _insertPlanningMeta(LedgerDatabase db, int createdAtUtc) => db
@@ -319,10 +403,16 @@ MigrationStrategy ledgerMigrationStrategy(
         throw const LedgerSchemaException(LedgerOpenOutcome.unknownSchema);
       }
       await db.transaction(() async {
-        // The latest schema; a test-only plan below v2 gets exactly v1.
+        // The latest schema. A test-only plan below v3 omits the newer
+        // tables; the v3 rebuilt tables keep their v3 CHECKs (exact older
+        // schemas come from the test fixtures).
         final planning = db.planningTables.toSet();
+        final capture = db.captureTables.toSet();
         for (final entity in db.allSchemaEntities) {
           if (target < planningSchemaVersion && planning.contains(entity)) {
+            continue;
+          }
+          if (target < captureSchemaVersion && capture.contains(entity)) {
             continue;
           }
           await m.create(entity);
@@ -353,23 +443,41 @@ MigrationStrategy ledgerMigrationStrategy(
       if (from > to) {
         throw const LedgerSchemaException(LedgerOpenOutcome.schemaTooNew);
       }
-      await db.customStatement('PRAGMA foreign_keys = ON');
-      await db.transaction(() async {
-        for (var version = from + 1; version <= to; version++) {
-          final step = plan.steps[version];
-          if (step == null) {
+      // A table rebuild needs enforcement off for the whole transaction
+      // (the pragma is a no-op inside one); the referential check replaces
+      // it before commit.
+      await db.customStatement('PRAGMA foreign_keys = OFF');
+      try {
+        if (await _pragmaInt(db, 'foreign_keys') != 0) {
+          throw const LedgerSchemaException(LedgerOpenOutcome.migrationFailed);
+        }
+        await db.transaction(() async {
+          for (var version = from + 1; version <= to; version++) {
+            final step = plan.steps[version];
+            if (step == null) {
+              throw const LedgerSchemaException(
+                LedgerOpenOutcome.migrationFailed,
+              );
+            }
+            await step(db, m);
+          }
+          final orphans = await db
+              .customSelect('PRAGMA foreign_key_check')
+              .get();
+          if (orphans.isNotEmpty) {
             throw const LedgerSchemaException(
-              LedgerOpenOutcome.migrationFailed,
+              LedgerOpenOutcome.integrityFailure,
             );
           }
-          await step(db, m);
-        }
-        await db.customStatement(
-          'UPDATE dataset_meta SET schema_version = ? WHERE singleton = 1',
-          [to],
-        );
-        await db.customStatement('PRAGMA user_version = $to');
-      });
+          await db.customStatement(
+            'UPDATE dataset_meta SET schema_version = ? WHERE singleton = 1',
+            [to],
+          );
+          await db.customStatement('PRAGMA user_version = $to');
+        });
+      } finally {
+        await db.customStatement('PRAGMA foreign_keys = ON');
+      }
     }, LedgerOpenOutcome.migrationFailed),
     beforeOpen: (details) => _guard(db, () async {
       await db.customStatement('PRAGMA foreign_keys = ON');

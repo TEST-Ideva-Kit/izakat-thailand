@@ -502,7 +502,10 @@ void main() {
 
 late String seededId;
 
+/// [dump] without the documented restore differences: the identity row and
+/// the provenance row each restore appends (schema v3).
 Map<String, List<String>> _withoutIdentity(Map<String, List<String>> dump) => {
   for (final entry in dump.entries)
-    if (entry.key != 'dataset_meta') entry.key: entry.value,
+    if (entry.key != 'dataset_meta' && entry.key != 'restore_provenance')
+      entry.key: entry.value,
 };

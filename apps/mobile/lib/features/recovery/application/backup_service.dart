@@ -119,8 +119,9 @@ final class BackupHistoryEntry {
       'v$containerVersion, $outboxName)';
 }
 
-/// Where backup outcomes are recorded. The `backup_history` table arrives
-/// with the 005 schema step (T003); until then no persistent log is wired.
+/// Where backup outcomes are recorded: `LedgerBackupHistoryLog` writes the
+/// `backup_history` table (schema v3). History is advisory: a log that
+/// cannot write never changes a backup's outcome.
 abstract interface class BackupHistoryLog {
   Future<void> record(BackupHistoryEntry entry);
 }
@@ -246,6 +247,7 @@ class BackupService {
         payloadPath: payloadPath,
         containerPath: containerPath,
         kdfIter: _kdfIter,
+        attachmentsPresent: (manifest.recordCounts['attachments'] ?? 0) > 0,
       );
       await OutboxStore.deleteWorkFile(payloadPath);
       await _step('container');

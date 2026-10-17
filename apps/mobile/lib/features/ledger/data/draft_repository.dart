@@ -795,6 +795,7 @@ Map<String, Object?> encodePayload(CommandPayload payload) => switch (payload) {
     'rate': _rate(p.suppliedRate),
     'note': p.note,
     'rebase': [for (final a in p.confirmRebaseAccounts) a.value]..sort(),
+    if (p.entrySource != EntrySource.manual) 'source': p.entrySource.name,
   },
   TransferReversalPayload p => {
     'type': 'transferReversal',
@@ -901,6 +902,9 @@ CommandPayload decodePayload(Map<String, Object?> j) {
               id is String ? id : throw const LedgerDataCorrupt('json'),
             ),
         },
+        entrySource:
+            decodeOptionalEnum(EntrySource.values, _opt<String>(j, 'source')) ??
+            EntrySource.manual,
       );
     case 'transferReversal':
       return TransferReversalPayload(
