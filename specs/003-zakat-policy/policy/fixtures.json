@@ -130,7 +130,7 @@
         "zakatRounded": false,
         "nextHawlStart": { "gregorian": "2026-01-21", "hijri": "1447-08-02" },
         "assessments": [
-          { "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" }, "status": "dueProvisional", "baseMinor": 40000000, "zakatMinor": 1000000, "outstandingMinor": 1000000 }
+          { "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" }, "hawlStart": { "gregorian": "2025-02-01", "hijri": "1446-08-02" }, "evidence": "supportedByRecords", "reasons": [], "receipts": [], "status": "dueProvisional", "baseMinor": 40000000, "zakatMinor": 1000000, "outstandingMinor": 1000000 }
         ]
       }
     },
@@ -187,7 +187,7 @@
       ],
       "assertions": [],
       "expectedTimeline": [
-        { "gregorian": "2026-01-05", "hijri": "1447-07-16", "baseMinor": 50000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "review" }
+        { "gregorian": "2026-01-05", "hijri": "1447-07-16", "baseMinor": 50000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "review", "reasons": ["startUnknown"] }
       ],
       "expected": {
         "status": "needsReview",
@@ -295,7 +295,7 @@
         "zakatMinor": 875001,
         "zakatRounded": true,
         "assessments": [
-          { "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" }, "status": "dueProvisional", "baseMinor": 35000020, "zakatMinor": 875001, "outstandingMinor": 875001 }
+          { "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" }, "hawlStart": { "gregorian": "2025-02-01", "hijri": "1446-08-02" }, "evidence": "supportedByRecords", "reasons": [], "receipts": [], "status": "dueProvisional", "baseMinor": 35000020, "zakatMinor": 875001, "outstandingMinor": 875001 }
         ]
       }
     },
@@ -349,7 +349,21 @@
           { "gregorian": "2025-12-25", "hijri": "1447-07-05", "amountMinor": 3000000 }
         ],
         "assessments": [
-          { "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" }, "status": "dueProvisional", "baseMinor": 49000000, "zakatMinor": 1225000, "outstandingMinor": 1225000 }
+          {
+            "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" },
+            "hawlStart": { "gregorian": "2025-02-01", "hijri": "1446-08-02" },
+            "evidence": "supportedByRecords",
+            "reasons": [],
+            "receipts": [
+              { "gregorian": "2025-05-25", "hijri": "1446-11-27", "amountMinor": 3000000 },
+              { "gregorian": "2025-09-25", "hijri": "1447-04-02", "amountMinor": 3000000 },
+              { "gregorian": "2025-12-25", "hijri": "1447-07-05", "amountMinor": 3000000 }
+            ],
+            "status": "dueProvisional",
+            "baseMinor": 49000000,
+            "zakatMinor": 1225000,
+            "outstandingMinor": 1225000
+          }
         ]
       },
       "alternatives": [
@@ -404,7 +418,7 @@
         "interruptedHawlStart": { "gregorian": "2026-01-21", "hijri": "1447-08-02" },
         "zakatMinor": null,
         "assessments": [
-          { "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" }, "status": "dueProvisional", "baseMinor": 40000000, "zakatMinor": 1000000, "outstandingMinor": 1000000 }
+          { "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" }, "hawlStart": { "gregorian": "2025-02-01", "hijri": "1446-08-02" }, "evidence": "supportedByRecords", "reasons": [], "receipts": [], "status": "dueProvisional", "baseMinor": 40000000, "zakatMinor": 1000000, "outstandingMinor": 1000000 }
         ]
       }
     },
@@ -430,7 +444,7 @@
       "expectedTimeline": [
         { "gregorian": "2025-01-05", "hijri": "1446-07-05", "baseMinor": 20000000, "thresholdMinor": 34000000, "classification": "below" },
         { "gregorian": "2025-02-01", "hijri": "1446-08-02", "baseMinor": 35000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "start" },
-        { "gregorian": "2025-07-01", "hijri": "1447-01-05", "baseMinor": 35000000, "thresholdMinor": 35700000, "classification": "below", "transition": "review", "causeTest": { "thresholdHeldMinor": 34000000, "classificationHeld": "meets" } }
+        { "gregorian": "2025-07-01", "hijri": "1447-01-05", "baseMinor": 35000000, "thresholdMinor": 35700000, "classification": "below", "transition": "review", "reasons": ["benchmarkOnlyCrossing"], "causeTest": { "thresholdHeldMinor": 34000000, "classificationHeld": "meets" } }
       ],
       "expected": {
         "status": "needsReview",
@@ -476,7 +490,7 @@
       "assertions": [],
       "expectedTimeline": [
         { "gregorian": "2026-02-01", "hijri": "1447-08-13", "baseMinor": 30000000, "thresholdMinor": 34000000, "classification": "below", "note": "zero USD contribution needs no rate" },
-        { "gregorian": "2026-03-01", "hijri": "1447-09-12", "baseMinor": null, "knownThbSubtotalMinor": 30000000, "unconverted": [{ "currency": "USD", "amountMinor": 150000 }], "thresholdMinor": 34000000, "classification": "unknown", "transition": "review" }
+        { "gregorian": "2026-03-01", "hijri": "1447-09-12", "baseMinor": null, "knownThbSubtotalMinor": 30000000, "unconverted": [{ "currency": "USD", "amountMinor": 150000 }], "thresholdMinor": 34000000, "classification": "unknown", "transition": "review", "reasons": ["missingFxRate"] }
       ],
       "expected": {
         "status": "needsReview",
@@ -544,7 +558,7 @@
         "zakatMinor": 875001,
         "zakatRounded": true,
         "assessments": [
-          { "anniversary": { "gregorian": "2027-06-05", "hijri": "1448-12-29" }, "status": "dueProvisional", "baseMinor": 35000050, "zakatMinor": 875001, "outstandingMinor": 875001 }
+          { "anniversary": { "gregorian": "2027-06-05", "hijri": "1448-12-29" }, "hawlStart": { "gregorian": "2026-06-16", "hijri": "1447-12-30" }, "evidence": "supportedByRecords", "reasons": [], "receipts": [], "status": "dueProvisional", "baseMinor": 35000050, "zakatMinor": 875001, "outstandingMinor": 875001 }
         ]
       },
       "negativeChecks": [
@@ -631,7 +645,7 @@
       "expectedTimeline": [
         { "gregorian": "2026-02-01", "hijri": "1447-08-13", "baseMinor": 33000000, "baseWithoutInvestmentsMinor": 30000000, "thresholdMinor": 34000000, "classification": "below" },
         { "gregorian": "2026-03-01", "hijri": "1447-09-12", "baseMinor": 33000000, "baseWithoutInvestmentsMinor": 29500000, "thresholdMinor": 34000000, "classification": "below", "note": "transfer: no hawl effect" },
-        { "gregorian": "2026-03-15", "hijri": "1447-09-26", "baseMinor": 34000000, "baseWithoutInvestmentsMinor": 29500000, "thresholdMinor": 34000000, "classification": "meets", "transition": "review", "causeTest": { "baseHeldMinor": 33000000, "classificationHeld": "below" }, "note": "corrected 2026-10-17: 29500000 bank + 4500000 fund target = 34000000 (was 34500000); equal to the threshold, so it meets (NIS-06)" }
+        { "gregorian": "2026-03-15", "hijri": "1447-09-26", "baseMinor": 34000000, "baseWithoutInvestmentsMinor": 29500000, "thresholdMinor": 34000000, "classification": "meets", "transition": "review", "reasons": ["declaredInvestment"], "causeTest": { "baseHeldMinor": 33000000, "classificationHeld": "below" }, "note": "corrected 2026-10-17: 29500000 bank + 4500000 fund target = 34000000 (was 34500000); equal to the threshold, so it meets (NIS-06)" }
       ],
       "expected": {
         "status": "needsReview",
@@ -679,7 +693,7 @@
       "expectedTimeline": [
         { "gregorian": "2025-01-05", "hijri": "1446-07-05", "baseMinor": 30000000, "thresholdMinor": 34000000, "classification": "below" },
         { "gregorian": "2025-02-01", "hijri": "1446-08-02", "baseMinor": 40000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "start" },
-        { "gregorian": "2025-06-01", "hijri": "1446-12-04", "baseMinor": 25000000, "ownedWealthMinor": 40000000, "thresholdMinor": 34000000, "classification": "below", "transition": "review", "causeTest": { "baseHeldMinor": 40000000, "classificationHeld": "meets" } }
+        { "gregorian": "2025-06-01", "hijri": "1446-12-04", "baseMinor": 25000000, "ownedWealthMinor": 40000000, "thresholdMinor": 34000000, "classification": "below", "transition": "review", "reasons": ["scopeChangeOnly"], "causeTest": { "baseHeldMinor": 40000000, "classificationHeld": "meets" } }
       ],
       "expected": {
         "status": "needsReview",
@@ -718,7 +732,7 @@
       "expectedTimeline": [
         { "gregorian": "2025-01-05", "hijri": "1446-07-05", "baseMinor": 30000000, "thresholdMinor": 34000000, "classification": "below" },
         { "gregorian": "2025-02-01", "hijri": "1446-08-02", "baseMinor": 36000000, "thresholdMinor": 34000000, "classification": "meets", "transition": "start" },
-        { "gregorian": "2025-06-15", "hijri": "1446-12-18", "baseMinor": 35000000, "baseMinMinor": 33000000, "thresholdMinor": 34000000, "classification": "ambiguous", "transition": "review" }
+        { "gregorian": "2025-06-15", "hijri": "1446-12-18", "baseMinor": 35000000, "baseMinMinor": 33000000, "thresholdMinor": 34000000, "classification": "ambiguous", "transition": "review", "reasons": ["chronologyUnknown"] }
       ],
       "expected": {
         "status": "needsReview",
@@ -741,6 +755,21 @@
             "intradaySequenceMinor": [36000000, 38000000, 35000000],
             "hawlStart": { "gregorian": "2025-02-01", "hijri": "1446-08-02" },
             "anniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" }
+          }
+        },
+        {
+          "change": "both 2025-06-15 movements have confirmed instants in the dipping order: expense 09:00, income 18:00 Asia/Bangkok",
+          "note": "added 2026-10-17 after the independent domain review: with confirmed instants the intraday minimum counts for continuity (HWL-03). The 09:00 expense takes the base to 33000000, below nisab, so the hawl is interrupted (HWL-04); the 18:00 income is a supported receipt and starts a new hawl on the same date (HWL-01). OPEN.",
+          "expected": {
+            "status": "hawlRunning",
+            "evidence": "supportedByRecords",
+            "reasons": [],
+            "intradaySequenceMinor": [36000000, 33000000, 35000000],
+            "interruptedOn": { "gregorian": "2025-06-15", "hijri": "1446-12-18" },
+            "interruptedHawlStart": { "gregorian": "2025-02-01", "hijri": "1446-08-02" },
+            "abandonedAnniversary": { "gregorian": "2026-01-21", "hijri": "1447-08-02" },
+            "hawlStart": { "gregorian": "2025-06-15", "hijri": "1446-12-18" },
+            "anniversary": { "gregorian": "2026-06-04", "hijri": "1447-12-18" }
           }
         }
       ]

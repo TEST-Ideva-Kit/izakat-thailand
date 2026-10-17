@@ -60,6 +60,7 @@ NisabThreshold threshold(BenchmarkPriceRecord r, CalendarDate on) =>
     ], provisional2026_1.parameters)) {
       ThresholdFound(:final threshold) => threshold,
       ThresholdMissing() => fail('missing benchmark'),
+      ThresholdOverflow() => fail('threshold overflow'),
     };
 
 void main() {

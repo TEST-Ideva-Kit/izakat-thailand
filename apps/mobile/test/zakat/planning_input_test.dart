@@ -717,31 +717,40 @@ void main() {
       );
     });
 
-    test('FX-16 variant: confirmed instants give the intraday sequence', () {
-      final fixture = fx.fixtureById(document, 'FX-16');
-      final variant = (fixture['variants']! as List).single as fx.Json;
-      final ledger = fixtureLedger(fixture);
-      for (final (op, hour) in [('FX-16-e2', 18), ('FX-16-e3', 9)]) {
-        ledger.revise(
-          op,
-          (prior) =>
-              ledger.successorOf(prior, date: instantOn('2025-06-15', hour)),
-        );
-      }
-      final result = assembled(
-        assemblePolicyInput(
-          ledger.history('2025-06-15'),
-          planning: PlanningInputs(
-            benchmarks: fixturePrices(document, fixture),
+    // Variant 0: income 09:00, expense 18:00. Variant 1 (added by the
+    // 2026-10-17 domain review): expense 09:00, income 18:00, which dips
+    // below nisab during the day.
+    for (final (index, expenseHour, incomeHour) in [(0, 18, 9), (1, 9, 18)]) {
+      test('FX-16 variant $index: confirmed instants give the intraday '
+          'sequence', () {
+        final fixture = fx.fixtureById(document, 'FX-16');
+        final variant = (fixture['variants']! as List)[index] as fx.Json;
+        final ledger = fixtureLedger(fixture);
+        for (final (op, hour) in [
+          ('FX-16-e2', expenseHour),
+          ('FX-16-e3', incomeHour),
+        ]) {
+          ledger.revise(
+            op,
+            (prior) =>
+                ledger.successorOf(prior, date: instantOn('2025-06-15', hour)),
+          );
+        }
+        final result = assembled(
+          assemblePolicyInput(
+            ledger.history('2025-06-15'),
+            planning: PlanningInputs(
+              benchmarks: fixturePrices(document, fixture),
+            ),
           ),
-        ),
-      );
-      fx.expectResult(
-        evaluated(result),
-        variant['expected']! as fx.Json,
-        'FX-16 variant',
-      );
-    });
+        );
+        fx.expectResult(
+          evaluated(result),
+          variant['expected']! as fx.Json,
+          'FX-16 variant $index',
+        );
+      });
+    }
   });
 
   test('planning application files import no Flutter, dart:io or network '

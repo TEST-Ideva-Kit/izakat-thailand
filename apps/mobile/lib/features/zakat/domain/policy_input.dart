@@ -179,6 +179,46 @@ final class MovementFact {
       : [accountId!];
 }
 
+/// Order of one day's movements: instants first in time order, then
+/// date-only flows, then date-only targets (end-of-day values); ties by ID.
+/// Closing balances do not depend on this order except where a target is
+/// involved.
+int compareWithinDay(MovementFact a, MovementFact b) {
+  int rank(MovementFact m) => m.effective.instantUtc != null
+      ? 0
+      : m.kind.isTarget
+      ? 2
+      : 1;
+  final byRank = rank(a).compareTo(rank(b));
+  if (byRank != 0) return byRank;
+  final ia = a.effective.instantUtc;
+  final ib = b.effective.instantUtc;
+  if (ia != null && ib != null && ia != ib) return ia.compareTo(ib);
+  return a.id.compareTo(b.id);
+}
+
+/// Applies [m] to the owned [balances] (minor units, keyed by account ID).
+/// A valuation or reconciliation target replaces the balance.
+void applyMovement(Map<String, BigInt> balances, MovementFact m) {
+  switch (m.kind) {
+    case MovementKind.transfer:
+      balances[m.fromAccountId!] =
+          (balances[m.fromAccountId!] ?? BigInt.zero) -
+          m.amount!.wideMinorUnits;
+      balances[m.toAccountId!] =
+          (balances[m.toAccountId!] ?? BigInt.zero) +
+          m.toAmount!.wideMinorUnits;
+    case MovementKind.valuation || MovementKind.reconciliation:
+      balances[m.accountId!] = m.target!.wideMinorUnits;
+    default:
+      final amount = m.amount!.wideMinorUnits;
+      final current = balances[m.accountId!] ?? BigInt.zero;
+      balances[m.accountId!] = m.kind.isDecrease
+          ? current - amount
+          : current + amount;
+  }
+}
+
 /// A dated selection (FR-01). Applies from [effective] only (SCO-03).
 final class PolicySelection {
   const PolicySelection({
@@ -223,6 +263,14 @@ enum PolicyInputErrorCode {
   conflictingTargets,
   multipleAssertions,
   invalidMovement,
+
+  /// A specified selection without an amount, with a negative amount, or
+  /// above the owned balance at its effective date; or an amount on a
+  /// selection that is not specified.
+  invalidSelection,
+
+  /// A start assertion with a blank source or reason (HWL-09).
+  invalidAssertion,
   dateOutOfRange,
   noMovements,
 }
@@ -284,8 +332,11 @@ final class PolicyInput {
 
   /// Rejects unknown accounts, currency mismatches, movements after
   /// [asOf], duplicate IDs, several prices or selections on one date,
-  /// several targets for one account and date, negative amounts, more than
-  /// one assertion, dates outside the calendar range, and an empty history.
+  /// several targets for one account and date, negative amounts, invalid
+  /// specified amounts (missing, negative, above the owned balance at the
+  /// effective date, or on another mode), more than one assertion, a blank
+  /// assertion source or reason, dates outside the calendar range, and an
+  /// empty history.
   static PolicyInputResult validate({
     required CalendarDate asOf,
     required Currency reportingCurrency,
@@ -361,6 +412,21 @@ final class PolicyInput {
       reject(PolicyInputErrorCode.noMovements, asOf.toIso());
     }
 
+    // Closing owned balance of [account] at the end of [day].
+    final ordered = movements.toList()
+      ..sort((a, b) {
+        final byDate = a.date.compareTo(b.date);
+        return byDate != 0 ? byDate : compareWithinDay(a, b);
+      });
+    BigInt ownedOn(String account, CalendarDate day) {
+      final balances = <String, BigInt>{};
+      for (final m in ordered) {
+        if (m.date.isAfter(day)) break;
+        if (m.accounts.contains(account)) applyMovement(balances, m);
+      }
+      return balances[account] ?? BigInt.zero;
+    }
+
     final selectionDays = <String>{};
     for (final s in selections) {
       final account = byId[s.accountId];
@@ -371,6 +437,12 @@ final class PolicyInput {
       final specified = s.specifiedAmount;
       if (specified != null && specified.currency != account.currency) {
         reject(PolicyInputErrorCode.currencyMismatch, s.id);
+      } else if ((s.mode == SelectionMode.specified) != (specified != null) ||
+          (specified != null &&
+              (specified.isNegative ||
+                  specified.wideMinorUnits >
+                      ownedOn(s.accountId, s.effective)))) {
+        reject(PolicyInputErrorCode.invalidSelection, s.id);
       }
       if (!selectionDays.add('${s.accountId}|${s.effective.toIso()}')) {
         reject(PolicyInputErrorCode.duplicateSelectionDate, s.id);
@@ -393,6 +465,9 @@ final class PolicyInput {
     for (final a in assertions) {
       if (!inRange(a.date) || a.date.isAfter(asOf)) {
         reject(PolicyInputErrorCode.dateOutOfRange, a.id);
+      }
+      if (a.source.trim().isEmpty || a.reason.trim().isEmpty) {
+        reject(PolicyInputErrorCode.invalidAssertion, a.id);
       }
     }
 

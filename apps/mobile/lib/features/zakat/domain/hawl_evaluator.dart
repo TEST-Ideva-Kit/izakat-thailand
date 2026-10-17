@@ -82,7 +82,7 @@ final class _Evaluator {
       movementsByDate.putIfAbsent(m.date, () => []).add(m);
     }
     for (final list in movementsByDate.values) {
-      list.sort(_dayOrder);
+      list.sort(compareWithinDay);
     }
     for (final s in input.selections) {
       selectionsByAccount.putIfAbsent(s.accountId, () => []).add(s);
@@ -106,6 +106,11 @@ final class _Evaluator {
   _Mode mode = _Mode.unknownPrior;
   DualDate? start;
   bool attested = false;
+
+  /// HWL-09: the first point was below nisab and before the asserted date,
+  /// so the assertion is checked against later points until records start
+  /// a hawl.
+  bool assertionPending = false;
   DualDate? carriedStart;
   final Set<ReviewReason> reviewReasons = {};
   DualDate? interruptedOn;
@@ -115,23 +120,6 @@ final class _Evaluator {
   Assessment? assessmentAtAsOf;
   final List<TimelinePoint> timeline = [];
   _Previous? previous;
-
-  /// Instants first in time order, then date-only flows, then date-only
-  /// targets (end-of-day values); ties by ID. Closing balances do not
-  /// depend on this order except where a target is involved.
-  static int _dayOrder(MovementFact a, MovementFact b) {
-    int rank(MovementFact m) => m.effective.instantUtc != null
-        ? 0
-        : m.kind.isTarget
-        ? 2
-        : 1;
-    final byRank = rank(a).compareTo(rank(b));
-    if (byRank != 0) return byRank;
-    final ia = a.effective.instantUtc;
-    final ib = b.effective.instantUtc;
-    if (ia != null && ib != null && ia != ib) return ia.compareTo(ib);
-    return a.id.compareTo(b.id);
-  }
 
   T _money<T>(MoneyResult<T> result) => switch (result) {
     MoneyOk(:final value) => value,
@@ -172,26 +160,6 @@ final class _Evaluator {
             m.date.isAfter(selection.effective) &&
             !m.date.isAfter(date),
       );
-
-  void _apply(Map<String, BigInt> target, MovementFact m) {
-    switch (m.kind) {
-      case MovementKind.transfer:
-        target[m.fromAccountId!] =
-            (target[m.fromAccountId!] ?? BigInt.zero) -
-            m.amount!.wideMinorUnits;
-        target[m.toAccountId!] =
-            (target[m.toAccountId!] ?? BigInt.zero) +
-            m.toAmount!.wideMinorUnits;
-      case MovementKind.valuation || MovementKind.reconciliation:
-        target[m.accountId!] = m.target!.wideMinorUnits;
-      default:
-        final amount = m.amount!.wideMinorUnits;
-        final current = target[m.accountId!] ?? BigInt.zero;
-        target[m.accountId!] = m.kind.isDecrease
-            ? current - amount
-            : current + amount;
-    }
-  }
 
   List<AccountPosition> _positions(
     Map<String, BigInt> owned,
@@ -263,6 +231,7 @@ final class _Evaluator {
           ..sort();
 
     var index = 0;
+    CalendarDate? last;
     while (true) {
       final next = index < dates.length ? dates[index] : null;
       CalendarDate? anniversary;
@@ -280,6 +249,12 @@ final class _Evaluator {
         point = next!;
         index++;
       }
+      // Each date is evaluated once, in order: replaying a date again would
+      // apply its movements twice.
+      if (last != null && !point.isAfter(last)) {
+        throw StateError('evaluation point $point is not after $last');
+      }
+      last = point;
       _process(point);
     }
     return _result();
@@ -307,23 +282,18 @@ final class _Evaluator {
       selections[id] = _selectionOn(id, p);
     }
 
-    // Replay the day; record the intraday sequence when order is known.
+    // Replay the day; keep every intraday base when the order is known.
     final allInstants =
         day.isNotEmpty && day.every((m) => m.effective.instantUtc != null);
-    final sequence = <Money>[];
-    if (allInstants) {
-      final known = _knownTotal(_assemble(balances, selections, p, [p]));
-      if (known != null) sequence.add(known);
-    }
+    final steps = <SelectedBase>[
+      if (allInstants) _assemble(balances, selections, p, [p]),
+    ];
     for (final m in day) {
-      _apply(balances, m);
-      if (allInstants) {
-        final known = _knownTotal(_assemble(balances, selections, p, [p]));
-        if (known != null) sequence.add(known);
-      }
+      applyMovement(balances, m);
+      if (allInstants) steps.add(_assemble(balances, selections, p, [p]));
     }
-    final intraday = allInstants && sequence.length == day.length + 1
-        ? List<Money>.unmodifiable(sequence)
+    final intraday = allInstants && steps.every((b) => b is KnownBase)
+        ? List<Money>.unmodifiable([for (final b in steps) _knownTotal(b)!])
         : null;
 
     final base = _assemble(balances, selections, p, [p]);
@@ -331,6 +301,7 @@ final class _Evaluator {
     final threshold = switch (lookup) {
       ThresholdFound(:final threshold) => threshold,
       ThresholdMissing() => null,
+      ThresholdOverflow() => throw const _Abort(PolicyEvaluationError.overflow),
     };
     final owned = _knownTotal(
       _assemble(balances, selections, null, [p], allFull: true),
@@ -344,6 +315,7 @@ final class _Evaluator {
     // Classification (EVAL step 4). B_min matters only for continuity.
     Classification classification;
     Money? baseMin;
+    var minReasons = const <ReviewReason>[];
     if (base is! KnownBase || threshold == null) {
       classification = Classification.unknown;
     } else {
@@ -351,11 +323,18 @@ final class _Evaluator {
       if (mode == _Mode.running &&
           day.length >= 2 &&
           day.any((m) => m.effective.instantUtc == null)) {
-        baseMin = _worstCase(startOfDay, day, selections, p);
+        (baseMin, minReasons) = _worstCase(
+          startOfDay,
+          day,
+          selections,
+          p,
+          base.total,
+        );
       }
       classification = !meets
           ? Classification.below
-          : baseMin != null && !meetsNisab(baseMin, threshold)
+          : minReasons.isNotEmpty ||
+                (baseMin != null && !meetsNisab(baseMin, threshold))
           ? Classification.ambiguous
           : Classification.meets;
     }
@@ -370,19 +349,37 @@ final class _Evaluator {
           _enterReview(pointReasons, null);
           transition = PointTransition.review;
         } else if (classification == Classification.below) {
-          if (assertion != null) {
+          if (assertion != null && !assertion.date.isAfter(p)) {
+            // HWL-09: a known below-nisab point on or after the assertion.
             pointReasons.add(ReviewReason.assertionConflict);
             _enterReview(pointReasons, null);
             transition = PointTransition.review;
           } else {
             mode = _Mode.below;
+            assertionPending = assertion != null;
           }
         } else {
           final sensitive = (base as KnownBase).sensitivityReasons(
             threshold!.ceiling,
           );
-          if (assertion != null && !assertion.date.isAfter(p)) {
-            start = _dual(assertion.date);
+          final asserted = assertion != null && !assertion.date.isAfter(p)
+              ? _dual(assertion.date)
+              : null;
+          final assertedAnniversary = asserted == null
+              ? null
+              : _anniversary(asserted)?.gregorian;
+          if (asserted != null &&
+              assertedAnniversary != null &&
+              !assertedAnniversary.isAfter(p)) {
+            // HWL-09: the attested hawl would complete on or before the
+            // first record; it is never evaluated back in time.
+            pointReasons
+              ..add(ReviewReason.anniversaryBeforeRecords)
+              ..addAll(sensitive);
+            _enterReview(pointReasons, asserted);
+            transition = PointTransition.review;
+          } else if (asserted != null) {
+            start = asserted;
             attested = true;
             mode = _Mode.running;
             if (sensitive.isNotEmpty) {
@@ -405,7 +402,13 @@ final class _Evaluator {
         if (classification == Classification.unknown) {
           _enterReview(pointReasons, null);
           transition = PointTransition.review;
-        } else if (classification != Classification.below) {
+        } else if (classification == Classification.below) {
+          if (assertionPending && !assertion!.date.isAfter(p)) {
+            pointReasons.add(ReviewReason.assertionConflict);
+            _enterReview(pointReasons, _dual(assertion.date));
+            transition = PointTransition.review;
+          }
+        } else {
           causeTest = _causeTest(
             p,
             day,
@@ -423,9 +426,15 @@ final class _Evaluator {
               ..addAll(sensitive);
             _enterReview(pointReasons, null);
             transition = PointTransition.review;
+          } else if (assertionPending && assertion!.date != p) {
+            // HWL-09: records start the hawl on another date.
+            pointReasons.add(ReviewReason.assertionConflict);
+            _enterReview(pointReasons, _dual(assertion.date));
+            transition = PointTransition.review;
           } else {
             start = pDual;
             attested = false;
+            assertionPending = false;
             mode = _Mode.running;
             transition = PointTransition.start;
           }
@@ -435,7 +444,9 @@ final class _Evaluator {
           _enterReview(pointReasons, start);
           transition = PointTransition.review;
         } else if (classification == Classification.ambiguous) {
-          pointReasons.add(ReviewReason.chronologyUnknown);
+          pointReasons
+            ..add(ReviewReason.chronologyUnknown)
+            ..addAll(minReasons);
           _enterReview(pointReasons, start);
           transition = PointTransition.review;
         } else if (classification == Classification.below) {
@@ -453,9 +464,7 @@ final class _Evaluator {
               classification,
             );
             if (causeTest.supported) {
-              interruptedOn = pDual;
-              interruptedHawlStart = start;
-              abandonedAnniversary = _anniversary(start!);
+              _interrupt(pDual);
               start = null;
               mode = _Mode.below;
               transition = PointTransition.interrupted;
@@ -466,16 +475,32 @@ final class _Evaluator {
             }
           }
         } else {
-          final sensitive = (base as KnownBase).sensitivityReasons(
-            threshold!.ceiling,
-          );
-          if (sensitive.isNotEmpty) {
-            pointReasons.addAll(sensitive);
+          final dip = allInstants
+              ? _intradayDip(p, day, steps, startOfDay, selections, threshold!)
+              : null;
+          if (dip != null && dip.isNotEmpty) {
+            pointReasons.addAll(dip);
             _enterReview(pointReasons, start);
             transition = PointTransition.review;
-          } else if (_anniversary(start!)?.gregorian == p) {
-            transition = PointTransition.anniversary;
-            _assess(pDual, base, threshold, pointReasons);
+          } else {
+            if (dip != null) {
+              // Interrupted by spending during the day, restarted by a
+              // later receipt on the same day (HWL-04, HWL-01).
+              _interrupt(pDual);
+              start = pDual;
+              transition = PointTransition.interrupted;
+            }
+            final sensitive = (base as KnownBase).sensitivityReasons(
+              threshold!.ceiling,
+            );
+            if (sensitive.isNotEmpty) {
+              pointReasons.addAll(sensitive);
+              _enterReview(pointReasons, start);
+              transition = PointTransition.review;
+            } else if (_anniversary(start!)?.gregorian == p) {
+              transition = PointTransition.anniversary;
+              _assess(pDual, base, threshold, pointReasons);
+            }
           }
         }
       case _Mode.review:
@@ -513,26 +538,121 @@ final class _Evaluator {
     }
   }
 
-  /// CHR-01: start-of-day base plus every movement that lowers the selected
-  /// base, all applied first. A linked transfer counts by its net effect.
-  Money? _worstCase(
+  /// HWL-04: the running hawl ends on [on]; its anniversary is abandoned.
+  void _interrupt(DualDate on) {
+    interruptedOn = on;
+    interruptedHawlStart = start;
+    abandonedAnniversary = _anniversary(start!);
+  }
+
+  /// CHR-01: the lowest candidate of the day. The candidates are the
+  /// start-of-day base with every movement that lowers the selected base
+  /// applied first (a linked transfer counts by its net effect; valuation
+  /// and reconciliation targets are end-of-day values and are not moved
+  /// earlier), and the closing base. When a candidate is unknown, for
+  /// example because an account would be negative, B_min is unknown and
+  /// its reasons are returned.
+  (Money?, List<ReviewReason>) _worstCase(
     Map<String, BigInt> startOfDay,
     List<MovementFact> day,
     Map<String, PolicySelection?> selections,
     CalendarDate p,
+    Money closing,
   ) {
-    final initial = _knownTotal(_assemble(startOfDay, selections, p, [p]));
-    if (initial == null) return null;
+    final initial = _assemble(startOfDay, selections, p, [p]);
+    if (initial is! KnownBase) return (null, (initial as UnknownBase).reasons);
     final worst = Map<String, BigInt>.of(startOfDay);
     for (final m in day) {
+      if (m.kind.isTarget) continue;
       final alone = Map<String, BigInt>.of(startOfDay);
-      _apply(alone, m);
-      final after = _knownTotal(_assemble(alone, selections, p, [p]));
-      if (after == null) return null;
-      if (after.minorUnits < initial.minorUnits) _apply(worst, m);
+      applyMovement(alone, m);
+      final after = _assemble(alone, selections, p, [p]);
+      if (after is! KnownBase) return (null, (after as UnknownBase).reasons);
+      if (after.total.minorUnits < initial.total.minorUnits) {
+        applyMovement(worst, m);
+      }
     }
-    return _knownTotal(_assemble(worst, selections, p, [p]));
+    final lowest = _assemble(worst, selections, p, [p]);
+    if (lowest is! KnownBase) return (null, (lowest as UnknownBase).reasons);
+    return (
+      lowest.total.minorUnits < closing.minorUnits ? lowest.total : closing,
+      const [],
+    );
   }
+
+  /// HWL-03/HWL-04 with every instant of the day confirmed: the intraday
+  /// minimum counts for continuity, not only the closing base. [steps] is
+  /// the start-of-day base, then the base after each movement of [day].
+  /// Returns null when the base never fell below nisab during the day; an
+  /// empty list when a supported spending event interrupted the hawl and a
+  /// later receipt of the same day restarted it; otherwise the review
+  /// reasons.
+  List<ReviewReason>? _intradayDip(
+    CalendarDate p,
+    List<MovementFact> day,
+    List<SelectedBase> steps,
+    Map<String, BigInt> startOfDay,
+    Map<String, PolicySelection?> selections,
+    NisabThreshold threshold,
+  ) {
+    final first = steps.first;
+    if (first is! KnownBase) return (first as UnknownBase).reasons;
+    if (!meetsNisab(first.total, threshold)) {
+      // Below before the day's first movement: a change of benchmark,
+      // selection or FX since the previous point, never a supported event.
+      return _causeTest(
+        p,
+        const [],
+        startOfDay,
+        selections,
+        threshold,
+        Classification.below,
+      ).causes;
+    }
+    var running = true;
+    var dipped = false;
+    for (var i = 1; i < steps.length; i++) {
+      final step = steps[i];
+      if (step is! KnownBase) return (step as UnknownBase).reasons;
+      final meets = meetsNisab(step.total, threshold);
+      if (meets == running) continue;
+      final m = day[i - 1];
+      if (running) {
+        if (attested) return const [ReviewReason.assertionConflict];
+        if (!(m.kind.isSupportedFlow && m.kind.isDecrease)) {
+          return [_causeOf(m, startOfDay, selections)];
+        }
+        dipped = true;
+      } else if (!m.kind.isReceipt) {
+        return [_causeOf(m, startOfDay, selections)];
+      }
+      running = meets;
+    }
+    return dipped ? const [] : null;
+  }
+
+  /// HWL-06: the review reason for an unsupported movement that moved the
+  /// base across the threshold during the day.
+  ReviewReason _causeOf(
+    MovementFact m,
+    Map<String, BigInt> startOfDay,
+    Map<String, PolicySelection?> selections,
+  ) => switch (m.kind) {
+    MovementKind.transfer =>
+      _included(selections[m.fromAccountId]) !=
+              _included(selections[m.toAccountId])
+          ? ReviewReason.scopeChangeOnly
+          : ReviewReason.unsupportedTransition,
+    MovementKind.opening => ReviewReason.startUnknown,
+    MovementKind.valuation => ReviewReason.declaredInvestment,
+    MovementKind.reconciliation =>
+      m.target!.wideMinorUnits < (startOfDay[m.accountId] ?? BigInt.zero)
+          ? ReviewReason.adjustmentTiming
+          : ReviewReason.unsupportedTransition,
+    MovementKind.untrackedTransferIn ||
+    MovementKind.untrackedTransferOut => ReviewReason.incompleteTransfer,
+    _ => ReviewReason.unsupportedTransition,
+  };
 
   /// EVAL step 5. The previous point exists whenever the state is `below`
   /// or `running`, because those states are entered only from known points.
@@ -549,7 +669,7 @@ final class _Evaluator {
     final causes = <ReviewReason>{};
     for (final m in day) {
       if (m.kind.isSupportedFlow && held.containsKey(m.accountId)) {
-        _apply(held, m);
+        applyMovement(held, m);
         continue;
       }
       switch (m.kind) {
@@ -559,7 +679,7 @@ final class _Evaluator {
           if (held.containsKey(m.fromAccountId) &&
               held.containsKey(m.toAccountId) &&
               _included(from) == _included(to)) {
-            _apply(held, m);
+            applyMovement(held, m);
           } else {
             causes.add(ReviewReason.scopeChangeOnly);
           }
@@ -635,7 +755,7 @@ final class _Evaluator {
     final sorted = input.movements.toList()
       ..sort((a, b) {
         final byDate = a.date.compareTo(b.date);
-        return byDate != 0 ? byDate : _dayOrder(a, b);
+        return byDate != 0 ? byDate : compareWithinDay(a, b);
       });
     for (final m in sorted) {
       if (!m.kind.isReceipt ||
@@ -675,6 +795,7 @@ final class _Evaluator {
         : ZakatStatus.needsReview;
     final assessment = Assessment(
       policyId: policy.id,
+      policyStatus: policy.status,
       calendarConvention: policy.calendarConvention,
       hawlStart: hawlStart,
       anniversary: a,

@@ -22,6 +22,7 @@ BenchmarkPrice _price(String day, int minor, {BenchmarkUnit? unit}) =>
 NisabThreshold _found(ThresholdLookup lookup) => switch (lookup) {
   ThresholdFound(:final threshold) => threshold,
   ThresholdMissing() => fail('expected a threshold'),
+  ThresholdOverflow() => fail('unexpected threshold overflow'),
 };
 
 void main() {

@@ -19,7 +19,8 @@ enum ZakatStatus { belowNisab, hawlRunning, dueProvisional, needsReview }
 /// RES-01 evidence quality, in the order of fixtures.json `evidenceValues`.
 enum EvidenceQuality { supportedByRecords, userAttested, estimated, incomplete }
 
-/// RES-01 reason codes. Reasons are always reported in this order.
+/// RES-01 reason codes. Reasons are always reported in this order. The last
+/// three were added after the 2026-10-17 domain review (all OPEN).
 enum ReviewReason {
   startUnknown,
   missingBenchmark,
@@ -36,6 +37,16 @@ enum ReviewReason {
   chronologyUnknown,
   assertionConflict,
   unsupportedTransition,
+
+  /// OWN-07: a selected owned balance is negative; it is never deducted.
+  negativeBalance,
+
+  /// HWL-09: the asserted hawl's anniversary is on or before the first
+  /// record, so it cannot be evaluated from records.
+  anniversaryBeforeRecords,
+
+  /// FXR-02: several different rates exist for the pair and date.
+  conflictingFxRates,
 }
 
 /// Comparison of a point with the threshold. `ambiguous`: the closing base
@@ -147,6 +158,7 @@ final class Receipt {
 final class Assessment {
   const Assessment({
     required this.policyId,
+    required this.policyStatus,
     required this.calendarConvention,
     required this.hawlStart,
     required this.anniversary,
@@ -162,6 +174,7 @@ final class Assessment {
   });
 
   final String policyId;
+  final PolicyStatus policyStatus;
   final String calendarConvention;
   final DualDate hawlStart;
   final DualDate anniversary;

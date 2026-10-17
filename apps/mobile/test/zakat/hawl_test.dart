@@ -184,7 +184,9 @@ void main() {
 
     test('FX-16 variant: instants give the sequence and no B_min', () {
       final fixture = fixtureById(document, 'FX-16');
-      final variant = (fixture['variants']! as List).single as Json;
+      // Variant 0 is the non-dipping order; variant 1 (dipping order) is in
+      // domain_review_test.dart and the fixture runner.
+      final variant = (fixture['variants']! as List).first as Json;
       final result = evaluateOk(
         variantParts(document, fixture, variant).toInput(),
       );

@@ -127,6 +127,7 @@ void main() {
         ]);
         for (final assessment in result.assessments) {
           expect(assessment.policyId, 'provisional-2026.1');
+          expect(assessment.policyStatus, PolicyStatus.unapproved);
           expect(assessment.calendarConvention, tabularCivilConvention);
           expect(assessment.isCertified, isFalse);
         }
@@ -158,6 +159,10 @@ void main() {
         'chronologyUnknown',
         'assertionConflict',
         'unsupportedTransition',
+        // Added after the 2026-10-17 domain review (OWN-07, HWL-09, FXR-02).
+        'negativeBalance',
+        'anniversaryBeforeRecords',
+        'conflictingFxRates',
       ]);
     });
   });

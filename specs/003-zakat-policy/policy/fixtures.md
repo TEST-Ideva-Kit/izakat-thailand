@@ -40,7 +40,7 @@ Year starts (1 Muharram) under this convention:
 
 ### Date reference table
 
-Every Gregorian/Hijri pair in the fixtures, with the intermediate values. For each row, `y = floor((30·(JDN − 1948440) + 10646)/10631)` gives the column "y". "JDN(y,1,1)" is the year start. `priorDays = JDN − JDN(y,1,1)`, and `m = floor((11·priorDays + 330)/325)`. The Hijri day is `JDN − JDN(y,m,1) + 1`. The engineering author cross-checked all 115 date pairs in `fixtures.json` against an independent implementation of these formulas.
+Every Gregorian/Hijri pair in the fixtures, with the intermediate values. For each row, `y = floor((30·(JDN − 1948440) + 10646)/10631)` gives the column "y". "JDN(y,1,1)" is the year start. `priorDays = JDN − JDN(y,1,1)`, and `m = floor((11·priorDays + 330)/325)`. The Hijri day is `JDN − JDN(y,m,1) + 1`. The engineering author cross-checked all 115 date pairs in `fixtures.json` against an independent implementation of these formulas. The 2026-10-17 domain review added 13 pairs (assessment hawl starts and receipts, and the FX-16 dipping-order variant), giving 128; the host tests convert every pair both ways. The only new Gregorian date, 2026-06-04, has its own row below.
 
 | Gregorian | Weekday | JDN | y | JDN(y,1,1) | priorDays | m | JDN(y,m,1) | Hijri |
 |---|---|---|---|---|---|---|---|---|
@@ -63,6 +63,7 @@ Every Gregorian/Hijri pair in the fixtures, with the intermediate values. For ea
 | 2026-03-15 | Sun | 2461115 | 1447 | 2460854 | 261 | 9 | 2461090 | 1447-09-26 (26 Ramadan 1447) |
 | 2026-05-14 | Thu | 2461175 | 1447 | 2460854 | 321 | 11 | 2461149 | 1447-11-27 (27 Dhu al-Qa'dah 1447) |
 | 2026-06-01 | Mon | 2461193 | 1447 | 2460854 | 339 | 12 | 2461179 | 1447-12-15 (15 Dhu al-Hijjah 1447) |
+| 2026-06-04 | Thu | 2461196 | 1447 | 2460854 | 342 | 12 | 2461179 | 1447-12-18 (18 Dhu al-Hijjah 1447) |
 | 2026-06-16 | Tue | 2461208 | 1447 | 2460854 | 354 | 12 | 2461179 | 1447-12-30 (30 Dhu al-Hijjah 1447) |
 | 2026-07-22 | Wed | 2461244 | 1448 | 2461209 | 35 | 2 | 2461239 | 1448-02-06 (6 Safar 1448) |
 | 2026-09-15 | Tue | 2461299 | 1448 | 2461209 | 90 | 4 | 2461298 | 1448-04-02 (2 Rabi' al-Thani 1448) |
@@ -96,7 +97,7 @@ Weekday check: `(JDN + 1) mod 7` gives 0 = Sunday. 1 Muharram 1 AH (JDN 1948440)
 | FX-13 | Thai 96.5% quote conversion (extra) | 2026-03-10 | `hawlRunning` | threshold 34,074,054; one-satang boundary |
 | FX-14 | Declared investment crossing (extra) | 2026-03-15 | `needsReview` | `declaredInvestment` |
 | FX-15 | Inclusion toggle only (extra) | 2025-06-01 | `needsReview` | `scopeChangeOnly` |
-| FX-16 | Same-day date-only order (extra) | 2025-06-15 | `needsReview` | `chronologyUnknown` |
+| FX-16 | Same-day date-only order (extra) | 2025-06-15 | `needsReview` | `chronologyUnknown`; instant variants: no dip, or a dip that interrupts and restarts |
 
 FX-01 to FX-12 are the scenarios requested for this feature. FX-13 to FX-16 cover other PRD §3, §8, and §10 requirements that the policy must handle.
 
@@ -309,7 +310,16 @@ The selected base on 2025-06-01 is 25,000,000, below the threshold. Owned wealth
 
 The closing base is 35,000,000, which meets nisab. The worst-case minimum is `36,000,000 − 3,000,000 = 33,000,000`, which is below (CHR-01).
 **Expected:** `needsReview`, reason `chronologyUnknown`.
-**Variant:** with confirmed instants (income 09:00, expense 18:00) the sequence is 36,000,000 → 38,000,000 → 35,000,000. The result is `hawlRunning`, anniversary 2026-01-21.
+**Variant 0:** with confirmed instants (income 09:00, expense 18:00) the sequence is 36,000,000 → 38,000,000 → 35,000,000. The base never falls below nisab during the day. The result is `hawlRunning`, anniversary 2026-01-21.
+**Variant 1 (dipping order, added 2026-10-17, OPEN):** with confirmed instants (expense 09:00, income 18:00) the sequence is 36,000,000 → **33,000,000** → 35,000,000. With confirmed times the intraday minimum counts for continuity (HWL-03). The 09:00 expense is a supported spending event, so the hawl that started 2025-02-01 is **interrupted** on 2025-06-15 and its anniversary 2026-01-21 is abandoned (HWL-04). The 18:00 income is a supported receipt that reaches nisab again after a known below-nisab moment, so a **new** hawl starts on 2025-06-15 (18 Dhu al-Hijjah 1446), anniversary **2026-06-04** (18 Dhu al-Hijjah 1447). The point's transition is `interrupted`; the result is `hawlRunning` with `interruptedOn` and `hawlStart` both 2025-06-15. Before the review the evaluator checked only the closing base and kept the 2025-02-01 hawl, while the same movements without times gave `needsReview`. **Alternatives:** (a) closing base only (the previous behaviour); (b) `needsReview` for any confirmed intraday dip; (c) a restart only from the next day.
+
+## Changes after the independent domain review (2026-10-17)
+
+The review found evaluator defects, not arithmetic errors in the published values. No existing `expected` or `expectedTimeline` value changed. The fixture changes are:
+
+- **Per-point reasons.** Every review point now lists its reasons (`reasons` on FX-05, FX-10, FX-11, FX-14, FX-15, and FX-16 timeline points). The runner checks every point's reasons; a point without the key must have none.
+- **Assessment detail.** Every assessment (FX-03, FX-07, FX-08, FX-09, FX-12) now states `hawlStart`, `evidence`, `reasons`, and `receipts`, and the runner checks all four. FX-08 lists its three receipts; the others have none.
+- **FX-16 variant 1** (dipping order), described above. It is the only new behaviour shown by a fixture. The other review fixes (an asserted hawl whose anniversary is not after the first record, assertion conflicts only on or after the asserted date, negative balances, specified amounts above the owned balance, conflicting FX rates, threshold overflow, and the CHR-01 minimum with same-day targets) are covered by host regression tests (`test/zakat/domain_review_test.dart`), because no published fixture exercises them.
 
 ## Approval
 

@@ -117,7 +117,9 @@ void main() {
 
   test('every Gregorian/Hijri pair in fixtures.json converts both ways', () {
     final pairs = datePairs(loadFixtureDocument());
-    expect(pairs, hasLength(115));
+    // 115 originally; +13 from the 2026-10-17 review (assessment hawl starts
+    // and receipts, and the FX-16 dipping-order variant).
+    expect(pairs, hasLength(128));
     for (final (g, h) in pairs) {
       final gregorian = date(g);
       expect(toHijriOk(gregorian).toIso(), h, reason: g);
@@ -135,7 +137,7 @@ void main() {
         .takeWhile((line) => !line.startsWith('## '))
         .where((line) => RegExp(r'^\| \d{4}-\d{2}-\d{2} \|').hasMatch(line))
         .toList();
-    expect(rows, hasLength(30));
+    expect(rows, hasLength(31));
     for (final row in rows) {
       final cells = row.split('|').map((c) => c.trim()).toList()
         ..removeAt(0)

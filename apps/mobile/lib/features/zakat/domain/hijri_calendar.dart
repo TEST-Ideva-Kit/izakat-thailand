@@ -122,8 +122,13 @@ int hijriToJdn(HijriDate date) =>
     islamicEpochJdn -
     1;
 
-/// Julian Day Number (on or after the epoch) to Hijri date (CAL-01).
+/// Julian Day Number (on or after the epoch) to Hijri date (CAL-01). Throws
+/// [ArgumentError] before the epoch, where the floor divisions would be
+/// applied to negative operands.
 HijriDate jdnToHijri(int jdn) {
+  if (jdn < islamicEpochJdn) {
+    throw ArgumentError.value(jdn, 'jdn', 'before 1 Muharram 1 AH');
+  }
   final year = (30 * (jdn - islamicEpochJdn) + 10646) ~/ 10631;
   final priorDays = jdn - hijriToJdn(HijriDate._(year, 1, 1));
   final month = (11 * priorDays + 330) ~/ 325;

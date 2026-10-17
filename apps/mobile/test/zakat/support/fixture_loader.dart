@@ -100,6 +100,7 @@ const Set<String> timelineKeys = {
   'baseMinMinor',
   'benchmarkUsed',
   'benchmarkAgeDays',
+  'reasons',
 };
 
 const Set<String> _eventKeys = {
@@ -443,29 +444,39 @@ variantChanges = {
     parts.fxRates = _rates('FX-11v', variant['fxRates']! as List);
   },
   'FX-16|both 2025-06-15 movements have confirmed instants: income 09:00, '
-      'expense 18:00 Asia/Bangkok': (parts, _) {
-    final day = date('2025-06-15');
-    parts.movements = [
-      for (final m in parts.movements)
-        if (m.effective.date != day)
-          m
-        else
-          MovementFact.flow(
-            id: m.id,
-            effective: bangkokInstant(
-              day,
-              m.kind == MovementKind.income ? 9 : 18,
-            ),
-            kind: m.kind,
-            accountId: m.accountId!,
-            amount: m.amount!,
-          ),
-    ];
-  },
+      'expense 18:00 Asia/Bangkok': (parts, _) =>
+      _fx16Instants(parts, incomeHour: 9, expenseHour: 18),
+  'FX-16|both 2025-06-15 movements have confirmed instants in the dipping '
+      'order: expense 09:00, income 18:00 Asia/Bangkok': (parts, _) =>
+      _fx16Instants(parts, incomeHour: 18, expenseHour: 9),
 };
 
+void _fx16Instants(
+  FixtureParts parts, {
+  required int incomeHour,
+  required int expenseHour,
+}) {
+  final day = date('2025-06-15');
+  parts.movements = [
+    for (final m in parts.movements)
+      if (m.effective.date != day)
+        m
+      else
+        MovementFact.flow(
+          id: m.id,
+          effective: bangkokInstant(
+            day,
+            m.kind == MovementKind.income ? incomeHour : expenseHour,
+          ),
+          kind: m.kind,
+          accountId: m.accountId!,
+          amount: m.amount!,
+        ),
+  ];
+}
+
 FixtureParts variantParts(Json document, Json fixture, Json variant) {
-  checkKeys(variant, {'change', 'fxRates', 'expected'}, 'variant');
+  checkKeys(variant, {'change', 'note', 'fxRates', 'expected'}, 'variant');
   final key = '${fixture['id']}|${variant['change']}';
   final change = variantChanges[key];
   expect(change, isNotNull, reason: 'no executable mapping for $key');
@@ -505,6 +516,20 @@ void expectRatio(Ratio? actual, Object? expected, String context) {
     ),
     reason: context,
   );
+}
+
+/// Asserts itemised receipts (RCP-01) exactly, in order.
+void expectReceipts(List<Receipt> actual, Object? expected, String what) {
+  final receipts = (expected! as List).cast<Json>();
+  expect(actual, hasLength(receipts.length), reason: what);
+  for (final (i, receipt) in receipts.indexed) {
+    checkKeys(receipt, {'gregorian', 'hijri', 'amountMinor'}, what);
+    expect(_dualJson(actual[i].date), {
+      'gregorian': receipt['gregorian'],
+      'hijri': receipt['hijri'],
+    }, reason: '$what[$i]');
+    expect(actual[i].amount.minorUnits, receipt['amountMinor'], reason: what);
+  }
 }
 
 /// Asserts every key of [expected] against [result].
@@ -547,30 +572,34 @@ void expectResult(PolicyResult result, Json expected, String context) {
       case 'zakatExact':
         expectRatio(result.zakat?.exact, value, what);
       case 'receiptsDuringHawl':
-        final receipts = (value! as List).cast<Json>();
-        expect(result.receiptsDuringHawl, hasLength(receipts.length));
-        for (final (i, receipt) in receipts.indexed) {
-          checkKeys(receipt, {'gregorian', 'hijri', 'amountMinor'}, what);
-          final actual = result.receiptsDuringHawl[i];
-          expect(_dualJson(actual.date), {
-            'gregorian': receipt['gregorian'],
-            'hijri': receipt['hijri'],
-          }, reason: '$what[$i]');
-          expect(actual.amount.minorUnits, receipt['amountMinor']);
-        }
+        expectReceipts(result.receiptsDuringHawl, value, what);
       case 'assessments':
         final assessments = (value! as List).cast<Json>();
         expect(result.assessments, hasLength(assessments.length), reason: what);
         for (final (i, json) in assessments.indexed) {
-          checkKeys(json, {
+          const keys = {
             'anniversary',
+            'hawlStart',
+            'evidence',
+            'reasons',
+            'receipts',
             'status',
             'baseMinor',
             'zakatMinor',
             'outstandingMinor',
-          }, what);
+          };
+          checkKeys(json, keys, what);
+          expect(json.keys.toSet(), keys, reason: '$what[$i] keys');
           final actual = result.assessments[i];
           expectDual(actual.anniversary, json['anniversary'], '$what[$i]');
+          expectDual(actual.hawlStart, json['hawlStart'], '$what[$i] start');
+          expect(actual.evidence.name, json['evidence'], reason: '$what[$i]');
+          expect(
+            actual.reasons.map((r) => r.name).toList(),
+            json['reasons'],
+            reason: '$what[$i] reasons',
+          );
+          expectReceipts(actual.receipts, json['receipts'], '$what[$i]');
           expect(actual.status.name, json['status'], reason: '$what[$i]');
           expect(actual.base.minorUnits, json['baseMinor'], reason: what);
           expect(
@@ -603,7 +632,7 @@ void expectResult(PolicyResult result, Json expected, String context) {
 }
 
 /// Asserts the per-point timeline exactly: same points, same base,
-/// threshold, classification and transition.
+/// threshold, classification, transition and reasons (absent means none).
 void expectTimeline(PolicyResult result, List<Object?> expected, String ctx) {
   expect(
     result.timeline.map((p) => p.date.gregorian.toIso()).toList(),
@@ -624,6 +653,11 @@ void expectTimeline(PolicyResult result, List<Object?> expected, String ctx) {
     );
     expect(point.classification.name, json['classification'], reason: what);
     expect(point.transition?.name, json['transition'], reason: '$what trans.');
+    expect(
+      point.reasons.map((r) => r.name).toList(),
+      json['reasons'] ?? const <String>[],
+      reason: '$what reasons',
+    );
     expect(
       point.baseMin?.minorUnits,
       json['baseMinMinor'],

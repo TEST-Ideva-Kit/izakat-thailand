@@ -117,13 +117,21 @@ final class PolicyVersion {
   );
 
   /// An approved version. Throws [ArgumentError] without a complete record:
-  /// approval is impossible without reviewer metadata.
+  /// approval is impossible without reviewer metadata. The unapproved
+  /// proposal's ID can never be approved; a later version gets a new ID.
   factory PolicyVersion.approved({
     required String id,
     required PolicyParameters parameters,
     required String calendarConvention,
     required ApprovalRecord? approval,
   }) {
+    if (id == provisionalPolicyId) {
+      throw ArgumentError.value(
+        id,
+        'id',
+        'the unapproved proposal is never approved in place',
+      );
+    }
     if (approval == null || !approval.isComplete) {
       throw ArgumentError.value(
         approval,
@@ -151,10 +159,13 @@ final class PolicyVersion {
   bool get isApproved => status == PolicyStatus.approved;
 }
 
+/// ID of the UNAPPROVED proposal [provisional2026_1].
+const String provisionalPolicyId = 'provisional-2026.1';
+
 /// The UNAPPROVED engineering proposal of 2026-10-17. Reviewer: none.
 /// Approval date: none. Every rule is OPEN.
 final PolicyVersion provisional2026_1 = PolicyVersion.unapproved(
-  id: 'provisional-2026.1',
+  id: provisionalPolicyId,
   calendarConvention: tabularCivilConvention,
   parameters: PolicyParameters(
     metal: BenchmarkMetal.gold,

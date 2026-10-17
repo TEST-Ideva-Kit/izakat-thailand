@@ -127,6 +127,12 @@ final class ThresholdMissing extends ThresholdLookup {
   const ThresholdMissing();
 }
 
+/// The threshold exceeds the int64 minor-unit range. This is an arithmetic
+/// failure, never `missingBenchmark`.
+final class ThresholdOverflow extends ThresholdLookup {
+  const ThresholdOverflow();
+}
+
 /// NIS-05: the most recent price on or before [date], at most
 /// `benchmarkValidityDays` old. Future-dated prices are ignored.
 /// `PolicyInput` admits at most one price per date.
@@ -149,8 +155,7 @@ ThresholdLookup thresholdOn(
     MoneyOk(:final value) => ThresholdFound(
       NisabThreshold(exact: exact, ceiling: value, price: latest, ageDays: age),
     ),
-    // A threshold beyond int64 cannot be shown; treat it as unknown.
-    MoneyFailure() => const ThresholdMissing(),
+    MoneyFailure() => const ThresholdOverflow(),
   };
 }
 

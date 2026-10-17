@@ -3,10 +3,15 @@
 ///
 /// Full uses the owned balance; a fresh specified amount uses that amount;
 /// excluded is an explicit, visible zero; undecided, missing selection
-/// history and a stale specified amount are unknown. A non-zero foreign
+/// history and a stale specified amount are unknown. A specified amount
+/// above the owned balance no longer matches it and is stale. A negative
+/// owned balance under full is unknown (`negativeBalance`, OWN-07): it is
+/// clamped out of the subtotal and never lowers the base, because that
+/// would be an automatic debt deduction (DEB-01). A non-zero foreign
 /// contribution needs a rate dated exactly on the point and is rounded once,
-/// half-up. An unknown contribution makes the base unknown: only a labelled
-/// known subtotal is returned, never a base, and nothing defaults to zero.
+/// half-up; several different same-date rates are `conflictingFxRates`. An
+/// unknown contribution makes the base unknown: only a labelled known
+/// subtotal is returned, never a base, and nothing defaults to zero.
 library;
 
 import '../../../core/money/currency_registry.dart';
@@ -95,18 +100,21 @@ final class KnownBase extends SelectedBase {
   /// Sum of restricted or disputed contributions (OWN-05).
   final Money flaggedPart;
 
-  Money get withoutInvestments => Money(
-    total.currency,
-    minorUnits: total.minorUnits - investmentPart.minorUnits,
-  );
+  /// The total with every investment contribution zeroed; null if it is
+  /// outside the int64 minor-unit range.
+  Money? get withoutInvestments => switch (total.minus(investmentPart)) {
+    MoneyOk(:final value) => value,
+    MoneyFailure() => null,
+  };
 
   /// Reasons whose zeroing would change the nisab comparison against
-  /// [threshold], in RES-01 order.
+  /// [threshold], in RES-01 order. Compared in wide (BigInt) arithmetic.
   List<ReviewReason> sensitivityReasons(Money threshold) {
-    final meets = total.minorUnits >= threshold.minorUnits;
+    final limit = threshold.wideMinorUnits;
+    final meets = total.wideMinorUnits >= limit;
     bool changes(Money part) =>
-        part.minorUnits != 0 &&
-        (total.minorUnits - part.minorUnits >= threshold.minorUnits) != meets;
+        !part.isZero &&
+        (total.wideMinorUnits - part.wideMinorUnits >= limit) != meets;
     return [
       if (changes(investmentPart)) ReviewReason.declaredInvestment,
       if (changes(flaggedPart)) ReviewReason.restrictedOrDisputed,
@@ -158,7 +166,11 @@ MoneyResult<SelectedBase> assembleSelectedBase({
         continue;
       case SelectionMode.specified:
         final specified = position.specified;
-        if (specified == null || position.specifiedStale) {
+        if (specified == null ||
+            position.specifiedStale ||
+            specified.currency != position.currency ||
+            specified.isNegative ||
+            specified.minorUnits > position.owned.minorUnits) {
           reasons.add(ReviewReason.staleSelection);
           continue;
         }
@@ -166,6 +178,10 @@ MoneyResult<SelectedBase> assembleSelectedBase({
       case SelectionMode.excluded:
         original = Money.zero(position.currency);
       case SelectionMode.full:
+        if (position.owned.isNegative) {
+          reasons.add(ReviewReason.negativeBalance);
+          continue;
+        }
         original = position.owned;
     }
 
@@ -178,15 +194,21 @@ MoneyResult<SelectedBase> assembleSelectedBase({
       converted = Money.zero(reporting);
     } else {
       RateFound? found;
+      var conflict = false;
       for (final day in rateDates) {
         final lookup = rates.lookup(original.currency, reporting, day);
         if (lookup is RateFound) {
           found = lookup;
           break;
         }
+        if (lookup is RateConflict) conflict = true;
       }
       if (found == null) {
-        reasons.add(ReviewReason.missingFxRate);
+        reasons.add(
+          conflict
+              ? ReviewReason.conflictingFxRates
+              : ReviewReason.missingFxRate,
+        );
         final code = original.currency.code;
         final prior = unconverted[code]?.$2 ?? BigInt.zero;
         unconverted[code] = (

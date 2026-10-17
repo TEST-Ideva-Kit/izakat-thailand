@@ -10,7 +10,9 @@
 | Approved fixtures | none. [fixtures.md](fixtures.md) and [fixtures.json](fixtures.json) are proposed, synthetic, and unapproved. |
 | Drafted | 2026-10-17, for feature [003-zakat-policy](../spec.md) |
 | Source requirements | [PRD v1.1](../../PRD.md) §3, §4E, FR-04, FR-04A, FR-05, FR-06, §8, §9 |
+| PRD dependency | Written against PRD v1.1, working-tree sha256 `e169c28e36faefa685fa55f0ed4b0596a27878a0785875e940bfa12336ece82d` (uncommitted as of 2026-10-17). The committed `specs/PRD.md` is an earlier version. |
 | Supersedes | nothing. This is the first policy draft. |
+| Revisions | 2026-10-17, after an independent engineering review of the domain: HWL-03, HWL-04, HWL-09, SCO-01, FXR-02, NIS-06, CHR-01, RES-01, and EVAL steps 1, 2 and 6 were clarified or changed, and OWN-07 was added. Each change is marked "Changed 2026-10-17". All remain OPEN. The policy is still a single unapproved draft, so it was revised in place. |
 
 > **No result computed under this policy may be shown, exported, or described as a certified Zakat obligation.** Every output is a provisional planning result. It must carry the policy ID, the status `UNAPPROVED`, and the label "Based on the assets and amounts you selected." This document is not a religious ruling. Engineering acceptance of this document or its fixtures is not religious approval (constitution IV). Every rule below has the status **OPEN — requires qualified Shafi'i reviewer** until a named reviewer approves a later version.
 
@@ -31,7 +33,7 @@ The PRD §3 checklist maps to rules as follows:
 | PRD §3 item | Rules |
 |---|---|
 | Nisab benchmark, weight, purity, price source, valuation frequency | NIS-01 to NIS-06 |
-| Eligible ownership, joint shares, deposits, wallet balances | OWN-01 to OWN-06, SCO-01 to SCO-03 |
+| Eligible ownership, joint shares, deposits, wallet balances | OWN-01 to OWN-07, SCO-01 to SCO-03 |
 | Declared investment boundary | INV-01 to INV-03 |
 | Hawl beginning and interruption, ownership/inclusion changes, correction vs ownership change, unsupported transitions | HWL-01 to HWL-09, SCO-02 |
 | Newly acquired salary, gifts, other receipts | RCP-01, RCP-02 |
@@ -87,7 +89,7 @@ The PRD §3 checklist maps to rules as follows:
 
 ### NIS-06 — Threshold rounding and comparison
 
-- **Proposed behaviour:** `T(p) = ceil(T_exact)` in THB minor units. The selected base meets nisab when `B(p) ≥ T(p)`. For an integer base this is the same as `B(p) ≥ T_exact`, so the displayed threshold and the comparison never disagree. Exactly equal meets nisab.
+- **Proposed behaviour:** `T(p) = ceil(T_exact)` in THB minor units. The selected base meets nisab when `B(p) ≥ T(p)`. For an integer base this is the same as `B(p) ≥ T_exact`, so the displayed threshold and the comparison never disagree. Exactly equal meets nisab. Changed 2026-10-17: a threshold beyond the 64-bit minor-unit range is an arithmetic failure of the evaluation. It is never reported as `missingBenchmark`.
 - **Alternatives:** Strictly greater than. Half-up display combined with exact rational comparison, which can show "equal" amounts as below nisab (see FX-13).
 - **References:** Reference needed (reaching a complete nisab).
 - **Status:** OPEN — requires qualified Shafi'i reviewer.
@@ -136,9 +138,16 @@ The PRD §3 checklist maps to rules as follows:
 - **References:** PRD FR-01, FR-03.
 - **Status:** OPEN — requires qualified Shafi'i reviewer.
 
+### OWN-07 — Negative owned balances (added 2026-10-17)
+
+- **Proposed behaviour:** A negative owned balance of an account selected in full contributes **nothing** to the known subtotal (it is clamped to zero), and the base is unknown with reason `negativeBalance`. A negative balance usually means missing records or an overdraft, which is a debt. Letting it lower the base would be an automatic debt deduction (DEB-01). An excluded account contributes zero whatever its balance.
+- **Alternatives:** (a) Clamp to zero without review. (b) Subtract it, as a reviewed debt rule under DEB-01.
+- **References:** PRD §3 release policy ("Do not automatically subtract unpaid debts"), FR-01. Reference needed.
+- **Status:** OPEN — requires qualified Shafi'i reviewer.
+
 ### SCO-01 — Selection modes
 
-- **Proposed behaviour:** Full uses the owned balance. Specified uses the dated specified amount while it is fresh. Excluded contributes zero and stays visible. Undecided contributes unknown. A stale specified amount contributes unknown. An unknown contribution makes the base unknown, and the result is `needsReview` with reason `undecidedSelection` or `staleSelection`. The known subtotal is shown with that label and is never called the base.
+- **Proposed behaviour:** Full uses the owned balance. Specified uses the dated specified amount while it is fresh. Changed 2026-10-17: a specified amount must not exceed the owned balance at its effective date. An input with a larger amount, a specified selection without an amount, or an amount on another mode is rejected. If a specified amount is ever above the owned balance at a point, it no longer matches the balance and is treated as stale. Excluded contributes zero and stays visible. Undecided contributes unknown. A stale specified amount contributes unknown. An unknown contribution makes the base unknown, and the result is `needsReview` with reason `undecidedSelection` or `staleSelection`. The known subtotal is shown with that label and is never called the base.
 - **Alternatives:** Treat a known subtotal that already meets nisab as sufficient for the threshold status, while still blocking an amount estimate.
 - **References:** PRD FR-01, FR-04, §3 release policy.
 - **Status:** OPEN — requires qualified Shafi'i reviewer.
@@ -198,14 +207,14 @@ The PRD §3 checklist maps to rules as follows:
 
 ### HWL-03 — Continuity throughout the hawl
 
-- **Proposed behaviour:** The selected base must meet nisab at **every** evaluation point from the start through the anniversary (inclusive). At each point the check uses the closing base. Where same-day date-only movements have unknown order, the check also uses the worst-case intraday minimum (CHR-01).
+- **Proposed behaviour:** The selected base must meet nisab at **every** evaluation point from the start through the anniversary (inclusive). At each point the check uses the closing base. Where same-day date-only movements have unknown order, the check also uses the worst-case intraday minimum (CHR-01). Changed 2026-10-17: where every movement of the day has a confirmed instant, the check also uses the **intraday minimum** of the known sequence. A dip below nisab during the day is handled under HWL-04 even if the closing base meets nisab (fixture FX-16 variant 1).
 - **Alternatives:** Compare only at the start and end of the year. This is not the reported Shafi'i position, but the reviewer must confirm.
 - **References:** PRD §3 and the [Shafi'i continuity guidance](https://islamqa.org/shafii/qibla-shafii/33682/zakat-dont-know-if-wealth-is-above-or-below-nisab/) cited there; Imam al-Nawawi, *Minhaj al-Talibin*, Kitab al-Zakat (reference needed for the passage).
 - **Status:** OPEN — requires qualified Shafi'i reviewer.
 
 ### HWL-04 — Interruption and restart
 
-- **Proposed behaviour:** If the closing base falls below the threshold at a point, and the fall is caused by supported **ownership-reducing** events, the hawl is **interrupted** on that date. Supported ownership-reducing events are: actual expenses, recorded payments out, and an actual ownership change under OWN-02. The tracking status becomes below nisab. Reaching nisab again later starts a **new** hawl under HWL-01, because an interruption is a known below-nisab point. The previous hawl does not resume.
+- **Proposed behaviour:** If the closing base falls below the threshold at a point, and the fall is caused by supported **ownership-reducing** events, the hawl is **interrupted** on that date. Changed 2026-10-17: the same applies to a confirmed intraday dip (HWL-03). The movement that takes the base below nisab must be a supported ownership-reducing event; otherwise the result is `needsReview` with the HWL-06 reason for that movement, or the HWL-06 reasons for a change since the previous point if the base was already below before the day's first movement. If a later receipt on the same day brings the base back to nisab, a new hawl starts on that date (HWL-01), and the point records the interruption. Supported ownership-reducing events are: actual expenses, recorded payments out, and an actual ownership change under OWN-02. The tracking status becomes below nisab. Reaching nisab again later starts a **new** hawl under HWL-01, because an interruption is a known below-nisab point. The previous hawl does not resume.
 - **Alternatives:** None proposed. The reviewer confirms whether restart applies in all cases.
 - **References:** PRD §3 ("Shafi'i guidance supports restarting the hawl after eligible wealth falls below nisab", citing the guidance linked in HWL-03); PRD FR-04.
 - **Status:** OPEN — requires qualified Shafi'i reviewer.
@@ -250,7 +259,13 @@ The PRD §3 checklist maps to rules as follows:
 
 ### HWL-09 — User-asserted start dates
 
-- **Proposed behaviour:** A user may assert a start date with a source and reason. The evaluator then treats that date as the start with evidence `userAttested`, never `supportedByRecords`. If recorded history contradicts the assertion (a known below-nisab point after the asserted start and before the evaluation), the result is `needsReview` with reason `assertionConflict`, and both are shown. A system-inferred start and a user assertion are stored separately.
+- **Proposed behaviour:** A user may assert a start date with a source and reason; a blank source or reason is rejected. The evaluator then treats that date as the start with evidence `userAttested`, never `supportedByRecords`. If recorded history contradicts the assertion (a known below-nisab point on or after the asserted start and before the evaluation), the result is `needsReview` with reason `assertionConflict`, and both are shown. A system-inferred start and a user assertion are stored separately.
+
+  Changed 2026-10-17 (all OPEN):
+  - **Use.** The assertion supplies the start only when the first evaluation point meets nisab and the asserted date is on or before it.
+  - **Anniversary before the records.** If the anniversary of the asserted start is on or before the first evaluation point, the attested hawl would complete before any record. It is never evaluated back in time: the result is `needsReview` with reason `anniversaryBeforeRecords`, and the asserted start is shown.
+  - **Below-nisab points before the assertion.** A below-nisab point dated before the asserted start is not a conflict. The hawl then follows the records (HWL-01, HWL-04). A record-supported start on the asserted date agrees with it, and the evidence is `supportedByRecords`. A record-supported start on another date, or a below-nisab point on or after the asserted date before records start a hawl, is `assertionConflict`.
+  - **Records show nisab before the assertion.** If the first point meets nisab and is dated before the asserted start, the result is `needsReview` with `startUnknown` and `assertionConflict`.
 - **Alternatives:** Allow only `needsReview` while the start is user-attested.
 - **References:** PRD Journey B, FR-04.
 - **Status:** OPEN — requires qualified Shafi'i reviewer. **Open decision D-POL-05** (whether an attested start may yield `dueProvisional`).
@@ -319,7 +334,7 @@ The PRD §3 checklist maps to rules as follows:
 
 ### FXR-02 — Missing rate
 
-- **Proposed behaviour:** A missing rate makes that contribution unknown. The result is `needsReview` with reason `missingFxRate`. The THB known subtotal and the per-currency amounts are shown. A recent rate is never substituted, and zero is never used.
+- **Proposed behaviour:** A missing rate makes that contribution unknown. The result is `needsReview` with reason `missingFxRate`. The THB known subtotal and the per-currency amounts are shown. A recent rate is never substituted, and zero is never used. Changed 2026-10-17: several different rates for the same pair and date are not chosen between; the contribution is unknown with reason `conflictingFxRates`.
 - **Alternatives:** None proposed.
 - **References:** PRD FR-06, §8 ("unavailable historical rates").
 - **Status:** OPEN — requires qualified Shafi'i reviewer.
@@ -430,7 +445,7 @@ The PRD §3 checklist maps to rules as follows:
 
 ### CHR-01 — Same-day date-only ordering
 
-- **Proposed behaviour:** For an evaluation point with date-only movements of unknown relative order, the worst-case minimum is `B_min = base at the start of the day + sum of that day's selected-base decreases`, i.e. all decreases are applied first. Movements with confirmed instants are applied in time order. If the closing base meets nisab but `B_min` does not, the result is `needsReview` with reason `chronologyUnknown`. If the closing base is below nisab, the base was certainly below on that date, and HWL-04 or HWL-06 applies.
+- **Proposed behaviour:** For an evaluation point with date-only movements of unknown relative order, the worst-case minimum is `B_min = base at the start of the day + sum of that day's selected-base decreases`, i.e. all decreases are applied first. Movements with confirmed instants are applied in time order. Changed 2026-10-17: valuation and reconciliation targets are end-of-day values and are not moved earlier, so `B_min` is the **lowest candidate** of the start-of-day base with all decreasing flows applied and the closing base. Example: start 100, date-only expense 30, reconciliation target 80 gives closing 80 and `B_min = 70`. If a candidate is unknown (for example an account would be negative, OWN-07), `B_min` is unknown and the point needs review with `chronologyUnknown` and that candidate's reasons. If the closing base meets nisab but `B_min` does not, the result is `needsReview` with reason `chronologyUnknown`. If the closing base is below nisab, the base was certainly below on that date, and HWL-04 or HWL-06 applies.
 - **Alternatives:** Ask for order only when the user opens the review.
 - **References:** PRD FR-05, §10 date-only scenario.
 - **Status:** OPEN — requires qualified Shafi'i reviewer.
@@ -492,6 +507,9 @@ The PRD §3 checklist maps to rules as follows:
   - `chronologyUnknown`
   - `assertionConflict`
   - `unsupportedTransition`
+  - `negativeBalance` (added 2026-10-17, OWN-07)
+  - `anniversaryBeforeRecords` (added 2026-10-17, HWL-09)
+  - `conflictingFxRates` (added 2026-10-17, FXR-02)
 - **Alternatives:** None proposed.
 - **References:** PRD FR-04.
 - **Status:** OPEN — requires qualified Shafi'i reviewer.
@@ -533,8 +551,8 @@ Inputs:
 
 Procedure:
 
-1. **Points:** Collect the evaluation points `P ≤ E` (NIS-05). Add each anniversary computed in step 6 as soon as it is known, while it is `≤ E`.
-2. **Base:** For each `p`, compute the closing selected base `B(p)` (SCO-01, OWN-*, FXR-01). For date-only same-day movements, also compute `B_min(p)` (CHR-01). An unknown contribution makes `B(p)` unknown, which gives `needsReview` with the matching reason.
+1. **Points:** Collect the evaluation points `P ≤ E` (NIS-05). Add each anniversary computed in step 6 as soon as it is known, while it is `≤ E`. Points are evaluated once each, in strictly increasing date order; an anniversary is never on or before a point already evaluated (changed 2026-10-17).
+2. **Base:** For each `p`, compute the closing selected base `B(p)` (SCO-01, OWN-*, FXR-01). For date-only same-day movements, also compute `B_min(p)` (CHR-01). Where every movement of the day has a confirmed instant, also keep the intraday sequence (HWL-03, changed 2026-10-17). An unknown contribution makes `B(p)` unknown, which gives `needsReview` with the matching reason.
 3. **Threshold:** Compute `T(p)` from the applicable benchmark (NIS-03, NIS-05, NIS-06). If no benchmark applies, the result is `needsReview` with reason `missingBenchmark`.
 4. **Classify:** `p` meets nisab when `B(p) ≥ T(p)` and (where relevant) `B_min(p) ≥ T(p)`.
 5. **Cause test:** When the classification changes between consecutive points `q → p`, recompute `p` with three things held at their values from `q`: the selection, every investment valuation, and the benchmark price (and FX rate). Apply only the supported ledger events on `p`:
@@ -544,9 +562,9 @@ Procedure:
 
    If the change still occurs, it is **supported** (HWL-01 or HWL-04). Otherwise it is attributed to the unsupported causes present on `p` (HWL-06, THR-01, THR-02, SCO-02, INV-02, MIX-03). Investment sensitivity (INV-02) is checked at every status decision.
 6. **State machine:** States are `unknownPrior`, `below`, `running(start)`, and `review(reasons)`.
-   - The first point gives `below` if it does not meet nisab. If it meets nisab, the state becomes `review(startUnknown)`, or `running` if an assertion applies (HWL-09).
+   - The first point gives `below` if it does not meet nisab (or `review(assertionConflict)` if it is on or after an asserted start). If it meets nisab, the state becomes `review(startUnknown)`, or `running` if an assertion applies (HWL-09). Changed 2026-10-17: if the anniversary of the asserted start is on or before the first point, the state becomes `review(anniversaryBeforeRecords)` instead; the hawl is never evaluated back in time.
    - `below` to `running` happens on a supported crossing.
-   - `running` to `below` happens on a supported drop; record `interruptedOn`.
+   - `running` to `below` happens on a supported drop; record `interruptedOn`. A supported confirmed intraday dip followed by a supported receipt on the same day records `interruptedOn` and starts a new `running(p)` (HWL-04, changed 2026-10-17).
    - Any unsupported crossing gives `review` (sticky).
    - While `running(start)`, compute `A = anniversary(start)` (HWL-07). If `A ≤ E`, evaluate `A`:
      - If continuity holds through `A`, create an assessment at `A` with `zakatMinor` (PRC-03), or `needsReview` per INV-02. Then the next state is `running(A)` if `B(A) ≥ T(A)`, else `below`.
