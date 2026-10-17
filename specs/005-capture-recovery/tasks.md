@@ -2,7 +2,7 @@
 
 **Feature:** 005-capture-recovery  
 **Generated:** 2026-10-17  
-**Status:** In progress. T001, T002, T004, T005, T006, T007, T012 and T020 are complete (host only); 23 tasks are unchecked. No dependency is installed or approved by this document.
+**Status:** In progress. T001, T002, T004, T005, T006, T007, T012, T013, T014, T015, T016 and T020 are complete (host only); 19 tasks are unchecked. No dependency is installed or approved by this document.
 
 **Inputs:**
 
@@ -248,7 +248,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 
     D-06 stays **OPEN**. The rule is recorded in the plan and data-model. Full host suite: 1130/1130. `flutter analyze` is clean, and `dart format` changed 0 files. Details: `validation/backup-domain.md`.
 
-- [ ] T013 [US3] Implement the backup writer and service with verification and termination safety.
+- [x] T013 [US3] Implement the backup writer and service with verification and termination safety.
   - Files: `apps/mobile/lib/features/recovery/data/backup_writer.dart`, `apps/mobile/lib/features/recovery/data/outbox_store.dart`, `apps/mobile/lib/features/recovery/application/backup_service.dart`, `apps/mobile/test/data/backup_service_test.dart`.
   - Depends: T012. Trace: FR-011, FR-013, FR-014, FR-015; ACC-05, ACC-06.
   - Verify / done: on a full synthetic fixture (002 stories, templates, drafts, settings, capture items and attachments), test first:
@@ -261,10 +261,24 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - a byte scan of the container finds no synthetic markers.
 
     Inject termination after each procedure step. The live DB logical dump and file hash are unchanged, no `.part` is listed, and the launch sweep removes leftovers. Report progress for the 10,000-operation fixture and record its timing.
+  - Evidence (2026-10-18): **host only**. Test-first: the suite first failed to load, then `flutter test test/data/backup_service_test.dart` passed 13/13. Results:
+    - The snapshot runs under the repository write gate; a concurrent write waits and is not in the backup.
+    - The manifest holds the revision and counts.
+    - The container is flushed and verified (V1–V7, manifest equal) *before* its rename (decision 1).
+    - Retention allows 3; the 4th needs confirmation and replaces the oldest only after verification.
+    - A byte scan finds no marker.
+    - Kills after each of the six steps leave the live dump and hash unchanged and list no work file; the launch sweep removes leftovers.
+    - Backgrounding cancels the backup, and an outbox write failure leaves the session open.
+
+    Timing for 10,000 operations at `kdf_iter` 600,000: 1.3 s on the host. Not covered:
+    - capture items and attachments in the fixture (schema v2 not landed);
+    - persistent `backup_history`: only the `BackupHistoryLog` port and code-only entries exist, because the table arrives with T003.
+
+    Details: `validation/backup-restore.md`.
 
 ### Story 4 — Restore my records safely (P1)
 
-- [ ] T014 [US4] Implement restore staging and validation.
+- [x] T014 [US4] Implement restore staging and validation.
   - Files: `apps/mobile/lib/features/recovery/data/restore_stager.dart`, `apps/mobile/test/data/restore_validation_test.dart`.
   - Depends: T013. Trace: FR-016, FR-019; ACC-07.
   - Verify / done: produce corrupted inputs with test helpers, then test first that each yields its exact outcome:
@@ -277,8 +291,18 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - simulated write failure → `storageFull`/`ioFailure`.
 
     After every case the live dataset dump and file hash are unchanged and `staging/` is empty.
+  - Evidence (2026-10-18): **host only**. Test-first: `flutter test test/data/restore_validation_test.dart` first failed to load, then passed 41/41. Every listed case gives its exact outcome:
+    - the wrong password;
+    - 8 single-byte flips and 7 truncations;
+    - zero-length, plain SQLite and live 002 files;
+    - container v2, an unknown scheme, schema v99 and a newer manifest format;
+    - below the minimum schema;
+    - V5 consistency mutations;
+    - ENOSPC/other IO at each step (`storageFull`/`ioFailure`).
 
-- [ ] T015 [US4] Implement marker format 2, re-keyed preparation, the resumable swap and bootstrap resume.
+    The live dump and hash are unchanged and `staging/` is empty after every case. **Unknown 004 policy IDs are restorable**, reported as `unknownPolicyIds` for read-only display, per 004 D-09, which now defines this. Details: `validation/backup-restore.md`.
+
+- [x] T015 [US4] Implement marker format 2, re-keyed preparation, the resumable swap and bootstrap resume.
   - Files: `apps/mobile/lib/platform/dataset_bootstrap.dart`, `apps/mobile/lib/features/recovery/data/restore_swap.dart`, `apps/mobile/lib/features/recovery/application/restore_service.dart`, `apps/mobile/test/platform/restore_swap_test.dart`, `apps/mobile/test/data/restore_roundtrip_test.dart`.
   - Depends: T014. Trace: FR-017, FR-018, FR-019; ACC-08, ACC-09.
   - Verify / done: test first.
@@ -288,8 +312,17 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - **Inconsistent states:** these enter unavailable/recovery and touch nothing.
     - **Round trip:** restored tables equal the source except the documented identity, provenance and manifest rows. Ledger views, revisions and attachments are equal.
     - **Over an unavailable dataset:** requires reset confirmation.
+  - Evidence (2026-10-18): **host only**. Test-first: both suites first failed to load. Then `flutter test test/platform/restore_swap_test.dart` passed 33/33 and `test/data/restore_roundtrip_test.dart` 6/6.
+    - **Marker:** format 1 reads as 2 and 17 malformed or foreign journals are refused. Format 1 is still written while no journal is pending (decision 2).
+    - **Kills:** a kill after each of the 13 forward boundaries, including the sidecar rename, then a relaunch, gives exactly the old dataset (dump and hash) or exactly the restored one, with no orphan key or staging. Every resume-table row is reached, and a resume that is itself killed still settles.
+    - **Inconsistent facts:** six inconsistent states report `markerInvalid` and touch nothing.
+    - **Round trip:** tables are equal except the `dataset_meta` identity, under a fresh key and dataset ID.
+    - **Migration:** an older staged schema migrates forward through the existing migrations (test v2 plan).
+    - **Reset confirmation:** a restore over an unavailable dataset requires it for the matching identity.
 
-- [ ] T016 Extend deletion and lifecycle to the new directories.
+    Timing for 10,000 operations: staging takes 0.6 s and the restore 1.6 s. The `restore_provenance` row is deferred to the schema step. Details and the step-order refinements: `validation/backup-restore.md`.
+
+- [x] T016 Extend deletion and lifecycle to the new directories.
   - Files: `apps/mobile/lib/platform/dataset_deletion.dart`, `apps/mobile/lib/app/storage_lifecycle.dart`, `apps/mobile/test/platform/deletion_subdirectories_test.dart`.
   - Depends: T015. Trace: FR-010, FR-024, FR-025; ACC-12, ACC-13.
   - Verify / done: test first.
@@ -299,6 +332,15 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - Every new path resolves inside `izakat_dataset/`, the directory covered by the Android exclusion rules and the iOS exclusion. A regression test asserts this.
     - Backgrounding during backup or restore cancels or resumes at a safe point.
     - Deletion text mentions exported files, shared copies and original photos.
+  - Evidence (2026-10-18): **host only**. Test-first: `flutter test test/platform/deletion_subdirectories_test.dart` first failed to load, then passed 12/12.
+    - **Subdirectories:** deletion removes `capture_tmp/`, `outbox/`, `outbox/tmp/` and `staging/` recursively, and the journal's key.
+    - **Resume:** interruption at every destructive boundary resumes and verifies absence, both for a plain deletion and during a pending restore.
+    - **Pending restore:** deletion during a restore killed after `prepare:copy`, `s2:main`, `s3` or `s4` removes both identities' files and keys.
+    - **Paths:** every new path is inside `izakat_dataset/`. The test also reads the Android `backup_rules.xml`/`data_extraction_rules.xml` and the iOS `AppDelegate.swift` exclusions.
+    - **Backgrounding:** backgrounding before S0 cancels; during preparation, the swap completes and then locks.
+    - **Launch sweep:** it keeps only verified backups.
+
+    **The deletion wording is carried to T017** (ARB/UI out of scope here). Full host suite: 1275/1275. `flutter analyze` is clean, and `dart format` changed 0 files. Details: `validation/backup-restore.md`.
 
 - [ ] T017 [US3] Build the backup and restore screens.
   - Files: `apps/mobile/lib/features/recovery/presentation/backup_screen.dart`, `apps/mobile/lib/features/recovery/presentation/restore_screen.dart`, `apps/mobile/lib/features/ledger/presentation/dataset_settings_screen.dart`, `apps/mobile/lib/l10n/app_en.arb`, `apps/mobile/lib/l10n/app_th.arb`, `apps/mobile/test/presentation/recovery_test.dart`.
@@ -312,7 +354,8 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - restore from an outbox entry, with each outcome message;
     - the manifest summary, then an explicit replace confirmation and the "back up current records first" offer;
     - the unavailable-dataset path, which requires reset confirmation;
-    - Thai/English, semantics and large text.
+    - Thai/English, semantics and large text;
+    - carried from T016: deletion text mentions exported files, shared copies and original photos.
 
 - [ ] T018 [US4] **Deferred** — Verify backup and restore on emulators with force-stop at each step.
   - Files: `apps/mobile/integration_test/backup_restore_test.dart`, `specs/005-capture-recovery/validation/recovery.md`.

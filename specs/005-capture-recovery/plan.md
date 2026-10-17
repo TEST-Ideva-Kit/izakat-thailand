@@ -174,6 +174,8 @@ The container layout is in [data-model.md](data-model.md#backup-container). The 
 
 Termination at any step leaves only `.part` files or scratch staging, removed at the next launch. The live DB is only read.
 
+**Amendment (T013, 2026-10-18).** Steps 4 and 5 run in the opposite order. The flushed work file `outbox/<id>.izkbak.part` is verified (V1–V7, manifest equal) and only then renamed, so a listed container is always verified. Details: [validation/backup-restore.md](validation/backup-restore.md#decisions).
+
 ## Restore design
 
 **Validation**, run on a staged copy at `izakat_dataset/staging/<restoreId>/` (inside the already-excluded dataset directory):

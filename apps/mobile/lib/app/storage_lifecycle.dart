@@ -18,6 +18,12 @@
 /// Reset of an unavailable dataset and orphan-key reset never open or
 /// decrypt the database. Deletion and resets hold the bootstrap lock, so no
 /// open can interleave with them.
+///
+/// A restore (005) replaces the dataset through [StorageLifecycle.replaceDataset]
+/// under the same lock: backgrounding queued before it cancels it before
+/// S0; backgrounding requested during it runs after the swap settled.
+/// Restore resume and the launch sweep run inside the bootstrap before any
+/// normal open.
 library;
 
 import 'dart:async';
@@ -30,6 +36,7 @@ import '../features/ledger/data/ledger_database.dart';
 import '../features/ledger/data/ledger_queries.dart';
 import '../features/ledger/data/ledger_repository.dart';
 import '../features/ledger/data/migrations.dart';
+import '../features/recovery/application/restore_service.dart';
 import '../platform/dataset_bootstrap.dart';
 import '../platform/dataset_deletion.dart';
 
@@ -71,7 +78,8 @@ final class StorageStatus {
       'StorageStatus(${phase.name}, ${reason?.name}, ${schema?.name})';
 }
 
-class StorageLifecycle extends ChangeNotifier implements LedgerStoreAccess {
+class StorageLifecycle extends ChangeNotifier
+    implements LedgerStoreAccess, DatasetReplacementHost {
   StorageLifecycle({
     required this._bootstrap,
     required this._deletion,
@@ -193,6 +201,33 @@ class StorageLifecycle extends ChangeNotifier implements LedgerStoreAccess {
     );
     await _refresh();
     return outcome;
+  });
+
+  /// Runs a dataset replacement (restore) exclusively, then reopens the
+  /// dataset when the replacement closed the session. A completed restore
+  /// clears a sticky failure of the replaced dataset.
+  @override
+  Future<RestoreReplaceResult> replaceDataset(
+    Future<RestoreReplaceResult> Function(ReplacementContext context) body,
+  ) => _exclusive(() async {
+    final result = await body(
+      ReplacementContext(
+        owner: _bootstrap,
+        quiesce: _detach,
+        datasetOpen: _session != null,
+        datasetUnavailable: _status.phase == StoragePhase.unavailable,
+      ),
+    );
+    if (result is RestoreCompleted) _fatal = null;
+    if (_session == null && _status.phase != StoragePhase.locked) {
+      final fatal = _fatal;
+      if (fatal != null) {
+        _set(fatal);
+      } else {
+        await _attach(await _bootstrap.open());
+      }
+    }
+    return result;
   });
 
   Future<StorageStatus> _attach(DatasetState state) async {

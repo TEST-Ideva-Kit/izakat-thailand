@@ -50,14 +50,16 @@ enum DatasetInspectionState {
 }
 
 /// Opaque identity token bound to the marker's dataset ID and generation,
-/// the fixed app-private directory and the derived key alias.
+/// the fixed app-private directory, the derived key alias and, during a
+/// restore (005 marker format 2), the journal's second key alias.
 final class DatasetDeletionToken {
   const DatasetDeletionToken._(
     this._datasetId,
     this._generation,
     this._directoryPath,
-    this._keyAlias,
-  );
+    this._keyAlias, [
+    this._journalKeyAlias,
+  ]);
 
   /// Builds arbitrary (including forged or stale) tokens for rejection tests.
   @visibleForTesting
@@ -66,12 +68,17 @@ final class DatasetDeletionToken {
     required int generation,
     required String directoryPath,
     required String keyAlias,
-  }) : this._(datasetId, generation, directoryPath, keyAlias);
+    String? journalKeyAlias,
+  }) : this._(datasetId, generation, directoryPath, keyAlias, journalKeyAlias);
 
   final String _datasetId;
   final int _generation;
   final String _directoryPath;
   final String _keyAlias;
+
+  /// The restored dataset's key (restore journal) or the retired key
+  /// (cleanup journal): a pending restore's other identity.
+  final String? _journalKeyAlias;
 
   DatasetIdentity get identity => DatasetIdentity(_datasetId, _generation);
 
@@ -85,11 +92,6 @@ final class DeletionConfirmation {
 
   final DatasetIdentity identity;
 }
-
-/// Strict shape of an app-owned dataset key alias.
-final RegExp _orphanAliasPattern = RegExp(
-  r'^izakat\.dataset\.key\.[0-9a-f]{32}\.g[1-9][0-9]*$',
-);
 
 /// Opaque set of orphan key aliases observed by [DatasetDeletion.inspect].
 final class OrphanKeyToken {
@@ -167,6 +169,7 @@ class DatasetDeletion {
             marker.generation,
             _files.directoryPath,
             marker.keyAlias,
+            marker.journalKeyAlias,
           ),
         );
     }
@@ -217,8 +220,7 @@ class DatasetDeletion {
         !_sameAliases(confirmation.token._aliases, token._aliases)) {
       return DeletionOutcome.recoveryConflict;
     }
-    if (token._aliases.isEmpty ||
-        !token._aliases.every(_orphanAliasPattern.hasMatch)) {
+    if (token._aliases.isEmpty || !token._aliases.every(isDatasetKeyAlias)) {
       return DeletionOutcome.recoveryConflict;
     }
     for (final alias in token._aliases.toList()..sort()) {
@@ -329,14 +331,18 @@ class DatasetDeletion {
       }
     }
 
-    final beforeKey = await _recheck(token);
-    if (beforeKey != null) return beforeKey;
-    try {
-      if (await _keyStore.delete(token._keyAlias) != KeyDeleteResult.deleted) {
+    // A pending restore's other identity (restored or retired key) goes
+    // with the dataset: both identities' files were entries above.
+    for (final alias in [token._keyAlias, ?token._journalKeyAlias]) {
+      final beforeKey = await _recheck(token);
+      if (beforeKey != null) return beforeKey;
+      try {
+        if (await _keyStore.delete(alias) != KeyDeleteResult.deleted) {
+          return DeletionOutcome.deletionPending;
+        }
+      } on Object {
         return DeletionOutcome.deletionPending;
       }
-    } on Object {
-      return DeletionOutcome.deletionPending;
     }
 
     if (!await _verifiedAbsent(token, markerMustBeAbsent: false)) {
@@ -385,7 +391,8 @@ class DatasetDeletion {
         if (marker == null ||
             marker.datasetId != token._datasetId ||
             marker.generation != token._generation ||
-            marker.keyAlias != token._keyAlias) {
+            marker.keyAlias != token._keyAlias ||
+            marker.journalKeyAlias != token._journalKeyAlias) {
           return const _CheckFailed(DeletionOutcome.recoveryConflict);
         }
         return _Bound(marker);
@@ -396,7 +403,11 @@ class DatasetDeletion {
   /// than this file system's fixed, normalized dataset directory.
   bool _tokenInScope(DatasetDeletionToken token) {
     final dir = token._directoryPath;
+    final journalAlias = token._journalKeyAlias;
     return DatasetMarker.isValidDatasetId(token._datasetId) &&
+        (journalAlias == null ||
+            (isDatasetKeyAlias(journalAlias) &&
+                journalAlias != token._keyAlias)) &&
         token._generation >= 1 &&
         token._keyAlias.startsWith(datasetKeyAliasPrefix) &&
         token._keyAlias ==
@@ -419,10 +430,12 @@ class DatasetDeletion {
       if (markerMustBeAbsent && await _files.readMarker() is! MarkerMissing) {
         return false;
       }
-      if (await _keyStore.read(token._keyAlias) is! KeyAbsent) return false;
+      final owned = [token._keyAlias, ?token._journalKeyAlias];
+      for (final alias in owned) {
+        if (await _keyStore.read(alias) is! KeyAbsent) return false;
+      }
       final aliases = await _keyStore.listDatasetAliases();
-      return aliases is KeyAliases &&
-          !aliases.aliases.contains(token._keyAlias);
+      return aliases is KeyAliases && !aliases.aliases.any(owned.contains);
     } on Object {
       return false;
     }
@@ -441,8 +454,7 @@ class DatasetDeletion {
       return switch (await _keyStore.listDatasetAliases()) {
         KeyAliases(:final aliases) when aliases.isEmpty =>
           const DatasetInspection(DatasetInspectionState.empty),
-        KeyAliases(:final aliases)
-            when aliases.every(_orphanAliasPattern.hasMatch) =>
+        KeyAliases(:final aliases) when aliases.every(isDatasetKeyAlias) =>
           DatasetInspection(
             DatasetInspectionState.orphanKeys,
             null,

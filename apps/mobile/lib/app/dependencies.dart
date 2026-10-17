@@ -7,6 +7,7 @@ import '../features/ledger/application/ledger_service.dart';
 import '../features/ledger/application/ports.dart';
 import '../features/ledger/presentation/language_controller.dart';
 import '../features/ledger/presentation/open_editors.dart';
+import '../features/recovery/data/restore_swap.dart';
 import '../platform/dataset_bootstrap.dart';
 import '../platform/dataset_deletion.dart';
 import '../platform/key_store.dart';
@@ -45,7 +46,13 @@ final class AppDependencies {
     final keyStore = SecureKeyStore();
     final clock = SystemClock(timeZoneId: deviceTimeZoneId(DateTime.now()));
     final lifecycle = StorageLifecycle(
-      bootstrap: DatasetBootstrap(files: files, keyStore: keyStore),
+      bootstrap: DatasetBootstrap(
+        files: files,
+        keyStore: keyStore,
+        // Resumes an interrupted restore and sweeps transient files before
+        // the first normal open (005 T015/T016).
+        maintenance: RestoreSwap(files: files, keyStore: keyStore),
+      ),
       deletion: DatasetDeletion(files: files, keyStore: keyStore),
       clock: clock,
     );

@@ -1,6 +1,6 @@
 # Capture and recovery data model
 
-**Status:** Proposed implementation design, 2026-10-17. No schema or marker change has been implemented. The backup container codec, manifest model and passphrase policy exist as pure domain code (T012); nothing writes a container yet.  
+**Status:** Proposed implementation design, 2026-10-17. No schema change has been implemented. The backup container codec, manifest model and passphrase policy exist as pure domain code (T012). Since 2026-10-18 (T013–T016, host only), backups are written and verified, restores are staged and swapped, and bootstrap marker format 2 is in use; see the implementation notes below.  
 **Sources:** [Feature specification](spec.md), [plan](plan.md), [002 data model](../002-core-ledger/data-model.md), [PRD](../PRD.md).
 
 All money, date and identity rules of the 002 data model apply unchanged:
@@ -27,7 +27,7 @@ The first real upgrade step. It is added to `migrations.dart` as `version: 2` an
 | `operation_attachments` | `operation_id` FK, `attachment_id` FK. Lets a manual entry carry an "unsupported slip" image. 004 adds its own payment-attachment link table. |
 | `backup_history` | `id`, `kind` (`backup`, `restore`, `restoreSource`), `outcome` code, `container_version`, `schema_version`, `ledger_revision`, `created_at_utc`, `verified_at_utc` nullable, `outbox_name` nullable. No path, passphrase or amounts. |
 | `export_history` | `id`, `kind` (`csvSummary`, `csvHistory`, `csvPayments`, `pdf*` reserved), `warning_acknowledged_at_utc`, `outcome` (`delivered`, `cancelled`, `notAvailableInThisBuild`, `failed`), `created_at_utc`. Never stores the exported content. |
-| `restore_provenance` | `restored_at_utc`, `origin_dataset_id`, `backup_created_at_utc`, `container_version`, `source_schema_version`. One row per completed restore, carried by later backups. |
+| `restore_provenance` | `restored_at_utc`, `origin_dataset_id`, `backup_created_at_utc`, `container_version`, `source_schema_version`. One row per completed restore, carried by later backups. Not written yet: T015 landed before the schema step, so it is added with the table. |
 
 Changes to existing v1 tables:
 
@@ -191,6 +191,13 @@ Rules:
 - A format-1 marker is read as format 2 without `restore`/`cleanup`, and the next write upgrades it.
 - A newer marker format is never downgraded; an older app reports unavailable/recovery.
 - Every alias and `restoreId` is validated against the strict 002 alias/ID shapes and the app-private path before any file or key operation.
+
+T015 implementation notes (2026-10-18, `platform/dataset_bootstrap.dart`, `recovery/data/restore_swap.dart`):
+
+- **Format choice.** A marker without a journal is still written as format 1; format 2 is written exactly when a journal is present. A format-2 marker without a journal is refused as non-canonical. This replaces "the next write upgrades it", so builds without restore support still read every marker outside a pending restore.
+- **Journals in `deletionPending`.** A journal stays in `deletionPending` (amending "both absent in `deletionPending`"). Deletion removes the journal's key alias as well as the marker's.
+- **Step order.** S0 is written before the new key and `restored.db` are created. Phase `swapping` is written after S1 and before the first rename. S2 moves the sidecars first, then `ledger.db`, as one unit; there is no hot-journal abort. S3 refuses while any `ledger.db-*` or `restored.db-*` sidecar exists. A rollback rewrites phase `prepared` after moving the files back.
+- **Inconsistent facts** report `markerInvalid` (no new unavailable reason before T017).
 
 **Resume table** (after launch, before normal open):
 

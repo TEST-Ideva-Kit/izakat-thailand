@@ -15,36 +15,191 @@ import 'key_store.dart';
 /// cleared last, so an interrupted deletion resumes before any normal open.
 enum DatasetLifecycle { initializing, ready, deletionPending }
 
+/// Phase of a journalled restore swap (005 data-model "Bootstrap marker
+/// format 2"). [prepared] is written before any key or file of the new
+/// dataset exists; [swapping] before the first rename of the live files.
+enum RestorePhase { prepared, swapping }
+
+/// A restore in progress: the staged dataset that will replace the marker's
+/// dataset. Carries random hex identifiers only.
+final class RestoreJournal {
+  const RestoreJournal({
+    required this.restoreId,
+    required this.newDatasetId,
+    required this.phase,
+  });
+
+  /// The generation of every restored dataset.
+  static const int newGeneration = 1;
+
+  /// Names `staging/<restoreId>/` (32 lowercase hex).
+  final String restoreId;
+  final String newDatasetId;
+  final RestorePhase phase;
+
+  String get newKeyAlias => datasetKeyAlias(newDatasetId, newGeneration);
+
+  RestoreJournal withPhase(RestorePhase next) => RestoreJournal(
+    restoreId: restoreId,
+    newDatasetId: newDatasetId,
+    phase: next,
+  );
+
+  Map<String, Object> _toJson() => {
+    'restoreId': restoreId,
+    'newDatasetId': newDatasetId,
+    'newGeneration': newGeneration,
+    'newKeyAlias': newKeyAlias,
+    'phase': phase.name,
+  };
+
+  static RestoreJournal? _fromJson(Object? json, String currentId) {
+    if (json is! Map<String, Object?> ||
+        json.length != 5 ||
+        !const {
+          'restoreId',
+          'newDatasetId',
+          'newGeneration',
+          'newKeyAlias',
+          'phase',
+        }.containsAll(json.keys)) {
+      return null;
+    }
+    final restoreId = json['restoreId'];
+    final newId = json['newDatasetId'];
+    final phase = RestorePhase.values
+        .where((value) => value.name == json['phase'])
+        .firstOrNull;
+    if (restoreId is! String ||
+        !DatasetMarker.isValidDatasetId(restoreId) ||
+        newId is! String ||
+        !DatasetMarker.isValidDatasetId(newId) ||
+        newId == currentId ||
+        json['newGeneration'] != newGeneration ||
+        json['newKeyAlias'] != datasetKeyAlias(newId, newGeneration) ||
+        phase == null) {
+      return null;
+    }
+    return RestoreJournal(
+      restoreId: restoreId,
+      newDatasetId: newId,
+      phase: phase,
+    );
+  }
+}
+
+/// A finished swap whose retired key and staging still have to be removed.
+final class CleanupJournal {
+  const CleanupJournal({
+    required this.retiredKeyAlias,
+    required this.restoreId,
+  });
+
+  /// Key alias of the replaced dataset (strict app-owned shape).
+  final String retiredKeyAlias;
+  final String restoreId;
+
+  Map<String, Object> _toJson() => {
+    'retiredKeyAlias': retiredKeyAlias,
+    'restoreId': restoreId,
+  };
+
+  static CleanupJournal? _fromJson(Object? json, String currentAlias) {
+    if (json is! Map<String, Object?> ||
+        json.length != 2 ||
+        !const {'retiredKeyAlias', 'restoreId'}.containsAll(json.keys)) {
+      return null;
+    }
+    final alias = json['retiredKeyAlias'];
+    final restoreId = json['restoreId'];
+    if (alias is! String ||
+        !isDatasetKeyAlias(alias) ||
+        alias == currentAlias ||
+        restoreId is! String ||
+        !DatasetMarker.isValidDatasetId(restoreId)) {
+      return null;
+    }
+    return CleanupJournal(retiredKeyAlias: alias, restoreId: restoreId);
+  }
+}
+
 /// Non-financial identity of the local dataset, stored outside the encrypted
-/// database. It holds a random ID, generation and lifecycle only.
+/// database. It holds a random ID, generation and lifecycle only, plus at
+/// most one restore or cleanup journal (format 2).
+///
+/// Format 1 (002) is read as format 2 without a journal. A marker without a
+/// journal is still written as format 1, and format 2 exactly when a journal
+/// is present, so a build without restore support reads every marker
+/// outside a pending restore. A format-2 marker without a journal is
+/// refused as non-canonical.
 final class DatasetMarker {
+  /// [restore] and [cleanup] are mutually exclusive; [encode] refuses both.
   const DatasetMarker({
     required this.datasetId,
     required this.generation,
     required this.lifecycle,
-  });
+    this.restore,
+    this.cleanup,
+  }) : assert(restore == null || cleanup == null);
 
-  static const int formatVersion = 1;
+  /// The newest marker format this build reads and writes.
+  static const int formatVersion = 2;
+
+  /// The 002 format, still written while no journal is pending.
+  static const int journalFreeFormatVersion = 1;
 
   final String datasetId;
   final int generation;
   final DatasetLifecycle lifecycle;
 
+  /// Present from restore step S0 until the live files are swapped (S4).
+  final RestoreJournal? restore;
+
+  /// Present from S4 until the retired key and staging are removed (S5).
+  final CleanupJournal? cleanup;
+
   String get keyAlias => datasetKeyAlias(datasetId, generation);
+
+  bool get hasJournal => restore != null || cleanup != null;
+
+  /// The second key alias a journal makes this marker responsible for: the
+  /// restored dataset's key, or the retired key. Deletion removes it too.
+  String? get journalKeyAlias =>
+      restore?.newKeyAlias ?? cleanup?.retiredKeyAlias;
 
   DatasetMarker withLifecycle(DatasetLifecycle next) => DatasetMarker(
     datasetId: datasetId,
     generation: generation,
     lifecycle: next,
+    restore: restore,
+    cleanup: cleanup,
   );
 
-  String encode() => jsonEncode(<String, Object>{
-    'format': formatVersion,
-    'datasetId': datasetId,
-    'generation': generation,
-    'keyAlias': keyAlias,
-    'state': lifecycle.name,
-  });
+  /// This marker with [journal] as its only journal (null clears both).
+  DatasetMarker withRestore(RestoreJournal? journal) => DatasetMarker(
+    datasetId: datasetId,
+    generation: generation,
+    lifecycle: lifecycle,
+    restore: journal,
+  );
+
+  /// This marker without any journal.
+  DatasetMarker withoutJournal() => withRestore(null);
+
+  String encode() {
+    if (restore != null && cleanup != null) {
+      throw StateError('restore and cleanup are mutually exclusive');
+    }
+    return jsonEncode(<String, Object>{
+      'format': hasJournal ? formatVersion : journalFreeFormatVersion,
+      'datasetId': datasetId,
+      'generation': generation,
+      'keyAlias': keyAlias,
+      'state': lifecycle.name,
+      if (restore case final journal?) 'restore': journal._toJson(),
+      if (cleanup case final journal?) 'cleanup': journal._toJson(),
+    });
+  }
 
   static final RegExp _idPattern = RegExp(r'^[0-9a-f]{32}$');
 
@@ -59,7 +214,9 @@ final class DatasetMarker {
   };
 
   /// Parses an untrusted marker. Returns null for any unexpected shape, a
-  /// foreign or traversal-like key alias, or an unknown lifecycle state.
+  /// foreign or traversal-like key alias or restore ID, an unknown lifecycle
+  /// state or phase, a non-canonical format, or a journal outside `ready`
+  /// and `deletionPending`.
   static DatasetMarker? decode(String text) {
     final Object? json;
     try {
@@ -67,18 +224,24 @@ final class DatasetMarker {
     } on FormatException {
       return null;
     }
-    if (json is! Map<String, Object?> ||
-        json.length != _fields.length ||
-        !json.keys.every(_fields.contains)) {
-      return null;
-    }
+    if (json is! Map<String, Object?>) return null;
     final format = json['format'];
+    final journalKeys = json.keys.where((key) => !_fields.contains(key));
+    if (!json.keys.toSet().containsAll(_fields)) return null;
+    final String? journalKey;
+    switch ((format, journalKeys.length)) {
+      case (journalFreeFormatVersion, 0):
+        journalKey = null;
+      case (formatVersion, 1):
+        journalKey = journalKeys.single;
+      default:
+        return null;
+    }
     final id = json['datasetId'];
     final generation = json['generation'];
     final alias = json['keyAlias'];
     final state = json['state'];
-    if (format != formatVersion ||
-        id is! String ||
+    if (id is! String ||
         !_idPattern.hasMatch(id) ||
         generation is! int ||
         generation < 1 ||
@@ -89,13 +252,39 @@ final class DatasetMarker {
         .where((value) => value.name == state)
         .firstOrNull;
     if (lifecycle == null) return null;
+    RestoreJournal? restore;
+    CleanupJournal? cleanup;
+    switch (journalKey) {
+      case null:
+        break;
+      case 'restore':
+        restore = RestoreJournal._fromJson(json['restore'], id);
+        if (restore == null) return null;
+      case 'cleanup':
+        cleanup = CleanupJournal._fromJson(json['cleanup'], alias as String);
+        if (cleanup == null) return null;
+      default:
+        return null;
+    }
+    if (journalKey != null && lifecycle == DatasetLifecycle.initializing) {
+      return null;
+    }
     return DatasetMarker(
       datasetId: id,
       generation: generation,
       lifecycle: lifecycle,
+      restore: restore,
+      cleanup: cleanup,
     );
   }
 }
+
+final RegExp _keyAliasPattern = RegExp(
+  r'^izakat\.dataset\.key\.[0-9a-f]{32}\.g[1-9][0-9]*$',
+);
+
+/// Whether [alias] has the strict shape of an app-owned dataset key alias.
+bool isDatasetKeyAlias(String alias) => _keyAliasPattern.hasMatch(alias);
 
 /// Key alias for a dataset generation. Derived only from validated hex ID and
 /// integer generation, so it cannot address another app's or dataset's key.
@@ -162,6 +351,18 @@ class IoDatasetFileSystem implements DatasetFileSystem {
   static const String markerFileName = 'dataset.marker';
   static const String databaseFileName = 'ledger.db';
   static const List<String> sidecarSuffixes = ['-journal', '-wal', '-shm'];
+
+  /// Subdirectories added by 005 (data-model "Directory layout"). They hold
+  /// only transient or encrypted files, live inside this excluded directory
+  /// and are removed recursively by deletion like every other entry.
+  static const String captureTmpDirectoryName = 'capture_tmp';
+  static const String outboxDirectoryName = 'outbox';
+  static const String stagingDirectoryName = 'staging';
+  static const List<String> transientDirectoryNames = [
+    captureTmpDirectoryName,
+    outboxDirectoryName,
+    stagingDirectoryName,
+  ];
 
   /// Dataset directory inside the private application-support directory.
   static Future<IoDatasetFileSystem> appPrivate() async {
@@ -323,6 +524,21 @@ class PlatformBackupExclusion implements BackupExclusion {
   }
 }
 
+/// Restore resume and launch sweep run by [DatasetBootstrap] before a normal
+/// open (005 plan "Swap"; implemented by `RestoreSwap`).
+abstract interface class DatasetMaintenance {
+  /// Settles the restore or cleanup journal of a `ready` [marker] from
+  /// durable facts only: rolls back, rolls forward or finishes cleanup, and
+  /// leaves a marker without a journal. Returns null when settled, otherwise
+  /// the unavailable reason; inconsistent facts are
+  /// [DatasetUnavailableReason.markerInvalid] and nothing is touched.
+  Future<DatasetUnavailableReason?> resume(DatasetMarker marker);
+
+  /// Removes transient files left by an interrupted backup, export, capture
+  /// hand-off or restore staging. Only called while no journal is pending.
+  Future<void> sweep();
+}
+
 /// Why the dataset cannot be shown. Every reason preserves files and keys.
 enum DatasetUnavailableReason {
   /// Marker exists but is malformed, foreign or has an unknown state.
@@ -415,6 +631,7 @@ class DatasetBootstrap {
     required this._keyStore,
     this._opener = const NativeEncryptedDatabaseOpener(),
     this._backupExclusion = const PlatformBackupExclusion(),
+    this._maintenance,
     Random? secureRandom,
   }) : _random = secureRandom ?? Random.secure();
 
@@ -422,7 +639,13 @@ class DatasetBootstrap {
   final KeyStore _keyStore;
   final EncryptedDatabaseOpener _opener;
   final BackupExclusion _backupExclusion;
+
+  /// Settles restore journals and sweeps transient files. Without it a
+  /// marker carrying a journal is never guessed at: it reads as
+  /// [DatasetUnavailableReason.markerInvalid].
+  final DatasetMaintenance? _maintenance;
   final Random _random;
+  bool _swept = false;
   DatasetOpen? _current;
   Future<void> _lock = Future<void>.value();
   Future<DatasetState>? _opening;
@@ -547,7 +770,35 @@ class DatasetBootstrap {
           DatasetIdentity(marker.datasetId, marker.generation),
         ),
         _ReadyDataset(:final marker) => await _openReady(marker),
+        _JournalPending(:final marker) => await _settleJournal(marker),
       };
+
+  /// Runs the restore resume before any normal open, then inspects again.
+  Future<DatasetState> _settleJournal(DatasetMarker marker) async {
+    final identity = DatasetIdentity(marker.datasetId, marker.generation);
+    final maintenance = _maintenance;
+    if (maintenance == null) {
+      return DatasetUnavailable(
+        DatasetUnavailableReason.markerInvalid,
+        identity,
+      );
+    }
+    DatasetUnavailableReason? reason;
+    try {
+      reason = await maintenance.resume(marker);
+    } on Object {
+      reason = DatasetUnavailableReason.ioFailure;
+    }
+    if (reason != null) return DatasetUnavailable(reason, identity);
+    final settled = await _inspect();
+    if (settled is _JournalPending) {
+      return DatasetUnavailable(
+        DatasetUnavailableReason.markerInvalid,
+        DatasetIdentity(settled.marker.datasetId, settled.marker.generation),
+      );
+    }
+    return _resolve(settled);
+  }
 
   Future<DatasetState> _finishInitialization(
     DatasetMarker marker,
@@ -572,6 +823,15 @@ class DatasetBootstrap {
 
   Future<DatasetState> _openReady(DatasetMarker marker) async {
     final identity = DatasetIdentity(marker.datasetId, marker.generation);
+    final maintenance = _maintenance;
+    if (!_swept && maintenance != null) {
+      _swept = true;
+      try {
+        await maintenance.sweep();
+      } on Object {
+        // Best effort: leftovers are transient and swept at the next launch.
+      }
+    }
     final DatabaseFiles files;
     try {
       files = await _files.databaseFiles();
@@ -639,6 +899,9 @@ class DatasetBootstrap {
         }
         return switch (marker.lifecycle) {
           DatasetLifecycle.initializing => _InitializingDataset(marker),
+          DatasetLifecycle.ready when marker.hasJournal => _JournalPending(
+            marker,
+          ),
           DatasetLifecycle.ready => _ReadyDataset(marker),
           DatasetLifecycle.deletionPending => _Terminal(
             DatasetUnavailable(
@@ -766,6 +1029,13 @@ final class _InitializingDataset extends _Inspection {
 
 final class _ReadyDataset extends _Inspection {
   const _ReadyDataset(this.marker);
+
+  final DatasetMarker marker;
+}
+
+/// A `ready` marker with a restore or cleanup journal: resume runs first.
+final class _JournalPending extends _Inspection {
+  const _JournalPending(this.marker);
 
   final DatasetMarker marker;
 }
