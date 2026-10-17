@@ -866,8 +866,37 @@ void main() {
       final banned = RegExp(
         r'\bprint\(|debugPrint\(|dart:developer|\blog\(|dart:io|'
         r'package:http|firebase|analytics|crashlytics|sentry|HttpClient|'
-        r'''Text\(\s*['"]''',
+        r'''Text\(\s*['"]|'''
+        // T024 round 2 (m2): other text-bearing parameters and non-empty
+        // literal `??` fallbacks.
+        r'''\b(?:labelText|hintText|helperText|tooltip|semanticsLabel|title):'''
+        r'''\s*['"]|\?\?\s*(?:'(?!')|"(?!"))''',
       );
+      // Negative self-check (T024 round 2, m2): literal UI text in any
+      // text-bearing parameter, and a non-empty literal `??` fallback.
+      for (final sample in [
+        "Text('Total')",
+        "decoration: InputDecoration(labelText: 'Amount')",
+        'InputDecoration(hintText: "0.00")',
+        "InputDecoration(helperText: 'Optional')",
+        "IconButton(tooltip: 'Back', onPressed: f, icon: i)",
+        "Icon(Icons.info, semanticsLabel: 'Info')",
+        "Text(value, semanticsLabel: 'Total')",
+        "AppBar(title: Text('Reports'))",
+        "PlanningScaffold(title: 'Estimates', policyId: p, body: b)",
+        "Text(name ?? 'Unnamed')",
+        'Text(name ?? "-")',
+      ]) {
+        expect(banned.hasMatch(sample), isTrue, reason: sample);
+      }
+      for (final sample in [
+        'Text(l10n.reportsTitle)',
+        'InputDecoration(labelText: l10n.amountLabel)',
+        "final note = messages[key] ?? '';",
+        'IconButton(tooltip: l10n.back, onPressed: f, icon: i)',
+      ]) {
+        expect(banned.hasMatch(sample), isFalse, reason: sample);
+      }
       for (final file in files) {
         // Comments may name what is excluded; code may not use it.
         final code = file

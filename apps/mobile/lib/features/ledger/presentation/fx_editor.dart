@@ -518,8 +518,8 @@ class _FxEditorScreenState extends State<FxEditorScreen> {
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           decoration: InputDecoration(
             labelText: l10n.fxRateLabel(
-              vm.quoteCode ?? '…',
-              vm.baseCode ?? '…',
+              vm.quoteCode ?? l10n.fxCurrencyPending,
+              vm.baseCode ?? l10n.fxCurrencyPending,
             ),
             errorText: _error(l10n, 'rate'),
           ),

@@ -9,6 +9,7 @@ import 'package:mobile/features/zakat/domain/hijri_calendar.dart';
 import 'package:mobile/features/zakat/domain/policy_result.dart';
 import 'package:mobile/features/zakat/domain/policy_version.dart';
 
+import '../support/dart_imports.dart';
 import 'support/fixture_loader.dart';
 
 ApprovalRecord _record({
@@ -24,31 +25,63 @@ ApprovalRecord _record({
   approvedFixtureIds: fixtures,
 );
 
-/// The only lines outside lib/features/zakat/ that may mention
-/// `features/zakat`: the composition root's imports (004 plan; T016 wiring,
-/// gap G7, narrowed after the T024 review). routes.dart builds the planning
-/// screens and passes the service; dependencies.dart creates the service
-/// and its availability guard, and reads the known policy versions.
-final Map<String, RegExp> _compositionRootImports = {
+/// The only imports of lib/features/zakat/ from Dart files outside it, as
+/// resolved directives (`import <target> [combinators]`, see
+/// test/support/dart_imports.dart), per file (004 plan; T016 wiring, gap
+/// G7, narrowed after the T024 review and resolved after its round 2):
+/// routes.dart builds the planning screens and passes the service;
+/// dependencies.dart creates the service and its availability guard and
+/// reads the known policy versions; the 005 backup service reads the
+/// policy ids referenced by planning rows; the 005 reports read planning
+/// payments and assessments through the 004 report ports and adapters and
+/// the label keys. No file outside the feature may import
+/// lib/features/zakat/domain/, and none may export the feature.
+final Map<String, RegExp> _zakatImportAllowlist = {
   'lib/app/routes.dart': RegExp(
-    r"^import '\.\./features/zakat/(?:presentation/\w+_screen\.dart|"
-    r"application/planning_service\.dart)';$",
+    r'^import lib/features/zakat/(?:presentation/\w+_screen\.dart|'
+    r'application/planning_service\.dart)$',
   ),
   'lib/app/dependencies.dart': RegExp(
-    r"^import '\.\./features/zakat/(?:application/planning_"
-    r"(?:service|availability)\.dart'|application/policy_evaluator\.dart' "
-    r'show knownPolicies);$',
+    r'^import lib/features/zakat/application/(?:planning_'
+    r'(?:service|availability)\.dart|policy_evaluator\.dart '
+    r'show knownPolicies)$',
+  ),
+  'lib/features/recovery/application/backup_service.dart': RegExp(
+    r'^import lib/features/zakat/data/planning_queries\.dart '
+    r'show referencedPolicyIdsOf$',
+  ),
+  'lib/features/reports/application/report_service.dart': RegExp(
+    r'^import lib/features/zakat/(?:application/planning_ports|'
+    r'data/planning_sources)\.dart$',
+  ),
+  'lib/features/reports/domain/report_models.dart': RegExp(
+    r'^import lib/features/zakat/application/(?:planning_ports\.dart|'
+    r'planning_models\.dart show provisionalLabelKey, selectedScopeLabelKey, '
+    r'unapprovedPolicyLabelKey)$',
+  ),
+  'lib/features/reports/presentation/reports_screen.dart': RegExp(
+    r'^import lib/features/zakat/application/planning_ports\.dart$',
   ),
 };
 
-/// Every line of [files] (path to content) that mentions `features/zakat`
-/// and is not an allowed composition-root import.
-List<String> _zakatMentions(Map<String, String> files) => [
-  for (final MapEntry(key: path, value: content) in files.entries)
-    for (final line in content.split('\n'))
-      if (line.contains('features/zakat') &&
-          !(_compositionRootImports[path]?.hasMatch(line.trim()) ?? false))
-        '$path: ${line.trim()}',
+/// Every directive of [files] (path to content) that resolves into
+/// lib/features/zakat/ and is not allowlisted, and every other line that
+/// mentions `features/zakat` (comments, strings, ARB values).
+List<String> _zakatReferences(Map<String, String> files) => [
+  for (final MapEntry(key: path, value: content) in files.entries) ...[
+    if (path.endsWith('.dart'))
+      for (final directive in dartDirectives(path, content))
+        if (directive.target?.startsWith('lib/features/zakat/') ?? false)
+          if (describeDirective(directive) case final text
+              when !(_zakatImportAllowlist[path]?.hasMatch(text) ?? false))
+            '$path: $text',
+    for (final line
+        in (path.endsWith('.dart')
+                ? content.replaceAll(dartDirective, '')
+                : content)
+            .split('\n'))
+      if (line.contains('features/zakat')) '$path: ${line.trim()}',
+  ],
 ];
 
 void main() {
@@ -243,35 +276,101 @@ void main() {
             f.path: f.readAsStringSync(),
       };
       expect(outside, contains('lib/app/routes.dart'));
-      expect(_zakatMentions(outside), isEmpty);
+      expect(_zakatReferences(outside), isEmpty);
     });
 
-    test('the composition-root exemption rejects anything but its '
-        'imports', () {
-      for (final (path, line) in [
+    test('the import allowlist rejects anything but the listed imports, in '
+        'any URI form', () {
+      const backup = 'lib/features/recovery/application/backup_service.dart';
+      const models = 'lib/features/reports/domain/report_models.dart';
+      const reports = 'lib/features/reports/presentation/reports_screen.dart';
+      const service = 'lib/features/reports/application/report_service.dart';
+      const overview = 'lib/features/ledger/presentation/overview_screen.dart';
+      for (final (path, line, expected) in [
         (
           'lib/app/routes.dart',
           "import '../features/zakat/domain/hijri_calendar.dart';",
+          'import lib/features/zakat/domain/hijri_calendar.dart',
         ),
         (
           'lib/app/routes.dart',
           "import '../features/zakat/application/planning_availability.dart';",
+          'import lib/features/zakat/application/planning_availability.dart',
         ),
         (
           'lib/app/dependencies.dart',
           "import '../features/zakat/presentation/timeline_screen.dart';",
+          'import lib/features/zakat/presentation/timeline_screen.dart',
         ),
         (
           'lib/app/dependencies.dart',
           "import '../features/zakat/application/policy_evaluator.dart';",
+          'import lib/features/zakat/application/policy_evaluator.dart',
         ),
-        ('lib/app/dependencies.dart', '// see features/zakat/domain'),
         (
-          'lib/features/ledger/presentation/overview_screen.dart',
+          'lib/app/dependencies.dart',
+          '// see features/zakat/domain',
+          '// see features/zakat/domain',
+        ),
+        (
+          overview,
           "import '../../../features/zakat/presentation/timeline_screen.dart';",
+          'import lib/features/zakat/presentation/timeline_screen.dart',
+        ),
+        // T024 round 2 (R2): feature-relative and package URIs.
+        (
+          backup,
+          "import '../../zakat/domain/policy_version.dart';",
+          'import lib/features/zakat/domain/policy_version.dart',
+        ),
+        (
+          backup,
+          "import '../../zakat/data/planning_queries.dart';",
+          'import lib/features/zakat/data/planning_queries.dart',
+        ),
+        (
+          backup,
+          "export '../../zakat/data/planning_queries.dart' "
+              'show referencedPolicyIdsOf;',
+          'export lib/features/zakat/data/planning_queries.dart '
+              'show referencedPolicyIdsOf',
+        ),
+        (
+          reports,
+          "import '../../zakat/data/planning_sources.dart';",
+          'import lib/features/zakat/data/planning_sources.dart',
+        ),
+        (
+          models,
+          "import 'package:mobile/features/zakat/domain/policy_result.dart';",
+          'import lib/features/zakat/domain/policy_result.dart',
+        ),
+        (
+          service,
+          "import '../../zakat/application/planning_service.dart';",
+          'import lib/features/zakat/application/planning_service.dart',
+        ),
+        (
+          overview,
+          "import '../../zakat/application/planning_ports.dart';",
+          'import lib/features/zakat/application/planning_ports.dart',
         ),
       ]) {
-        expect(_zakatMentions({path: line}), ['$path: $line'], reason: line);
+        expect(_zakatReferences({path: line}), [
+          '$path: $expected',
+        ], reason: line);
+      }
+      // No allowlisted file may import the zakat domain.
+      for (final path in _zakatImportAllowlist.keys) {
+        expect(
+          _zakatReferences({
+            path:
+                "import 'package:mobile/features/zakat/domain/"
+                "policy_version.dart';",
+          }),
+          ['$path: import lib/features/zakat/domain/policy_version.dart'],
+          reason: path,
+        );
       }
     });
   });

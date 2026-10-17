@@ -583,7 +583,7 @@ class _StartDateScreenState extends State<StartDateScreen> {
               enabled: !vm.busy,
               keyboardType: TextInputType.datetime,
               decoration: InputDecoration(
-                labelText: '$label · ${l10n.zakatPlanningHijriLabel}',
+                labelText: [label, l10n.zakatPlanningHijriLabel].join(' · '),
                 helperText: l10n.zakatPlanningHijriHelper,
                 errorText: !hijri.isEmpty && hijri.resolved == null
                     ? l10n.zakatPlanningHijriInvalid

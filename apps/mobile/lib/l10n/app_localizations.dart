@@ -2521,6 +2521,12 @@ abstract class AppLocalizations {
   /// **'{quote} per 1 {base}'**
   String fxRateLabel(String quote, String base);
 
+  /// Stands in for a currency code not chosen yet in fxRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'…'**
+  String get fxCurrencyPending;
+
   /// No description provided for @fxDateLabel.
   ///
   /// In en, this message translates to:

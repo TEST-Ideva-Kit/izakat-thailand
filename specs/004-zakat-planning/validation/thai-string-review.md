@@ -4,6 +4,8 @@
 
 **Update (T024 review, 2026-10-18):** the release-scope guard was hardened (see [release-scope-change.md](release-scope-change.md), "T024 independent review"). One Thai string changed: `zakatPlanningPaymentLine` (row in P2 below). Current hashes: `app_th.arb` `2546f7bd71c004147842eecb73d669107d5df11f6027db5a02d641b19f4937c8`, `app_en.arb` `151b023d64c0872740072aa54e3364b00baf3a1d733a872c47f5dea2d78b1a3f` (both also include the 005 capture/recovery keys).
 
+**Update (T024 round 2, 2026-10-18):** five Thai phrases added to the obligation list and Thai-space tolerance (question 2). One Thai string changed: `zakatPlanningHelpRestrictedOrDisputed` (row in P1 below). Current hashes: `app_th.arb` `373ed2bc561c685e31686578f18c07e11ea2367462dcecba1b57620e3dd34077`, `app_en.arb` `03f9590965771fb1bea683b701316d477a22e4a1597a40f7b3dad6fefc70b60f` (both also include the 005 reports keys and the new 002 `fxCurrencyPending` placeholder `…`).
+
 **Status:** not reviewed. The Thai text was written by the developer (not a native speaker review). No native Thai speaker has reviewed any planning string. This is the deferred human gate T026 (D-15, D-16); T026 stays unchecked. Record the reviewer as a role (for example "native Thai speaker, Muslim, finance-literate, not on the build team").
 
 ## How to review
@@ -17,6 +19,7 @@ Follow the procedure of the 002 sheet ([../../002-core-ledger/validation/thai-st
    - T015 list: คุณต้องจ่าย, ต้องจ่าย, ต้องชำระ, ค้างจ่าย, ค้างชำระ, จ่ายทันที, ชำระทันที, จ่ายครบ, ชำระครบ, ได้รับการยอมรับ, ได้รับการรับรอง, รับรองแล้ว, ภาระ, หนี้.
    - Added by the T024 review: ควรจ่าย, ควรชำระ, ต้องออก, ออกซะกาต, ครบกำหนด, กำหนดจ่าย, วาญิบ, วาจิบ, ฟัรฎู, ค้าง (any use, which covers ยอดค้าง), ครบถ้วน within 20 characters after จ่าย / ชำระ / ออก (for example จ่ายซะกาตแล้วครบถ้วน), ชำระเรียบร้อย, and จ่าย or ชำระ directly followed by an amount (a digit, ฿ or a `{placeholder}`, optionally after one space).
    - ครบกำหนด was also added to the global forbidden wording (no string used it).
+   - Added by the T024 round 2 review: ถึงเวลาจ่าย, ถึงเวลาชำระ, ต้องให้, ต้องบริจาค, ฟัรดู (spelling variant of ฟัรฎู). Since round 2 a space (or no-break space) between two Thai characters is also removed before matching, so ต้อง จ่าย and ควร ชำระ are rejected like ต้องจ่าย and ควรชำระ; this joins Thai phrases across their separating space, which no current string trips.
 
    Questions for the reviewer: are there other common ways to say "you owe", "must pay", "pay now", "due", "settled", "accepted by", "obligatory" or "certified obligation" that must be added? Is any listed phrase too broad (ค้าง and ต้องออก in particular: no current string uses them, but "ต้องออกจากแอป" or "ค้างอยู่" in a future non-planning string would be rejected and need rewording)? The English list is in `apps/mobile/test/support/scope_wording.dart`.
 3. **Labels.** The provisional label says ประมาณการเพื่อการวางแผนแบบชั่วคราว — ไม่ใช่คำวินิจฉัยทางศาสนา และไม่ใช่ภาระที่ได้รับการรับรอง. Does "ภาระที่ได้รับการรับรอง" carry "certified obligation" without sounding like the user owes something? The three label texts are fixed in `test/release_scope_test.dart`; a change updates the test with them.
@@ -111,7 +114,7 @@ Follow the procedure of the 002 sheet ([../../002-core-ledger/validation/thai-st
 | `zakatPlanningReasonAdjustmentTiming` | Valuation timing | จังหวะเวลาของการประเมินมูลค่า | |
 | `zakatPlanningHelpAdjustmentTiming` | A valuation changed the base. Record when the value actually changed. | การประเมินมูลค่าทำให้ฐานเปลี่ยน โปรดบันทึกว่ามูลค่าเปลี่ยนจริงเมื่อใด | |
 | `zakatPlanningReasonRestrictedOrDisputed` | Restricted or disputed money | เงินที่ถูกจำกัดหรือมีข้อพิพาท | |
-| `zakatPlanningHelpRestrictedOrDisputed` | Some money is restricted or disputed. A reviewer needs to decide how it counts. | เงินบางส่วนถูกจำกัดหรือมีข้อพิพาท ต้องให้ผู้ตรวจทานพิจารณาว่าควรนับอย่างไร | |
+| `zakatPlanningHelpRestrictedOrDisputed` | Some money is restricted or disputed. A reviewer needs to decide how it counts. | เงินบางส่วนถูกจำกัดหรือมีข้อพิพาท ผู้ตรวจทานต้องพิจารณาว่าควรนับอย่างไร (T024 round 2: was …ต้องให้ผู้ตรวจทานพิจารณา…; ต้องให้ is now on the obligation list because it also reads "must give"; the subject now comes first, "the reviewer must decide", with the same meaning) | |
 | `zakatPlanningReasonChronologyUnknown` | Order within the day unknown | ไม่ทราบลำดับภายในวัน | |
 | `zakatPlanningHelpChronologyUnknown` | Several entries share a date and their order could change the result. Add the time of each entry. | มีหลายรายการในวันเดียวกันและลำดับอาจเปลี่ยนผล โปรดเพิ่มเวลาของแต่ละรายการ | |
 | `zakatPlanningReasonAssertionConflict` | Your start date conflicts with your records | วันเริ่มต้นที่คุณระบุขัดกับบันทึกของคุณ | |

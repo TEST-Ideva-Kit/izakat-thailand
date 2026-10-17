@@ -1431,6 +1431,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get fxCurrencyPending => '…';
+
+  @override
   String get fxDateLabel => 'Rate date';
 
   @override

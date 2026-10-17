@@ -29,12 +29,15 @@ final RegExp obligationClaims = RegExp(
   r'accepted by|certified|obligat|\bdue\b|payable|outstanding|\bwajib|'
   r'\bfard|mandatory|should pay|need to pay|to pay\b|'
   r'\bpay (?:\d|\{|฿|thb)|paid in full|fully paid|required zakat|'
+  r'overdue|unpaid|\bdues\b|\bliable\b|'
+  r'(?:payment|zakat) (?:is )?(?:now )?required|'
   // Thai.
   r'คุณต้องจ่าย|ต้องจ่าย|ต้องชำระ|ค้างจ่าย|ค้างชำระ|ค้าง|จ่ายทันที|'
   r'ชำระทันที|จ่ายครบ|ชำระครบ|ได้รับการยอมรับ|ได้รับการรับรอง|รับรองแล้ว|'
   r'ภาระ|หนี้|ควรจ่าย|ควรชำระ|ต้องออก|ออกซะกาต|ครบกำหนด|กำหนดจ่าย|'
   r'วาญิบ|วาจิบ|ฟัรฎู|(?:จ่าย|ชำระ) ?(?:\d|\{|฿)|'
-  r'(?:จ่าย|ชำระ|ออก).{0,20}ครบถ้วน|ชำระเรียบร้อย',
+  r'(?:จ่าย|ชำระ|ออก).{0,20}ครบถ้วน|ชำระเรียบร้อย|ถึงเวลาจ่าย|ถึงเวลาชำระ|'
+  r'ต้อง(?:ให้|บริจาค)|ฟัรดู',
   caseSensitive: false,
 );
 
@@ -46,9 +49,17 @@ final RegExp _invisible = RegExp(r'[\u00AD\u200B-\u200D\u2060\uFEFF]');
 /// spaces) and hyphen, dash and minus variants.
 final RegExp _separators = RegExp(r'[\s\u00A0\u202F\u2010-\u2015\u2212-]+');
 
-/// [text] with invisible characters removed and every separator run
-/// collapsed to one space, so `zakat` + no-break space + `due`,
-/// `Zakat-due`, `must` + line break + `pay` and `ต้อง` + zero-width space +
-/// `จ่าย` match like their plain forms.
-String normalizeWording(String text) =>
-    text.replaceAll(_invisible, '').replaceAll(_separators, ' ');
+/// One separator left between two Thai characters.
+final RegExp _thaiGap = RegExp(r'(?<=[\u0E00-\u0E7F]) (?=[\u0E00-\u0E7F])');
+
+/// [text] with invisible characters removed, every separator run collapsed
+/// to one space and the space between two Thai characters removed, so
+/// `zakat` + no-break space + `due`, `Zakat-due`, `must` + line break +
+/// `pay`, `ต้อง` + zero-width space + `จ่าย` and `ต้อง` + space or no-break
+/// space + `ชำระ` match like their plain forms. Thai separates phrases, not
+/// words, with spaces; the Thai patterns are therefore matched across them
+/// (T024 round 2).
+String normalizeWording(String text) => text
+    .replaceAll(_invisible, '')
+    .replaceAll(_separators, ' ')
+    .replaceAll(_thaiGap, '');

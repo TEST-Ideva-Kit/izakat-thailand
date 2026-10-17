@@ -834,6 +834,10 @@
       }
     }
   },
+  "fxCurrencyPending": "…",
+  "@fxCurrencyPending": {
+    "description": "Stands in for a currency code not chosen yet in fxRateLabel."
+  },
   "fxDateLabel": "Rate date",
   "fxSourceLabel": "Where the rate came from",
   "fxSaveAction": "Save rate",

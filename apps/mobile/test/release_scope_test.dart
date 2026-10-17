@@ -15,15 +15,23 @@
 //     label keys, which must equal their approved texts exactly;
 //  4. both ARB files contain the three labels;
 //  5. outside lib/features/zakat/presentation/, no Dart file uses a
-//     `zakatPlanning` getter except the two entry-tile keys on the overview;
+//     `zakatPlanning` getter except the two entry-tile keys on the overview,
+//     and outside lib/features/zakat/ no Dart file but routes.dart imports
+//     or exports planning presentation (URIs resolved, T024 round 2);
 //  6. every planning screen's build returns PlanningScaffold, which renders
 //     ProvisionalBanner;
 //  7. every /zakat-planning route maps to a screen in that directory, and
-//     every screen in that directory is built only by those routes.
+//     every screen in that directory is built only by those routes;
+//  8. the reports view of saved planning estimates (005, outside planning
+//     presentation) opens with its own non-dismissible provisional banner
+//     (T024 round 2).
 // Values and routes are matched after [normalizeWording] (zero-width
-// characters removed, whitespace and dash runs collapsed). The matchers
-// live in test/support/scope_wording.dart, shared with the rendered-text
-// checks of test/presentation/zakat_planning_test.dart. The checks are
+// characters removed, whitespace and dash runs collapsed, the space
+// between two Thai characters removed). The matchers live in
+// test/support/scope_wording.dart, shared with the rendered-text checks
+// of test/presentation/zakat_planning_test.dart and reports_test.dart;
+// directives are resolved by test/support/dart_imports.dart, shared with
+// the 003 test/zakat/policy_test.dart (G7). The checks are
 // pure functions so that a negative self-check can prove each matcher
 // rejects an injected sample. Host-only (reads the repository); runs with
 // `flutter test`.
@@ -32,6 +40,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/dart_imports.dart';
 import 'support/scope_wording.dart';
 
 const String _namespace = 'zakatPlanning';
@@ -213,6 +222,19 @@ List<String> _getterViolations(
   return violations;
 }
 
+/// Rule 5 over imports (T024 round 2): no Dart file under lib/ outside
+/// lib/features/zakat/, other than routes.dart, imports or exports a
+/// planning presentation file, whatever the URI form.
+List<String> _presentationImportViolations(Map<String, String> files) => [
+  for (final MapEntry(key: path, value: code) in files.entries)
+    if (!path.startsWith('lib/features/zakat/') &&
+        path != 'lib/app/routes.dart')
+      for (final directive in dartDirectives(path, code))
+        if (directive.target case final target?
+            when target.startsWith(_planningPresentation))
+          '$path ${directive.keyword}s $target',
+];
+
 /// The body of the first class in [code] whose declaration matches
 /// [header], without its outer braces, or null.
 String? _classBody(String code, RegExp header) {
@@ -228,19 +250,22 @@ String? _classBody(String code, RegExp header) {
   return null;
 }
 
-/// Whether the `build` method in [classBody] returns PlanningScaffold as
-/// its first top-level statement that returns (`=> PlanningScaffold(`, or
+/// Whether the `build` method in [classBody] returns [scaffold] as its
+/// first top-level statement that returns (`=> PlanningScaffold(`, or
 /// `return PlanningScaffold(` preceded only by unconditional, balanced
 /// statements such as `final l10n = …;`).
-bool _buildReturnsScaffold(String classBody) {
+bool _buildReturnsScaffold(
+  String classBody, [
+  String scaffold = 'PlanningScaffold',
+]) {
   final build = RegExp(r'Widget build\(\s*BuildContext\s+\w+\s*\)\s*')
       .firstMatch(classBody);
   if (build == null) return false;
   final rest = classBody.substring(build.end);
   if (rest.startsWith('=>')) {
-    return RegExp(r'^=>\s*PlanningScaffold\(').hasMatch(rest);
+    return RegExp('^=>\\s*$scaffold\\(').hasMatch(rest);
   }
-  final at = rest.indexOf('return PlanningScaffold(');
+  final at = rest.indexOf('return $scaffold(');
   if (!rest.startsWith('{') || at < 0) return false;
   final prefix = rest.substring(1, at);
   int count(String char) => char.allMatches(prefix).length;
@@ -350,6 +375,54 @@ List<String> _screenViolations(
   return violations;
 }
 
+/// Rule 8 (T024 round 2) over the reports presentation files (file name
+/// to code): every widget State that reads saved planning estimates
+/// (`readAssessments(`) has a build that returns `_ReportScaffold` (as in
+/// rule 6) whose first child is the reports-owned `_ProvisionalBanner`;
+/// that banner shows the provisional label and has no dismiss control.
+/// At least one such State exists.
+List<String> _estimatesBannerViolations(Map<String, String> reports) {
+  final violations = <String>[];
+  final opensWithBanner = RegExp(
+    r'return _ReportScaffold\([^\[]*children:\s*\[\s*(?:const\s+)?'
+    r'_ProvisionalBanner\(\)',
+  );
+  var screens = 0;
+  for (final MapEntry(key: name, value: code) in reports.entries) {
+    for (final m in RegExp(
+      r'class (\w+) extends State<(\w+)>',
+    ).allMatches(code)) {
+      final body = _classBody(code, RegExp('class ${m.group(1)} extends'));
+      if (body == null || !body.contains('readAssessments(')) continue;
+      screens++;
+      if (!_buildReturnsScaffold(body, '_ReportScaffold') ||
+          !opensWithBanner.hasMatch(body)) {
+        violations.add('$name: ${m.group(2)} does not open with the banner');
+      }
+    }
+    final banner = _classBody(
+      code,
+      RegExp(r'class _ProvisionalBanner extends StatelessWidget'),
+    );
+    if (banner != null &&
+        (!banner.contains('l10n.reportsProvisionalLabel') ||
+            RegExp(
+              r'Dismissible|onDismiss|onClose|IconButton|Button\(|setState',
+            ).hasMatch(banner))) {
+      violations.add('$name: _ProvisionalBanner is dismissible or unlabelled');
+    }
+  }
+  if (screens == 0) violations.add('no estimates report');
+  return violations;
+}
+
+Map<String, String> _reportsPresentationFiles() => {
+  for (final f in Directory(
+    'lib/features/reports/presentation',
+  ).listSync().whereType<File>())
+    if (f.path.endsWith('.dart')) f.uri.pathSegments.last: _code(f),
+};
+
 Map<String, String> _planningPresentationFiles() => {
   for (final f in Directory(_planningPresentation).listSync().whereType<File>())
     if (f.path.endsWith('.dart')) f.uri.pathSegments.last: _code(f),
@@ -395,8 +468,11 @@ void main() {
   });
 
   test('zakatPlanning getters are used only by planning presentation and '
-      'the overview entry tile (rule 5)', () {
-    expect(_getterViolations(_libFiles(), arbs), isEmpty);
+      'the overview entry tile, and planning presentation is imported only '
+      'by routes.dart (rule 5)', () {
+    final lib = _libFiles();
+    expect(_getterViolations(lib, arbs), isEmpty);
+    expect(_presentationImportViolations(lib), isEmpty);
   });
 
   test('every planning screen renders the provisional banner and every '
@@ -409,6 +485,11 @@ void main() {
       ),
       isEmpty,
     );
+  });
+
+  test('the reports view of saved planning estimates opens with its own '
+      'non-dismissible provisional banner (rule 8)', () {
+    expect(_estimatesBannerViolations(_reportsPresentationFiles()), isEmpty);
   });
 
   group('negative self-checks: the matchers reject injected samples', () {
@@ -512,6 +593,59 @@ void main() {
           'app_en.arb zakatPlanningEntryTitle: planning term on the ledger '
               'overview',
         ],
+      );
+    });
+
+    // T024 round 2, finding R1.
+    test('planning presentation imported from outside the feature, by any '
+        'URI form', () {
+      const screen = 'lib/features/ledger/presentation/history_screen.dart';
+      const service = 'lib/features/reports/application/report_service.dart';
+      expect(
+        _presentationImportViolations({
+          screen: "import '../../zakat/presentation/planning_text.dart';",
+          _entryTileFile:
+              'import '
+              "'package:mobile/features/zakat/presentation/"
+              "planning_scaffold.dart';",
+          service:
+              "export '../../zakat/presentation/planning_scaffold.dart' "
+              'show PlanningScaffold;\n'
+              'import\n    "../../zakat/presentation/timeline_screen.dart"\n'
+              '    as timeline;\n'
+              "import 'stub.dart' if (dart.library.io) "
+              "'../../zakat/presentation/planning_text.dart';",
+          'lib/app/app.dart':
+              "import '../features/zakat/presentation/planning_scaffold.dart';",
+        }),
+        [
+          '$screen imports lib/features/zakat/presentation/planning_text.dart',
+          '$_entryTileFile imports '
+              'lib/features/zakat/presentation/planning_scaffold.dart',
+          '$service exports '
+              'lib/features/zakat/presentation/planning_scaffold.dart',
+          '$service imports '
+              'lib/features/zakat/presentation/timeline_screen.dart',
+          '$service imports lib/features/zakat/presentation/planning_text.dart',
+          'lib/app/app.dart imports '
+              'lib/features/zakat/presentation/planning_scaffold.dart',
+        ],
+      );
+      // Allowed: routes.dart, the feature itself, other zakat layers,
+      // other packages and commented-out lines.
+      expect(
+        _presentationImportViolations({
+          'lib/app/routes.dart':
+              "import '../features/zakat/presentation/timeline_screen.dart';",
+          'lib/features/zakat/application/planning_service.dart':
+              "import '../presentation/planning_text.dart';",
+          screen:
+              "import '../../zakat/application/planning_ports.dart';\n"
+              "import 'package:other/features/zakat/presentation/x.dart';\n"
+              "import 'dart:io';\n"
+              "// import '../../zakat/presentation/planning_text.dart';",
+        }),
+        isEmpty,
       );
     });
 
@@ -620,6 +754,55 @@ void main() {
         'Borrowing',
         'Payment',
         'Repay later',
+      ]) {
+        expect(
+          _wordingViolations(
+            withMessage('app_en.arb', 'zakatPlanningSample', sample),
+          ),
+          isEmpty,
+          reason: sample,
+        );
+      }
+    });
+
+    // T024 round 2, finding m1.
+    test('obligation phrasings and Thai spacing beyond the round 1 list', () {
+      for (final (file, sample) in [
+        ('app_en.arb', 'Zakat overdue'),
+        ('app_en.arb', 'Unpaid zakat'),
+        ('app_en.arb', 'Annual dues'),
+        ('app_en.arb', 'You are liable for zakat'),
+        ('app_en.arb', 'Payment required'),
+        ('app_en.arb', 'Zakat is required'),
+        ('app_en.arb', 'Payment is now required'),
+        ('app_en.arb', 'Zakat now required'),
+        ('app_th.arb', 'ถึงเวลาจ่ายซะกาต'),
+        ('app_th.arb', 'ถึงเวลาชำระ'),
+        ('app_th.arb', 'ต้องให้ซะกาต'),
+        ('app_th.arb', 'ต้องบริจาคซะกาต'),
+        ('app_th.arb', 'ซะกาตเป็นฟัรดู'),
+        // One separator between two Thai characters is ignored.
+        ('app_th.arb', 'ต้อง จ่าย'),
+        ('app_th.arb', 'ต้อง ชำระ'),
+        ('app_th.arb', 'ควร  จ่าย'),
+        ('app_th.arb', 'ถึงเวลา จ่าย'),
+        ('app_th.arb', 'ต้อง บริจาค'),
+        ('app_th.arb', 'ชำระ เรียบร้อย'),
+      ]) {
+        expect(
+          _wordingViolations(withMessage(file, 'zakatPlanningSample', sample)),
+          ['$file zakatPlanningSample: obligation claim'],
+          reason: sample,
+        );
+        expect(_wordingViolations(withMessage(file, 'ledgerSample', sample)), [
+          '$file ledgerSample: obligation claim',
+        ], reason: sample);
+      }
+      for (final sample in [
+        'Reliable',
+        'Residues',
+        'This field is required.',
+        'Reason for this change (required)',
       ]) {
         expect(
           _wordingViolations(
@@ -778,6 +961,62 @@ void main() {
               'SnapshotsScreen',
         ],
       );
+    });
+
+    // T024 round 2: the reports-owned estimates screen.
+    test('the estimates report without its banner first, or with a '
+        'dismissible banner', () {
+      const file = 'reports_screen.dart';
+      final code = _reportsPresentationFiles()[file]!;
+      const banner = 'const _ProvisionalBanner(),';
+      expect(code, contains(banner));
+      expect(
+        _estimatesBannerViolations({file: code.replaceFirst(banner, '')}),
+        ['$file: AssessmentReportScreen does not open with the banner'],
+      );
+      expect(
+        _estimatesBannerViolations({
+          file: code.replaceFirst(
+            banner,
+            'const SizedBox(height: 8),\n$banner',
+          ),
+        }),
+        ['$file: AssessmentReportScreen does not open with the banner'],
+      );
+      expect(
+        _estimatesBannerViolations({
+          file: code.replaceFirst(
+            'return _ReportScaffold(\n'
+                '      title: l10n.reportsAssessmentsTitle,',
+            'if (result == null) return const SizedBox();\n'
+                '    return _ReportScaffold(\n'
+                '      title: l10n.reportsAssessmentsTitle,',
+          ),
+        }),
+        ['$file: AssessmentReportScreen does not open with the banner'],
+      );
+      expect(
+        _estimatesBannerViolations({
+          file: code.replaceFirst(
+            'Text(l10n.reportsBannerReadOnly, style: text),',
+            'Text(l10n.reportsBannerReadOnly, style: text),\n'
+                'IconButton(onPressed: close, icon: icon),',
+          ),
+        }),
+        ['$file: _ProvisionalBanner is dismissible or unlabelled'],
+      );
+      expect(
+        _estimatesBannerViolations({
+          file: code.replaceFirst(
+            'Text(l10n.reportsProvisionalLabel, style: text),',
+            '',
+          ),
+        }),
+        ['$file: _ProvisionalBanner is dismissible or unlabelled'],
+      );
+      expect(_estimatesBannerViolations({'export_sheet.dart': ''}), [
+        'no estimates report',
+      ]);
     });
 
     test('a planning screen whose build does not return the scaffold', () {

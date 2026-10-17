@@ -1410,6 +1410,9 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get fxCurrencyPending => '…';
+
+  @override
   String get fxDateLabel => 'วันที่ของอัตรา';
 
   @override
@@ -2094,7 +2097,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get zakatPlanningHelpRestrictedOrDisputed =>
-      'เงินบางส่วนถูกจำกัดหรือมีข้อพิพาท ต้องให้ผู้ตรวจทานพิจารณาว่าควรนับอย่างไร';
+      'เงินบางส่วนถูกจำกัดหรือมีข้อพิพาท ผู้ตรวจทานต้องพิจารณาว่าควรนับอย่างไร';
 
   @override
   String get zakatPlanningReasonChronologyUnknown => 'ไม่ทราบลำดับภายในวัน';

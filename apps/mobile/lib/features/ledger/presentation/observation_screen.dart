@@ -108,9 +108,10 @@ class CoverageChooser extends StatelessWidget {
                   contentPadding: EdgeInsets.zero,
                   title: Text(
                     l10n.coverageIncluded,
-                    semanticsLabel:
-                        '${l10n.coverageIncluded}, '
-                        '${_describe(context, l10n, m)}',
+                    semanticsLabel: [
+                      l10n.coverageIncluded,
+                      _describe(context, l10n, m),
+                    ].join(', '),
                   ),
                 ),
                 RadioListTile<bool>(
@@ -119,9 +120,10 @@ class CoverageChooser extends StatelessWidget {
                   contentPadding: EdgeInsets.zero,
                   title: Text(
                     l10n.coverageExcluded,
-                    semanticsLabel:
-                        '${l10n.coverageExcluded}, '
-                        '${_describe(context, l10n, m)}',
+                    semanticsLabel: [
+                      l10n.coverageExcluded,
+                      _describe(context, l10n, m),
+                    ].join(', '),
                   ),
                 ),
               ],
