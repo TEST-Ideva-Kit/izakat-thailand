@@ -13,6 +13,8 @@ Everything below lives inside the encrypted DB unless the section says otherwise
 
 ## Schema v2 (migration from v1)
 
+> **Ordering note (2026-10-17, from 004):** 004 Zakat planning also adds one migration step. Version numbers are assigned when a step lands, per [004 data-model "Schema version ordering"](../004-zakat-planning/data-model.md#schema-version-ordering). By default 004 lands first as v2, and this step becomes v3, migrating from v2 with a real v2 fixture. Read "v2" and "v1" below as "this step" and "the previous landed version".
+
 The first real upgrade step. It is added to `migrations.dart` as `version: 2` and is additive only: new tables and an extended `source` check. It runs in the existing single migration transaction and is tested against a real v1 fixture, including failure, rollback and reopen.
 
 | Table | Main fields and constraints |
