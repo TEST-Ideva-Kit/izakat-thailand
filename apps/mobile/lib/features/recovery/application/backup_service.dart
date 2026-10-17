@@ -207,7 +207,7 @@ class BackupService {
       return _finish(_storage(error), createdAt);
     }
 
-    final id = _randomHex();
+    final id = SecureIdGenerator(_random).newId();
     String? payloadPath;
     String? containerPath;
     try {
@@ -418,12 +418,4 @@ class BackupService {
 
   static bool _sameRows(Map<String, String> a, Map<String, String> b) =>
       a.length == b.length && a.entries.every((e) => b[e.key] == e.value);
-
-  String _randomHex() {
-    final buffer = StringBuffer();
-    for (var i = 0; i < 16; i++) {
-      buffer.write(_random.nextInt(256).toRadixString(16).padLeft(2, '0'));
-    }
-    return buffer.toString();
-  }
 }

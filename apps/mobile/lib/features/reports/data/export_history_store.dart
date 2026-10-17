@@ -22,10 +22,10 @@ import '../domain/report_models.dart';
 
 final class LedgerExportHistoryLog implements ExportHistoryLog {
   LedgerExportHistoryLog(this._store, {Random? random})
-    : _random = random ?? Random.secure();
+    : _ids = SecureIdGenerator(random);
 
   final LedgerStoreAccess _store;
-  final Random _random;
+  final SecureIdGenerator _ids;
 
   @override
   Future<void> record(ExportHistoryEntry entry) async {
@@ -37,7 +37,7 @@ final class LedgerExportHistoryLog implements ExportHistoryLog {
             .into(db.exportHistory)
             .insert(
               ExportHistoryCompanion.insert(
-                id: _randomHex(),
+                id: _ids.newId(),
                 kind: entry.kind.name,
                 warningAcknowledgedAtUtc: encodeInstant(
                   entry.warningAcknowledgedAtUtc,
@@ -73,13 +73,5 @@ final class LedgerExportHistoryLog implements ExportHistoryLog {
           createdAtUtc: decodeInstant(row.createdAtUtc),
         ),
     ];
-  }
-
-  String _randomHex() {
-    final buffer = StringBuffer();
-    for (var i = 0; i < 16; i++) {
-      buffer.write(_random.nextInt(256).toRadixString(16).padLeft(2, '0'));
-    }
-    return buffer.toString();
   }
 }

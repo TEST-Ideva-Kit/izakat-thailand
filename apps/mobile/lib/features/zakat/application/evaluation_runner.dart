@@ -9,8 +9,9 @@
 /// published view mixes revisions. While a run is pending the previous
 /// view is shown as `updating`. A failed read is `storageUnavailable`; an
 /// evaluator exception is `evaluationFailed` (no retry loop: only a later
-/// commit, including one during the failed run, starts another run). States carry codes only, never amounts or
-/// platform text. Pure Dart: no Flutter, database or network.
+/// commit, including one during the failed run, starts another run). States
+/// carry codes only, never amounts or platform text. Pure Dart: no Flutter,
+/// database or network.
 library;
 
 import 'dart:async';

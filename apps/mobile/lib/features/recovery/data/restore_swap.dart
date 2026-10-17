@@ -42,6 +42,7 @@ import 'package:sqlite3/sqlite3.dart';
 
 import '../../../platform/dataset_bootstrap.dart';
 import '../../../platform/key_store.dart';
+import '../../ledger/application/ports.dart' show SecureIdGenerator;
 import '../../ledger/data/encrypted_connection.dart';
 import '../../ledger/data/ledger_database.dart';
 import '../../ledger/data/migrations.dart';
@@ -233,9 +234,10 @@ class RestoreSwap implements DatasetMaintenance {
       return const RestoreRefused(RestoreRefusal.identityConflict);
     }
 
-    var newId = _randomHex();
+    final ids = SecureIdGenerator(_random);
+    var newId = ids.newId();
     while (newId == old.datasetId) {
-      newId = _randomHex();
+      newId = ids.newId();
     }
     final journal = RestoreJournal(
       restoreId: staged.restoreId,
@@ -696,14 +698,6 @@ class RestoreSwap implements DatasetMaintenance {
       case KeyDeleteResult.failed:
         throw const _KeyFailure(DatasetUnavailableReason.keyStoreFailure);
     }
-  }
-
-  String _randomHex() {
-    final buffer = StringBuffer();
-    for (var i = 0; i < 16; i++) {
-      buffer.write(_random.nextInt(256).toRadixString(16).padLeft(2, '0'));
-    }
-    return buffer.toString();
   }
 }
 

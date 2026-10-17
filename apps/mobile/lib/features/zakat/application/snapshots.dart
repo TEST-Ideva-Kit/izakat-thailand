@@ -708,8 +708,6 @@ final class AssessmentSnapshot {
   final List<SnapshotBenchmark> benchmarksUsed;
   final List<SnapshotReceipt> receipts;
 
-  List<int> get inputsBytes => utf8.encode(inputsEncoding);
-
   String get formulaKey => formulaBaseTimesRateKey;
 
   List<String> get labelKeys => planningLabelKeys;

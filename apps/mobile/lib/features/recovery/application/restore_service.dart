@@ -10,8 +10,9 @@
 ///    completes (or resumes at the next launch) and the lifecycle then
 ///    locks.
 ///
-/// A failed replace leaves the old dataset live and removes the staging
-/// directory; stage again to retry.
+/// A failed replace leaves the old dataset live. Before S0 the caller
+/// discards the staged copy; after S0 the swap's rollback (resumed at the
+/// next launch if interrupted) removes staging. Stage again to retry.
 library;
 
 import '../../../platform/dataset_bootstrap.dart';

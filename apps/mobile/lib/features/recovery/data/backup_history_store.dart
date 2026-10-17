@@ -19,10 +19,10 @@ import '../application/backup_service.dart';
 
 final class LedgerBackupHistoryLog implements BackupHistoryLog {
   LedgerBackupHistoryLog(this._store, {Random? random})
-    : _random = random ?? Random.secure();
+    : _ids = SecureIdGenerator(random);
 
   final LedgerStoreAccess _store;
-  final Random _random;
+  final SecureIdGenerator _ids;
 
   @override
   Future<void> record(BackupHistoryEntry entry) async {
@@ -34,7 +34,7 @@ final class LedgerBackupHistoryLog implements BackupHistoryLog {
             .into(db.backupHistory)
             .insert(
               BackupHistoryCompanion.insert(
-                id: _randomHex(),
+                id: _ids.newId(),
                 kind: entry.kind.name,
                 outcome: entry.outcome.name,
                 containerVersion: entry.containerVersion,
@@ -82,13 +82,5 @@ final class LedgerBackupHistoryLog implements BackupHistoryLog {
           outboxName: row.outboxName,
         ),
     ];
-  }
-
-  String _randomHex() {
-    final buffer = StringBuffer();
-    for (var i = 0; i < 16; i++) {
-      buffer.write(_random.nextInt(256).toRadixString(16).padLeft(2, '0'));
-    }
-    return buffer.toString();
   }
 }

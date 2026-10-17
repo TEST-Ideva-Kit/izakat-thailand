@@ -29,6 +29,7 @@ import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
 
 import '../../../platform/dataset_bootstrap.dart';
+import '../../ledger/application/ports.dart' show SecureIdGenerator;
 import '../../ledger/data/encrypted_connection.dart';
 import '../domain/backup_container.dart';
 import '../domain/backup_manifest.dart';
@@ -99,7 +100,7 @@ class RestoreStager {
     Random? random,
     @visibleForTesting this._onStep,
   }) : _knownPolicyIds = Set.unmodifiable(knownPolicyIds),
-       _random = random ?? Random.secure();
+       _ids = SecureIdGenerator(random);
 
   final String _datasetDirectory;
 
@@ -109,7 +110,7 @@ class RestoreStager {
   /// The oldest schema the existing migrations bring forward.
   final int _minimumSchemaVersion;
   final Set<String> _knownPolicyIds;
-  final Random _random;
+  final SecureIdGenerator _ids;
 
   /// Test seam called after `copy`, `extract` and `validate`. An exception
   /// thrown here is handled like a failure of that step.
@@ -126,7 +127,7 @@ class RestoreStager {
   /// Copies [source] into a new staging directory and validates it with
   /// [key]. [key] stays owned by the caller.
   Future<StageResult> stage(Stream<List<int>> source, PassphraseKey key) async {
-    final restoreId = _randomHex();
+    final restoreId = _ids.newId();
     final directory = p.join(stagingRoot, restoreId);
     try {
       final result = await _stage(source, key, restoreId, directory);
@@ -251,14 +252,6 @@ class RestoreStager {
   }
 
   Future<void> _step(String name) async => _onStep?.call(name);
-
-  String _randomHex() {
-    final buffer = StringBuffer();
-    for (var i = 0; i < 16; i++) {
-      buffer.write(_random.nextInt(256).toRadixString(16).padLeft(2, '0'));
-    }
-    return buffer.toString();
-  }
 
   static Future<List<int>> _readLeading(File file, int length) async {
     final handle = await file.open();
