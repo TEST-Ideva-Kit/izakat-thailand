@@ -1,0 +1,1210 @@
+{
+  "@@locale": "en",
+  "appTitle": "iZakat",
+  "@appTitle": {
+    "description": "Product name shown in the app bar and task switcher."
+  },
+  "appSubtitle": "Personal money ledger",
+  "prototypeNotice": "Prototype for synthetic test data only. Do not enter real financial information.",
+  "@prototypeNotice": {
+    "description": "Always-visible prototype disclaimer."
+  },
+  "noCalculationNotice": "This prototype only records money you enter. It does not calculate zakat and does not decide what is zakatable.",
+  "@noCalculationNotice": {
+    "description": "Scope disclaimer. Must not mention or imply any obligation status."
+  },
+  "localStorageNotice": "Your records stay on this device, encrypted, and work offline. No registration or account is needed.",
+  "languageMenuTooltip": "Language",
+  "languageSystem": "Device language",
+  "languageEnglish": "English",
+  "languageThai": "ไทย",
+  "aboutTooltip": "About this prototype",
+  "aboutTitle": "About this prototype",
+  "aboutStorageHeading": "Local storage",
+  "aboutScopeHeading": "What this prototype does",
+  "statusOpening": "Opening your local data…",
+  "statusCreating": "Creating your encrypted local ledger…",
+  "statusResuming": "Resuming setup…",
+  "statusRecovering": "Working on your local data…",
+  "closedTitle": "Your data is closed",
+  "closedBody": "Your data was closed to protect it. Reopen it when you are ready.",
+  "reopenAction": "Reopen",
+  "welcomeTitle": "Welcome",
+  "welcomeBody": "Start a new encrypted ledger on this device. Nothing is stored until you choose to start.",
+  "createDatasetAction": "Start a new local ledger",
+  "unavailableTitle": "Your data can't be opened right now",
+  "unavailablePreserved": "Your existing data has not been deleted or replaced.",
+  "unavailableAssistance": "The app can't confirm which data this is, so it won't delete anything here. Your files are kept.",
+  "retryAction": "Try again",
+  "resumeSetupAction": "Resume setup",
+  "resetAction": "Delete local data and start over",
+  "resetConfirmTitle": "Delete local data?",
+  "resetConfirmBody": "This permanently removes the encrypted ledger and its key from this device. It can't be undone. A new ledger is created only if you choose to start one afterwards.",
+  "orphanKeysConfirmBody": "{count, plural, =1{This removes 1 leftover encryption key from this device. No ledger data is opened.} other{This removes {count} leftover encryption keys from this device. No ledger data is opened.}}",
+  "@orphanKeysConfirmBody": {
+    "description": "Confirmation for removing leftover keys. The count is a key count, not money.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "removeKeysAction": "Remove leftover keys",
+  "deletionPendingTitle": "Deletion not finished",
+  "deletionPendingBody": "A deletion of local data that you confirmed was interrupted. It must finish before the app can be used.",
+  "finishDeletionAction": "Finish deleting",
+  "finishDeletionConfirmBody": "Finish removing the local data you chose to delete? It can't be undone.",
+  "cancelAction": "Cancel",
+  "confirmDeleteAction": "Delete",
+  "actionFailed": "That action couldn't be completed. Try again.",
+  "privacyCoverLabel": "Content hidden while the app is in the background",
+  "foregroundFailedTitle": "Couldn't reopen safely",
+  "foregroundFailedBody": "Your content stays hidden until your data can be checked again.",
+  "showRecoveryAction": "Show recovery options",
+  "startupFailedBody": "Local storage couldn't be reached. Close and reopen the app. Nothing was created or deleted.",
+  "deletionOutcomeComplete": "Local data was deleted.",
+  "deletionOutcomePending": "Deletion isn't finished yet. Try again.",
+  "deletionOutcomeConflict": "Nothing was deleted because the data didn't match what you confirmed.",
+  "deletionOutcomeStorageUnavailable": "Storage couldn't be read. Nothing was deleted.",
+  "reasonMarkerInvalid": "The record that identifies your local data is unreadable or unrecognized.",
+  "reasonOrphanDatabase": "Ledger files were found without the record that identifies them.",
+  "reasonOrphanKey": "Leftover encryption keys were found without any ledger data.",
+  "reasonInterruptedInitialization": "Setting up your ledger was interrupted before it finished.",
+  "reasonDatabaseMissing": "The ledger file is missing.",
+  "reasonDeletionPending": "A confirmed deletion was interrupted.",
+  "reasonKeyAbsent": "The encryption key for your ledger is missing.",
+  "reasonKeyLocked": "Secure storage is locked. Unlock your device, then try again.",
+  "reasonKeyCorrupt": "The encryption key for your ledger is damaged.",
+  "reasonKeyStoreFailure": "Secure storage couldn't be read.",
+  "reasonCipherUnavailable": "Encryption isn't available in this app build or on this device.",
+  "reasonDecryptionFailed": "The ledger couldn't be decrypted with the stored key.",
+  "reasonDatabaseCorrupt": "The ledger file is damaged.",
+  "reasonIoFailure": "Device storage couldn't be read.",
+  "reasonAlreadyOpen": "The ledger is already open in the app.",
+  "reasonUnknown": "The ledger couldn't be opened.",
+  "schemaReady": "The ledger is ready.",
+  "schemaTooNew": "This ledger was saved by a newer version of the app. Update the app, then try again.",
+  "schemaMigrationFailed": "Updating the ledger format failed. The previous format was kept.",
+  "schemaUnknown": "The ledger file isn't in a recognized format.",
+  "schemaIdentityMismatch": "The ledger file belongs to a different local dataset.",
+  "schemaIntegrityFailure": "The ledger failed its integrity check.",
+  "schemaIoFailure": "The ledger file couldn't be read or written.",
+  "conflictStaleRevision": "Something changed since you opened this. Review the latest records and try again.",
+  "conflictCommandIdReused": "This request was already used for a different change. Start the change again.",
+  "issueAmbiguousDate": "The date could be read more than one way. Choose the intended date.",
+  "issueFutureDate": "This date is in the future, so it stays a draft.",
+  "issueUnknownBalance": "The balance is unknown.",
+  "issueMissingSelection": "No inclusion choice has been made.",
+  "issueUndecidedSelection": "Inclusion is still undecided.",
+  "issueStaleSelection": "The chosen amount is out of date because the balance changed. Confirm it again.",
+  "issueConflictingSelection": "More than one inclusion choice applies.",
+  "issueMissingFx": "An exchange rate for this date is missing.",
+  "issueConflictingFx": "Exchange rates for this date conflict.",
+  "issueConflictingMembership": "An account belongs to more than one portfolio group.",
+  "issueRepresentationNotChosen": "Choose whether to count the portfolio total or its holdings.",
+  "issueRepresentationSwitchUnreconciled": "Switching how the portfolio is counted needs a reconciliation first.",
+  "issueRepresentationCurrencyMismatch": "The portfolio and its holdings use different currencies.",
+  "issueConflictingRepresentation": "More than one way of counting the portfolio is active.",
+  "issueInactiveRepresentation": "This view of the portfolio isn't the active one.",
+  "issueCashFlowClassificationPending": "Choose whether this money is income, spending or neither.",
+  "issueAmountOverflow": "The amount is too large to record.",
+  "issueIncompleteTransfer": "A transfer involves an account that isn't tracked, so totals are incomplete.",
+  "issueTransferResolutionPending": "Linking the transfer needs an opening value or a balance check first.",
+  "issueRebaseConfirmationRequired": "The linked account's opening value may already include this transfer. Confirm it.",
+  "issueNegativeBalance": "This change would leave a negative balance.",
+  "issueChronologyUncertain": "This depends on the order of same-day records. Review the order.",
+  "issueUnresolvedCoverage": "Some same-day records aren't marked as included in this balance check or not.",
+  "issueCoverageCycle": "The before and after choices for these records contradict each other.",
+  "issueCoverageContradiction": "The before and after choices contradict the recorded dates or times.",
+  "issueFeeConfirmationRequired": "Confirm the fee to work out the amount before fees.",
+  "issueMissingRemovedValue": "Enter the recorded value of the part that was sold.",
+  "issueDependentRecords": "Linked refunds or reversals would no longer fit the original record.",
+  "issueBeforeOpening": "This record is dated before the account's opening value.",
+  "issueConflictingOpening": "The account has more than one opening value.",
+  "fieldRequired": "This field is required.",
+  "fieldInvalidFormat": "The format isn't valid.",
+  "fieldInvalidDate": "This isn't a valid date.",
+  "fieldInvalidStableId": "The record reference isn't valid.",
+  "fieldExcessPrecision": "Too many decimal places for this currency.",
+  "fieldOverflow": "The amount is too large.",
+  "fieldCurrencyMismatch": "The currency doesn't match.",
+  "fieldUnsupportedCurrency": "This currency isn't supported.",
+  "fieldUnsupportedAccountType": "This account type isn't supported.",
+  "fieldNotAllowedForAccountType": "This isn't allowed for this account type.",
+  "fieldCurrencyImmutable": "An account's currency can't be changed after posting.",
+  "fieldMustBePositive": "Enter an amount greater than zero.",
+  "fieldMustBeNonNegative": "The amount can't be negative.",
+  "fieldExceedsOwnedBalance": "The amount is more than the part you own.",
+  "fieldNotAllowedForMode": "This isn't allowed for the chosen inclusion option.",
+  "fieldInvalidShare": "The ownership share isn't valid.",
+  "fieldUnknownBalance": "The balance is unknown.",
+  "fieldNoChange": "Nothing was changed.",
+  "fieldInvalidGroup": "The portfolio group isn't valid.",
+  "fieldInvalidAdjustment": "The adjustment isn't valid.",
+  "fieldUnknownAccount": "The account wasn't found.",
+  "fieldInvalidLink": "The linked record isn't valid.",
+  "fieldExceedsRemaining": "The amount is more than what remains.",
+  "fieldBeforeOriginal": "The date is before the original record.",
+  "fieldInvalidRecurrence": "The repeat setting isn't valid.",
+  "fieldSameAccount": "Choose two different accounts.",
+  "fieldPrincipalMismatch": "The amounts don't add up to the principal.",
+  "fieldInvalidEndpoint": "The account for this side of the transfer isn't valid.",
+  "fieldDoesNotMatchLedger": "This doesn't match the ledger.",
+  "fieldAlreadyVoided": "This record was already voided.",
+  "fieldOpeningExists": "The account already has an opening value. Use an ownership adjustment or a balance check instead.",
+  "accountTypeCash": "Cash",
+  "accountTypeBank": "Bank account",
+  "accountTypeEWallet": "E-wallet (spendable money)",
+  "accountTypeInvestment": "Investment",
+  "selectionModeFull": "Full balance",
+  "selectionModeSpecified": "A specified amount",
+  "selectionModeExcluded": "Exclude",
+  "selectionModeUndecided": "Not decided yet",
+  "selectionStatusFull": "Full balance: {amount}",
+  "@selectionStatusFull": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "selectionStatusSpecified": "Specified amount: {amount}",
+  "@selectionStatusSpecified": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "selectionStatusExcluded": "Excluded by your choice",
+  "selectionStatusUndecided": "Not decided yet",
+  "selectionStatusStale": "Out of date: the balance changed since you chose {amount}. Confirm it again.",
+  "@selectionStatusStale": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "selectionStatusUnknownBalance": "Chosen, but the balance is unknown",
+  "selectionStatusNone": "No choice made yet",
+  "selectionStatusConflicting": "Conflicting choices on the same date. Review them.",
+  "balanceUnknownNoOpening": "Unknown: no opening value yet",
+  "balanceUnknownOverflow": "Unknown: the amount is too large",
+  "balanceUnknownCurrency": "Unknown: currencies don't match",
+  "balanceUnknownCoverage": "Unknown: the order of same-day records needs review",
+  "balanceUnknownConflictingOpening": "Unknown: more than one opening value",
+  "ownedBalanceText": "Owned: {balance}",
+  "@ownedBalanceText": {
+    "placeholders": {
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "ownedBalanceOn": "Owned balance on {date}: {balance}",
+  "@ownedBalanceOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "issueForSubject": "{subject}: {issue}",
+  "@issueForSubject": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "issue": {
+        "type": "String"
+      }
+    }
+  },
+  "loading": "Loading…",
+  "storageReadFailed": "Your data can't be read right now. Nothing is shown as zero.",
+  "commandStorageUnavailable": "Couldn't save because your data isn't available right now. Nothing was changed.",
+  "changeDateAction": "change date",
+  "setupTitle": "Your accounts",
+  "setupAccountsHeading": "Accounts",
+  "setupEmpty": "No accounts yet.",
+  "setupNoVerification": "The app never connects to or checks your bank, fund or broker. Account names, kinds and tickers are your own descriptions.",
+  "addAccountAction": "Add account",
+  "investmentDescription": "{details} (your description, not verified)",
+  "@investmentDescription": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "accountScreenTitle": "New account",
+  "accountNameLabel": "Account name",
+  "accountTypeLabel": "Account type",
+  "currencyLabel": "Currency",
+  "investmentSubtypeLabel": "Kind (optional, for example a retirement fund)",
+  "tickerLabel": "Ticker or code (optional)",
+  "investmentDetailsNote": "Description only. The app does not verify holdings, prices or tickers.",
+  "openingHeading": "Amount you own",
+  "openingAmountLabel": "Owned amount",
+  "openingDateLabel": "Value as of",
+  "sharedAccountLabel": "Shared account: work out my share",
+  "wholeValueLabel": "Whole account value",
+  "ownershipShareLabel": "Your share",
+  "derivedOwnedText": "Your owned amount: {amount}",
+  "@derivedOwnedText": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "derivedRoundedText": "Rounded once to the currency's smallest unit.",
+  "confirmOwnedLabel": "I confirm my owned amount is {amount}",
+  "@confirmOwnedLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmOwnedRequired": "Confirm your owned amount first.",
+  "selectionHeading": "Include in your selected amounts?",
+  "selectionExplanation": "This is your own choice. It is not a ruling on what is zakatable.",
+  "selectionRequired": "Choose one option.",
+  "specifiedAmountLabel": "Specified amount",
+  "specifiedBoundsHint": "From 0 up to {amount}",
+  "@specifiedBoundsHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "rationaleLabel": "Note (optional)",
+  "saveAccountAction": "Save account",
+  "accountPartiallySaved": "The account was saved, but not all of its details. Fix the marked fields and save again.",
+  "selectionEditorTitle": "Choice for {account}",
+  "@selectionEditorTitle": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "currentSelectionLabel": "Current choice: {status}",
+  "@currentSelectionLabel": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "selectionDateLabel": "Choice applies from",
+  "saveSelectionAction": "Save choice",
+  "overviewTitle": "Overview",
+  "overviewAsOf": "As of {date}",
+  "@overviewAsOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "overviewUpdating": "Updating after your latest change. The figures shown are from before it.",
+  "overviewFiguresNotConfirmed": "Could not refresh. These are the last figures read and may be out of date; they are not confirmed complete.",
+  "entrySavedAnnouncement": "Entry saved.",
+  "formCheckFields": "Not saved. Check the fields marked with an error.",
+  "wealthHeading": "Recorded wealth",
+  "wealthComplete": "All counted balances are known.",
+  "wealthIncomplete": "Incomplete: only known amounts are shown. Unknown amounts are not counted as zero.",
+  "wealthNoAccounts": "No accounts yet.",
+  "noAmountKnown": "No amount known yet",
+  "reportingTotal": "Total in {currency}: {amount}, using your exchange rates dated {date}",
+  "@reportingTotal": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportingIncomplete": "Can't total in {currency}: no exchange rate dated {date} for {codes}. Each currency is shown separately.",
+  "@reportingIncomplete": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "codes": {
+        "type": "String"
+      }
+    }
+  },
+  "reportingOverflow": "The converted total is too large to show.",
+  "selectedHeading": "Selected amounts",
+  "selectedLabel": "Based on the assets and amounts you selected.",
+  "selectedSubtotalLabel": "Selected subtotal",
+  "selectedKnownSubtotalLabel": "Known selected subtotal (incomplete)",
+  "selectedComplete": "Every counted account has a current choice.",
+  "selectedIncomplete": "Incomplete: these need your choice or review.",
+  "excludedByChoice": "Excluded by your choice (not an exemption ruling): {names}",
+  "@excludedByChoice": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "accountsHeading": "Accounts",
+  "countedText": "Counted",
+  "alternativeText": "Alternative view of a portfolio: not counted, so nothing is counted twice",
+  "notCountedText": "Not counted until the portfolio counting choice is made",
+  "manageAccountsAction": "Manage accounts",
+  "portfolioGroupsAction": "Portfolio groups",
+  "groupsTitle": "Portfolio groups",
+  "groupsIntro": "If one account is a portfolio total and others are its individual holdings, group them so the same money is counted once. You choose which view counts.",
+  "groupsEmpty": "No portfolio groups.",
+  "groupName": "Portfolio: {name}",
+  "@groupName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupMembers": "Total: {total}. Holdings: {holdings}.",
+  "@groupMembers": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "holdings": {
+        "type": "String"
+      }
+    }
+  },
+  "representationTotal": "Count the portfolio total",
+  "representationHoldings": "Count the individual holdings",
+  "representationNone": "No counting choice yet, so totals are incomplete.",
+  "representationActive": "Now: {choice}, since {date}",
+  "@representationActive": {
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "switchDateLabel": "Choice applies from",
+  "chooseRepresentationAction": "Save counting choice",
+  "switchMismatch": "At the close of {date} the views differ: portfolio total {total}, holdings {holdings}, difference {difference}. Explain the difference to switch.",
+  "@switchMismatch": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "holdings": {
+        "type": "String"
+      },
+      "difference": {
+        "type": "String"
+      }
+    }
+  },
+  "adjustmentAccountLabel": "Which account the difference belongs to",
+  "adjustmentAmountLabel": "Adjustment (use a minus sign for a decrease)",
+  "adjustmentReasonLabel": "Reason",
+  "newGroupHeading": "New portfolio group",
+  "groupTotalLabel": "Portfolio total account",
+  "groupHoldingsLabel": "Holding accounts",
+  "createGroupAction": "Create group",
+  "entryTitle": "New entry",
+  "entryDraftNote": "Your entry is kept as an encrypted draft on this device until you save it. A draft never changes a balance.",
+  "entryTypeLabel": "Type",
+  "entryTypeIncome": "Income",
+  "entryTypeExpense": "Expense",
+  "entryTypeRefund": "Refund",
+  "entryTypeReversal": "Reversal",
+  "entryTypeTransfer": "Transfer",
+  "entryTypeOpening": "Opening value",
+  "entryTypeValuation": "Valuation",
+  "entryTypeReconciliation": "Balance check",
+  "entryTypeOwnershipAdjustment": "Ownership adjustment",
+  "entryAmountLabel": "Amount",
+  "entryAccountLabel": "Account",
+  "entryNoAccounts": "Add an account first.",
+  "entryDateLabel": "Date",
+  "entryCategoryLabel": "Category",
+  "entryNoCategory": "No category",
+  "postEntryAction": "Save entry",
+  "keepDraftAction": "Keep as draft",
+  "discardDraftAction": "Discard draft",
+  "draftUnreadable": "This draft can't be read by this version of the app. You can discard it; nothing else is affected.",
+  "refundOffsetsLabel": "What does this refund offset?",
+  "refundOffsetsExpense": "An expense",
+  "refundOffsetsUnknown": "Not sure yet (it stays a draft and is never counted as income)",
+  "refundFromHistoryHint": "To refund a specific expense, open it in History.",
+  "dateTextLabel": "Or type or paste a date (optional)",
+  "dateTextHelper": "For example 2026-04-03 or 03/04/2026",
+  "dateUnrecognized": "Use year-month-day or day/month/year with a 4-digit year.",
+  "dateReadsAs": "Reads as {date} ({order}, {calendar})",
+  "@dateReadsAs": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "order": {
+        "type": "String"
+      },
+      "calendar": {
+        "type": "String"
+      }
+    }
+  },
+  "dateCandidatesHeading": "Which date do you mean?",
+  "dateNeedsChoice": "Choose the date you mean before saving.",
+  "dateCandidateReading": "Read as {order}, {calendar}",
+  "@dateCandidateReading": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      },
+      "calendar": {
+        "type": "String"
+      }
+    }
+  },
+  "dateSuggestedNotConfirmed": "Suggested by your language setting; not chosen until you pick it",
+  "dateOrderDayMonthYear": "day/month/year",
+  "dateOrderMonthDayYear": "month/day/year",
+  "dateOrderYearMonthDay": "year-month-day",
+  "dateCalendarGregorian": "Common Era (CE) year",
+  "dateCalendarBuddhistEra": "Buddhist Era (BE) year",
+  "templatesTitle": "Drafts and templates",
+  "templatesIntro": "Drafts and templates never change a balance. A template only fills in a draft that you check and save yourself.",
+  "draftsHeading": "Drafts",
+  "draftsEmpty": "No drafts.",
+  "draftNoAccount": "no account yet",
+  "draftNoAmount": "no amount yet",
+  "draftDateToConfirm": "date to confirm: {text}",
+  "@draftDateToConfirm": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "draftOther": "A saved change waiting for review",
+  "resumeDraftAction": "Continue",
+  "dueHeading": "Arrived from your templates",
+  "dueEmpty": "Nothing has arrived from your templates.",
+  "dueOccurrence": "{template} for {date}",
+  "@dueOccurrence": {
+    "placeholders": {
+      "template": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "createDraftAction": "Create draft",
+  "dismissAction": "Dismiss",
+  "templatesHeading": "Templates",
+  "templatesEmpty": "No templates.",
+  "newTemplateAction": "New template",
+  "editTemplateAction": "Edit template",
+  "archiveTemplateAction": "Archive template",
+  "monthlyOn": "Monthly on day {day} from {date}",
+  "@monthlyOn": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "templateNeverPosts": "A template never saves an entry by itself.",
+  "templateNameLabel": "Template name",
+  "templateAmountLabel": "Default amount (optional)",
+  "templateMonthlyLabel": "Repeats monthly",
+  "templateDayLabel": "Day of the month",
+  "templateStartsLabel": "Starts on",
+  "saveTemplateAction": "Save template",
+  "categoriesHeading": "Categories",
+  "categoriesEmpty": "No categories.",
+  "categoryNameLabel": "New category name",
+  "addCategoryAction": "Add category",
+  "historyTitle": "History",
+  "historyFiltersHeading": "Filters",
+  "historyFromLabel": "From",
+  "historyToLabel": "To",
+  "historyAccountsLabel": "Accounts",
+  "historyTypesLabel": "Types",
+  "historyCategoriesLabel": "Categories",
+  "historyClearFilters": "Clear account, type and category filters",
+  "historyEntriesHeading": "Entries",
+  "historyEmpty": "No entries match.",
+  "historyLoadMore": "Show more",
+  "historyReloaded": "The ledger changed, so the list was reloaded from the start.",
+  "historyMovement": "{account}: {amount}",
+  "@historyMovement": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "historyLinked": "Linked to an earlier entry",
+  "historyCategory": "Category: {name}",
+  "@historyCategory": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "refundOrReverseAction": "Refund or reverse",
+  "reverseAction": "Reverse",
+  "cashFlowHeading": "Income and expenses",
+  "cashFlowScope": "All accounts, {from} to {to}",
+  "@cashFlowScope": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "cashFlowExcludes": "Opening values, transfers between your accounts and valuation adjustments are not included.",
+  "cashFlowNone": "No income or expenses in this period.",
+  "cashFlowLine": "{label}: {amount}",
+  "@cashFlowLine": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cashFlowIncome": "Income",
+  "cashFlowIncomeReversals": "Income reversed",
+  "cashFlowNetIncome": "Net income",
+  "cashFlowExpense": "Expenses",
+  "cashFlowRefunds": "Refunds",
+  "cashFlowExpenseReversals": "Expenses reversed",
+  "cashFlowNetExpense": "Net expenses (after refunds and reversals)",
+  "cashFlowPending": "Some entries are not counted until they are classified:",
+  "refundTitle": "Refund or reversal",
+  "refundOriginal": "Original: {type} {amount} on {date}",
+  "@refundOriginal": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "refundRemaining": "Still open to refund or reverse: {amount}",
+  "@refundRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "refundRemainingUnknown": "The remaining amount is unknown.",
+  "refundNotPossible": "This entry can't be refunded or reversed.",
+  "refundKindLabel": "What is this?",
+  "refundKindRefundHint": "Money back for this expense; it lowers net expenses and is not income.",
+  "refundKindReversalHint": "Undoes part of this entry on the same account.",
+  "overviewNewEntry": "New entry",
+  "overviewHistory": "History",
+  "overviewDrafts": "Drafts and templates",
+  "historyEntryTitle": "{type} · {date}",
+  "@historyEntryTitle": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "issueOwnershipBasisChanged": "The balance this ownership adjustment was confirmed against has changed because an earlier record was corrected. Review and correct the adjustment.",
+  "transferTitle": "Transfer between your accounts",
+  "transferExplanation": "Moving money between your own accounts is not income or spending. Both sides are saved together. Only a fee is an expense.",
+  "transferFromLabel": "From",
+  "transferToLabel": "To",
+  "transferUntrackedSide": "An account I own that is not tracked here",
+  "transferUntrackedHint": "The transfer stays incomplete, and whole wealth is marked incomplete, until you link that account.",
+  "transferUntrackedLabel": "Name of the untracked account",
+  "transferAmountLabel": "Amount",
+  "transferSentAmountLabel": "Amount sent",
+  "transferReceivedAmountLabel": "Amount received",
+  "transferImpliedRate": "Rate from these amounts: {rate}",
+  "@transferImpliedRate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "transferRateEvidenceHint": "Optional: a rate you were quoted, kept only as dated evidence. Both amounts above stay authoritative.",
+  "transferRateLabel": "Quoted rate: {source} per 1 {destination}",
+  "@transferRateLabel": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "transferFeeHeading": "Fee",
+  "transferFeeHint": "A fee is recorded as a separate expense with this transfer.",
+  "transferFeeLabel": "Fee (optional)",
+  "transferFeePaidFrom": "Paid from {account}",
+  "@transferFeePaidFrom": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewChangesAction": "Review changes",
+  "confirmTransferAction": "Confirm transfer",
+  "previewHeading": "What this will change",
+  "previewCannotSubmit": "This can't be saved yet. See the reasons above.",
+  "previewBalance": "{account}: {before} → {after}",
+  "@previewBalance": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "previewWealth": "Recorded wealth: {before} → {after}",
+  "@previewWealth": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "previewSelected": "Known selected subtotal: {before} → {after}",
+  "@previewSelected": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "previewSelection": "{account} choice: {before} → {after}",
+  "@previewSelection": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "previewNewIssue": "Needs review: {issue}",
+  "@previewNewIssue": {
+    "placeholders": {
+      "issue": {
+        "type": "String"
+      }
+    }
+  },
+  "fxRateLine": "{rate} {quote} per 1 {base}",
+  "@fxRateLine": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "quote": {
+        "type": "String"
+      },
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "fxTitle": "Exchange rates",
+  "fxIntro": "Rates you enter apply only to their exact date. A missing rate is never taken from another date; totals are then shown per currency.",
+  "fxRecordsHeading": "Recorded rates",
+  "fxEmpty": "No rates recorded.",
+  "fxRecordLine": "{rate} on {date}",
+  "@fxRecordLine": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fxSourceLine": "Source: {source}",
+  "@fxSourceLine": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "fxInUse": "Used for totals on this date",
+  "fxReplaced": "Replaced; kept for your records",
+  "fxRetired": "Retired: {reason}",
+  "@fxRetired": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "fxWithTransfer": "Recorded with a transfer",
+  "fxReplaceAction": "Replace",
+  "fxRetireAction": "Retire",
+  "fxRetireTitle": "Retire this rate?",
+  "fxRetireBody": "It stops being used for totals but stays stored for your records.",
+  "fxNewHeading": "Add a rate",
+  "fxReplaceHeading": "Replace the rate",
+  "fxBaseLabel": "1 unit of",
+  "fxQuoteLabel": "Is worth",
+  "fxRateLabel": "{quote} per 1 {base}",
+  "@fxRateLabel": {
+    "placeholders": {
+      "quote": {
+        "type": "String"
+      },
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "fxDateLabel": "Rate date",
+  "fxSourceLabel": "Where the rate came from",
+  "fxSaveAction": "Save rate",
+  "untrackedTitle": "Incomplete transfers",
+  "untrackedIntro": "These transfers involve an account you own that is not tracked here, so whole wealth is incomplete. Link the account to complete the same transfer; nothing is added twice.",
+  "untrackedEmpty": "No incomplete transfers.",
+  "untrackedIncoming": "{from} → {to}: {amount}",
+  "@untrackedIncoming": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "untrackedOutgoing": "{from} → {to}: {amount}",
+  "@untrackedOutgoing": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "untrackedLinkHeading": "Link the untracked side to",
+  "untrackedCounterpartLabel": "Amount on that account",
+  "untrackedRebaseLabel": "This account's opening value, dated after the transfer, already includes it",
+  "untrackedLinkAction": "Link account",
+  "overviewTransfer": "Transfer",
+  "overviewFx": "Exchange rates",
+  "overviewUntracked": "Incomplete transfers",
+  "observationTitle": "Update a value",
+  "observationExplanation": "Enter the total you now own. The app works out the adjustment from your recorded history; the total is not added as new money and is not income.",
+  "observationKindLabel": "What is this total?",
+  "observationValuation": "A current value (for example an investment)",
+  "observationReconciliation": "A statement balance (to reconcile)",
+  "observationDateLabel": "Value as of",
+  "observationLedgerBalance": "Recorded balance at the close of {date}: {balance}",
+  "@observationLedgerBalance": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "observationTargetLabel": "New total you own",
+  "observationDerived": "Adjustment the app will record: {amount}",
+  "@observationDerived": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "observationNotIncome": "A value change is not income and is not counted as spending.",
+  "observationSaveAction": "Save value",
+  "coverageHeading": "Which same-day records does this total include?",
+  "coverageExplanation": "Their order on that day is not known, so tell the app whether each one is already in the total. Nothing is saved as reconciled until you answer.",
+  "coverageIncluded": "Already included in the total",
+  "coverageExcluded": "Happened after the total",
+  "saleTitle": "Record a sale",
+  "saleExplanation": "A sale records the value just before it, moves the proceeds to your cash account and records any fee as an expense, all together. Units, prices and cost are not needed.",
+  "saleInvestmentLabel": "Investment sold",
+  "saleCashLabel": "Proceeds go to",
+  "saleRecordedValue": "Recorded value at the close of {date}: {balance}",
+  "@saleRecordedValue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "saleKindLabel": "How much was sold?",
+  "saleFull": "All of it",
+  "salePartial": "Part of it",
+  "saleRemovedLabel": "Recorded value of the part sold",
+  "saleGrossLabel": "Proceeds before fees",
+  "saleCashProceedsLabel": "Proceeds received before fees",
+  "saleNetLabel": "Or proceeds after fees",
+  "saleFeeLabel": "Fee",
+  "saleFeeConfirmLabel": "I confirm this fee (needed to work out proceeds before fees)",
+  "saleGainNote": "Any gain or loss on the sale is a value change, not income.",
+  "saleSaveAction": "Save sale",
+  "reviewTitle": "Review your choices",
+  "reviewIntro": "These accounts have no current choice for your selected amounts. An out-of-date specified amount is never adjusted for you and is not counted until you confirm a choice.",
+  "reviewEmpty": "Every account has a current choice.",
+  "reviewStaleNotCounted": "Not counted in the current selected subtotal.",
+  "reviewKeepAction": "Confirm {amount} again",
+  "@reviewKeepAction": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewFullAction": "Use the full balance",
+  "reviewChangeAction": "Choose something else",
+  "overviewObservation": "Update a value",
+  "overviewSale": "Record a sale",
+  "overviewReview": "Review choices",
+  "historyRangeInvalid": "“To” is earlier than “From”. Choose a later end date.",
+  "auditTitle": "Record details",
+  "auditCurrentHeading": "Current version",
+  "auditVoidedState": "Voided: not counted in balances or totals.",
+  "auditHistoryHeading": "Version history",
+  "auditVersionOriginal": "Version {number}: original",
+  "@auditVersionOriginal": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "auditVersionCorrection": "Version {number}: correction",
+  "@auditVersionCorrection": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "auditVersionVoid": "Version {number}: void",
+  "@auditVersionVoid": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "auditReason": "Reason: {reason}",
+  "@auditReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "auditEffectiveDate": "Effective date: {date} (time zone {zone})",
+  "@auditEffectiveDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "auditRecordedAt": "Recorded on {date} (when it was saved, not when it happened)",
+  "@auditRecordedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "auditDateOnly": "Date only: the order within the day is not known.",
+  "auditDependentsHeading": "Linked refunds and reversals",
+  "auditTarget": "Confirmed total: {amount} (stays as you confirmed it)",
+  "@auditTarget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "auditAdjustment": "Derived adjustment: {amount} (a value change, not income)",
+  "@auditAdjustment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "auditAdjustmentUnknown": "The adjustment isn't known until the same-day order is resolved.",
+  "correctAction": "Correct",
+  "voidAction": "Void",
+  "correctionTitle": "Correct record",
+  "voidTitle": "Void record",
+  "correctionExplanation": "A correction replaces the details from their effective date. Later balances are recalculated, and the original version stays in the history with your reason.",
+  "voidExplanation": "Voiding cancels a record that should never have been entered: it stops counting in balances and totals and stays in the history with your reason. If money really came back later, record a refund or reversal instead.",
+  "correctionReasonLabel": "Reason for this change (required)",
+  "correctionTargetLabel": "Confirmed total",
+  "correctionNotEditable": "This kind of record can't be edited here. You can void it and record it again.",
+  "previewAffectedFrom": "{account}: balances from {from} are recalculated",
+  "@previewAffectedFrom": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "previewAffectedRange": "{account}: balances from {from} until {until} are recalculated",
+  "@previewAffectedRange": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "previewAdjustment": "Valuation adjustment changes from {before} to {after}; the confirmed total {target} stays",
+  "@previewAdjustment": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "previewAdjustmentUnknown": "The valuation adjustment can't be worked out yet; the confirmed total {target} stays",
+  "@previewAdjustmentUnknown": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "previewStaleSelection": "{account}: the specified amount goes out of date until you confirm it again",
+  "@previewStaleSelection": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "previewResolvedIssue": "Resolved: {text}",
+  "@previewResolvedIssue": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "correctionPreviewReloaded": "Your records changed since the preview. The preview was updated; review it again.",
+  "confirmCorrectionAction": "Save correction",
+  "confirmVoidAction": "Void this record",
+  "historyDetailsAction": "Details",
+  "historyShowVoided": "Show voided records",
+  "historyVoided": "Voided",
+  "accountDetailsTitle": "Account details",
+  "accountDetailsAction": "Details and archive",
+  "accountArchivedState": "Archived: hidden from new entries. Its balance still counts in your totals and its history stays.",
+  "accountActiveState": "Active: offered for new entries.",
+  "accountHistoryHeading": "Account changes",
+  "accountVersion": "Version {number}: {name}",
+  "@accountVersion": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountVersionArchived": "Archived",
+  "archiveAction": "Archive account",
+  "restoreAction": "Restore account",
+  "archiveExplanation": "Archiving hides the account from routine entry. Its balance keeps counting in your totals and its history stays.",
+  "ownershipHeading": "Change your owned amount",
+  "ownershipExplanation": "Use this when your share of the account changes, for example a joint account. It is a dated ownership change, not income or spending.",
+  "ownershipNewAmountLabel": "Your owned amount after the change",
+  "ownershipSaveAction": "Save ownership change",
+  "ownershipSaved": "Ownership change saved.",
+  "setupArchived": "Archived",
+  "overviewSettings": "Settings and data",
+  "settingsTitle": "Settings and data",
+  "settingsStorage": "Your data is stored only on this device, encrypted, and excluded from device backups.",
+  "deleteDataHeading": "Delete all data on this device",
+  "deleteDataExplanation": "This permanently removes every account, entry, draft and setting this app stored on this device, and its encryption key. It can't be undone, and there is no backup to restore from.",
+  "deleteDataDistinct": "This is not the same as voiding a record or archiving an account, which keep your history.",
+  "deletionSeparateCopies": "Original photos and files you exported are stored separately and are not removed.",
+  "deleteDataAction": "Delete all data",
+  "deleteDataConfirmTitle": "Delete all data?",
+  "deleteDataUnderstand": "I understand this can't be undone",
+  "auditMissing": "This record can't be found. It may have been changed elsewhere; go back and open it again.",
+  "accountEditSelectionAction": "Change the counted amount",
+  "draftUnfinished": "{what}: not finished",
+  "@draftUnfinished": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "salePreSaleValue": "Value before the sale on {date}, from your records (with the same-day movements you placed before it): {amount}",
+  "@salePreSaleValue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewKeepTooHigh": "This amount is more than the current balance, so it can't be confirmed again. Use the full balance or change the amount.",
+  "previewWealthKnown": "Known recorded wealth (incomplete, unknown amounts not counted): {before} → {after}",
+  "@previewWealthKnown": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldLengthCounter": "{current}/{max}",
+  "@fieldLengthCounter": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "correctionRateHeading": "Exchange rate you supplied",
+  "correctionRateKeep": "Keep this rate",
+  "correctionRateEdit": "Enter the rate for the record's date",
+  "correctionRateRemove": "Remove the rate (the rate implied by the two amounts stays)",
+  "correctionRateDated": "This rate is dated {date} and applies only to that date. For the new date, enter that day's rate or remove it.",
+  "@correctionRateDated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "ownershipOwnedOn": "Owned on {date}: {balance}",
+  "@ownershipOwnedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "correctionMaybeSaved": "Saving couldn't be confirmed, so it may already be saved. Check the record's history, or try again: it is never saved twice."
+}

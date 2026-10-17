@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Legacy Auto Backup rules (android:fullBackupContent), used on
+     Android 11 (API 30) and lower. android:allowBackup="false" already
+     disables backup there; these exclusions are defense in depth.
+     - file/izakat_dataset: encrypted ledger DB, journal/WAL/SHM sidecars,
+       temporary files and the non-financial bootstrap marker
+       (path_provider application-support = Context.getFilesDir()).
+     - sharedpref (all): flutter_secure_storage keeps the wrapped dataset key
+       and its configuration in several SharedPreferences files.
+     The Android Keystore wrapping key itself never leaves the device. -->
+<full-backup-content>
+    <exclude domain="file" path="izakat_dataset" />
+    <exclude domain="sharedpref" path="." />
+</full-backup-content>

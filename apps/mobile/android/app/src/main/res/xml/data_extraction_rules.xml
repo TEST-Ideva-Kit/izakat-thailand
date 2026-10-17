@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ (API 31) rules (android:dataExtractionRules). For apps
+     targeting API 31+, allowBackup="false" stops cloud backup but NOT
+     device-to-device transfer, so both paths exclude the dataset explicitly.
+     See backup_rules.xml for what each path holds. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="izakat_dataset" />
+        <exclude domain="sharedpref" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="izakat_dataset" />
+        <exclude domain="sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>

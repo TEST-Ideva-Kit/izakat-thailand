@@ -1,0 +1,1915 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'iZakat';
+
+  @override
+  String get appSubtitle => 'Personal money ledger';
+
+  @override
+  String get prototypeNotice =>
+      'Prototype for synthetic test data only. Do not enter real financial information.';
+
+  @override
+  String get noCalculationNotice =>
+      'This prototype only records money you enter. It does not calculate zakat and does not decide what is zakatable.';
+
+  @override
+  String get localStorageNotice =>
+      'Your records stay on this device, encrypted, and work offline. No registration or account is needed.';
+
+  @override
+  String get languageMenuTooltip => 'Language';
+
+  @override
+  String get languageSystem => 'Device language';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageThai => 'ไทย';
+
+  @override
+  String get aboutTooltip => 'About this prototype';
+
+  @override
+  String get aboutTitle => 'About this prototype';
+
+  @override
+  String get aboutStorageHeading => 'Local storage';
+
+  @override
+  String get aboutScopeHeading => 'What this prototype does';
+
+  @override
+  String get statusOpening => 'Opening your local data…';
+
+  @override
+  String get statusCreating => 'Creating your encrypted local ledger…';
+
+  @override
+  String get statusResuming => 'Resuming setup…';
+
+  @override
+  String get statusRecovering => 'Working on your local data…';
+
+  @override
+  String get closedTitle => 'Your data is closed';
+
+  @override
+  String get closedBody =>
+      'Your data was closed to protect it. Reopen it when you are ready.';
+
+  @override
+  String get reopenAction => 'Reopen';
+
+  @override
+  String get welcomeTitle => 'Welcome';
+
+  @override
+  String get welcomeBody =>
+      'Start a new encrypted ledger on this device. Nothing is stored until you choose to start.';
+
+  @override
+  String get createDatasetAction => 'Start a new local ledger';
+
+  @override
+  String get unavailableTitle => 'Your data can\'t be opened right now';
+
+  @override
+  String get unavailablePreserved =>
+      'Your existing data has not been deleted or replaced.';
+
+  @override
+  String get unavailableAssistance =>
+      'The app can\'t confirm which data this is, so it won\'t delete anything here. Your files are kept.';
+
+  @override
+  String get retryAction => 'Try again';
+
+  @override
+  String get resumeSetupAction => 'Resume setup';
+
+  @override
+  String get resetAction => 'Delete local data and start over';
+
+  @override
+  String get resetConfirmTitle => 'Delete local data?';
+
+  @override
+  String get resetConfirmBody =>
+      'This permanently removes the encrypted ledger and its key from this device. It can\'t be undone. A new ledger is created only if you choose to start one afterwards.';
+
+  @override
+  String orphanKeysConfirmBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'This removes $count leftover encryption keys from this device. No ledger data is opened.',
+      one: 'This removes 1 leftover encryption key from this device. No ledger data is opened.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get removeKeysAction => 'Remove leftover keys';
+
+  @override
+  String get deletionPendingTitle => 'Deletion not finished';
+
+  @override
+  String get deletionPendingBody =>
+      'A deletion of local data that you confirmed was interrupted. It must finish before the app can be used.';
+
+  @override
+  String get finishDeletionAction => 'Finish deleting';
+
+  @override
+  String get finishDeletionConfirmBody =>
+      'Finish removing the local data you chose to delete? It can\'t be undone.';
+
+  @override
+  String get cancelAction => 'Cancel';
+
+  @override
+  String get confirmDeleteAction => 'Delete';
+
+  @override
+  String get actionFailed => 'That action couldn\'t be completed. Try again.';
+
+  @override
+  String get privacyCoverLabel =>
+      'Content hidden while the app is in the background';
+
+  @override
+  String get foregroundFailedTitle => 'Couldn\'t reopen safely';
+
+  @override
+  String get foregroundFailedBody =>
+      'Your content stays hidden until your data can be checked again.';
+
+  @override
+  String get showRecoveryAction => 'Show recovery options';
+
+  @override
+  String get startupFailedBody =>
+      'Local storage couldn\'t be reached. Close and reopen the app. Nothing was created or deleted.';
+
+  @override
+  String get deletionOutcomeComplete => 'Local data was deleted.';
+
+  @override
+  String get deletionOutcomePending =>
+      'Deletion isn\'t finished yet. Try again.';
+
+  @override
+  String get deletionOutcomeConflict =>
+      'Nothing was deleted because the data didn\'t match what you confirmed.';
+
+  @override
+  String get deletionOutcomeStorageUnavailable =>
+      'Storage couldn\'t be read. Nothing was deleted.';
+
+  @override
+  String get reasonMarkerInvalid =>
+      'The record that identifies your local data is unreadable or unrecognized.';
+
+  @override
+  String get reasonOrphanDatabase =>
+      'Ledger files were found without the record that identifies them.';
+
+  @override
+  String get reasonOrphanKey =>
+      'Leftover encryption keys were found without any ledger data.';
+
+  @override
+  String get reasonInterruptedInitialization =>
+      'Setting up your ledger was interrupted before it finished.';
+
+  @override
+  String get reasonDatabaseMissing => 'The ledger file is missing.';
+
+  @override
+  String get reasonDeletionPending => 'A confirmed deletion was interrupted.';
+
+  @override
+  String get reasonKeyAbsent =>
+      'The encryption key for your ledger is missing.';
+
+  @override
+  String get reasonKeyLocked =>
+      'Secure storage is locked. Unlock your device, then try again.';
+
+  @override
+  String get reasonKeyCorrupt =>
+      'The encryption key for your ledger is damaged.';
+
+  @override
+  String get reasonKeyStoreFailure => 'Secure storage couldn\'t be read.';
+
+  @override
+  String get reasonCipherUnavailable =>
+      'Encryption isn\'t available in this app build or on this device.';
+
+  @override
+  String get reasonDecryptionFailed =>
+      'The ledger couldn\'t be decrypted with the stored key.';
+
+  @override
+  String get reasonDatabaseCorrupt => 'The ledger file is damaged.';
+
+  @override
+  String get reasonIoFailure => 'Device storage couldn\'t be read.';
+
+  @override
+  String get reasonAlreadyOpen => 'The ledger is already open in the app.';
+
+  @override
+  String get reasonUnknown => 'The ledger couldn\'t be opened.';
+
+  @override
+  String get schemaReady => 'The ledger is ready.';
+
+  @override
+  String get schemaTooNew =>
+      'This ledger was saved by a newer version of the app. Update the app, then try again.';
+
+  @override
+  String get schemaMigrationFailed =>
+      'Updating the ledger format failed. The previous format was kept.';
+
+  @override
+  String get schemaUnknown => 'The ledger file isn\'t in a recognized format.';
+
+  @override
+  String get schemaIdentityMismatch =>
+      'The ledger file belongs to a different local dataset.';
+
+  @override
+  String get schemaIntegrityFailure => 'The ledger failed its integrity check.';
+
+  @override
+  String get schemaIoFailure => 'The ledger file couldn\'t be read or written.';
+
+  @override
+  String get conflictStaleRevision =>
+      'Something changed since you opened this. Review the latest records and try again.';
+
+  @override
+  String get conflictCommandIdReused =>
+      'This request was already used for a different change. Start the change again.';
+
+  @override
+  String get issueAmbiguousDate =>
+      'The date could be read more than one way. Choose the intended date.';
+
+  @override
+  String get issueFutureDate =>
+      'This date is in the future, so it stays a draft.';
+
+  @override
+  String get issueUnknownBalance => 'The balance is unknown.';
+
+  @override
+  String get issueMissingSelection => 'No inclusion choice has been made.';
+
+  @override
+  String get issueUndecidedSelection => 'Inclusion is still undecided.';
+
+  @override
+  String get issueStaleSelection =>
+      'The chosen amount is out of date because the balance changed. Confirm it again.';
+
+  @override
+  String get issueConflictingSelection =>
+      'More than one inclusion choice applies.';
+
+  @override
+  String get issueMissingFx => 'An exchange rate for this date is missing.';
+
+  @override
+  String get issueConflictingFx => 'Exchange rates for this date conflict.';
+
+  @override
+  String get issueConflictingMembership =>
+      'An account belongs to more than one portfolio group.';
+
+  @override
+  String get issueRepresentationNotChosen =>
+      'Choose whether to count the portfolio total or its holdings.';
+
+  @override
+  String get issueRepresentationSwitchUnreconciled =>
+      'Switching how the portfolio is counted needs a reconciliation first.';
+
+  @override
+  String get issueRepresentationCurrencyMismatch =>
+      'The portfolio and its holdings use different currencies.';
+
+  @override
+  String get issueConflictingRepresentation =>
+      'More than one way of counting the portfolio is active.';
+
+  @override
+  String get issueInactiveRepresentation =>
+      'This view of the portfolio isn\'t the active one.';
+
+  @override
+  String get issueCashFlowClassificationPending =>
+      'Choose whether this money is income, spending or neither.';
+
+  @override
+  String get issueAmountOverflow => 'The amount is too large to record.';
+
+  @override
+  String get issueIncompleteTransfer =>
+      'A transfer involves an account that isn\'t tracked, so totals are incomplete.';
+
+  @override
+  String get issueTransferResolutionPending =>
+      'Linking the transfer needs an opening value or a balance check first.';
+
+  @override
+  String get issueRebaseConfirmationRequired =>
+      'The linked account\'s opening value may already include this transfer. Confirm it.';
+
+  @override
+  String get issueNegativeBalance =>
+      'This change would leave a negative balance.';
+
+  @override
+  String get issueChronologyUncertain =>
+      'This depends on the order of same-day records. Review the order.';
+
+  @override
+  String get issueUnresolvedCoverage =>
+      'Some same-day records aren\'t marked as included in this balance check or not.';
+
+  @override
+  String get issueCoverageCycle =>
+      'The before and after choices for these records contradict each other.';
+
+  @override
+  String get issueCoverageContradiction =>
+      'The before and after choices contradict the recorded dates or times.';
+
+  @override
+  String get issueFeeConfirmationRequired =>
+      'Confirm the fee to work out the amount before fees.';
+
+  @override
+  String get issueMissingRemovedValue =>
+      'Enter the recorded value of the part that was sold.';
+
+  @override
+  String get issueDependentRecords =>
+      'Linked refunds or reversals would no longer fit the original record.';
+
+  @override
+  String get issueBeforeOpening =>
+      'This record is dated before the account\'s opening value.';
+
+  @override
+  String get issueConflictingOpening =>
+      'The account has more than one opening value.';
+
+  @override
+  String get fieldRequired => 'This field is required.';
+
+  @override
+  String get fieldInvalidFormat => 'The format isn\'t valid.';
+
+  @override
+  String get fieldInvalidDate => 'This isn\'t a valid date.';
+
+  @override
+  String get fieldInvalidStableId => 'The record reference isn\'t valid.';
+
+  @override
+  String get fieldExcessPrecision =>
+      'Too many decimal places for this currency.';
+
+  @override
+  String get fieldOverflow => 'The amount is too large.';
+
+  @override
+  String get fieldCurrencyMismatch => 'The currency doesn\'t match.';
+
+  @override
+  String get fieldUnsupportedCurrency => 'This currency isn\'t supported.';
+
+  @override
+  String get fieldUnsupportedAccountType =>
+      'This account type isn\'t supported.';
+
+  @override
+  String get fieldNotAllowedForAccountType =>
+      'This isn\'t allowed for this account type.';
+
+  @override
+  String get fieldCurrencyImmutable =>
+      'An account\'s currency can\'t be changed after posting.';
+
+  @override
+  String get fieldMustBePositive => 'Enter an amount greater than zero.';
+
+  @override
+  String get fieldMustBeNonNegative => 'The amount can\'t be negative.';
+
+  @override
+  String get fieldExceedsOwnedBalance =>
+      'The amount is more than the part you own.';
+
+  @override
+  String get fieldNotAllowedForMode =>
+      'This isn\'t allowed for the chosen inclusion option.';
+
+  @override
+  String get fieldInvalidShare => 'The ownership share isn\'t valid.';
+
+  @override
+  String get fieldUnknownBalance => 'The balance is unknown.';
+
+  @override
+  String get fieldNoChange => 'Nothing was changed.';
+
+  @override
+  String get fieldInvalidGroup => 'The portfolio group isn\'t valid.';
+
+  @override
+  String get fieldInvalidAdjustment => 'The adjustment isn\'t valid.';
+
+  @override
+  String get fieldUnknownAccount => 'The account wasn\'t found.';
+
+  @override
+  String get fieldInvalidLink => 'The linked record isn\'t valid.';
+
+  @override
+  String get fieldExceedsRemaining => 'The amount is more than what remains.';
+
+  @override
+  String get fieldBeforeOriginal => 'The date is before the original record.';
+
+  @override
+  String get fieldInvalidRecurrence => 'The repeat setting isn\'t valid.';
+
+  @override
+  String get fieldSameAccount => 'Choose two different accounts.';
+
+  @override
+  String get fieldPrincipalMismatch =>
+      'The amounts don\'t add up to the principal.';
+
+  @override
+  String get fieldInvalidEndpoint =>
+      'The account for this side of the transfer isn\'t valid.';
+
+  @override
+  String get fieldDoesNotMatchLedger => 'This doesn\'t match the ledger.';
+
+  @override
+  String get fieldAlreadyVoided => 'This record was already voided.';
+
+  @override
+  String get fieldOpeningExists =>
+      'The account already has an opening value. Use an ownership adjustment or a balance check instead.';
+
+  @override
+  String get accountTypeCash => 'Cash';
+
+  @override
+  String get accountTypeBank => 'Bank account';
+
+  @override
+  String get accountTypeEWallet => 'E-wallet (spendable money)';
+
+  @override
+  String get accountTypeInvestment => 'Investment';
+
+  @override
+  String get selectionModeFull => 'Full balance';
+
+  @override
+  String get selectionModeSpecified => 'A specified amount';
+
+  @override
+  String get selectionModeExcluded => 'Exclude';
+
+  @override
+  String get selectionModeUndecided => 'Not decided yet';
+
+  @override
+  String selectionStatusFull(String amount) {
+    return 'Full balance: $amount';
+  }
+
+  @override
+  String selectionStatusSpecified(String amount) {
+    return 'Specified amount: $amount';
+  }
+
+  @override
+  String get selectionStatusExcluded => 'Excluded by your choice';
+
+  @override
+  String get selectionStatusUndecided => 'Not decided yet';
+
+  @override
+  String selectionStatusStale(String amount) {
+    return 'Out of date: the balance changed since you chose $amount. Confirm it again.';
+  }
+
+  @override
+  String get selectionStatusUnknownBalance =>
+      'Chosen, but the balance is unknown';
+
+  @override
+  String get selectionStatusNone => 'No choice made yet';
+
+  @override
+  String get selectionStatusConflicting =>
+      'Conflicting choices on the same date. Review them.';
+
+  @override
+  String get balanceUnknownNoOpening => 'Unknown: no opening value yet';
+
+  @override
+  String get balanceUnknownOverflow => 'Unknown: the amount is too large';
+
+  @override
+  String get balanceUnknownCurrency => 'Unknown: currencies don\'t match';
+
+  @override
+  String get balanceUnknownCoverage =>
+      'Unknown: the order of same-day records needs review';
+
+  @override
+  String get balanceUnknownConflictingOpening =>
+      'Unknown: more than one opening value';
+
+  @override
+  String ownedBalanceText(String balance) {
+    return 'Owned: $balance';
+  }
+
+  @override
+  String ownedBalanceOn(String date, String balance) {
+    return 'Owned balance on $date: $balance';
+  }
+
+  @override
+  String issueForSubject(String subject, String issue) {
+    return '$subject: $issue';
+  }
+
+  @override
+  String get loading => 'Loading…';
+
+  @override
+  String get storageReadFailed =>
+      'Your data can\'t be read right now. Nothing is shown as zero.';
+
+  @override
+  String get commandStorageUnavailable =>
+      'Couldn\'t save because your data isn\'t available right now. Nothing was changed.';
+
+  @override
+  String get changeDateAction => 'change date';
+
+  @override
+  String get setupTitle => 'Your accounts';
+
+  @override
+  String get setupAccountsHeading => 'Accounts';
+
+  @override
+  String get setupEmpty => 'No accounts yet.';
+
+  @override
+  String get setupNoVerification =>
+      'The app never connects to or checks your bank, fund or broker. Account names, kinds and tickers are your own descriptions.';
+
+  @override
+  String get addAccountAction => 'Add account';
+
+  @override
+  String investmentDescription(String details) {
+    return '$details (your description, not verified)';
+  }
+
+  @override
+  String get accountScreenTitle => 'New account';
+
+  @override
+  String get accountNameLabel => 'Account name';
+
+  @override
+  String get accountTypeLabel => 'Account type';
+
+  @override
+  String get currencyLabel => 'Currency';
+
+  @override
+  String get investmentSubtypeLabel =>
+      'Kind (optional, for example a retirement fund)';
+
+  @override
+  String get tickerLabel => 'Ticker or code (optional)';
+
+  @override
+  String get investmentDetailsNote =>
+      'Description only. The app does not verify holdings, prices or tickers.';
+
+  @override
+  String get openingHeading => 'Amount you own';
+
+  @override
+  String get openingAmountLabel => 'Owned amount';
+
+  @override
+  String get openingDateLabel => 'Value as of';
+
+  @override
+  String get sharedAccountLabel => 'Shared account: work out my share';
+
+  @override
+  String get wholeValueLabel => 'Whole account value';
+
+  @override
+  String get ownershipShareLabel => 'Your share';
+
+  @override
+  String derivedOwnedText(String amount) {
+    return 'Your owned amount: $amount';
+  }
+
+  @override
+  String get derivedRoundedText =>
+      'Rounded once to the currency\'s smallest unit.';
+
+  @override
+  String confirmOwnedLabel(String amount) {
+    return 'I confirm my owned amount is $amount';
+  }
+
+  @override
+  String get confirmOwnedRequired => 'Confirm your owned amount first.';
+
+  @override
+  String get selectionHeading => 'Include in your selected amounts?';
+
+  @override
+  String get selectionExplanation =>
+      'This is your own choice. It is not a ruling on what is zakatable.';
+
+  @override
+  String get selectionRequired => 'Choose one option.';
+
+  @override
+  String get specifiedAmountLabel => 'Specified amount';
+
+  @override
+  String specifiedBoundsHint(String amount) {
+    return 'From 0 up to $amount';
+  }
+
+  @override
+  String get rationaleLabel => 'Note (optional)';
+
+  @override
+  String get saveAccountAction => 'Save account';
+
+  @override
+  String get accountPartiallySaved =>
+      'The account was saved, but not all of its details. Fix the marked fields and save again.';
+
+  @override
+  String selectionEditorTitle(String account) {
+    return 'Choice for $account';
+  }
+
+  @override
+  String currentSelectionLabel(String status) {
+    return 'Current choice: $status';
+  }
+
+  @override
+  String get selectionDateLabel => 'Choice applies from';
+
+  @override
+  String get saveSelectionAction => 'Save choice';
+
+  @override
+  String get overviewTitle => 'Overview';
+
+  @override
+  String overviewAsOf(String date) {
+    return 'As of $date';
+  }
+
+  @override
+  String get overviewUpdating =>
+      'Updating after your latest change. The figures shown are from before it.';
+
+  @override
+  String get overviewFiguresNotConfirmed =>
+      'Could not refresh. These are the last figures read and may be out of date; they are not confirmed complete.';
+
+  @override
+  String get entrySavedAnnouncement => 'Entry saved.';
+
+  @override
+  String get formCheckFields =>
+      'Not saved. Check the fields marked with an error.';
+
+  @override
+  String get wealthHeading => 'Recorded wealth';
+
+  @override
+  String get wealthComplete => 'All counted balances are known.';
+
+  @override
+  String get wealthIncomplete =>
+      'Incomplete: only known amounts are shown. Unknown amounts are not counted as zero.';
+
+  @override
+  String get wealthNoAccounts => 'No accounts yet.';
+
+  @override
+  String get noAmountKnown => 'No amount known yet';
+
+  @override
+  String reportingTotal(String currency, String amount, String date) {
+    return 'Total in $currency: $amount, using your exchange rates dated $date';
+  }
+
+  @override
+  String reportingIncomplete(String currency, String date, String codes) {
+    return 'Can\'t total in $currency: no exchange rate dated $date for $codes. Each currency is shown separately.';
+  }
+
+  @override
+  String get reportingOverflow => 'The converted total is too large to show.';
+
+  @override
+  String get selectedHeading => 'Selected amounts';
+
+  @override
+  String get selectedLabel => 'Based on the assets and amounts you selected.';
+
+  @override
+  String get selectedSubtotalLabel => 'Selected subtotal';
+
+  @override
+  String get selectedKnownSubtotalLabel =>
+      'Known selected subtotal (incomplete)';
+
+  @override
+  String get selectedComplete => 'Every counted account has a current choice.';
+
+  @override
+  String get selectedIncomplete =>
+      'Incomplete: these need your choice or review.';
+
+  @override
+  String excludedByChoice(String names) {
+    return 'Excluded by your choice (not an exemption ruling): $names';
+  }
+
+  @override
+  String get accountsHeading => 'Accounts';
+
+  @override
+  String get countedText => 'Counted';
+
+  @override
+  String get alternativeText =>
+      'Alternative view of a portfolio: not counted, so nothing is counted twice';
+
+  @override
+  String get notCountedText =>
+      'Not counted until the portfolio counting choice is made';
+
+  @override
+  String get manageAccountsAction => 'Manage accounts';
+
+  @override
+  String get portfolioGroupsAction => 'Portfolio groups';
+
+  @override
+  String get groupsTitle => 'Portfolio groups';
+
+  @override
+  String get groupsIntro =>
+      'If one account is a portfolio total and others are its individual holdings, group them so the same money is counted once. You choose which view counts.';
+
+  @override
+  String get groupsEmpty => 'No portfolio groups.';
+
+  @override
+  String groupName(String name) {
+    return 'Portfolio: $name';
+  }
+
+  @override
+  String groupMembers(String total, String holdings) {
+    return 'Total: $total. Holdings: $holdings.';
+  }
+
+  @override
+  String get representationTotal => 'Count the portfolio total';
+
+  @override
+  String get representationHoldings => 'Count the individual holdings';
+
+  @override
+  String get representationNone =>
+      'No counting choice yet, so totals are incomplete.';
+
+  @override
+  String representationActive(String choice, String date) {
+    return 'Now: $choice, since $date';
+  }
+
+  @override
+  String get switchDateLabel => 'Choice applies from';
+
+  @override
+  String get chooseRepresentationAction => 'Save counting choice';
+
+  @override
+  String switchMismatch(
+    String date,
+    String total,
+    String holdings,
+    String difference,
+  ) {
+    return 'At the close of $date the views differ: portfolio total $total, holdings $holdings, difference $difference. Explain the difference to switch.';
+  }
+
+  @override
+  String get adjustmentAccountLabel =>
+      'Which account the difference belongs to';
+
+  @override
+  String get adjustmentAmountLabel =>
+      'Adjustment (use a minus sign for a decrease)';
+
+  @override
+  String get adjustmentReasonLabel => 'Reason';
+
+  @override
+  String get newGroupHeading => 'New portfolio group';
+
+  @override
+  String get groupTotalLabel => 'Portfolio total account';
+
+  @override
+  String get groupHoldingsLabel => 'Holding accounts';
+
+  @override
+  String get createGroupAction => 'Create group';
+
+  @override
+  String get entryTitle => 'New entry';
+
+  @override
+  String get entryDraftNote =>
+      'Your entry is kept as an encrypted draft on this device until you save it. A draft never changes a balance.';
+
+  @override
+  String get entryTypeLabel => 'Type';
+
+  @override
+  String get entryTypeIncome => 'Income';
+
+  @override
+  String get entryTypeExpense => 'Expense';
+
+  @override
+  String get entryTypeRefund => 'Refund';
+
+  @override
+  String get entryTypeReversal => 'Reversal';
+
+  @override
+  String get entryTypeTransfer => 'Transfer';
+
+  @override
+  String get entryTypeOpening => 'Opening value';
+
+  @override
+  String get entryTypeValuation => 'Valuation';
+
+  @override
+  String get entryTypeReconciliation => 'Balance check';
+
+  @override
+  String get entryTypeOwnershipAdjustment => 'Ownership adjustment';
+
+  @override
+  String get entryAmountLabel => 'Amount';
+
+  @override
+  String get entryAccountLabel => 'Account';
+
+  @override
+  String get entryNoAccounts => 'Add an account first.';
+
+  @override
+  String get entryDateLabel => 'Date';
+
+  @override
+  String get entryCategoryLabel => 'Category';
+
+  @override
+  String get entryNoCategory => 'No category';
+
+  @override
+  String get postEntryAction => 'Save entry';
+
+  @override
+  String get keepDraftAction => 'Keep as draft';
+
+  @override
+  String get discardDraftAction => 'Discard draft';
+
+  @override
+  String get draftUnreadable =>
+      'This draft can\'t be read by this version of the app. You can discard it; nothing else is affected.';
+
+  @override
+  String get refundOffsetsLabel => 'What does this refund offset?';
+
+  @override
+  String get refundOffsetsExpense => 'An expense';
+
+  @override
+  String get refundOffsetsUnknown =>
+      'Not sure yet (it stays a draft and is never counted as income)';
+
+  @override
+  String get refundFromHistoryHint =>
+      'To refund a specific expense, open it in History.';
+
+  @override
+  String get dateTextLabel => 'Or type or paste a date (optional)';
+
+  @override
+  String get dateTextHelper => 'For example 2026-04-03 or 03/04/2026';
+
+  @override
+  String get dateUnrecognized =>
+      'Use year-month-day or day/month/year with a 4-digit year.';
+
+  @override
+  String dateReadsAs(String date, String order, String calendar) {
+    return 'Reads as $date ($order, $calendar)';
+  }
+
+  @override
+  String get dateCandidatesHeading => 'Which date do you mean?';
+
+  @override
+  String get dateNeedsChoice => 'Choose the date you mean before saving.';
+
+  @override
+  String dateCandidateReading(String order, String calendar) {
+    return 'Read as $order, $calendar';
+  }
+
+  @override
+  String get dateSuggestedNotConfirmed =>
+      'Suggested by your language setting; not chosen until you pick it';
+
+  @override
+  String get dateOrderDayMonthYear => 'day/month/year';
+
+  @override
+  String get dateOrderMonthDayYear => 'month/day/year';
+
+  @override
+  String get dateOrderYearMonthDay => 'year-month-day';
+
+  @override
+  String get dateCalendarGregorian => 'Common Era (CE) year';
+
+  @override
+  String get dateCalendarBuddhistEra => 'Buddhist Era (BE) year';
+
+  @override
+  String get templatesTitle => 'Drafts and templates';
+
+  @override
+  String get templatesIntro =>
+      'Drafts and templates never change a balance. A template only fills in a draft that you check and save yourself.';
+
+  @override
+  String get draftsHeading => 'Drafts';
+
+  @override
+  String get draftsEmpty => 'No drafts.';
+
+  @override
+  String get draftNoAccount => 'no account yet';
+
+  @override
+  String get draftNoAmount => 'no amount yet';
+
+  @override
+  String draftDateToConfirm(String text) {
+    return 'date to confirm: $text';
+  }
+
+  @override
+  String get draftOther => 'A saved change waiting for review';
+
+  @override
+  String get resumeDraftAction => 'Continue';
+
+  @override
+  String get dueHeading => 'Arrived from your templates';
+
+  @override
+  String get dueEmpty => 'Nothing has arrived from your templates.';
+
+  @override
+  String dueOccurrence(String template, String date) {
+    return '$template for $date';
+  }
+
+  @override
+  String get createDraftAction => 'Create draft';
+
+  @override
+  String get dismissAction => 'Dismiss';
+
+  @override
+  String get templatesHeading => 'Templates';
+
+  @override
+  String get templatesEmpty => 'No templates.';
+
+  @override
+  String get newTemplateAction => 'New template';
+
+  @override
+  String get editTemplateAction => 'Edit template';
+
+  @override
+  String get archiveTemplateAction => 'Archive template';
+
+  @override
+  String monthlyOn(int day, String date) {
+    return 'Monthly on day $day from $date';
+  }
+
+  @override
+  String get templateNeverPosts => 'A template never saves an entry by itself.';
+
+  @override
+  String get templateNameLabel => 'Template name';
+
+  @override
+  String get templateAmountLabel => 'Default amount (optional)';
+
+  @override
+  String get templateMonthlyLabel => 'Repeats monthly';
+
+  @override
+  String get templateDayLabel => 'Day of the month';
+
+  @override
+  String get templateStartsLabel => 'Starts on';
+
+  @override
+  String get saveTemplateAction => 'Save template';
+
+  @override
+  String get categoriesHeading => 'Categories';
+
+  @override
+  String get categoriesEmpty => 'No categories.';
+
+  @override
+  String get categoryNameLabel => 'New category name';
+
+  @override
+  String get addCategoryAction => 'Add category';
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String get historyFiltersHeading => 'Filters';
+
+  @override
+  String get historyFromLabel => 'From';
+
+  @override
+  String get historyToLabel => 'To';
+
+  @override
+  String get historyAccountsLabel => 'Accounts';
+
+  @override
+  String get historyTypesLabel => 'Types';
+
+  @override
+  String get historyCategoriesLabel => 'Categories';
+
+  @override
+  String get historyClearFilters => 'Clear account, type and category filters';
+
+  @override
+  String get historyEntriesHeading => 'Entries';
+
+  @override
+  String get historyEmpty => 'No entries match.';
+
+  @override
+  String get historyLoadMore => 'Show more';
+
+  @override
+  String get historyReloaded =>
+      'The ledger changed, so the list was reloaded from the start.';
+
+  @override
+  String historyMovement(String account, String amount) {
+    return '$account: $amount';
+  }
+
+  @override
+  String get historyLinked => 'Linked to an earlier entry';
+
+  @override
+  String historyCategory(String name) {
+    return 'Category: $name';
+  }
+
+  @override
+  String get refundOrReverseAction => 'Refund or reverse';
+
+  @override
+  String get reverseAction => 'Reverse';
+
+  @override
+  String get cashFlowHeading => 'Income and expenses';
+
+  @override
+  String cashFlowScope(String from, String to) {
+    return 'All accounts, $from to $to';
+  }
+
+  @override
+  String get cashFlowExcludes =>
+      'Opening values, transfers between your accounts and valuation adjustments are not included.';
+
+  @override
+  String get cashFlowNone => 'No income or expenses in this period.';
+
+  @override
+  String cashFlowLine(String label, String amount) {
+    return '$label: $amount';
+  }
+
+  @override
+  String get cashFlowIncome => 'Income';
+
+  @override
+  String get cashFlowIncomeReversals => 'Income reversed';
+
+  @override
+  String get cashFlowNetIncome => 'Net income';
+
+  @override
+  String get cashFlowExpense => 'Expenses';
+
+  @override
+  String get cashFlowRefunds => 'Refunds';
+
+  @override
+  String get cashFlowExpenseReversals => 'Expenses reversed';
+
+  @override
+  String get cashFlowNetExpense => 'Net expenses (after refunds and reversals)';
+
+  @override
+  String get cashFlowPending =>
+      'Some entries are not counted until they are classified:';
+
+  @override
+  String get refundTitle => 'Refund or reversal';
+
+  @override
+  String refundOriginal(String type, String amount, String date) {
+    return 'Original: $type $amount on $date';
+  }
+
+  @override
+  String refundRemaining(String amount) {
+    return 'Still open to refund or reverse: $amount';
+  }
+
+  @override
+  String get refundRemainingUnknown => 'The remaining amount is unknown.';
+
+  @override
+  String get refundNotPossible => 'This entry can\'t be refunded or reversed.';
+
+  @override
+  String get refundKindLabel => 'What is this?';
+
+  @override
+  String get refundKindRefundHint =>
+      'Money back for this expense; it lowers net expenses and is not income.';
+
+  @override
+  String get refundKindReversalHint =>
+      'Undoes part of this entry on the same account.';
+
+  @override
+  String get overviewNewEntry => 'New entry';
+
+  @override
+  String get overviewHistory => 'History';
+
+  @override
+  String get overviewDrafts => 'Drafts and templates';
+
+  @override
+  String historyEntryTitle(String type, String date) {
+    return '$type · $date';
+  }
+
+  @override
+  String get issueOwnershipBasisChanged =>
+      'The balance this ownership adjustment was confirmed against has changed because an earlier record was corrected. Review and correct the adjustment.';
+
+  @override
+  String get transferTitle => 'Transfer between your accounts';
+
+  @override
+  String get transferExplanation =>
+      'Moving money between your own accounts is not income or spending. Both sides are saved together. Only a fee is an expense.';
+
+  @override
+  String get transferFromLabel => 'From';
+
+  @override
+  String get transferToLabel => 'To';
+
+  @override
+  String get transferUntrackedSide =>
+      'An account I own that is not tracked here';
+
+  @override
+  String get transferUntrackedHint =>
+      'The transfer stays incomplete, and whole wealth is marked incomplete, until you link that account.';
+
+  @override
+  String get transferUntrackedLabel => 'Name of the untracked account';
+
+  @override
+  String get transferAmountLabel => 'Amount';
+
+  @override
+  String get transferSentAmountLabel => 'Amount sent';
+
+  @override
+  String get transferReceivedAmountLabel => 'Amount received';
+
+  @override
+  String transferImpliedRate(String rate) {
+    return 'Rate from these amounts: $rate';
+  }
+
+  @override
+  String get transferRateEvidenceHint =>
+      'Optional: a rate you were quoted, kept only as dated evidence. Both amounts above stay authoritative.';
+
+  @override
+  String transferRateLabel(String source, String destination) {
+    return 'Quoted rate: $source per 1 $destination';
+  }
+
+  @override
+  String get transferFeeHeading => 'Fee';
+
+  @override
+  String get transferFeeHint =>
+      'A fee is recorded as a separate expense with this transfer.';
+
+  @override
+  String get transferFeeLabel => 'Fee (optional)';
+
+  @override
+  String transferFeePaidFrom(String account) {
+    return 'Paid from $account';
+  }
+
+  @override
+  String get reviewChangesAction => 'Review changes';
+
+  @override
+  String get confirmTransferAction => 'Confirm transfer';
+
+  @override
+  String get previewHeading => 'What this will change';
+
+  @override
+  String get previewCannotSubmit =>
+      'This can\'t be saved yet. See the reasons above.';
+
+  @override
+  String previewBalance(String account, String before, String after) {
+    return '$account: $before → $after';
+  }
+
+  @override
+  String previewWealth(String before, String after) {
+    return 'Recorded wealth: $before → $after';
+  }
+
+  @override
+  String previewSelected(String before, String after) {
+    return 'Known selected subtotal: $before → $after';
+  }
+
+  @override
+  String previewSelection(String account, String before, String after) {
+    return '$account choice: $before → $after';
+  }
+
+  @override
+  String previewNewIssue(String issue) {
+    return 'Needs review: $issue';
+  }
+
+  @override
+  String fxRateLine(String rate, String quote, String base) {
+    return '$rate $quote per 1 $base';
+  }
+
+  @override
+  String get fxTitle => 'Exchange rates';
+
+  @override
+  String get fxIntro =>
+      'Rates you enter apply only to their exact date. A missing rate is never taken from another date; totals are then shown per currency.';
+
+  @override
+  String get fxRecordsHeading => 'Recorded rates';
+
+  @override
+  String get fxEmpty => 'No rates recorded.';
+
+  @override
+  String fxRecordLine(String rate, String date) {
+    return '$rate on $date';
+  }
+
+  @override
+  String fxSourceLine(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get fxInUse => 'Used for totals on this date';
+
+  @override
+  String get fxReplaced => 'Replaced; kept for your records';
+
+  @override
+  String fxRetired(String reason) {
+    return 'Retired: $reason';
+  }
+
+  @override
+  String get fxWithTransfer => 'Recorded with a transfer';
+
+  @override
+  String get fxReplaceAction => 'Replace';
+
+  @override
+  String get fxRetireAction => 'Retire';
+
+  @override
+  String get fxRetireTitle => 'Retire this rate?';
+
+  @override
+  String get fxRetireBody =>
+      'It stops being used for totals but stays stored for your records.';
+
+  @override
+  String get fxNewHeading => 'Add a rate';
+
+  @override
+  String get fxReplaceHeading => 'Replace the rate';
+
+  @override
+  String get fxBaseLabel => '1 unit of';
+
+  @override
+  String get fxQuoteLabel => 'Is worth';
+
+  @override
+  String fxRateLabel(String quote, String base) {
+    return '$quote per 1 $base';
+  }
+
+  @override
+  String get fxDateLabel => 'Rate date';
+
+  @override
+  String get fxSourceLabel => 'Where the rate came from';
+
+  @override
+  String get fxSaveAction => 'Save rate';
+
+  @override
+  String get untrackedTitle => 'Incomplete transfers';
+
+  @override
+  String get untrackedIntro =>
+      'These transfers involve an account you own that is not tracked here, so whole wealth is incomplete. Link the account to complete the same transfer; nothing is added twice.';
+
+  @override
+  String get untrackedEmpty => 'No incomplete transfers.';
+
+  @override
+  String untrackedIncoming(String from, String to, String amount) {
+    return '$from → $to: $amount';
+  }
+
+  @override
+  String untrackedOutgoing(String from, String to, String amount) {
+    return '$from → $to: $amount';
+  }
+
+  @override
+  String get untrackedLinkHeading => 'Link the untracked side to';
+
+  @override
+  String get untrackedCounterpartLabel => 'Amount on that account';
+
+  @override
+  String get untrackedRebaseLabel =>
+      'This account\'s opening value, dated after the transfer, already includes it';
+
+  @override
+  String get untrackedLinkAction => 'Link account';
+
+  @override
+  String get overviewTransfer => 'Transfer';
+
+  @override
+  String get overviewFx => 'Exchange rates';
+
+  @override
+  String get overviewUntracked => 'Incomplete transfers';
+
+  @override
+  String get observationTitle => 'Update a value';
+
+  @override
+  String get observationExplanation =>
+      'Enter the total you now own. The app works out the adjustment from your recorded history; the total is not added as new money and is not income.';
+
+  @override
+  String get observationKindLabel => 'What is this total?';
+
+  @override
+  String get observationValuation =>
+      'A current value (for example an investment)';
+
+  @override
+  String get observationReconciliation => 'A statement balance (to reconcile)';
+
+  @override
+  String get observationDateLabel => 'Value as of';
+
+  @override
+  String observationLedgerBalance(String date, String balance) {
+    return 'Recorded balance at the close of $date: $balance';
+  }
+
+  @override
+  String get observationTargetLabel => 'New total you own';
+
+  @override
+  String observationDerived(String amount) {
+    return 'Adjustment the app will record: $amount';
+  }
+
+  @override
+  String get observationNotIncome =>
+      'A value change is not income and is not counted as spending.';
+
+  @override
+  String get observationSaveAction => 'Save value';
+
+  @override
+  String get coverageHeading =>
+      'Which same-day records does this total include?';
+
+  @override
+  String get coverageExplanation =>
+      'Their order on that day is not known, so tell the app whether each one is already in the total. Nothing is saved as reconciled until you answer.';
+
+  @override
+  String get coverageIncluded => 'Already included in the total';
+
+  @override
+  String get coverageExcluded => 'Happened after the total';
+
+  @override
+  String get saleTitle => 'Record a sale';
+
+  @override
+  String get saleExplanation =>
+      'A sale records the value just before it, moves the proceeds to your cash account and records any fee as an expense, all together. Units, prices and cost are not needed.';
+
+  @override
+  String get saleInvestmentLabel => 'Investment sold';
+
+  @override
+  String get saleCashLabel => 'Proceeds go to';
+
+  @override
+  String saleRecordedValue(String date, String balance) {
+    return 'Recorded value at the close of $date: $balance';
+  }
+
+  @override
+  String get saleKindLabel => 'How much was sold?';
+
+  @override
+  String get saleFull => 'All of it';
+
+  @override
+  String get salePartial => 'Part of it';
+
+  @override
+  String get saleRemovedLabel => 'Recorded value of the part sold';
+
+  @override
+  String get saleGrossLabel => 'Proceeds before fees';
+
+  @override
+  String get saleCashProceedsLabel => 'Proceeds received before fees';
+
+  @override
+  String get saleNetLabel => 'Or proceeds after fees';
+
+  @override
+  String get saleFeeLabel => 'Fee';
+
+  @override
+  String get saleFeeConfirmLabel =>
+      'I confirm this fee (needed to work out proceeds before fees)';
+
+  @override
+  String get saleGainNote =>
+      'Any gain or loss on the sale is a value change, not income.';
+
+  @override
+  String get saleSaveAction => 'Save sale';
+
+  @override
+  String get reviewTitle => 'Review your choices';
+
+  @override
+  String get reviewIntro =>
+      'These accounts have no current choice for your selected amounts. An out-of-date specified amount is never adjusted for you and is not counted until you confirm a choice.';
+
+  @override
+  String get reviewEmpty => 'Every account has a current choice.';
+
+  @override
+  String get reviewStaleNotCounted =>
+      'Not counted in the current selected subtotal.';
+
+  @override
+  String reviewKeepAction(String amount) {
+    return 'Confirm $amount again';
+  }
+
+  @override
+  String get reviewFullAction => 'Use the full balance';
+
+  @override
+  String get reviewChangeAction => 'Choose something else';
+
+  @override
+  String get overviewObservation => 'Update a value';
+
+  @override
+  String get overviewSale => 'Record a sale';
+
+  @override
+  String get overviewReview => 'Review choices';
+
+  @override
+  String get historyRangeInvalid =>
+      '“To” is earlier than “From”. Choose a later end date.';
+
+  @override
+  String get auditTitle => 'Record details';
+
+  @override
+  String get auditCurrentHeading => 'Current version';
+
+  @override
+  String get auditVoidedState => 'Voided: not counted in balances or totals.';
+
+  @override
+  String get auditHistoryHeading => 'Version history';
+
+  @override
+  String auditVersionOriginal(String number) {
+    return 'Version $number: original';
+  }
+
+  @override
+  String auditVersionCorrection(String number) {
+    return 'Version $number: correction';
+  }
+
+  @override
+  String auditVersionVoid(String number) {
+    return 'Version $number: void';
+  }
+
+  @override
+  String auditReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String auditEffectiveDate(String date, String zone) {
+    return 'Effective date: $date (time zone $zone)';
+  }
+
+  @override
+  String auditRecordedAt(String date) {
+    return 'Recorded on $date (when it was saved, not when it happened)';
+  }
+
+  @override
+  String get auditDateOnly =>
+      'Date only: the order within the day is not known.';
+
+  @override
+  String get auditDependentsHeading => 'Linked refunds and reversals';
+
+  @override
+  String auditTarget(String amount) {
+    return 'Confirmed total: $amount (stays as you confirmed it)';
+  }
+
+  @override
+  String auditAdjustment(String amount) {
+    return 'Derived adjustment: $amount (a value change, not income)';
+  }
+
+  @override
+  String get auditAdjustmentUnknown =>
+      'The adjustment isn\'t known until the same-day order is resolved.';
+
+  @override
+  String get correctAction => 'Correct';
+
+  @override
+  String get voidAction => 'Void';
+
+  @override
+  String get correctionTitle => 'Correct record';
+
+  @override
+  String get voidTitle => 'Void record';
+
+  @override
+  String get correctionExplanation =>
+      'A correction replaces the details from their effective date. Later balances are recalculated, and the original version stays in the history with your reason.';
+
+  @override
+  String get voidExplanation =>
+      'Voiding cancels a record that should never have been entered: it stops counting in balances and totals and stays in the history with your reason. If money really came back later, record a refund or reversal instead.';
+
+  @override
+  String get correctionReasonLabel => 'Reason for this change (required)';
+
+  @override
+  String get correctionTargetLabel => 'Confirmed total';
+
+  @override
+  String get correctionNotEditable =>
+      'This kind of record can\'t be edited here. You can void it and record it again.';
+
+  @override
+  String previewAffectedFrom(String account, String from) {
+    return '$account: balances from $from are recalculated';
+  }
+
+  @override
+  String previewAffectedRange(String account, String from, String until) {
+    return '$account: balances from $from until $until are recalculated';
+  }
+
+  @override
+  String previewAdjustment(String before, String after, String target) {
+    return 'Valuation adjustment changes from $before to $after; the confirmed total $target stays';
+  }
+
+  @override
+  String previewAdjustmentUnknown(String target) {
+    return 'The valuation adjustment can\'t be worked out yet; the confirmed total $target stays';
+  }
+
+  @override
+  String previewStaleSelection(String account) {
+    return '$account: the specified amount goes out of date until you confirm it again';
+  }
+
+  @override
+  String previewResolvedIssue(String text) {
+    return 'Resolved: $text';
+  }
+
+  @override
+  String get correctionPreviewReloaded =>
+      'Your records changed since the preview. The preview was updated; review it again.';
+
+  @override
+  String get confirmCorrectionAction => 'Save correction';
+
+  @override
+  String get confirmVoidAction => 'Void this record';
+
+  @override
+  String get historyDetailsAction => 'Details';
+
+  @override
+  String get historyShowVoided => 'Show voided records';
+
+  @override
+  String get historyVoided => 'Voided';
+
+  @override
+  String get accountDetailsTitle => 'Account details';
+
+  @override
+  String get accountDetailsAction => 'Details and archive';
+
+  @override
+  String get accountArchivedState =>
+      'Archived: hidden from new entries. Its balance still counts in your totals and its history stays.';
+
+  @override
+  String get accountActiveState => 'Active: offered for new entries.';
+
+  @override
+  String get accountHistoryHeading => 'Account changes';
+
+  @override
+  String accountVersion(String number, String name) {
+    return 'Version $number: $name';
+  }
+
+  @override
+  String get accountVersionArchived => 'Archived';
+
+  @override
+  String get archiveAction => 'Archive account';
+
+  @override
+  String get restoreAction => 'Restore account';
+
+  @override
+  String get archiveExplanation =>
+      'Archiving hides the account from routine entry. Its balance keeps counting in your totals and its history stays.';
+
+  @override
+  String get ownershipHeading => 'Change your owned amount';
+
+  @override
+  String get ownershipExplanation =>
+      'Use this when your share of the account changes, for example a joint account. It is a dated ownership change, not income or spending.';
+
+  @override
+  String get ownershipNewAmountLabel => 'Your owned amount after the change';
+
+  @override
+  String get ownershipSaveAction => 'Save ownership change';
+
+  @override
+  String get ownershipSaved => 'Ownership change saved.';
+
+  @override
+  String get setupArchived => 'Archived';
+
+  @override
+  String get overviewSettings => 'Settings and data';
+
+  @override
+  String get settingsTitle => 'Settings and data';
+
+  @override
+  String get settingsStorage =>
+      'Your data is stored only on this device, encrypted, and excluded from device backups.';
+
+  @override
+  String get deleteDataHeading => 'Delete all data on this device';
+
+  @override
+  String get deleteDataExplanation =>
+      'This permanently removes every account, entry, draft and setting this app stored on this device, and its encryption key. It can\'t be undone, and there is no backup to restore from.';
+
+  @override
+  String get deleteDataDistinct =>
+      'This is not the same as voiding a record or archiving an account, which keep your history.';
+
+  @override
+  String get deletionSeparateCopies =>
+      'Original photos and files you exported are stored separately and are not removed.';
+
+  @override
+  String get deleteDataAction => 'Delete all data';
+
+  @override
+  String get deleteDataConfirmTitle => 'Delete all data?';
+
+  @override
+  String get deleteDataUnderstand => 'I understand this can\'t be undone';
+
+  @override
+  String get auditMissing =>
+      'This record can\'t be found. It may have been changed elsewhere; go back and open it again.';
+
+  @override
+  String get accountEditSelectionAction => 'Change the counted amount';
+
+  @override
+  String draftUnfinished(String what) {
+    return '$what: not finished';
+  }
+
+  @override
+  String salePreSaleValue(String date, String amount) {
+    return 'Value before the sale on $date, from your records (with the same-day movements you placed before it): $amount';
+  }
+
+  @override
+  String get reviewKeepTooHigh =>
+      'This amount is more than the current balance, so it can\'t be confirmed again. Use the full balance or change the amount.';
+
+  @override
+  String previewWealthKnown(String before, String after) {
+    return 'Known recorded wealth (incomplete, unknown amounts not counted): $before → $after';
+  }
+
+  @override
+  String fieldLengthCounter(String current, String max) {
+    return '$current/$max';
+  }
+
+  @override
+  String get correctionRateHeading => 'Exchange rate you supplied';
+
+  @override
+  String get correctionRateKeep => 'Keep this rate';
+
+  @override
+  String get correctionRateEdit => 'Enter the rate for the record\'s date';
+
+  @override
+  String get correctionRateRemove =>
+      'Remove the rate (the rate implied by the two amounts stays)';
+
+  @override
+  String correctionRateDated(String date) {
+    return 'This rate is dated $date and applies only to that date. For the new date, enter that day\'s rate or remove it.';
+  }
+
+  @override
+  String ownershipOwnedOn(String date, String balance) {
+    return 'Owned on $date: $balance';
+  }
+
+  @override
+  String get correctionMaybeSaved =>
+      'Saving couldn\'t be confirmed, so it may already be saved. Check the record\'s history, or try again: it is never saved twice.';
+}
