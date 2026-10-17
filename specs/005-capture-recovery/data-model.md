@@ -219,3 +219,9 @@ Header row of stable IDs; display-language text appears only in values.
   - `encryption`: `none — this file is not an encrypted backup`.
 
 Unknown or incomplete values are empty with a `*_status` value; never `0`. Every user-text cell passes the formula-injection guard from the plan.
+
+T020 implementation notes (2026-10-17, `reports/domain/csv_writer.dart`):
+
+- The `prototype` row holds `true`/`false`. Its text goes in a separate `prototype_notice` row, present only while `prototype` is true, because a row has only `key` and `value`.
+- `generated_at` is a UTC instant to the second (`2026-10-17T09:30:05Z`); `language` is a two-letter code.
+- The guard prefix `'` stays visible in spreadsheet apps. A leading space or a full-width sign is not guarded. Details and the BOM rationale: [validation/ports-and-csv.md](validation/ports-and-csv.md#decisions).

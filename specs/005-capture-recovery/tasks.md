@@ -2,7 +2,7 @@
 
 **Feature:** 005-capture-recovery  
 **Generated:** 2026-10-17  
-**Status:** In progress. T001, T002, T005, T006, T007 and T012 are complete (host only); 25 tasks are unchecked. No dependency is installed or approved by this document.
+**Status:** In progress. T001, T002, T004, T005, T006, T007, T012 and T020 are complete (host only); 23 tasks are unchecked. No dependency is installed or approved by this document.
 
 **Inputs:**
 
@@ -82,7 +82,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 
     Done with no destructive fallback, regenerated Drift code and all 002 host suites still green.
 
-- [ ] T004 Define ports, production placeholder adapters and test fakes.
+- [x] T004 Define ports, production placeholder adapters and test fakes.
   - Files: `apps/mobile/lib/features/capture/application/ports.dart`, `apps/mobile/lib/features/capture/adapters/manual_entry_ocr.dart`, `apps/mobile/lib/features/capture/adapters/unavailable_image_source.dart`, `apps/mobile/lib/features/recovery/application/ports.dart`, `apps/mobile/lib/features/recovery/adapters/app_private_delivery.dart`, `apps/mobile/lib/features/reports/application/ports.dart`, `apps/mobile/test/support/fake_capture_ports.dart`, `apps/mobile/test/support/fake_recovery_ports.dart`, `apps/mobile/test/domain/ports_contract_test.dart`.
   - Depends: T003. Trace: FR-002, FR-008, FR-015, FR-027; ACC-04.
   - Verify / done: write the contract tests first. They cover:
@@ -94,6 +94,13 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - fakes can script each outcome, including permission limited, denied, revoked and cancelled.
 
     Done with no package import beyond current dependencies and no adapter that opens a socket.
+  - Evidence (2026-10-17): **host only**. Built ahead of T003 by user direction; the ports need nothing from schema v2. Test-first: `flutter test test/domain/ports_contract_test.dart` first failed to load, then passed 20/20. Every listed case passes:
+    - sealed, exhaustively switched results whose refusals hold only an enum code, with no message, error or stack-trace field (source scan) and OCR text never in `toString`;
+    - `ManualEntryOcr` → `unavailable` (on-device), `UnavailableImageSource` → `unavailable` for pick, share intake and discovery, `AppPrivateDelivery` → `notAvailableInThisBuild`;
+    - `requireOnDeviceOcr` throws for `onDevice: false` and uses no `assert`;
+    - `FakeImageSource`, `FakeOcr`, `FakeDelivery` and `FakeDocumentImport` script every outcome, including limited, denied, revoked and cancelled.
+
+    Port and adapter files import only `dart:typed_data` and relative files, with no `Socket`, `HttpClient` or `MethodChannel`. `PaymentHistorySource`/`AssessmentReportSource` are **not** declared: 004 T014 owns them and has not landed, so `reports/application/ports.dart` holds only `PdfRendererPort` and a note. Added beyond the file list: `recovery/adapters/unavailable_document_import.dart`, the production `DocumentImportPort` placeholder. Full host suite: 1170/1170. `flutter analyze` is clean, and `dart format` changed 0 files. Details: `validation/ports-and-csv.md`.
 
 ## Phase 2 — Capture inbox
 
@@ -338,7 +345,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 
     Done with no new money arithmetic outside 002 projections.
 
-- [ ] T020 [US5] Implement the CSV writer.
+- [x] T020 [US5] Implement the CSV writer.
   - Files: `apps/mobile/lib/features/reports/domain/csv_writer.dart`, `apps/mobile/test/domain/csv_writer_test.dart`.
   - Depends: T019. Trace: FR-021; ACC-11.
   - Verify / done: test first.
@@ -349,6 +356,16 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - Unknown values are empty plus a status, never `0`.
     - The formula guard prefixes `=`, `+`, `-`, `@`, TAB and CR.
     - Thai text is preserved.
+  - Evidence (2026-10-17): **host only**. Built ahead of T019 by user direction as a generic encoder; T019 chooses the rows. Test-first: `flutter test test/domain/csv_writer_test.dart` first failed to load, then passed 20/20. Every listed case passes:
+    - BOM `EF BB BF`, CRLF after every record and no bare LF;
+    - comma, quote, LF, CRLF and lone CR round-trip through a strict RFC 4180 parser in the test;
+    - stable header IDs (`record_type,key,value` plus the data-model summary/history columns) and `meta` rows first: scope statement, selection label, generated-at, as-of, language, app version, `prototype`, `prototype_notice` and `encryption` ("not an encrypted backup");
+    - THB `1250.00`/`0.05` and JPY `1250`, with int64-maximum amounts exact, negatives rejected and no `double` (source scan);
+    - unknown values are an empty cell plus a status, never `0`;
+    - the guard prefixes `'` to `=`, `+`, `-`, `@`, TAB and CR, including `meta` text;
+    - Thai text is preserved byte for byte.
+
+    The writer streams one chunk per record into a `Sink<List<int>>`; `encodeCsv` builds bytes in memory and nothing writes a file. A mutation check (guard without CR, no BOM, CR unquoted) fails the suite. Decisions on the guard, the BOM and `prototype_notice`: `validation/ports-and-csv.md`.
 
 - [ ] T021 [US5] Build the reports screens and the export flow with warning and delivery port.
   - Files: `apps/mobile/lib/features/reports/presentation/reports_screen.dart`, `apps/mobile/lib/features/reports/presentation/export_sheet.dart`, `apps/mobile/lib/l10n/app_en.arb`, `apps/mobile/lib/l10n/app_th.arb`, `apps/mobile/test/presentation/reports_test.dart`.
