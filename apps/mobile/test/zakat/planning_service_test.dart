@@ -683,6 +683,7 @@ void main() {
           store: _FixedSession(session),
           clock: _DateClock(seed.lastDate),
           ids: CounterIds(),
+          build: PlanningBuild.syntheticPrototype,
         );
         final watch = Stopwatch()..start();
         final states = <PlanningEvaluationState>[];

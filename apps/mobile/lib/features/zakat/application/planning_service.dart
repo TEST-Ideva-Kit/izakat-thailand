@@ -251,7 +251,7 @@ class ZakatPlanningService {
     required this._store,
     required this._clock,
     required this._ids,
-    this._build = PlanningBuild.syntheticPrototype,
+    required this._build,
     PolicyVersion? policy,
     this._currencies = CurrencyRegistry.bundled,
     this._executor = isolateExecutor,

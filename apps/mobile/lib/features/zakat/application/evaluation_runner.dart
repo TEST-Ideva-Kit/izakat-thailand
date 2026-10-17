@@ -9,7 +9,7 @@
 /// published view mixes revisions. While a run is pending the previous
 /// view is shown as `updating`. A failed read is `storageUnavailable`; an
 /// evaluator exception is `evaluationFailed` (no retry loop: only a later
-/// commit starts another run). States carry codes only, never amounts or
+/// commit, including one during the failed run, starts another run). States carry codes only, never amounts or
 /// platform text. Pure Dart: no Flutter, database or network.
 library;
 
@@ -196,7 +196,8 @@ class EvaluationRunner {
             PlanningUnavailableCode.storageUnavailable,
           ),
         );
-        return;
+        // Ends the loop unless a commit arrived during the failed run.
+        continue;
       }
       if (_dirty) continue;
       final PlanningEvaluation view;
@@ -208,7 +209,7 @@ class EvaluationRunner {
             PlanningUnavailableCode.evaluationFailed,
           ),
         );
-        return;
+        continue;
       }
       final EvaluationKey now;
       try {
@@ -219,7 +220,7 @@ class EvaluationRunner {
             PlanningUnavailableCode.storageUnavailable,
           ),
         );
-        return;
+        continue;
       }
       if (_dirty || now != run.key) {
         // Stale: a commit happened during the run. Discard and run again.

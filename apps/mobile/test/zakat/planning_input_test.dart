@@ -11,6 +11,7 @@ import 'package:mobile/features/ledger/domain/aggregation.dart';
 import 'package:mobile/features/ledger/domain/ledger_models.dart';
 import 'package:mobile/features/ledger/domain/selections.dart';
 import 'package:mobile/features/zakat/application/planning_models.dart';
+import 'package:mobile/features/zakat/application/policy_evaluator.dart';
 import 'package:mobile/features/zakat/application/policy_input_assembler.dart';
 import 'package:mobile/features/zakat/domain/benchmark.dart';
 import 'package:mobile/features/zakat/domain/hawl_evaluator.dart';
@@ -430,6 +431,61 @@ void main() {
         (p) => p.date.gregorian == d('2026-01-06'),
       );
       expect(atSelection.base, satang(40000000));
+    });
+
+    // Final review F2: a backdated expense leaves a specified amount above
+    // the owned balance on its own date; the input stays available.
+    test('a specified amount above the owned balance on its date is '
+        'undecided with a stale ledgerReviewOpen issue, so the view needs '
+        'review instead of being unavailable', () {
+      final ledger = LedgerBuilder()..account('bank');
+      ledger
+        ..opening('o', 'bank', 10000000, dateOnlyOn('2026-01-01'))
+        ..select(
+          's',
+          'bank',
+          '2026-01-05',
+          SelectionMode.specified,
+          specified: 9000000,
+        )
+        ..expense('late', 'bank', 5000000, dateOnlyOn('2026-01-03'));
+      final result = assemblePolicyInput(
+        ledger.history('2026-01-10'),
+        planning: PlanningInputs(benchmarks: [price('2026-01-01')]),
+      );
+      final input = assembled(result);
+      final selection = input.input.selections.single;
+      expect(selection.mode, SelectionMode.undecided);
+      expect(selection.specifiedAmount, isNull);
+      expect(
+        input.issues,
+        contains(
+          const PlanningInputIssue(PlanningInputIssueCode.ledgerReviewOpen, [
+            'staleSelection',
+            'bank',
+            '2026-01-05',
+          ]),
+        ),
+      );
+      final view = evaluatePlanning(result);
+      expect(view.inputErrors, isEmpty);
+      expect(view.result, isNotNull);
+      expect(view.displayStatus, ZakatStatus.needsReview);
+
+      // The same amount within the owned balance stays specified.
+      final fits = LedgerBuilder()..account('bank');
+      fits
+        ..opening('o', 'bank', 10000000, dateOnlyOn('2026-01-01'))
+        ..select(
+          's',
+          'bank',
+          '2026-01-05',
+          SelectionMode.specified,
+          specified: 9000000,
+        );
+      final kept = assembled(assemblePolicyInput(fits.history('2026-01-10')));
+      expect(kept.input.selections.single.mode, SelectionMode.specified);
+      expect(codes(kept), isEmpty);
     });
 
     test('a selection correction never conflicts; conflicting same-date '

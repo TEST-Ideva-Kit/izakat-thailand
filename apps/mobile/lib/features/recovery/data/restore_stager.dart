@@ -195,10 +195,14 @@ class RestoreStager {
     // V4–V6 on a background isolate (KDF and integrity check).
     final passphrase = key.use(Uint8List.fromList);
     final kdfIter = header.kdfIter;
-    final facts = await Isolate.run(
-      () => _readPayload(payloadPath, passphrase, kdfIter),
-    );
-    passphrase.fillRange(0, passphrase.length, 0);
+    final _PayloadFacts facts;
+    try {
+      facts = await Isolate.run(
+        () => _readPayload(payloadPath, passphrase, kdfIter),
+      );
+    } finally {
+      passphrase.fillRange(0, passphrase.length, 0);
+    }
     await _step('validate');
     final failure = facts.failure;
     if (failure != null) return StageFailed(failure);

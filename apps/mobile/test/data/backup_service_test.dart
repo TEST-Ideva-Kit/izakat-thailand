@@ -8,6 +8,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/app/storage_lifecycle.dart';
@@ -21,6 +22,7 @@ import 'package:mobile/features/recovery/data/restore_stager.dart';
 import 'package:mobile/features/recovery/domain/backup_container.dart';
 import 'package:mobile/features/recovery/domain/backup_manifest.dart';
 import 'package:mobile/features/recovery/domain/recovery_outcomes.dart';
+import 'package:mobile/platform/key_store.dart';
 import 'package:path/path.dart' as p;
 
 import '../fixtures/ledger_cases.dart';
@@ -239,6 +241,70 @@ void main() {
     );
   });
 
+  // Final review F7.
+  test('a failure removing the oldest backup after the new one is verified '
+      'still reports verified, with one history row', () async {
+    final h = await open();
+    addTearDown(h.dispose);
+    final names = <String>[];
+    for (var i = 0; i < maxVerifiedBackups; i++) {
+      final key = newPassphraseKey();
+      final result = await h.backupService().createBackup(key);
+      key.dispose();
+      expect(result.outcome, BackupOutcome.verified);
+      names.add(result.name!);
+    }
+    final history = RecordingHistory();
+    final key = newPassphraseKey();
+    final result = await h
+        .backupService(
+          history: history,
+          onStep: (step) async {
+            if (step != 'history') return;
+            // The oldest can no longer be deleted as a file.
+            final oldest = h.outbox.fileFor(names.first).path;
+            File(oldest).deleteSync();
+            Directory(oldest).createSync();
+            File(p.join(oldest, 'keep')).writeAsStringSync('x');
+          },
+        )
+        .createBackup(key, replaceOldest: true);
+    key.dispose();
+    expect(result.outcome, BackupOutcome.verified);
+    expect(result.name, isNotNull);
+    expect(result.removedName, isNull);
+    expect(history.entries.single.outcome, BackupOutcome.verified);
+    expect(history.entries.single.outboxName, result.name);
+    expect(
+      [for (final e in await h.outbox.list()) e.name],
+      [...names.skip(1), result.name],
+    );
+  });
+
+  // Final review F8.
+  test('the device key copy is zero-filled when the backup fails before '
+      'the snapshot', () async {
+    final h = await open();
+    addTearDown(h.dispose);
+    final keys = _CapturingKeyStore(h.keyStore);
+    final service = BackupService(
+      store: h.lifecycle,
+      files: h.files,
+      keyStore: keys,
+      clock: h.clock,
+      appVersion: testAppVersion,
+      kdfIter: fastKdfIter,
+    );
+    // A disposed passphrase key throws when read, after the device key.
+    final key = newPassphraseKey()..dispose();
+    final result = await service.createBackup(key);
+    expect(result.outcome, isNot(BackupOutcome.verified));
+    final deviceKey = keys.handedOut.single;
+    expect(deviceKey, isNotEmpty);
+    expect(deviceKey.every((b) => b == 0), isTrue);
+    expect(h.listUnder('outbox'), isEmpty);
+  });
+
   test('locked or backgrounded: storageUnavailable, nothing written', () async {
     final h = await open();
     addTearDown(h.dispose);
@@ -405,4 +471,30 @@ void main() {
     );
     expect(watch.elapsed, lessThan(const Duration(seconds: 30)));
   });
+}
+
+/// Delegates to [inner] and keeps every key buffer it hands out, so a test
+/// can check that the service zero-filled its copy.
+final class _CapturingKeyStore implements KeyStore {
+  _CapturingKeyStore(this.inner);
+
+  final KeyStore inner;
+  final List<Uint8List> handedOut = [];
+
+  @override
+  Future<KeyReadResult> read(String alias) async {
+    final result = await inner.read(alias);
+    if (result is KeyPresent) handedOut.add(result.key);
+    return result;
+  }
+
+  @override
+  Future<KeyWriteResult> write(String alias, Uint8List key) =>
+      inner.write(alias, key);
+
+  @override
+  Future<KeyAliasListResult> listDatasetAliases() => inner.listDatasetAliases();
+
+  @override
+  Future<KeyDeleteResult> delete(String alias) => inner.delete(alias);
 }

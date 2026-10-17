@@ -56,3 +56,12 @@ Recorded for review; each is the more conservative reading.
 
 - 002: `LedgerRepository.readSnapshotWith` (one read transaction for the snapshot and receipt kinds), `LedgerQueries.historyRows`, `LedgerService.readHistorySnapshot`, new `ledger_history.dart`. No schema change, no write path changed.
 - 003: one line in `test/zakat/policy_test.dart` scopes its purity scan to `lib/features/zakat/domain` (gap G4 in [prerequisites.md](prerequisites.md)). No 003 `lib/` file changed.
+
+## Final review fixes (2026-10-18)
+
+Each fix has a test that failed first. Full host suite after the fixes: **1645/1645 passed** (1636 before, 9 new), `flutter analyze` clean.
+
+- **F2, stale specified selection.** A backdated movement could leave a specified amount above the owned balance on the selection's own date. `PolicyInput.validate` then rejected the whole input and the planning view went blank. The assembler now compares the amount with the 002 balance on that date. If the amount is larger or the balance is unknown, the selection is passed on as `undecided` and `ledgerReviewOpen` (`staleSelection`, account, date) is raised, so the view shows Needs review. Test: `planning_input_test.dart` ("a specified amount above the owned balance on its date ...").
+- **F5, one replay.** `_checkBalances` now calls the domain `applyMovement` and `compareWithinDay` and no longer keeps its own copies. The existing assembler and fixture tests pass unchanged.
+- **F3, fail-closed build.** `ZakatPlanningService` has no default `build`; every caller passes it, with the production default in `AppDependencies.compose`. `flutter analyze` listed the 3 test call sites that relied on the default before they were updated.
+- **F6, runner.** A commit that arrives while a read, evaluation or key check fails is no longer dropped. The runner publishes the failure, then runs again. Test: `test/zakat/evaluation_runner_test.dart`, 3 tests.

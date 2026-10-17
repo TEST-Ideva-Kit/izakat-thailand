@@ -98,9 +98,14 @@ final class RestoreRefused extends RestoreReplaceResult {
 /// The restore did not complete; the old dataset is live, or (if even the
 /// rollback could not finish) the journal resumes at the next launch.
 final class RestoreFailed extends RestoreReplaceResult {
-  const RestoreFailed(this.outcome);
+  const RestoreFailed(this.outcome, {this.beforeS0 = false});
 
   final RecoveryOutcome outcome;
+
+  /// The failure came before S0 (no journal was written): the staged copy
+  /// is still in place and the caller removes it. After S0 the journal owns
+  /// staging, which may hold the previous dataset; never remove it then.
+  final bool beforeS0;
 
   @override
   String toString() => 'RestoreFailed(${outcome.name})';
@@ -220,7 +225,7 @@ class RestoreSwap implements DatasetMaintenance {
     } on _HookAbort {
       rethrow;
     } on Object {
-      return const RestoreFailed(RecoveryOutcome.ioFailure);
+      return const RestoreFailed(RecoveryOutcome.ioFailure, beforeS0: true);
     }
     if (expectedIdentity != null &&
         (expectedIdentity.datasetId != old.datasetId ||
@@ -241,7 +246,7 @@ class RestoreSwap implements DatasetMaintenance {
     try {
       await _files.writeMarker(old.withRestore(journal).encode());
     } on Object {
-      return const RestoreFailed(RecoveryOutcome.ioFailure);
+      return const RestoreFailed(RecoveryOutcome.ioFailure, beforeS0: true);
     }
     await _step('s0');
 

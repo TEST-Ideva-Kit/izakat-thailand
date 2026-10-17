@@ -175,6 +175,14 @@ Test support: `RecoveryHarness.stager` passes the build's `knownPolicies` as kno
 | `flutter analyze` | No issues found |
 | `dart format --output=none --set-exit-if-changed lib test integration_test` | 0 changed |
 
+## Final review fixes (2026-10-18)
+
+Each fix has a test that failed first, except the stager wipe (see below). Full host suite after the fixes: **1645/1645 passed**, `flutter analyze` clean.
+
+- **F7.** If removing the oldest backup fails after the new backup is verified and recorded, the result is still `verified` (with no `removedName`). Before the fix it was `ioFailure` with a second history row. Test: `backup_service_test.dart` ("a failure removing the oldest backup ...").
+- **F8.** `BackupService.createBackup` now zero-fills the device key copy in a `finally` that covers the whole procedure, including failures before the snapshot. Test: `backup_service_test.dart` ("the device key copy is zero-filled ..."), using a capturing key store. `RestoreStager` now zero-fills the passphrase copy in a `finally` around `Isolate.run`, as `restore_swap.dart` does. No host seam makes `Isolate.run` throw, so that change has no dedicated test. The existing restore suites pass.
+- **F9.** `RestoreFailed` now has a `beforeS0` flag, set when the marker read or the S0 marker write fails. The restore screen discards the staged copy only in that case. After S0 the journal owns staging, which may hold the previous dataset. Widget test: `recovery_test.dart` ("a replace that fails before S0 removes the staged copy ...").
+
 ## Not covered (open)
 
 - Device and emulator force-stop at each backup and swap step, and emulator KDF timing (T018, deferred).

@@ -199,8 +199,11 @@ class RestoreViewModel extends ChangeNotifier {
         case RestoreRefused(:final reason):
           refusal = reason;
           await _restore.discard(ready);
-        case RestoreFailed(:final outcome):
+        case RestoreFailed(:final outcome, :final beforeS0):
           failure = outcome;
+          // After S0 the journal owns staging; before it nothing else
+          // removes the staged copy.
+          if (beforeS0) await _restore.discard(ready);
       }
     } on Object {
       failure = RecoveryOutcome.ioFailure;

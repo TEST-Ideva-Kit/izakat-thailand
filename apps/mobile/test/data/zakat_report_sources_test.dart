@@ -337,6 +337,25 @@ void main() {
       expect(kept.lines.map((l) => l.snapshotId), ['snap1']);
     });
 
+    // Final review F4: the status comes from the build's policy, never from
+    // the stored text alone; a contradicting row is corrupt.
+    test('a stored policy status that contradicts the build\'s policy is '
+        'corrupt, never shown as approved', () async {
+      await h.db.customStatement('DROP TRIGGER assessment_snapshots_no_update');
+      await h.db.customStatement(
+        "UPDATE assessment_snapshots SET policy_status = 'approved' "
+        "WHERE id = 'snap1'",
+      );
+      final result = await reports.readAssessments(
+        const AssessmentReportQuery(),
+      );
+      expect(result, isA<ReportUnavailable>(), reason: '$result');
+      expect(
+        (result as ReportUnavailable).reason,
+        ReportUnavailableReason.storageUnavailable,
+      );
+    });
+
     test('both sections are unavailable while the dataset is locked', () async {
       store.locked = true;
       expect(

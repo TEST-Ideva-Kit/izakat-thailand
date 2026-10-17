@@ -814,6 +814,45 @@ void main() {
       }
     });
 
+    // Final review (T024 minor): settle, pay zakat and "not yet paid".
+    test('settlement, pay-zakat and not-yet-paid phrasings', () {
+      for (final (file, sample) in [
+        ('app_en.arb', 'Settle this estimate'),
+        ('app_en.arb', 'Time to settle'),
+        ('app_en.arb', 'Pay zakat'),
+        ('app_en.arb', 'Pay your zakat today'),
+        ('app_en.arb', 'pay  your Zakat'),
+        ('app_th.arb', 'ยังไม่จ่าย'),
+        ('app_th.arb', 'ยังไม่ชำระ'),
+        ('app_th.arb', 'ยังไม่ได้จ่ายซะกาต'),
+        ('app_th.arb', 'ยังไม่ได้ ชำระ'),
+        ('app_th.arb', 'ยังไม่\u200Bได้จ่าย'),
+      ]) {
+        expect(
+          _wordingViolations(withMessage(file, 'zakatPlanningSample', sample)),
+          ['$file zakatPlanningSample: obligation claim'],
+          reason: sample,
+        );
+        expect(_wordingViolations(withMessage(file, 'ledgerSample', sample)), [
+          '$file ledgerSample: obligation claim',
+        ], reason: sample);
+      }
+      for (final sample in [
+        'Settlement date',
+        'Unsettled',
+        'Payment of zakat recorded',
+        'Prepay zakat',
+      ]) {
+        expect(
+          _wordingViolations(
+            withMessage('app_en.arb', 'zakatPlanningSample', sample),
+          ),
+          isEmpty,
+          reason: sample,
+        );
+      }
+    });
+
     test('an obligation claim outside the namespace, and a changed negated '
         'disclaimer', () {
       for (final (file, sample) in [

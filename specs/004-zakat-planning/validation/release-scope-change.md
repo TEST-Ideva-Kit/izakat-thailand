@@ -144,6 +144,10 @@ A second independent pass over the round 1 fixes (after 005 `541fcf6` added the 
 - `flutter gen-l10n` ok; `flutter analyze`: no issues; `dart format` on hand-written changed files: 0 changed.
 - Full `flutter test`: **1636 passed, 0 failed** (baseline 1632 at `541fcf6`; +4 release-scope tests; the known flakes did not occur).
 
+## Final review fixes (2026-10-18)
+
+`obligationClaims` (`test/support/scope_wording.dart`) now also rejects EN `\bsettle\b` and `\bpay (?:your )?zakat\b`, and TH `ยังไม่(?:ได้)?(?:จ่าย|ชำระ)`. The new self-check in `release_scope_test.dart` ("settlement, pay-zakat and not-yet-paid phrasings") failed first. It injects samples, including spacing and zero-width variants, and checks that "Settlement date", "Unsettled", "Payment of zakat recorded" and "Prepay zakat" are not flagged. No shipped ARB string matches the new patterns, so no string was reworded and no disclaimer was pinned. The new Thai pattern also needs the native reviewer (T026). Full host suite: 1645/1645 passed.
+
 ## Reviewer request (T024 — open)
 
 A reviewer who did not write T015 checks, and records findings here. First review done 2026-10-18 (findings 1–10 above, all resolved); round 2 done 2026-10-18 (R1, R2, m1, m2 and rule 8 above, all resolved); a **re-review of the round 2 fixes** is still needed before these boxes are ticked:

@@ -1,5 +1,5 @@
 // Release-scope wording matchers (002 T035, 004 T015 D-13, hardened after
-// the T024 review). One copy, shared by test/release_scope_test.dart (ARB
+// the T024 review and the 2026-10-18 final review). One copy, shared by test/release_scope_test.dart (ARB
 // values and route names) and test/presentation/zakat_planning_test.dart
 // (rendered text). Values are normalized with [normalizeWording] before
 // matching. `\b` is used on English alternatives only: Dart's `\b` is
@@ -31,13 +31,14 @@ final RegExp obligationClaims = RegExp(
   r'\bpay (?:\d|\{|฿|thb)|paid in full|fully paid|required zakat|'
   r'overdue|unpaid|\bdues\b|\bliable\b|'
   r'(?:payment|zakat) (?:is )?(?:now )?required|'
+  r'\bsettle\b|\bpay (?:your )?zakat\b|'
   // Thai.
   r'คุณต้องจ่าย|ต้องจ่าย|ต้องชำระ|ค้างจ่าย|ค้างชำระ|ค้าง|จ่ายทันที|'
   r'ชำระทันที|จ่ายครบ|ชำระครบ|ได้รับการยอมรับ|ได้รับการรับรอง|รับรองแล้ว|'
   r'ภาระ|หนี้|ควรจ่าย|ควรชำระ|ต้องออก|ออกซะกาต|ครบกำหนด|กำหนดจ่าย|'
   r'วาญิบ|วาจิบ|ฟัรฎู|(?:จ่าย|ชำระ) ?(?:\d|\{|฿)|'
   r'(?:จ่าย|ชำระ|ออก).{0,20}ครบถ้วน|ชำระเรียบร้อย|ถึงเวลาจ่าย|ถึงเวลาชำระ|'
-  r'ต้อง(?:ให้|บริจาค)|ฟัรดู',
+  r'ต้อง(?:ให้|บริจาค)|ฟัรดู|ยังไม่(?:ได้)?(?:จ่าย|ชำระ)',
   caseSensitive: false,
 );
 

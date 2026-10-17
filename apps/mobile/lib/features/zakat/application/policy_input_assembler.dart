@@ -709,6 +709,18 @@ final class _Assembler {
             key = 'none';
             selectionId = 'none:${id.value}@${date.toIso()}';
             mode = SelectionMode.undecided;
+          } else if (_staleOn(id, date, governing.specifiedAmount)) {
+            // A backdated movement left the specified amount above the
+            // owned balance (or the balance is unknown): stale, so
+            // undecided rather than an input the policy would reject.
+            key = 'stale:${governing.id}';
+            selectionId = 'stale:${governing.id}@${date.toIso()}';
+            mode = SelectionMode.undecided;
+            _issue(PlanningInputIssueCode.ledgerReviewOpen, [
+              ReviewIssueCode.staleSelection.name,
+              id.value,
+              date.toIso(),
+            ]);
           } else {
             key = 'sel:${governing.id}';
             selectionId = 'sel:${governing.id}@${date.toIso()}';
@@ -731,6 +743,17 @@ final class _Assembler {
         );
       }
     }
+  }
+
+  /// Whether a [specified] amount exceeds the 002 owned balance of
+  /// [account] on [date], or that balance is unknown.
+  bool _staleOn(AccountId account, CalendarDate date, Money? specified) {
+    if (specified == null) return false;
+    return switch (h.balanceAt(account, date)) {
+      KnownBalance(:final amount) =>
+        specified.wideMinorUnits > amount.wideMinorUnits,
+      UnknownBalance() => true,
+    };
   }
 
   bool _excludedOn(String account, CalendarDate date) {
@@ -810,26 +833,11 @@ final class _Assembler {
     final reportedUnknown = <String>{};
     final reportedMismatch = <String>{};
     for (final date in byDate.keys.toList()..sort()) {
-      final day = byDate[date]!..sort(_dayOrder);
+      final day = byDate[date]!..sort(compareWithinDay);
       final touched = <String>{};
       for (final f in day) {
         touched.addAll(f.accounts);
-        switch (f.kind) {
-          case MovementKind.transfer:
-            running[f.fromAccountId!] =
-                (running[f.fromAccountId!] ?? BigInt.zero) -
-                f.amount!.wideMinorUnits;
-            running[f.toAccountId!] =
-                (running[f.toAccountId!] ?? BigInt.zero) +
-                f.toAmount!.wideMinorUnits;
-          case MovementKind.valuation || MovementKind.reconciliation:
-            running[f.accountId!] = f.target!.wideMinorUnits;
-          default:
-            final current = running[f.accountId!] ?? BigInt.zero;
-            running[f.accountId!] = f.kind.isDecrease
-                ? current - f.amount!.wideMinorUnits
-                : current + f.amount!.wideMinorUnits;
-        }
+        applyMovement(running, f);
       }
       for (final account in touched.toList()..sort()) {
         if (_excludedOn(account, date)) continue;
@@ -854,20 +862,5 @@ final class _Assembler {
         }
       }
     }
-  }
-
-  /// The 003 evaluator's same-day order.
-  static int _dayOrder(MovementFact a, MovementFact b) {
-    int rank(MovementFact m) => m.effective.instantUtc != null
-        ? 0
-        : m.kind.isTarget
-        ? 2
-        : 1;
-    final byRank = rank(a).compareTo(rank(b));
-    if (byRank != 0) return byRank;
-    final ia = a.effective.instantUtc;
-    final ib = b.effective.instantUtc;
-    if (ia != null && ib != null && ia != ib) return ia.compareTo(ib);
-    return a.id.compareTo(b.id);
   }
 }

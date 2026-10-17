@@ -22,6 +22,7 @@ import 'package:mobile/features/ledger/domain/transfers.dart';
 import 'package:mobile/features/zakat/application/benchmark_records.dart';
 import 'package:mobile/features/zakat/application/evaluation_runner.dart';
 import 'package:mobile/features/zakat/application/planning_commands.dart';
+import 'package:mobile/features/zakat/application/planning_availability.dart';
 import 'package:mobile/features/zakat/application/planning_service.dart';
 import 'package:mobile/features/zakat/domain/policy_result.dart';
 
@@ -56,6 +57,7 @@ final class ServiceWorld {
       store: store,
       clock: clock,
       ids: ids,
+      build: PlanningBuild.syntheticPrototype,
       executor: isolateExecutor,
     );
   }

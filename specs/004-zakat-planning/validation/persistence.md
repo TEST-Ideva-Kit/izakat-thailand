@@ -67,3 +67,7 @@ Flutter 3.47.7, Dart 3.13.5, Drift 2.34.0, sqlite3 3.7.0 (SQLite3MultipleCiphers
 - 002: `ledger_database.dart` (planning tables, `planningTables`, `nowUtcMicros`), `migrations.dart` (v2 step, triggers, `schemaTriggersFor`, version-aware creation and `beforeOpen`), `ledger_repository.dart` (`transact`, `LedgerTransaction`, `LedgerWriteRejected`; `submit` shares the in-transaction code), regenerated `ledger_database.g.dart`.
 - 002 tests: `test/data/migrations_test.dart` and `test/support/lifecycle_scenarios.dart` now use a test-only step one version above the shipped schema (previously hard-coded v2); no assertion was relaxed.
 - 004 T009 file `snapshots.dart`: public `decodeEnumList` and `decodeIssueList` for stored code lists.
+
+## Final review fixes (2026-10-18)
+
+- **F4, report policy status.** The 005 assessment report adapter (`planning_sources.dart`) now takes the approval status from the build's policy (`policyById(id)?.status`), as the planning queries do. A stored `policy_status` that contradicts that policy is `LedgerDataCorrupt`, and the report returns `storageUnavailable`. An approved label is never shown on the strength of the stored text. Test: `zakat_report_sources_test.dart` ("a stored policy status that contradicts ..."). It crafts the row by dropping the append-only trigger, and it failed first. Full host suite: 1645/1645 passed.

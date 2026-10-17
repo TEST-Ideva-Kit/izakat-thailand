@@ -13,11 +13,14 @@ import '../../../core/money/currency_registry.dart';
 import '../../../core/money/money.dart';
 import '../../../core/time/effective_date.dart';
 import '../../ledger/application/ports.dart';
+import '../../ledger/data/ledger_mapping.dart';
 import '../application/payments.dart';
 import '../application/planning_commands.dart';
 import '../application/planning_models.dart';
 import '../application/planning_ports.dart';
+import '../application/policy_evaluator.dart';
 import '../application/snapshots.dart';
+import '../domain/policy_version.dart';
 import 'planning_repository.dart';
 
 /// Reads the ledger and planning state of the open session, or null while
@@ -141,9 +144,17 @@ final class LedgerAssessmentReportSource implements AssessmentReportSource {
           final byDate = a.snapshot.asOfDate.compareTo(b.snapshot.asOfDate);
           return byDate != 0 ? byDate : a.id.compareTo(b.id);
         });
+    final List<AssessmentReportView> views;
+    try {
+      views = [for (final s in selected) _view(s, state)];
+    } on LedgerDataCorrupt {
+      return const AssessmentReportUnavailable(
+        PlanningSourceUnavailable.storageUnavailable,
+      );
+    }
     return AssessmentReportAvailable(
       planningRevision: read.planningRevision,
-      assessments: [for (final s in selected) _view(s, state)],
+      assessments: views,
     );
   }
 
@@ -173,6 +184,20 @@ String _ledgerEvidenceId(String policyRateId) =>
 Money _money(Currency currency, int minor) =>
     Money(currency, minorUnits: minor);
 
+/// The approval status of [stored]'s policy as this build implements it.
+/// A stored status that contradicts it is corrupt (`LedgerDataCorrupt`).
+PolicyApprovalStatus _policyStatusOf(StoredSnapshot stored) {
+  final policy = policyById(stored.snapshot.policyId);
+  if (policy == null) return PolicyApprovalStatus.unknownToBuild;
+  if (stored.storedPolicyStatus != policy.status.name) {
+    throw const LedgerDataCorrupt('policyStatus');
+  }
+  return switch (policy.status) {
+    PolicyStatus.approved => PolicyApprovalStatus.approved,
+    PolicyStatus.unapproved => PolicyApprovalStatus.unapproved,
+  };
+}
+
 AssessmentReportView _view(StoredSnapshot stored, PlanningState state) {
   final s = stored.snapshot;
   final thb = s.currency;
@@ -183,11 +208,7 @@ AssessmentReportView _view(StoredSnapshot stored, PlanningState state) {
     supersededBySnapshotId: state.supersederOf(s.id)?.id,
     withdrawnReason: stored.withdrawnReason,
     policyId: s.policyId,
-    policyStatus: !stored.knownToBuild
-        ? PolicyApprovalStatus.unknownToBuild
-        : stored.storedPolicyStatus == 'approved'
-        ? PolicyApprovalStatus.approved
-        : PolicyApprovalStatus.unapproved,
+    policyStatus: _policyStatusOf(stored),
     isCertified: s.isCertified,
     conventionId: s.conventionId,
     asOf: s.anniversary,

@@ -279,8 +279,13 @@ class BackupService {
 
       String? removed;
       if (existing.length >= maxVerifiedBackups) {
-        removed = existing.first.name;
-        await _outbox.remove(removed);
+        try {
+          await _outbox.remove(existing.first.name);
+          removed = existing.first.name;
+        } on Object {
+          // The new backup is verified and recorded: the oldest stays
+          // listed and the result is still verified.
+        }
       }
       onProgress?.call(BackupStage.done);
       return BackupResult(
@@ -297,6 +302,9 @@ class BackupService {
         error is _Stop ? error.outcome : _storage(error),
         createdAt,
       );
+    } finally {
+      // Also on a failure before the snapshot (already zero after it).
+      deviceKey.fillRange(0, deviceKey.length, 0);
     }
   }
 

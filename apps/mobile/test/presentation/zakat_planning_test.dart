@@ -89,7 +89,7 @@ final class _RecordingPlanning extends ZakatPlanningService {
     required super.store,
     required super.clock,
     required super.ids,
-    super.build,
+    required super.build,
     super.executor,
   });
 

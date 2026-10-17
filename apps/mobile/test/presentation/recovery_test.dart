@@ -21,6 +21,7 @@ import 'package:mobile/features/recovery/application/restore_service.dart';
 import 'package:mobile/features/recovery/data/backup_history_store.dart';
 import 'package:mobile/features/recovery/data/outbox_store.dart';
 import 'package:mobile/features/recovery/data/restore_stager.dart';
+import 'package:mobile/features/recovery/data/restore_swap.dart';
 import 'package:mobile/features/recovery/domain/backup_manifest.dart';
 import 'package:mobile/features/recovery/domain/passphrase_policy.dart';
 import 'package:mobile/features/recovery/domain/recovery_outcomes.dart';
@@ -28,6 +29,7 @@ import 'package:mobile/features/recovery/presentation/backup_screen.dart';
 import 'package:mobile/features/recovery/presentation/restore_screen.dart';
 import 'package:mobile/features/zakat/application/planning_commands.dart';
 import 'package:mobile/l10n/app_localizations.dart';
+import 'package:mobile/platform/dataset_bootstrap.dart';
 import 'package:mobile/platform/key_store.dart';
 
 import '../support/recovery_harness.dart';
@@ -599,6 +601,46 @@ void main() {
     });
   }
 
+  // Final review F9.
+  testWidgets('a replace that fails before S0 removes the staged copy and '
+      'leaves the dataset unchanged', (tester) async {
+    final l10n = _l10n(const Locale('en'));
+    final h = await _seeded(tester);
+    addTearDown(() => _real(tester, h.dispose));
+    final name = await _backup(tester, h);
+    final before = await _real(tester, h.dumpLive);
+    final identity = h.lifecycle.status.identity;
+    final storage = StorageViewModel(h.lifecycle);
+    addTearDown(storage.dispose);
+    final restore = RestoreService(
+      host: h.lifecycle,
+      stager: h.stager(),
+      // The S0 marker write fails.
+      swap: RestoreSwap(
+        files: _MarkerWriteFails(h.files),
+        keyStore: h.keyStore,
+      ),
+      outbox: h.outbox,
+    );
+    await _pump(
+      tester,
+      (_) => RestoreScreen(restore: restore, storage: storage),
+    );
+    await _until(tester, () => find.byKey(RestoreKeys.entry(name)).exists);
+    await _tap(tester, find.byKey(RestoreKeys.entry(name)));
+    await _enter(tester, find.byKey(RestoreKeys.passphrase), testPassphrase);
+    await _tap(tester, find.byKey(RestoreKeys.check));
+    await _until(tester, () => find.byKey(RestoreKeys.summary).exists);
+    expect(h.listUnder('staging'), isNotEmpty);
+    await _tap(tester, find.byKey(RestoreKeys.replaceUnderstood));
+    await _tap(tester, find.byKey(RestoreKeys.replace));
+    final failed = recoveryOutcomeText(l10n, RecoveryOutcome.ioFailure);
+    await _until(tester, () => find.text(failed).exists);
+    await _until(tester, () => h.listUnder('staging').isEmpty);
+    expect(h.lifecycle.status.identity, identity);
+    expect(await _real(tester, h.dumpLive), before);
+  });
+
   test('the deletion wording names exported files, shared copies and '
       'original photos', () {
     final en = _l10n(const Locale('en')).deletionSeparateCopies.toLowerCase();
@@ -691,4 +733,36 @@ void main() {
 
 extension on Finder {
   bool get exists => evaluate().isNotEmpty;
+}
+
+/// Delegates to [inner] except that every marker write fails.
+final class _MarkerWriteFails implements DatasetFileSystem {
+  _MarkerWriteFails(this.inner);
+
+  final DatasetFileSystem inner;
+
+  @override
+  String get databasePath => inner.databasePath;
+
+  @override
+  String get directoryPath => inner.directoryPath;
+
+  @override
+  Future<MarkerReadResult> readMarker() => inner.readMarker();
+
+  @override
+  Future<void> writeMarker(String contents) async =>
+      throw const FileSystemException('simulated marker write failure');
+
+  @override
+  Future<DatabaseFiles> databaseFiles() => inner.databaseFiles();
+
+  @override
+  Future<List<String>> datasetEntries() => inner.datasetEntries();
+
+  @override
+  Future<void> deleteEntry(String name) => inner.deleteEntry(name);
+
+  @override
+  Future<void> deleteMarker() => inner.deleteMarker();
 }
