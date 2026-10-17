@@ -2,7 +2,7 @@
 
 **Feature:** 005-capture-recovery  
 **Generated:** 2026-10-17  
-**Status:** Not started. All 31 tasks are unchecked. No dependency is installed or approved by this document.
+**Status:** In progress. T001 is complete (host only); 30 tasks are unchecked. No dependency is installed or approved by this document.
 
 **Inputs:**
 
@@ -34,7 +34,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 
 ## Phase 1 — Feasibility and foundation (hard gate)
 
-- [ ] T001 Prove passphrase-keyed backup and re-keyed restore with the bundled SQLite3MultipleCiphers.
+- [x] T001 Prove passphrase-keyed backup and re-keyed restore with the bundled SQLite3MultipleCiphers.
   - Files: `apps/mobile/test/data/backup_crypto_spike_test.dart`, `specs/005-capture-recovery/validation/crypto-spike.md`.
   - Depends: none (002 T016 encrypted schema exists). Trace: FR-011, FR-013, FR-014, FR-016, FR-018; ACC-05, ACC-07, ACC-08.
   - Verify / done: write host tests against a synthetic 002 dataset with known marker strings. The tests must show:
@@ -48,6 +48,14 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     Record page size and reserved-byte compatibility. Measure `kdf_iter` open time on the host, plus on an emulator if available. Optionally measure AEGIS/Argon2id and the ATTACH/`VACUUM INTO` fallbacks for D-05. Record the SQLite3MultipleCiphers documentation checked for the chacha20 KDF and salt.
 
     Done when every check passes and is recorded. Otherwise mark the recovery tasks blocked with the failing evidence.
+  - Evidence (2026-10-17): **host only**; emulator/device runs and emulator KDF timing are deferred per the 2026-10-17 decision. `flutter test test/data/backup_crypto_spike_test.dart` passed 10/10 on SQLite3 Multiple Ciphers 2.5.0 (SQLite 3.53.4). Results:
+    - Forward `Database.backup` from the live file to `chacha20`/`kdf_iter=600000`/`hexkey(utf8)` works.
+    - The wrong passphrase, the default/`64007`/`599999` iteration counts and the device key all fail.
+    - No SQLite magic and no marker appear in the backup bytes, with a positive control.
+    - Five single-bit flips fail.
+    - A reverse backup under a fresh random key opens via `NativeEncryptedDatabaseOpener(openExisting)` and `verifyOpen` with identical tables.
+
+    Page size is 4096 with 32 reserved bytes in both files. Host `kdf_iter=600000` open takes 305–410 ms (median). Keying finding for T012: passphrases beginning `raw:` or `x'`/`X'` bypass PBKDF2 and must be rejected. Also use `nPage: -1`, because the default step sleeps 250 ms per 5 pages. Details: `validation/crypto-spike.md`.
 
 - [ ] T002 Implement streaming SHA-256 without a dependency.
   - Files: `apps/mobile/lib/core/crypto/sha256.dart`, `apps/mobile/test/domain/sha256_test.dart`.
