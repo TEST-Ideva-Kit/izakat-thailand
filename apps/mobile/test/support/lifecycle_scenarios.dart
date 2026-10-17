@@ -60,9 +60,13 @@ final class _Ids implements IdGenerator {
   String newId() => 'lc${(_next++).toString().padLeft(6, '0')}';
 }
 
-const _failingMigration = LedgerMigrationPlan(
-  targetVersion: 2,
-  steps: {2: _failStep},
+/// A test-only step one version above the shipped schema that fails.
+final _failingMigration = LedgerMigrationPlan(
+  targetVersion: LedgerMigrationPlan.current.targetVersion + 1,
+  steps: {
+    ...LedgerMigrationPlan.current.steps,
+    LedgerMigrationPlan.current.targetVersion + 1: _failStep,
+  },
 );
 
 Future<void> _failStep(LedgerDatabase db, Migrator m) async {

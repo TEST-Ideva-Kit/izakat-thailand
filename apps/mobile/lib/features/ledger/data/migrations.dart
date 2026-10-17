@@ -9,10 +9,13 @@
 /// * Fresh creation always builds the latest schema (`createAll`); upgrade
 ///   steps run only on an existing database, one version at a time.
 ///
-/// Schema version 1 is the first shipped schema, so production has no
-/// upgrade steps yet. Migration tests inject a test-only version-2 step to
-/// prove failure, rollback and reopen. Any future shipped upgrade must be
-/// tested against a real database created by the previous release.
+/// Schema version 1 is the first shipped schema. Version 2 adds the 004
+/// Zakat planning tables ([planningSchemaStep]); it is additive and alters no
+/// v1 table. It is tested against a real v1 database fixture
+/// (`test/fixtures/schema_v1_fixture.dart`). Migration tests inject
+/// test-only later steps to prove failure, rollback and reopen. Any future
+/// shipped upgrade must be tested against a real database created by the
+/// previous release.
 library;
 
 import 'package:drift/drift.dart';
@@ -67,9 +70,10 @@ final class LedgerMigrationPlan {
     this.afterCreate,
   });
 
-  /// The shipped plan: the first schema, no upgrades.
+  /// The shipped plan: schema v2 (v1 plus the 004 planning step).
   static const LedgerMigrationPlan current = LedgerMigrationPlan(
-    targetVersion: 1,
+    targetVersion: planningSchemaVersion,
+    steps: {planningSchemaVersion: planningSchemaStep},
   );
 
   final int targetVersion;
@@ -184,6 +188,114 @@ final Map<String, String> ledgerSchemaTriggers = {
       "BEGIN SELECT RAISE(ABORT, 'ledger_identity'); END",
 };
 
+/// The schema version that adds the 004 Zakat planning tables.
+const int planningSchemaVersion = 2;
+
+/// Planning history: these tables accept inserts only.
+const List<String> _planningAppendOnlyTables = [
+  'planning_command_receipts',
+  'benchmark_prices',
+  'benchmark_price_retirements',
+  'start_assertions',
+  'assessment_snapshots',
+  'assessment_contributions',
+  'assessment_benchmarks_used',
+  'assessment_receipts',
+  'snapshot_annotations',
+  'zakat_payment_revisions',
+  'payment_allocations',
+];
+
+/// Child rows of one saved estimate.
+const List<String> _snapshotChildTables = [
+  'assessment_contributions',
+  'assessment_benchmarks_used',
+  'assessment_receipts',
+];
+
+/// Schema-v2 (planning) triggers. They make planning history append-only,
+/// forbid deleting `planning_meta` or a payment, keep the payment pointer on
+/// its latest revision, seal a committed snapshot's child rows and tie
+/// every planning revision bump to exactly one planning receipt. Messages
+/// are fixed, non-financial codes.
+final Map<String, String> planningSchemaTriggers = {
+  for (final table in _planningAppendOnlyTables) ...{
+    '${table}_no_update':
+        'CREATE TRIGGER ${table}_no_update BEFORE UPDATE ON $table '
+        "BEGIN SELECT RAISE(ABORT, 'planning_append_only'); END",
+    '${table}_no_delete':
+        'CREATE TRIGGER ${table}_no_delete BEFORE DELETE ON $table '
+        "BEGIN SELECT RAISE(ABORT, 'planning_append_only'); END",
+  },
+  for (final table in ['planning_meta', 'zakat_payments'])
+    '${table}_no_delete':
+        'CREATE TRIGGER ${table}_no_delete BEFORE DELETE ON $table '
+        "BEGIN SELECT RAISE(ABORT, 'planning_no_delete'); END",
+  for (final event in ['INSERT', 'UPDATE'])
+    'zakat_payments_pointer_${event.toLowerCase()}':
+        'CREATE TRIGGER zakat_payments_pointer_${event.toLowerCase()} '
+        'BEFORE $event ON zakat_payments WHEN NOT EXISTS (SELECT 1 FROM '
+        'zakat_payment_revisions r WHERE r.payment_id = NEW.id AND '
+        'r.revision = NEW.current_revision) OR EXISTS (SELECT 1 FROM '
+        'zakat_payment_revisions r WHERE r.payment_id = NEW.id AND '
+        'r.revision > NEW.current_revision) '
+        "BEGIN SELECT RAISE(ABORT, 'planning_pointer'); END",
+  // A committed snapshot (its command has a receipt) accepts no new child
+  // rows. Inside the writing transaction the receipt is inserted last.
+  for (final table in _snapshotChildTables)
+    '${table}_sealed':
+        'CREATE TRIGGER ${table}_sealed BEFORE INSERT ON $table '
+        'WHEN EXISTS (SELECT 1 FROM assessment_snapshots s JOIN '
+        'planning_command_receipts c ON c.command_id = s.command_id WHERE '
+        's.id = NEW.snapshot_id) '
+        "BEGIN SELECT RAISE(ABORT, 'planning_append_only'); END",
+  'planning_command_receipts_next_revision':
+      'CREATE TRIGGER planning_command_receipts_next_revision BEFORE INSERT '
+      'ON planning_command_receipts WHEN NEW.resulting_planning_revision <> '
+      '(SELECT planning_revision FROM planning_meta WHERE singleton = 1) + 1 '
+      "BEGIN SELECT RAISE(ABORT, 'planning_revision'); END",
+  'planning_meta_revision':
+      'CREATE TRIGGER planning_meta_revision BEFORE UPDATE OF '
+      'planning_revision ON planning_meta WHEN NEW.planning_revision <> '
+      'OLD.planning_revision + 1 OR NOT EXISTS (SELECT 1 FROM '
+      'planning_command_receipts WHERE resulting_planning_revision = '
+      'NEW.planning_revision) '
+      "BEGIN SELECT RAISE(ABORT, 'planning_revision'); END",
+  'planning_meta_identity':
+      'CREATE TRIGGER planning_meta_identity BEFORE UPDATE OF singleton, '
+      'created_at_utc ON planning_meta '
+      "BEGIN SELECT RAISE(ABORT, 'planning_identity'); END",
+};
+
+/// The triggers a database of schema [version] must have.
+Map<String, String> schemaTriggersFor(int version) => {
+  ...ledgerSchemaTriggers,
+  if (version >= planningSchemaVersion) ...planningSchemaTriggers,
+};
+
+/// Schema v2 (004 Zakat planning): creates the planning tables and their
+/// triggers and inserts `planning_meta` at revision 0. Additive: no v1
+/// table, trigger or row is touched. Runs inside the upgrade transaction.
+Future<void> planningSchemaStep(LedgerDatabase db, Migrator m) async {
+  for (final table in db.planningTables) {
+    await m.createTable(table);
+  }
+  for (final statement in planningSchemaTriggers.values) {
+    await db.customStatement(statement);
+  }
+  await _insertPlanningMeta(db, db.nowUtcMicros());
+}
+
+Future<void> _insertPlanningMeta(LedgerDatabase db, int createdAtUtc) => db
+    .into(db.planningMeta)
+    .insert(
+      PlanningMetaCompanion.insert(
+        singleton: const Value(1),
+        planningRevision: 0,
+        createdAtUtc: createdAtUtc,
+      ),
+    );
+
 /// The strategy used by [LedgerDatabase].
 MigrationStrategy ledgerMigrationStrategy(
   LedgerDatabase db, {
@@ -207,8 +319,15 @@ MigrationStrategy ledgerMigrationStrategy(
         throw const LedgerSchemaException(LedgerOpenOutcome.unknownSchema);
       }
       await db.transaction(() async {
-        await m.createAll();
-        for (final statement in ledgerSchemaTriggers.values) {
+        // The latest schema; a test-only plan below v2 gets exactly v1.
+        final planning = db.planningTables.toSet();
+        for (final entity in db.allSchemaEntities) {
+          if (target < planningSchemaVersion && planning.contains(entity)) {
+            continue;
+          }
+          await m.create(entity);
+        }
+        for (final statement in schemaTriggersFor(target).values) {
           await db.customStatement(statement);
         }
         await db
@@ -223,6 +342,9 @@ MigrationStrategy ledgerMigrationStrategy(
                 createdAtUtc: createdAtUtc(),
               ),
             );
+        if (target >= planningSchemaVersion) {
+          await _insertPlanningMeta(db, createdAtUtc());
+        }
         await plan.afterCreate?.call(db);
         await db.customStatement('PRAGMA user_version = $target');
       });
@@ -269,7 +391,11 @@ MigrationStrategy ledgerMigrationStrategy(
           .customSelect("SELECT name FROM sqlite_master WHERE type = 'trigger'")
           .get();
       final names = {for (final t in triggers) t.read<String>('name')};
-      if (!names.containsAll(ledgerSchemaTriggers.keys)) {
+      if (!names.containsAll(schemaTriggersFor(target).keys)) {
+        throw const LedgerSchemaException(LedgerOpenOutcome.integrityFailure);
+      }
+      if (target >= planningSchemaVersion &&
+          (await db.select(db.planningMeta).get()).length != 1) {
         throw const LedgerSchemaException(LedgerOpenOutcome.integrityFailure);
       }
       final orphans = await db.customSelect('PRAGMA foreign_key_check').get();

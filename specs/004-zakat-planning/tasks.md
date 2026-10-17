@@ -2,7 +2,7 @@
 
 **Feature:** 004-zakat-planning
 **Generated:** 2026-10-17
-**Status:** In progress. T001 and T003–T010 (Phase 1 record and Phase 2 pure planning domain) are checked with host evidence in [validation/prerequisites.md](validation/prerequisites.md) and [validation/domain.md](validation/domain.md) (2026-10-17). T011–T024 and T029 are open. T002 and T025–T027 are deferred device/human gates and T028 is blocked on 005; they stay unchecked in this increment by design. User decisions 2026-10-17: emulators substitute devices; device and human validation is deferred; host tests are required; no new packages.
+**Status:** In progress. T001 and T003–T014 (Phase 1 record, Phase 2 pure planning domain, Phase 3 persistence, service and ports) are checked with host evidence in [validation/prerequisites.md](validation/prerequisites.md), [validation/domain.md](validation/domain.md), [validation/persistence.md](validation/persistence.md) and [validation/ports.md](validation/ports.md) (2026-10-17). T015–T024 and T029 are open. T002 and T025–T027 are deferred device/human gates and T028 is blocked on 005; they stay unchecked in this increment by design. User decisions 2026-10-17: emulators substitute devices; device and human validation is deferred; host tests are required; no new packages.
 
 **Inputs:** [Specification](spec.md), [plan](plan.md), [data model](data-model.md), [contracts](contracts/planning.md), [002 tasks](../002-core-ledger/tasks.md), [003 plan](../003-zakat-policy/plan.md), [003 tasks](../003-zakat-policy/tasks.md), [003 fixtures.json](../003-zakat-policy/policy/fixtures.json), [005 data model](../005-capture-recovery/data-model.md), [constitution](../../.specify/memory/constitution.md).
 
@@ -158,7 +158,7 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
 
 ## Phase 3 — Persistence, service and ports
 
-- [ ] T011 Add the planning schema step and migration tests.
+- [x] T011 Add the planning schema step and migration tests.
   - Files: `apps/mobile/lib/features/ledger/data/ledger_database.dart`, `apps/mobile/lib/features/ledger/data/migrations.dart`, `apps/mobile/test/fixtures/schema_v1_fixture.dart` (shared with 005 T003 if it exists), `apps/mobile/test/data/migrations_planning_test.dart`.
   - Depends: T010. Trace: FR-021, FR-024; ACC-11.
   - Verify / done: Fix a real prior-schema database fixture first, created by the current code with synthetic rows in every table. Then test:
@@ -170,8 +170,9 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - `beforeOpen` fails on a missing planning trigger.
 
     Done with no destructive fallback, regenerated Drift code (never hand-edited) and all 002 host suites green.
+    - Evidence (2026-10-17): schema v2 (005 T003 not landed; 005 becomes v3). `test/fixtures/schema_v1_fixture.dart` replays the exact v1 DDL captured from commit 35b9776 and seeds every v1 table through the 002 code path; a test proves each captured statement is byte-identical to the current code's object. `flutter test test/data/migrations_planning_test.dart` 19 passed (fresh v2, v1→v2 preserving every row, trigger and constraint with `foreign_key_check` clean, upgraded schema equals fresh, append-only, pointer and revision triggers, mid-step failure rolls back to an openable v1, `beforeOpen` fails for each of the 32 planning triggers and a missing `planning_meta` row). Drift code regenerated with `build_runner`; 002 `migrations_test.dart` 20 passed; full host suite 1235 passed. See [validation/persistence.md](validation/persistence.md).
 
-- [ ] T012 Implement the planning repository and the combined payment-and-expense transaction.
+- [x] T012 Implement the planning repository and the combined payment-and-expense transaction.
   - Files: `apps/mobile/lib/features/zakat/data/planning_repository.dart`, `apps/mobile/lib/features/zakat/data/planning_queries.dart`, `apps/mobile/lib/features/ledger/data/ledger_repository.dart`, `apps/mobile/test/data/planning_repository_test.dart`, `apps/mobile/test/data/planning_transaction_test.dart`.
   - Depends: T011. Trace: FR-014, FR-015, FR-017, FR-019, FR-020; ACC-07, ACC-09, ACC-10.
   - Verify / done: On real encrypted files, test:
@@ -182,8 +183,9 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - FX-09: a saved snapshot is byte-identical after a later 300,000.00 expense, a backdated correction and a selection change.
 
     Done when every case passes and concurrent submits serialize.
+    - Evidence (2026-10-17): `flutter test test/data/planning_repository_test.dart` 21 passed (receipt first, `commandIdReused`, both `staleRevision` cases, all 14 command kinds in one transaction each, the combined command with both receipts and bumps, rejections writing nothing, FX-09 byte-identical after a later 300,000.00 expense, a backdated correction and a selection change, serialized concurrent submits); `flutter test test/data/planning_transaction_test.dart` 20 passed (fault injection at every planning point and at the 002 points inside the combined command; SIGKILL of a child process at six boundaries, reopen and retry: old or new state only, nothing duplicated). Combined hook: `LedgerRepository.transact`, no nested transaction. See [validation/persistence.md](validation/persistence.md).
 
-- [ ] T013 Implement the planning service, evaluation runner and availability guard.
+- [x] T013 Implement the planning service, evaluation runner and availability guard.
   - Files: `apps/mobile/lib/features/zakat/application/planning_service.dart`, `apps/mobile/lib/features/zakat/application/evaluation_runner.dart`, `apps/mobile/lib/features/zakat/application/planning_availability.dart`, `apps/mobile/test/zakat/planning_service_test.dart`.
   - Depends: T012. Trace: FR-001, FR-011, FR-020, FR-024, FR-025; ACC-05.
   - Verify / done: Test through the same service boundary the UI uses:
@@ -195,8 +197,9 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - the 10,000-operation 002 performance seed evaluates within 3 s on the host or shows `updating` (recorded as a host measurement only).
 
     Done when every case passes.
+    - Evidence (2026-10-17): `flutter test test/zakat/planning_service_test.dart` 14 passed through `ZakatPlanningService` (every contract variant, stale results discarded with the previous view `updating`, `Isolate.run` evaluation, `evaluationFailed` with the ledger still working, `storageUnavailable` while locked or closed, the guard for `syntheticPrototype` and `distributable` in release-mode logic). Host measurement only: the 10,000-operation seed showed `updating` first and its first ready view in 1312 ms. See [validation/persistence.md](validation/persistence.md).
 
-- [ ] T014 Implement the 005 ports and their adapters.
+- [x] T014 Implement the 005 ports and their adapters.
   - Files: `apps/mobile/lib/features/zakat/application/planning_ports.dart`, `apps/mobile/lib/features/zakat/data/planning_sources.dart`, `apps/mobile/test/zakat/planning_ports_test.dart`.
   - Depends: T013. Trace: FR-022; ACC-12; 005 D-10, FR-022–023.
   - Verify / done: Write the contract tests first. On a seeded encrypted DB, test that:
@@ -207,6 +210,7 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - neither port returns an outstanding obligation or platform message text; both return `unavailable` while storage is unavailable.
 
     Done when every case passes. Record the type list in `validation/ports.md` for 005 T019 and T022.
+    - Evidence (2026-10-17): `flutter test test/zakat/planning_ports_test.dart` 7 passed on a seeded encrypted database (every payment field, ordering, range and void filters, `reflectedInBalances` only for an active linked expense; originals, revisions and withdrawn assessments with links, labels, evidence, scope lines, benchmark and FX evidence, `isCertified == false`, `allocationRulesApproved == false`; `referencedPolicyIds()` = `{provisional-2026.1}`; `unknownToBuild`; `storageUnavailable` for both ports; no outstanding-amount or message text). Type list in [validation/ports.md](validation/ports.md).
 
 ## Phase 4 — Presentation and wording
 

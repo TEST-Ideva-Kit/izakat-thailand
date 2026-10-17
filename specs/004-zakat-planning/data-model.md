@@ -1,6 +1,6 @@
 # Zakat planning data model and invariants
 
-**Status:** Proposed implementation design, 2026-10-17. No schema has been installed.
+**Status:** Implementation design, 2026-10-17. The planning schema step landed as schema v2 (004 T011); additive columns and other differences from this design are recorded in [validation/persistence.md](validation/persistence.md#design-decisions-and-deviations-recorded-for-review).
 **Sources:** [Feature specification](spec.md), [plan](plan.md), [002 data model](../002-core-ledger/data-model.md), [003 plan](../003-zakat-policy/plan.md), [003 policy](../003-zakat-policy/policy/provisional-2026.1.md), [005 data model](../005-capture-recovery/data-model.md), [PRD](../PRD.md).
 
 All money, date and identity rules of the 002 data model apply unchanged:

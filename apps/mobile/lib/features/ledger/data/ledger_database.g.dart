@@ -15688,6 +15688,9764 @@ class SettingsCompanion extends UpdateCompanion<SettingRow> {
   }
 }
 
+class $PlanningMetaTable extends PlanningMeta
+    with TableInfo<$PlanningMetaTable, PlanningMetaRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlanningMetaTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _singletonMeta = const VerificationMeta(
+    'singleton',
+  );
+  @override
+  late final GeneratedColumn<int> singleton = GeneratedColumn<int>(
+    'singleton',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _planningRevisionMeta = const VerificationMeta(
+    'planningRevision',
+  );
+  @override
+  late final GeneratedColumn<int> planningRevision = GeneratedColumn<int>(
+    'planning_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtUtcMeta = const VerificationMeta(
+    'createdAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtUtc = GeneratedColumn<int>(
+    'created_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    singleton,
+    planningRevision,
+    createdAtUtc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'planning_meta';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlanningMetaRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('singleton')) {
+      context.handle(
+        _singletonMeta,
+        singleton.isAcceptableOrUnknown(data['singleton']!, _singletonMeta),
+      );
+    }
+    if (data.containsKey('planning_revision')) {
+      context.handle(
+        _planningRevisionMeta,
+        planningRevision.isAcceptableOrUnknown(
+          data['planning_revision']!,
+          _planningRevisionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_planningRevisionMeta);
+    }
+    if (data.containsKey('created_at_utc')) {
+      context.handle(
+        _createdAtUtcMeta,
+        createdAtUtc.isAcceptableOrUnknown(
+          data['created_at_utc']!,
+          _createdAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtUtcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {singleton};
+  @override
+  PlanningMetaRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlanningMetaRow(
+      singleton: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}singleton'],
+      )!,
+      planningRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}planning_revision'],
+      )!,
+      createdAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_utc'],
+      )!,
+    );
+  }
+
+  @override
+  $PlanningMetaTable createAlias(String alias) {
+    return $PlanningMetaTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class PlanningMetaRow extends DataClass implements Insertable<PlanningMetaRow> {
+  final int singleton;
+  final int planningRevision;
+  final int createdAtUtc;
+  const PlanningMetaRow({
+    required this.singleton,
+    required this.planningRevision,
+    required this.createdAtUtc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['singleton'] = Variable<int>(singleton);
+    map['planning_revision'] = Variable<int>(planningRevision);
+    map['created_at_utc'] = Variable<int>(createdAtUtc);
+    return map;
+  }
+
+  PlanningMetaCompanion toCompanion(bool nullToAbsent) {
+    return PlanningMetaCompanion(
+      singleton: Value(singleton),
+      planningRevision: Value(planningRevision),
+      createdAtUtc: Value(createdAtUtc),
+    );
+  }
+
+  factory PlanningMetaRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlanningMetaRow(
+      singleton: serializer.fromJson<int>(json['singleton']),
+      planningRevision: serializer.fromJson<int>(json['planningRevision']),
+      createdAtUtc: serializer.fromJson<int>(json['createdAtUtc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'singleton': serializer.toJson<int>(singleton),
+      'planningRevision': serializer.toJson<int>(planningRevision),
+      'createdAtUtc': serializer.toJson<int>(createdAtUtc),
+    };
+  }
+
+  PlanningMetaRow copyWith({
+    int? singleton,
+    int? planningRevision,
+    int? createdAtUtc,
+  }) => PlanningMetaRow(
+    singleton: singleton ?? this.singleton,
+    planningRevision: planningRevision ?? this.planningRevision,
+    createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+  );
+  PlanningMetaRow copyWithCompanion(PlanningMetaCompanion data) {
+    return PlanningMetaRow(
+      singleton: data.singleton.present ? data.singleton.value : this.singleton,
+      planningRevision: data.planningRevision.present
+          ? data.planningRevision.value
+          : this.planningRevision,
+      createdAtUtc: data.createdAtUtc.present
+          ? data.createdAtUtc.value
+          : this.createdAtUtc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanningMetaRow(')
+          ..write('singleton: $singleton, ')
+          ..write('planningRevision: $planningRevision, ')
+          ..write('createdAtUtc: $createdAtUtc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(singleton, planningRevision, createdAtUtc);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlanningMetaRow &&
+          other.singleton == this.singleton &&
+          other.planningRevision == this.planningRevision &&
+          other.createdAtUtc == this.createdAtUtc);
+}
+
+class PlanningMetaCompanion extends UpdateCompanion<PlanningMetaRow> {
+  final Value<int> singleton;
+  final Value<int> planningRevision;
+  final Value<int> createdAtUtc;
+  const PlanningMetaCompanion({
+    this.singleton = const Value.absent(),
+    this.planningRevision = const Value.absent(),
+    this.createdAtUtc = const Value.absent(),
+  });
+  PlanningMetaCompanion.insert({
+    this.singleton = const Value.absent(),
+    required int planningRevision,
+    required int createdAtUtc,
+  }) : planningRevision = Value(planningRevision),
+       createdAtUtc = Value(createdAtUtc);
+  static Insertable<PlanningMetaRow> custom({
+    Expression<int>? singleton,
+    Expression<int>? planningRevision,
+    Expression<int>? createdAtUtc,
+  }) {
+    return RawValuesInsertable({
+      if (singleton != null) 'singleton': singleton,
+      if (planningRevision != null) 'planning_revision': planningRevision,
+      if (createdAtUtc != null) 'created_at_utc': createdAtUtc,
+    });
+  }
+
+  PlanningMetaCompanion copyWith({
+    Value<int>? singleton,
+    Value<int>? planningRevision,
+    Value<int>? createdAtUtc,
+  }) {
+    return PlanningMetaCompanion(
+      singleton: singleton ?? this.singleton,
+      planningRevision: planningRevision ?? this.planningRevision,
+      createdAtUtc: createdAtUtc ?? this.createdAtUtc,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (singleton.present) {
+      map['singleton'] = Variable<int>(singleton.value);
+    }
+    if (planningRevision.present) {
+      map['planning_revision'] = Variable<int>(planningRevision.value);
+    }
+    if (createdAtUtc.present) {
+      map['created_at_utc'] = Variable<int>(createdAtUtc.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanningMetaCompanion(')
+          ..write('singleton: $singleton, ')
+          ..write('planningRevision: $planningRevision, ')
+          ..write('createdAtUtc: $createdAtUtc')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PlanningCommandReceiptsTable extends PlanningCommandReceipts
+    with TableInfo<$PlanningCommandReceiptsTable, PlanningReceiptRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlanningCommandReceiptsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _commandIdMeta = const VerificationMeta(
+    'commandId',
+  );
+  @override
+  late final GeneratedColumn<String> commandId = GeneratedColumn<String>(
+    'command_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _payloadDigestMeta = const VerificationMeta(
+    'payloadDigest',
+  );
+  @override
+  late final GeneratedColumn<String> payloadDigest = GeneratedColumn<String>(
+    'payload_digest',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _resultingPlanningRevisionMeta =
+      const VerificationMeta('resultingPlanningRevision');
+  @override
+  late final GeneratedColumn<int> resultingPlanningRevision =
+      GeneratedColumn<int>(
+        'resulting_planning_revision',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+        defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+      );
+  static const VerificationMeta _ledgerCommandIdMeta = const VerificationMeta(
+    'ledgerCommandId',
+  );
+  @override
+  late final GeneratedColumn<String> ledgerCommandId = GeneratedColumn<String>(
+    'ledger_command_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _recordedAtUtcMeta = const VerificationMeta(
+    'recordedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> recordedAtUtc = GeneratedColumn<int>(
+    'recorded_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    commandId,
+    kind,
+    payloadDigest,
+    resultingPlanningRevision,
+    ledgerCommandId,
+    recordedAtUtc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'planning_command_receipts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlanningReceiptRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('command_id')) {
+      context.handle(
+        _commandIdMeta,
+        commandId.isAcceptableOrUnknown(data['command_id']!, _commandIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commandIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('payload_digest')) {
+      context.handle(
+        _payloadDigestMeta,
+        payloadDigest.isAcceptableOrUnknown(
+          data['payload_digest']!,
+          _payloadDigestMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_payloadDigestMeta);
+    }
+    if (data.containsKey('resulting_planning_revision')) {
+      context.handle(
+        _resultingPlanningRevisionMeta,
+        resultingPlanningRevision.isAcceptableOrUnknown(
+          data['resulting_planning_revision']!,
+          _resultingPlanningRevisionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_resultingPlanningRevisionMeta);
+    }
+    if (data.containsKey('ledger_command_id')) {
+      context.handle(
+        _ledgerCommandIdMeta,
+        ledgerCommandId.isAcceptableOrUnknown(
+          data['ledger_command_id']!,
+          _ledgerCommandIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('recorded_at_utc')) {
+      context.handle(
+        _recordedAtUtcMeta,
+        recordedAtUtc.isAcceptableOrUnknown(
+          data['recorded_at_utc']!,
+          _recordedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_recordedAtUtcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {commandId};
+  @override
+  PlanningReceiptRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlanningReceiptRow(
+      commandId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}command_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      payloadDigest: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload_digest'],
+      )!,
+      resultingPlanningRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}resulting_planning_revision'],
+      )!,
+      ledgerCommandId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ledger_command_id'],
+      ),
+      recordedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}recorded_at_utc'],
+      )!,
+    );
+  }
+
+  @override
+  $PlanningCommandReceiptsTable createAlias(String alias) {
+    return $PlanningCommandReceiptsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class PlanningReceiptRow extends DataClass
+    implements Insertable<PlanningReceiptRow> {
+  final String commandId;
+  final String kind;
+  final String payloadDigest;
+  final int resultingPlanningRevision;
+
+  /// The 002 command committed in the same transaction (combined
+  /// payment-and-expense command only).
+  final String? ledgerCommandId;
+  final int recordedAtUtc;
+  const PlanningReceiptRow({
+    required this.commandId,
+    required this.kind,
+    required this.payloadDigest,
+    required this.resultingPlanningRevision,
+    this.ledgerCommandId,
+    required this.recordedAtUtc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['command_id'] = Variable<String>(commandId);
+    map['kind'] = Variable<String>(kind);
+    map['payload_digest'] = Variable<String>(payloadDigest);
+    map['resulting_planning_revision'] = Variable<int>(
+      resultingPlanningRevision,
+    );
+    if (!nullToAbsent || ledgerCommandId != null) {
+      map['ledger_command_id'] = Variable<String>(ledgerCommandId);
+    }
+    map['recorded_at_utc'] = Variable<int>(recordedAtUtc);
+    return map;
+  }
+
+  PlanningCommandReceiptsCompanion toCompanion(bool nullToAbsent) {
+    return PlanningCommandReceiptsCompanion(
+      commandId: Value(commandId),
+      kind: Value(kind),
+      payloadDigest: Value(payloadDigest),
+      resultingPlanningRevision: Value(resultingPlanningRevision),
+      ledgerCommandId: ledgerCommandId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ledgerCommandId),
+      recordedAtUtc: Value(recordedAtUtc),
+    );
+  }
+
+  factory PlanningReceiptRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlanningReceiptRow(
+      commandId: serializer.fromJson<String>(json['commandId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      payloadDigest: serializer.fromJson<String>(json['payloadDigest']),
+      resultingPlanningRevision: serializer.fromJson<int>(
+        json['resultingPlanningRevision'],
+      ),
+      ledgerCommandId: serializer.fromJson<String?>(json['ledgerCommandId']),
+      recordedAtUtc: serializer.fromJson<int>(json['recordedAtUtc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'commandId': serializer.toJson<String>(commandId),
+      'kind': serializer.toJson<String>(kind),
+      'payloadDigest': serializer.toJson<String>(payloadDigest),
+      'resultingPlanningRevision': serializer.toJson<int>(
+        resultingPlanningRevision,
+      ),
+      'ledgerCommandId': serializer.toJson<String?>(ledgerCommandId),
+      'recordedAtUtc': serializer.toJson<int>(recordedAtUtc),
+    };
+  }
+
+  PlanningReceiptRow copyWith({
+    String? commandId,
+    String? kind,
+    String? payloadDigest,
+    int? resultingPlanningRevision,
+    Value<String?> ledgerCommandId = const Value.absent(),
+    int? recordedAtUtc,
+  }) => PlanningReceiptRow(
+    commandId: commandId ?? this.commandId,
+    kind: kind ?? this.kind,
+    payloadDigest: payloadDigest ?? this.payloadDigest,
+    resultingPlanningRevision:
+        resultingPlanningRevision ?? this.resultingPlanningRevision,
+    ledgerCommandId: ledgerCommandId.present
+        ? ledgerCommandId.value
+        : this.ledgerCommandId,
+    recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+  );
+  PlanningReceiptRow copyWithCompanion(PlanningCommandReceiptsCompanion data) {
+    return PlanningReceiptRow(
+      commandId: data.commandId.present ? data.commandId.value : this.commandId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      payloadDigest: data.payloadDigest.present
+          ? data.payloadDigest.value
+          : this.payloadDigest,
+      resultingPlanningRevision: data.resultingPlanningRevision.present
+          ? data.resultingPlanningRevision.value
+          : this.resultingPlanningRevision,
+      ledgerCommandId: data.ledgerCommandId.present
+          ? data.ledgerCommandId.value
+          : this.ledgerCommandId,
+      recordedAtUtc: data.recordedAtUtc.present
+          ? data.recordedAtUtc.value
+          : this.recordedAtUtc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanningReceiptRow(')
+          ..write('commandId: $commandId, ')
+          ..write('kind: $kind, ')
+          ..write('payloadDigest: $payloadDigest, ')
+          ..write('resultingPlanningRevision: $resultingPlanningRevision, ')
+          ..write('ledgerCommandId: $ledgerCommandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    commandId,
+    kind,
+    payloadDigest,
+    resultingPlanningRevision,
+    ledgerCommandId,
+    recordedAtUtc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlanningReceiptRow &&
+          other.commandId == this.commandId &&
+          other.kind == this.kind &&
+          other.payloadDigest == this.payloadDigest &&
+          other.resultingPlanningRevision == this.resultingPlanningRevision &&
+          other.ledgerCommandId == this.ledgerCommandId &&
+          other.recordedAtUtc == this.recordedAtUtc);
+}
+
+class PlanningCommandReceiptsCompanion
+    extends UpdateCompanion<PlanningReceiptRow> {
+  final Value<String> commandId;
+  final Value<String> kind;
+  final Value<String> payloadDigest;
+  final Value<int> resultingPlanningRevision;
+  final Value<String?> ledgerCommandId;
+  final Value<int> recordedAtUtc;
+  final Value<int> rowid;
+  const PlanningCommandReceiptsCompanion({
+    this.commandId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.payloadDigest = const Value.absent(),
+    this.resultingPlanningRevision = const Value.absent(),
+    this.ledgerCommandId = const Value.absent(),
+    this.recordedAtUtc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PlanningCommandReceiptsCompanion.insert({
+    required String commandId,
+    required String kind,
+    required String payloadDigest,
+    required int resultingPlanningRevision,
+    this.ledgerCommandId = const Value.absent(),
+    required int recordedAtUtc,
+    this.rowid = const Value.absent(),
+  }) : commandId = Value(commandId),
+       kind = Value(kind),
+       payloadDigest = Value(payloadDigest),
+       resultingPlanningRevision = Value(resultingPlanningRevision),
+       recordedAtUtc = Value(recordedAtUtc);
+  static Insertable<PlanningReceiptRow> custom({
+    Expression<String>? commandId,
+    Expression<String>? kind,
+    Expression<String>? payloadDigest,
+    Expression<int>? resultingPlanningRevision,
+    Expression<String>? ledgerCommandId,
+    Expression<int>? recordedAtUtc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (commandId != null) 'command_id': commandId,
+      if (kind != null) 'kind': kind,
+      if (payloadDigest != null) 'payload_digest': payloadDigest,
+      if (resultingPlanningRevision != null)
+        'resulting_planning_revision': resultingPlanningRevision,
+      if (ledgerCommandId != null) 'ledger_command_id': ledgerCommandId,
+      if (recordedAtUtc != null) 'recorded_at_utc': recordedAtUtc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PlanningCommandReceiptsCompanion copyWith({
+    Value<String>? commandId,
+    Value<String>? kind,
+    Value<String>? payloadDigest,
+    Value<int>? resultingPlanningRevision,
+    Value<String?>? ledgerCommandId,
+    Value<int>? recordedAtUtc,
+    Value<int>? rowid,
+  }) {
+    return PlanningCommandReceiptsCompanion(
+      commandId: commandId ?? this.commandId,
+      kind: kind ?? this.kind,
+      payloadDigest: payloadDigest ?? this.payloadDigest,
+      resultingPlanningRevision:
+          resultingPlanningRevision ?? this.resultingPlanningRevision,
+      ledgerCommandId: ledgerCommandId ?? this.ledgerCommandId,
+      recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (commandId.present) {
+      map['command_id'] = Variable<String>(commandId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (payloadDigest.present) {
+      map['payload_digest'] = Variable<String>(payloadDigest.value);
+    }
+    if (resultingPlanningRevision.present) {
+      map['resulting_planning_revision'] = Variable<int>(
+        resultingPlanningRevision.value,
+      );
+    }
+    if (ledgerCommandId.present) {
+      map['ledger_command_id'] = Variable<String>(ledgerCommandId.value);
+    }
+    if (recordedAtUtc.present) {
+      map['recorded_at_utc'] = Variable<int>(recordedAtUtc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanningCommandReceiptsCompanion(')
+          ..write('commandId: $commandId, ')
+          ..write('kind: $kind, ')
+          ..write('payloadDigest: $payloadDigest, ')
+          ..write('resultingPlanningRevision: $resultingPlanningRevision, ')
+          ..write('ledgerCommandId: $ledgerCommandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BenchmarkPricesTable extends BenchmarkPrices
+    with TableInfo<$BenchmarkPricesTable, BenchmarkPriceRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BenchmarkPricesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _priceDateMeta = const VerificationMeta(
+    'priceDate',
+  );
+  @override
+  late final GeneratedColumn<String> priceDate = GeneratedColumn<String>(
+    'price_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _priceMinorMeta = const VerificationMeta(
+    'priceMinor',
+  );
+  @override
+  late final GeneratedColumn<int> priceMinor = GeneratedColumn<int>(
+    'price_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitCodeMeta = const VerificationMeta(
+    'unitCode',
+  );
+  @override
+  late final GeneratedColumn<String> unitCode = GeneratedColumn<String>(
+    'unit_code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitMassMgMeta = const VerificationMeta(
+    'unitMassMg',
+  );
+  @override
+  late final GeneratedColumn<int> unitMassMg = GeneratedColumn<int>(
+    'unit_mass_mg',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _purityNumeratorMeta = const VerificationMeta(
+    'purityNumerator',
+  );
+  @override
+  late final GeneratedColumn<String> purityNumerator = GeneratedColumn<String>(
+    'purity_numerator',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _purityDenominatorMeta = const VerificationMeta(
+    'purityDenominator',
+  );
+  @override
+  late final GeneratedColumn<String> purityDenominator =
+      GeneratedColumn<String>(
+        'purity_denominator',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _userSuppliedMeta = const VerificationMeta(
+    'userSupplied',
+  );
+  @override
+  late final GeneratedColumn<bool> userSupplied = GeneratedColumn<bool>(
+    'user_supplied',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("user_supplied" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _replacesIdMeta = const VerificationMeta(
+    'replacesId',
+  );
+  @override
+  late final GeneratedColumn<String> replacesId = GeneratedColumn<String>(
+    'replaces_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _replacementReasonMeta = const VerificationMeta(
+    'replacementReason',
+  );
+  @override
+  late final GeneratedColumn<String> replacementReason =
+      GeneratedColumn<String>(
+        'replacement_reason',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _commandIdMeta = const VerificationMeta(
+    'commandId',
+  );
+  @override
+  late final GeneratedColumn<String> commandId = GeneratedColumn<String>(
+    'command_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordedAtUtcMeta = const VerificationMeta(
+    'recordedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> recordedAtUtc = GeneratedColumn<int>(
+    'recorded_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    priceDate,
+    currency,
+    priceMinor,
+    unitCode,
+    unitMassMg,
+    purityNumerator,
+    purityDenominator,
+    source,
+    userSupplied,
+    replacesId,
+    replacementReason,
+    commandId,
+    recordedAtUtc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'benchmark_prices';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BenchmarkPriceRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('price_date')) {
+      context.handle(
+        _priceDateMeta,
+        priceDate.isAcceptableOrUnknown(data['price_date']!, _priceDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_priceDateMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_currencyMeta);
+    }
+    if (data.containsKey('price_minor')) {
+      context.handle(
+        _priceMinorMeta,
+        priceMinor.isAcceptableOrUnknown(data['price_minor']!, _priceMinorMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_priceMinorMeta);
+    }
+    if (data.containsKey('unit_code')) {
+      context.handle(
+        _unitCodeMeta,
+        unitCode.isAcceptableOrUnknown(data['unit_code']!, _unitCodeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_unitCodeMeta);
+    }
+    if (data.containsKey('unit_mass_mg')) {
+      context.handle(
+        _unitMassMgMeta,
+        unitMassMg.isAcceptableOrUnknown(
+          data['unit_mass_mg']!,
+          _unitMassMgMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_unitMassMgMeta);
+    }
+    if (data.containsKey('purity_numerator')) {
+      context.handle(
+        _purityNumeratorMeta,
+        purityNumerator.isAcceptableOrUnknown(
+          data['purity_numerator']!,
+          _purityNumeratorMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_purityNumeratorMeta);
+    }
+    if (data.containsKey('purity_denominator')) {
+      context.handle(
+        _purityDenominatorMeta,
+        purityDenominator.isAcceptableOrUnknown(
+          data['purity_denominator']!,
+          _purityDenominatorMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_purityDenominatorMeta);
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceMeta);
+    }
+    if (data.containsKey('user_supplied')) {
+      context.handle(
+        _userSuppliedMeta,
+        userSupplied.isAcceptableOrUnknown(
+          data['user_supplied']!,
+          _userSuppliedMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_userSuppliedMeta);
+    }
+    if (data.containsKey('replaces_id')) {
+      context.handle(
+        _replacesIdMeta,
+        replacesId.isAcceptableOrUnknown(data['replaces_id']!, _replacesIdMeta),
+      );
+    }
+    if (data.containsKey('replacement_reason')) {
+      context.handle(
+        _replacementReasonMeta,
+        replacementReason.isAcceptableOrUnknown(
+          data['replacement_reason']!,
+          _replacementReasonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('command_id')) {
+      context.handle(
+        _commandIdMeta,
+        commandId.isAcceptableOrUnknown(data['command_id']!, _commandIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commandIdMeta);
+    }
+    if (data.containsKey('recorded_at_utc')) {
+      context.handle(
+        _recordedAtUtcMeta,
+        recordedAtUtc.isAcceptableOrUnknown(
+          data['recorded_at_utc']!,
+          _recordedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_recordedAtUtcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BenchmarkPriceRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BenchmarkPriceRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      priceDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}price_date'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+      priceMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}price_minor'],
+      )!,
+      unitCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_code'],
+      )!,
+      unitMassMg: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}unit_mass_mg'],
+      )!,
+      purityNumerator: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}purity_numerator'],
+      )!,
+      purityDenominator: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}purity_denominator'],
+      )!,
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+      userSupplied: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}user_supplied'],
+      )!,
+      replacesId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}replaces_id'],
+      ),
+      replacementReason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}replacement_reason'],
+      ),
+      commandId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}command_id'],
+      )!,
+      recordedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}recorded_at_utc'],
+      )!,
+    );
+  }
+
+  @override
+  $BenchmarkPricesTable createAlias(String alias) {
+    return $BenchmarkPricesTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class BenchmarkPriceRow extends DataClass
+    implements Insertable<BenchmarkPriceRow> {
+  final String id;
+  final String priceDate;
+  final String currency;
+  final int priceMinor;
+  final String unitCode;
+  final int unitMassMg;
+  final String purityNumerator;
+  final String purityDenominator;
+  final String source;
+  final bool userSupplied;
+  final String? replacesId;
+
+  /// Why the replaced record was corrected; set exactly for a replacement.
+  final String? replacementReason;
+  final String commandId;
+  final int recordedAtUtc;
+  const BenchmarkPriceRow({
+    required this.id,
+    required this.priceDate,
+    required this.currency,
+    required this.priceMinor,
+    required this.unitCode,
+    required this.unitMassMg,
+    required this.purityNumerator,
+    required this.purityDenominator,
+    required this.source,
+    required this.userSupplied,
+    this.replacesId,
+    this.replacementReason,
+    required this.commandId,
+    required this.recordedAtUtc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['price_date'] = Variable<String>(priceDate);
+    map['currency'] = Variable<String>(currency);
+    map['price_minor'] = Variable<int>(priceMinor);
+    map['unit_code'] = Variable<String>(unitCode);
+    map['unit_mass_mg'] = Variable<int>(unitMassMg);
+    map['purity_numerator'] = Variable<String>(purityNumerator);
+    map['purity_denominator'] = Variable<String>(purityDenominator);
+    map['source'] = Variable<String>(source);
+    map['user_supplied'] = Variable<bool>(userSupplied);
+    if (!nullToAbsent || replacesId != null) {
+      map['replaces_id'] = Variable<String>(replacesId);
+    }
+    if (!nullToAbsent || replacementReason != null) {
+      map['replacement_reason'] = Variable<String>(replacementReason);
+    }
+    map['command_id'] = Variable<String>(commandId);
+    map['recorded_at_utc'] = Variable<int>(recordedAtUtc);
+    return map;
+  }
+
+  BenchmarkPricesCompanion toCompanion(bool nullToAbsent) {
+    return BenchmarkPricesCompanion(
+      id: Value(id),
+      priceDate: Value(priceDate),
+      currency: Value(currency),
+      priceMinor: Value(priceMinor),
+      unitCode: Value(unitCode),
+      unitMassMg: Value(unitMassMg),
+      purityNumerator: Value(purityNumerator),
+      purityDenominator: Value(purityDenominator),
+      source: Value(source),
+      userSupplied: Value(userSupplied),
+      replacesId: replacesId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(replacesId),
+      replacementReason: replacementReason == null && nullToAbsent
+          ? const Value.absent()
+          : Value(replacementReason),
+      commandId: Value(commandId),
+      recordedAtUtc: Value(recordedAtUtc),
+    );
+  }
+
+  factory BenchmarkPriceRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BenchmarkPriceRow(
+      id: serializer.fromJson<String>(json['id']),
+      priceDate: serializer.fromJson<String>(json['priceDate']),
+      currency: serializer.fromJson<String>(json['currency']),
+      priceMinor: serializer.fromJson<int>(json['priceMinor']),
+      unitCode: serializer.fromJson<String>(json['unitCode']),
+      unitMassMg: serializer.fromJson<int>(json['unitMassMg']),
+      purityNumerator: serializer.fromJson<String>(json['purityNumerator']),
+      purityDenominator: serializer.fromJson<String>(json['purityDenominator']),
+      source: serializer.fromJson<String>(json['source']),
+      userSupplied: serializer.fromJson<bool>(json['userSupplied']),
+      replacesId: serializer.fromJson<String?>(json['replacesId']),
+      replacementReason: serializer.fromJson<String?>(
+        json['replacementReason'],
+      ),
+      commandId: serializer.fromJson<String>(json['commandId']),
+      recordedAtUtc: serializer.fromJson<int>(json['recordedAtUtc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'priceDate': serializer.toJson<String>(priceDate),
+      'currency': serializer.toJson<String>(currency),
+      'priceMinor': serializer.toJson<int>(priceMinor),
+      'unitCode': serializer.toJson<String>(unitCode),
+      'unitMassMg': serializer.toJson<int>(unitMassMg),
+      'purityNumerator': serializer.toJson<String>(purityNumerator),
+      'purityDenominator': serializer.toJson<String>(purityDenominator),
+      'source': serializer.toJson<String>(source),
+      'userSupplied': serializer.toJson<bool>(userSupplied),
+      'replacesId': serializer.toJson<String?>(replacesId),
+      'replacementReason': serializer.toJson<String?>(replacementReason),
+      'commandId': serializer.toJson<String>(commandId),
+      'recordedAtUtc': serializer.toJson<int>(recordedAtUtc),
+    };
+  }
+
+  BenchmarkPriceRow copyWith({
+    String? id,
+    String? priceDate,
+    String? currency,
+    int? priceMinor,
+    String? unitCode,
+    int? unitMassMg,
+    String? purityNumerator,
+    String? purityDenominator,
+    String? source,
+    bool? userSupplied,
+    Value<String?> replacesId = const Value.absent(),
+    Value<String?> replacementReason = const Value.absent(),
+    String? commandId,
+    int? recordedAtUtc,
+  }) => BenchmarkPriceRow(
+    id: id ?? this.id,
+    priceDate: priceDate ?? this.priceDate,
+    currency: currency ?? this.currency,
+    priceMinor: priceMinor ?? this.priceMinor,
+    unitCode: unitCode ?? this.unitCode,
+    unitMassMg: unitMassMg ?? this.unitMassMg,
+    purityNumerator: purityNumerator ?? this.purityNumerator,
+    purityDenominator: purityDenominator ?? this.purityDenominator,
+    source: source ?? this.source,
+    userSupplied: userSupplied ?? this.userSupplied,
+    replacesId: replacesId.present ? replacesId.value : this.replacesId,
+    replacementReason: replacementReason.present
+        ? replacementReason.value
+        : this.replacementReason,
+    commandId: commandId ?? this.commandId,
+    recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+  );
+  BenchmarkPriceRow copyWithCompanion(BenchmarkPricesCompanion data) {
+    return BenchmarkPriceRow(
+      id: data.id.present ? data.id.value : this.id,
+      priceDate: data.priceDate.present ? data.priceDate.value : this.priceDate,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      priceMinor: data.priceMinor.present
+          ? data.priceMinor.value
+          : this.priceMinor,
+      unitCode: data.unitCode.present ? data.unitCode.value : this.unitCode,
+      unitMassMg: data.unitMassMg.present
+          ? data.unitMassMg.value
+          : this.unitMassMg,
+      purityNumerator: data.purityNumerator.present
+          ? data.purityNumerator.value
+          : this.purityNumerator,
+      purityDenominator: data.purityDenominator.present
+          ? data.purityDenominator.value
+          : this.purityDenominator,
+      source: data.source.present ? data.source.value : this.source,
+      userSupplied: data.userSupplied.present
+          ? data.userSupplied.value
+          : this.userSupplied,
+      replacesId: data.replacesId.present
+          ? data.replacesId.value
+          : this.replacesId,
+      replacementReason: data.replacementReason.present
+          ? data.replacementReason.value
+          : this.replacementReason,
+      commandId: data.commandId.present ? data.commandId.value : this.commandId,
+      recordedAtUtc: data.recordedAtUtc.present
+          ? data.recordedAtUtc.value
+          : this.recordedAtUtc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BenchmarkPriceRow(')
+          ..write('id: $id, ')
+          ..write('priceDate: $priceDate, ')
+          ..write('currency: $currency, ')
+          ..write('priceMinor: $priceMinor, ')
+          ..write('unitCode: $unitCode, ')
+          ..write('unitMassMg: $unitMassMg, ')
+          ..write('purityNumerator: $purityNumerator, ')
+          ..write('purityDenominator: $purityDenominator, ')
+          ..write('source: $source, ')
+          ..write('userSupplied: $userSupplied, ')
+          ..write('replacesId: $replacesId, ')
+          ..write('replacementReason: $replacementReason, ')
+          ..write('commandId: $commandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    priceDate,
+    currency,
+    priceMinor,
+    unitCode,
+    unitMassMg,
+    purityNumerator,
+    purityDenominator,
+    source,
+    userSupplied,
+    replacesId,
+    replacementReason,
+    commandId,
+    recordedAtUtc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BenchmarkPriceRow &&
+          other.id == this.id &&
+          other.priceDate == this.priceDate &&
+          other.currency == this.currency &&
+          other.priceMinor == this.priceMinor &&
+          other.unitCode == this.unitCode &&
+          other.unitMassMg == this.unitMassMg &&
+          other.purityNumerator == this.purityNumerator &&
+          other.purityDenominator == this.purityDenominator &&
+          other.source == this.source &&
+          other.userSupplied == this.userSupplied &&
+          other.replacesId == this.replacesId &&
+          other.replacementReason == this.replacementReason &&
+          other.commandId == this.commandId &&
+          other.recordedAtUtc == this.recordedAtUtc);
+}
+
+class BenchmarkPricesCompanion extends UpdateCompanion<BenchmarkPriceRow> {
+  final Value<String> id;
+  final Value<String> priceDate;
+  final Value<String> currency;
+  final Value<int> priceMinor;
+  final Value<String> unitCode;
+  final Value<int> unitMassMg;
+  final Value<String> purityNumerator;
+  final Value<String> purityDenominator;
+  final Value<String> source;
+  final Value<bool> userSupplied;
+  final Value<String?> replacesId;
+  final Value<String?> replacementReason;
+  final Value<String> commandId;
+  final Value<int> recordedAtUtc;
+  final Value<int> rowid;
+  const BenchmarkPricesCompanion({
+    this.id = const Value.absent(),
+    this.priceDate = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.priceMinor = const Value.absent(),
+    this.unitCode = const Value.absent(),
+    this.unitMassMg = const Value.absent(),
+    this.purityNumerator = const Value.absent(),
+    this.purityDenominator = const Value.absent(),
+    this.source = const Value.absent(),
+    this.userSupplied = const Value.absent(),
+    this.replacesId = const Value.absent(),
+    this.replacementReason = const Value.absent(),
+    this.commandId = const Value.absent(),
+    this.recordedAtUtc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BenchmarkPricesCompanion.insert({
+    required String id,
+    required String priceDate,
+    required String currency,
+    required int priceMinor,
+    required String unitCode,
+    required int unitMassMg,
+    required String purityNumerator,
+    required String purityDenominator,
+    required String source,
+    required bool userSupplied,
+    this.replacesId = const Value.absent(),
+    this.replacementReason = const Value.absent(),
+    required String commandId,
+    required int recordedAtUtc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       priceDate = Value(priceDate),
+       currency = Value(currency),
+       priceMinor = Value(priceMinor),
+       unitCode = Value(unitCode),
+       unitMassMg = Value(unitMassMg),
+       purityNumerator = Value(purityNumerator),
+       purityDenominator = Value(purityDenominator),
+       source = Value(source),
+       userSupplied = Value(userSupplied),
+       commandId = Value(commandId),
+       recordedAtUtc = Value(recordedAtUtc);
+  static Insertable<BenchmarkPriceRow> custom({
+    Expression<String>? id,
+    Expression<String>? priceDate,
+    Expression<String>? currency,
+    Expression<int>? priceMinor,
+    Expression<String>? unitCode,
+    Expression<int>? unitMassMg,
+    Expression<String>? purityNumerator,
+    Expression<String>? purityDenominator,
+    Expression<String>? source,
+    Expression<bool>? userSupplied,
+    Expression<String>? replacesId,
+    Expression<String>? replacementReason,
+    Expression<String>? commandId,
+    Expression<int>? recordedAtUtc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (priceDate != null) 'price_date': priceDate,
+      if (currency != null) 'currency': currency,
+      if (priceMinor != null) 'price_minor': priceMinor,
+      if (unitCode != null) 'unit_code': unitCode,
+      if (unitMassMg != null) 'unit_mass_mg': unitMassMg,
+      if (purityNumerator != null) 'purity_numerator': purityNumerator,
+      if (purityDenominator != null) 'purity_denominator': purityDenominator,
+      if (source != null) 'source': source,
+      if (userSupplied != null) 'user_supplied': userSupplied,
+      if (replacesId != null) 'replaces_id': replacesId,
+      if (replacementReason != null) 'replacement_reason': replacementReason,
+      if (commandId != null) 'command_id': commandId,
+      if (recordedAtUtc != null) 'recorded_at_utc': recordedAtUtc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BenchmarkPricesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? priceDate,
+    Value<String>? currency,
+    Value<int>? priceMinor,
+    Value<String>? unitCode,
+    Value<int>? unitMassMg,
+    Value<String>? purityNumerator,
+    Value<String>? purityDenominator,
+    Value<String>? source,
+    Value<bool>? userSupplied,
+    Value<String?>? replacesId,
+    Value<String?>? replacementReason,
+    Value<String>? commandId,
+    Value<int>? recordedAtUtc,
+    Value<int>? rowid,
+  }) {
+    return BenchmarkPricesCompanion(
+      id: id ?? this.id,
+      priceDate: priceDate ?? this.priceDate,
+      currency: currency ?? this.currency,
+      priceMinor: priceMinor ?? this.priceMinor,
+      unitCode: unitCode ?? this.unitCode,
+      unitMassMg: unitMassMg ?? this.unitMassMg,
+      purityNumerator: purityNumerator ?? this.purityNumerator,
+      purityDenominator: purityDenominator ?? this.purityDenominator,
+      source: source ?? this.source,
+      userSupplied: userSupplied ?? this.userSupplied,
+      replacesId: replacesId ?? this.replacesId,
+      replacementReason: replacementReason ?? this.replacementReason,
+      commandId: commandId ?? this.commandId,
+      recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (priceDate.present) {
+      map['price_date'] = Variable<String>(priceDate.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (priceMinor.present) {
+      map['price_minor'] = Variable<int>(priceMinor.value);
+    }
+    if (unitCode.present) {
+      map['unit_code'] = Variable<String>(unitCode.value);
+    }
+    if (unitMassMg.present) {
+      map['unit_mass_mg'] = Variable<int>(unitMassMg.value);
+    }
+    if (purityNumerator.present) {
+      map['purity_numerator'] = Variable<String>(purityNumerator.value);
+    }
+    if (purityDenominator.present) {
+      map['purity_denominator'] = Variable<String>(purityDenominator.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (userSupplied.present) {
+      map['user_supplied'] = Variable<bool>(userSupplied.value);
+    }
+    if (replacesId.present) {
+      map['replaces_id'] = Variable<String>(replacesId.value);
+    }
+    if (replacementReason.present) {
+      map['replacement_reason'] = Variable<String>(replacementReason.value);
+    }
+    if (commandId.present) {
+      map['command_id'] = Variable<String>(commandId.value);
+    }
+    if (recordedAtUtc.present) {
+      map['recorded_at_utc'] = Variable<int>(recordedAtUtc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BenchmarkPricesCompanion(')
+          ..write('id: $id, ')
+          ..write('priceDate: $priceDate, ')
+          ..write('currency: $currency, ')
+          ..write('priceMinor: $priceMinor, ')
+          ..write('unitCode: $unitCode, ')
+          ..write('unitMassMg: $unitMassMg, ')
+          ..write('purityNumerator: $purityNumerator, ')
+          ..write('purityDenominator: $purityDenominator, ')
+          ..write('source: $source, ')
+          ..write('userSupplied: $userSupplied, ')
+          ..write('replacesId: $replacesId, ')
+          ..write('replacementReason: $replacementReason, ')
+          ..write('commandId: $commandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BenchmarkPriceRetirementsTable extends BenchmarkPriceRetirements
+    with TableInfo<$BenchmarkPriceRetirementsTable, BenchmarkRetirementRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BenchmarkPriceRetirementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _priceIdMeta = const VerificationMeta(
+    'priceId',
+  );
+  @override
+  late final GeneratedColumn<String> priceId = GeneratedColumn<String>(
+    'price_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _commandIdMeta = const VerificationMeta(
+    'commandId',
+  );
+  @override
+  late final GeneratedColumn<String> commandId = GeneratedColumn<String>(
+    'command_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordedAtUtcMeta = const VerificationMeta(
+    'recordedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> recordedAtUtc = GeneratedColumn<int>(
+    'recorded_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    priceId,
+    reason,
+    commandId,
+    recordedAtUtc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'benchmark_price_retirements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BenchmarkRetirementRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('price_id')) {
+      context.handle(
+        _priceIdMeta,
+        priceId.isAcceptableOrUnknown(data['price_id']!, _priceIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_priceIdMeta);
+    }
+    if (data.containsKey('reason')) {
+      context.handle(
+        _reasonMeta,
+        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_reasonMeta);
+    }
+    if (data.containsKey('command_id')) {
+      context.handle(
+        _commandIdMeta,
+        commandId.isAcceptableOrUnknown(data['command_id']!, _commandIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commandIdMeta);
+    }
+    if (data.containsKey('recorded_at_utc')) {
+      context.handle(
+        _recordedAtUtcMeta,
+        recordedAtUtc.isAcceptableOrUnknown(
+          data['recorded_at_utc']!,
+          _recordedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_recordedAtUtcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {priceId};
+  @override
+  BenchmarkRetirementRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BenchmarkRetirementRow(
+      priceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}price_id'],
+      )!,
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      )!,
+      commandId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}command_id'],
+      )!,
+      recordedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}recorded_at_utc'],
+      )!,
+    );
+  }
+
+  @override
+  $BenchmarkPriceRetirementsTable createAlias(String alias) {
+    return $BenchmarkPriceRetirementsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class BenchmarkRetirementRow extends DataClass
+    implements Insertable<BenchmarkRetirementRow> {
+  final String priceId;
+  final String reason;
+  final String commandId;
+  final int recordedAtUtc;
+  const BenchmarkRetirementRow({
+    required this.priceId,
+    required this.reason,
+    required this.commandId,
+    required this.recordedAtUtc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['price_id'] = Variable<String>(priceId);
+    map['reason'] = Variable<String>(reason);
+    map['command_id'] = Variable<String>(commandId);
+    map['recorded_at_utc'] = Variable<int>(recordedAtUtc);
+    return map;
+  }
+
+  BenchmarkPriceRetirementsCompanion toCompanion(bool nullToAbsent) {
+    return BenchmarkPriceRetirementsCompanion(
+      priceId: Value(priceId),
+      reason: Value(reason),
+      commandId: Value(commandId),
+      recordedAtUtc: Value(recordedAtUtc),
+    );
+  }
+
+  factory BenchmarkRetirementRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BenchmarkRetirementRow(
+      priceId: serializer.fromJson<String>(json['priceId']),
+      reason: serializer.fromJson<String>(json['reason']),
+      commandId: serializer.fromJson<String>(json['commandId']),
+      recordedAtUtc: serializer.fromJson<int>(json['recordedAtUtc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'priceId': serializer.toJson<String>(priceId),
+      'reason': serializer.toJson<String>(reason),
+      'commandId': serializer.toJson<String>(commandId),
+      'recordedAtUtc': serializer.toJson<int>(recordedAtUtc),
+    };
+  }
+
+  BenchmarkRetirementRow copyWith({
+    String? priceId,
+    String? reason,
+    String? commandId,
+    int? recordedAtUtc,
+  }) => BenchmarkRetirementRow(
+    priceId: priceId ?? this.priceId,
+    reason: reason ?? this.reason,
+    commandId: commandId ?? this.commandId,
+    recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+  );
+  BenchmarkRetirementRow copyWithCompanion(
+    BenchmarkPriceRetirementsCompanion data,
+  ) {
+    return BenchmarkRetirementRow(
+      priceId: data.priceId.present ? data.priceId.value : this.priceId,
+      reason: data.reason.present ? data.reason.value : this.reason,
+      commandId: data.commandId.present ? data.commandId.value : this.commandId,
+      recordedAtUtc: data.recordedAtUtc.present
+          ? data.recordedAtUtc.value
+          : this.recordedAtUtc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BenchmarkRetirementRow(')
+          ..write('priceId: $priceId, ')
+          ..write('reason: $reason, ')
+          ..write('commandId: $commandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(priceId, reason, commandId, recordedAtUtc);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BenchmarkRetirementRow &&
+          other.priceId == this.priceId &&
+          other.reason == this.reason &&
+          other.commandId == this.commandId &&
+          other.recordedAtUtc == this.recordedAtUtc);
+}
+
+class BenchmarkPriceRetirementsCompanion
+    extends UpdateCompanion<BenchmarkRetirementRow> {
+  final Value<String> priceId;
+  final Value<String> reason;
+  final Value<String> commandId;
+  final Value<int> recordedAtUtc;
+  final Value<int> rowid;
+  const BenchmarkPriceRetirementsCompanion({
+    this.priceId = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.commandId = const Value.absent(),
+    this.recordedAtUtc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BenchmarkPriceRetirementsCompanion.insert({
+    required String priceId,
+    required String reason,
+    required String commandId,
+    required int recordedAtUtc,
+    this.rowid = const Value.absent(),
+  }) : priceId = Value(priceId),
+       reason = Value(reason),
+       commandId = Value(commandId),
+       recordedAtUtc = Value(recordedAtUtc);
+  static Insertable<BenchmarkRetirementRow> custom({
+    Expression<String>? priceId,
+    Expression<String>? reason,
+    Expression<String>? commandId,
+    Expression<int>? recordedAtUtc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (priceId != null) 'price_id': priceId,
+      if (reason != null) 'reason': reason,
+      if (commandId != null) 'command_id': commandId,
+      if (recordedAtUtc != null) 'recorded_at_utc': recordedAtUtc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BenchmarkPriceRetirementsCompanion copyWith({
+    Value<String>? priceId,
+    Value<String>? reason,
+    Value<String>? commandId,
+    Value<int>? recordedAtUtc,
+    Value<int>? rowid,
+  }) {
+    return BenchmarkPriceRetirementsCompanion(
+      priceId: priceId ?? this.priceId,
+      reason: reason ?? this.reason,
+      commandId: commandId ?? this.commandId,
+      recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (priceId.present) {
+      map['price_id'] = Variable<String>(priceId.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (commandId.present) {
+      map['command_id'] = Variable<String>(commandId.value);
+    }
+    if (recordedAtUtc.present) {
+      map['recorded_at_utc'] = Variable<int>(recordedAtUtc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BenchmarkPriceRetirementsCompanion(')
+          ..write('priceId: $priceId, ')
+          ..write('reason: $reason, ')
+          ..write('commandId: $commandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $StartAssertionsTable extends StartAssertions
+    with TableInfo<$StartAssertionsTable, StartAssertionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StartAssertionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _priorIdMeta = const VerificationMeta(
+    'priorId',
+  );
+  @override
+  late final GeneratedColumn<String> priorId = GeneratedColumn<String>(
+    'prior_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<String> startDate = GeneratedColumn<String>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endDateMeta = const VerificationMeta(
+    'endDate',
+  );
+  @override
+  late final GeneratedColumn<String> endDate = GeneratedColumn<String>(
+    'end_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _enteredCalendarMeta = const VerificationMeta(
+    'enteredCalendar',
+  );
+  @override
+  late final GeneratedColumn<String> enteredCalendar = GeneratedColumn<String>(
+    'entered_calendar',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _enteredHijriMeta = const VerificationMeta(
+    'enteredHijri',
+  );
+  @override
+  late final GeneratedColumn<String> enteredHijri = GeneratedColumn<String>(
+    'entered_hijri',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _enteredHijriEndMeta = const VerificationMeta(
+    'enteredHijriEnd',
+  );
+  @override
+  late final GeneratedColumn<String> enteredHijriEnd = GeneratedColumn<String>(
+    'entered_hijri_end',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _conventionIdMeta = const VerificationMeta(
+    'conventionId',
+  );
+  @override
+  late final GeneratedColumn<String> conventionId = GeneratedColumn<String>(
+    'convention_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _evidenceSourceMeta = const VerificationMeta(
+    'evidenceSource',
+  );
+  @override
+  late final GeneratedColumn<String> evidenceSource = GeneratedColumn<String>(
+    'evidence_source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _commandIdMeta = const VerificationMeta(
+    'commandId',
+  );
+  @override
+  late final GeneratedColumn<String> commandId = GeneratedColumn<String>(
+    'command_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordedAtUtcMeta = const VerificationMeta(
+    'recordedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> recordedAtUtc = GeneratedColumn<int>(
+    'recorded_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    priorId,
+    state,
+    kind,
+    startDate,
+    endDate,
+    enteredCalendar,
+    enteredHijri,
+    enteredHijriEnd,
+    conventionId,
+    evidenceSource,
+    reason,
+    commandId,
+    recordedAtUtc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'start_assertions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StartAssertionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('prior_id')) {
+      context.handle(
+        _priorIdMeta,
+        priorId.isAcceptableOrUnknown(data['prior_id']!, _priorIdMeta),
+      );
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('end_date')) {
+      context.handle(
+        _endDateMeta,
+        endDate.isAcceptableOrUnknown(data['end_date']!, _endDateMeta),
+      );
+    }
+    if (data.containsKey('entered_calendar')) {
+      context.handle(
+        _enteredCalendarMeta,
+        enteredCalendar.isAcceptableOrUnknown(
+          data['entered_calendar']!,
+          _enteredCalendarMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_enteredCalendarMeta);
+    }
+    if (data.containsKey('entered_hijri')) {
+      context.handle(
+        _enteredHijriMeta,
+        enteredHijri.isAcceptableOrUnknown(
+          data['entered_hijri']!,
+          _enteredHijriMeta,
+        ),
+      );
+    }
+    if (data.containsKey('entered_hijri_end')) {
+      context.handle(
+        _enteredHijriEndMeta,
+        enteredHijriEnd.isAcceptableOrUnknown(
+          data['entered_hijri_end']!,
+          _enteredHijriEndMeta,
+        ),
+      );
+    }
+    if (data.containsKey('convention_id')) {
+      context.handle(
+        _conventionIdMeta,
+        conventionId.isAcceptableOrUnknown(
+          data['convention_id']!,
+          _conventionIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_conventionIdMeta);
+    }
+    if (data.containsKey('evidence_source')) {
+      context.handle(
+        _evidenceSourceMeta,
+        evidenceSource.isAcceptableOrUnknown(
+          data['evidence_source']!,
+          _evidenceSourceMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_evidenceSourceMeta);
+    }
+    if (data.containsKey('reason')) {
+      context.handle(
+        _reasonMeta,
+        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_reasonMeta);
+    }
+    if (data.containsKey('command_id')) {
+      context.handle(
+        _commandIdMeta,
+        commandId.isAcceptableOrUnknown(data['command_id']!, _commandIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commandIdMeta);
+    }
+    if (data.containsKey('recorded_at_utc')) {
+      context.handle(
+        _recordedAtUtcMeta,
+        recordedAtUtc.isAcceptableOrUnknown(
+          data['recorded_at_utc']!,
+          _recordedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_recordedAtUtcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StartAssertionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StartAssertionRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      priorId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}prior_id'],
+      ),
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}start_date'],
+      )!,
+      endDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}end_date'],
+      ),
+      enteredCalendar: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entered_calendar'],
+      )!,
+      enteredHijri: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entered_hijri'],
+      ),
+      enteredHijriEnd: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entered_hijri_end'],
+      ),
+      conventionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}convention_id'],
+      )!,
+      evidenceSource: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}evidence_source'],
+      )!,
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      )!,
+      commandId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}command_id'],
+      )!,
+      recordedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}recorded_at_utc'],
+      )!,
+    );
+  }
+
+  @override
+  $StartAssertionsTable createAlias(String alias) {
+    return $StartAssertionsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class StartAssertionRow extends DataClass
+    implements Insertable<StartAssertionRow> {
+  final String id;
+  final String? priorId;
+  final String state;
+  final String kind;
+  final String startDate;
+  final String? endDate;
+  final String enteredCalendar;
+  final String? enteredHijri;
+  final String? enteredHijriEnd;
+  final String conventionId;
+  final String evidenceSource;
+  final String reason;
+  final String commandId;
+  final int recordedAtUtc;
+  const StartAssertionRow({
+    required this.id,
+    this.priorId,
+    required this.state,
+    required this.kind,
+    required this.startDate,
+    this.endDate,
+    required this.enteredCalendar,
+    this.enteredHijri,
+    this.enteredHijriEnd,
+    required this.conventionId,
+    required this.evidenceSource,
+    required this.reason,
+    required this.commandId,
+    required this.recordedAtUtc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    if (!nullToAbsent || priorId != null) {
+      map['prior_id'] = Variable<String>(priorId);
+    }
+    map['state'] = Variable<String>(state);
+    map['kind'] = Variable<String>(kind);
+    map['start_date'] = Variable<String>(startDate);
+    if (!nullToAbsent || endDate != null) {
+      map['end_date'] = Variable<String>(endDate);
+    }
+    map['entered_calendar'] = Variable<String>(enteredCalendar);
+    if (!nullToAbsent || enteredHijri != null) {
+      map['entered_hijri'] = Variable<String>(enteredHijri);
+    }
+    if (!nullToAbsent || enteredHijriEnd != null) {
+      map['entered_hijri_end'] = Variable<String>(enteredHijriEnd);
+    }
+    map['convention_id'] = Variable<String>(conventionId);
+    map['evidence_source'] = Variable<String>(evidenceSource);
+    map['reason'] = Variable<String>(reason);
+    map['command_id'] = Variable<String>(commandId);
+    map['recorded_at_utc'] = Variable<int>(recordedAtUtc);
+    return map;
+  }
+
+  StartAssertionsCompanion toCompanion(bool nullToAbsent) {
+    return StartAssertionsCompanion(
+      id: Value(id),
+      priorId: priorId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(priorId),
+      state: Value(state),
+      kind: Value(kind),
+      startDate: Value(startDate),
+      endDate: endDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endDate),
+      enteredCalendar: Value(enteredCalendar),
+      enteredHijri: enteredHijri == null && nullToAbsent
+          ? const Value.absent()
+          : Value(enteredHijri),
+      enteredHijriEnd: enteredHijriEnd == null && nullToAbsent
+          ? const Value.absent()
+          : Value(enteredHijriEnd),
+      conventionId: Value(conventionId),
+      evidenceSource: Value(evidenceSource),
+      reason: Value(reason),
+      commandId: Value(commandId),
+      recordedAtUtc: Value(recordedAtUtc),
+    );
+  }
+
+  factory StartAssertionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StartAssertionRow(
+      id: serializer.fromJson<String>(json['id']),
+      priorId: serializer.fromJson<String?>(json['priorId']),
+      state: serializer.fromJson<String>(json['state']),
+      kind: serializer.fromJson<String>(json['kind']),
+      startDate: serializer.fromJson<String>(json['startDate']),
+      endDate: serializer.fromJson<String?>(json['endDate']),
+      enteredCalendar: serializer.fromJson<String>(json['enteredCalendar']),
+      enteredHijri: serializer.fromJson<String?>(json['enteredHijri']),
+      enteredHijriEnd: serializer.fromJson<String?>(json['enteredHijriEnd']),
+      conventionId: serializer.fromJson<String>(json['conventionId']),
+      evidenceSource: serializer.fromJson<String>(json['evidenceSource']),
+      reason: serializer.fromJson<String>(json['reason']),
+      commandId: serializer.fromJson<String>(json['commandId']),
+      recordedAtUtc: serializer.fromJson<int>(json['recordedAtUtc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'priorId': serializer.toJson<String?>(priorId),
+      'state': serializer.toJson<String>(state),
+      'kind': serializer.toJson<String>(kind),
+      'startDate': serializer.toJson<String>(startDate),
+      'endDate': serializer.toJson<String?>(endDate),
+      'enteredCalendar': serializer.toJson<String>(enteredCalendar),
+      'enteredHijri': serializer.toJson<String?>(enteredHijri),
+      'enteredHijriEnd': serializer.toJson<String?>(enteredHijriEnd),
+      'conventionId': serializer.toJson<String>(conventionId),
+      'evidenceSource': serializer.toJson<String>(evidenceSource),
+      'reason': serializer.toJson<String>(reason),
+      'commandId': serializer.toJson<String>(commandId),
+      'recordedAtUtc': serializer.toJson<int>(recordedAtUtc),
+    };
+  }
+
+  StartAssertionRow copyWith({
+    String? id,
+    Value<String?> priorId = const Value.absent(),
+    String? state,
+    String? kind,
+    String? startDate,
+    Value<String?> endDate = const Value.absent(),
+    String? enteredCalendar,
+    Value<String?> enteredHijri = const Value.absent(),
+    Value<String?> enteredHijriEnd = const Value.absent(),
+    String? conventionId,
+    String? evidenceSource,
+    String? reason,
+    String? commandId,
+    int? recordedAtUtc,
+  }) => StartAssertionRow(
+    id: id ?? this.id,
+    priorId: priorId.present ? priorId.value : this.priorId,
+    state: state ?? this.state,
+    kind: kind ?? this.kind,
+    startDate: startDate ?? this.startDate,
+    endDate: endDate.present ? endDate.value : this.endDate,
+    enteredCalendar: enteredCalendar ?? this.enteredCalendar,
+    enteredHijri: enteredHijri.present ? enteredHijri.value : this.enteredHijri,
+    enteredHijriEnd: enteredHijriEnd.present
+        ? enteredHijriEnd.value
+        : this.enteredHijriEnd,
+    conventionId: conventionId ?? this.conventionId,
+    evidenceSource: evidenceSource ?? this.evidenceSource,
+    reason: reason ?? this.reason,
+    commandId: commandId ?? this.commandId,
+    recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+  );
+  StartAssertionRow copyWithCompanion(StartAssertionsCompanion data) {
+    return StartAssertionRow(
+      id: data.id.present ? data.id.value : this.id,
+      priorId: data.priorId.present ? data.priorId.value : this.priorId,
+      state: data.state.present ? data.state.value : this.state,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      endDate: data.endDate.present ? data.endDate.value : this.endDate,
+      enteredCalendar: data.enteredCalendar.present
+          ? data.enteredCalendar.value
+          : this.enteredCalendar,
+      enteredHijri: data.enteredHijri.present
+          ? data.enteredHijri.value
+          : this.enteredHijri,
+      enteredHijriEnd: data.enteredHijriEnd.present
+          ? data.enteredHijriEnd.value
+          : this.enteredHijriEnd,
+      conventionId: data.conventionId.present
+          ? data.conventionId.value
+          : this.conventionId,
+      evidenceSource: data.evidenceSource.present
+          ? data.evidenceSource.value
+          : this.evidenceSource,
+      reason: data.reason.present ? data.reason.value : this.reason,
+      commandId: data.commandId.present ? data.commandId.value : this.commandId,
+      recordedAtUtc: data.recordedAtUtc.present
+          ? data.recordedAtUtc.value
+          : this.recordedAtUtc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StartAssertionRow(')
+          ..write('id: $id, ')
+          ..write('priorId: $priorId, ')
+          ..write('state: $state, ')
+          ..write('kind: $kind, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('enteredCalendar: $enteredCalendar, ')
+          ..write('enteredHijri: $enteredHijri, ')
+          ..write('enteredHijriEnd: $enteredHijriEnd, ')
+          ..write('conventionId: $conventionId, ')
+          ..write('evidenceSource: $evidenceSource, ')
+          ..write('reason: $reason, ')
+          ..write('commandId: $commandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    priorId,
+    state,
+    kind,
+    startDate,
+    endDate,
+    enteredCalendar,
+    enteredHijri,
+    enteredHijriEnd,
+    conventionId,
+    evidenceSource,
+    reason,
+    commandId,
+    recordedAtUtc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StartAssertionRow &&
+          other.id == this.id &&
+          other.priorId == this.priorId &&
+          other.state == this.state &&
+          other.kind == this.kind &&
+          other.startDate == this.startDate &&
+          other.endDate == this.endDate &&
+          other.enteredCalendar == this.enteredCalendar &&
+          other.enteredHijri == this.enteredHijri &&
+          other.enteredHijriEnd == this.enteredHijriEnd &&
+          other.conventionId == this.conventionId &&
+          other.evidenceSource == this.evidenceSource &&
+          other.reason == this.reason &&
+          other.commandId == this.commandId &&
+          other.recordedAtUtc == this.recordedAtUtc);
+}
+
+class StartAssertionsCompanion extends UpdateCompanion<StartAssertionRow> {
+  final Value<String> id;
+  final Value<String?> priorId;
+  final Value<String> state;
+  final Value<String> kind;
+  final Value<String> startDate;
+  final Value<String?> endDate;
+  final Value<String> enteredCalendar;
+  final Value<String?> enteredHijri;
+  final Value<String?> enteredHijriEnd;
+  final Value<String> conventionId;
+  final Value<String> evidenceSource;
+  final Value<String> reason;
+  final Value<String> commandId;
+  final Value<int> recordedAtUtc;
+  final Value<int> rowid;
+  const StartAssertionsCompanion({
+    this.id = const Value.absent(),
+    this.priorId = const Value.absent(),
+    this.state = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.endDate = const Value.absent(),
+    this.enteredCalendar = const Value.absent(),
+    this.enteredHijri = const Value.absent(),
+    this.enteredHijriEnd = const Value.absent(),
+    this.conventionId = const Value.absent(),
+    this.evidenceSource = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.commandId = const Value.absent(),
+    this.recordedAtUtc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StartAssertionsCompanion.insert({
+    required String id,
+    this.priorId = const Value.absent(),
+    required String state,
+    required String kind,
+    required String startDate,
+    this.endDate = const Value.absent(),
+    required String enteredCalendar,
+    this.enteredHijri = const Value.absent(),
+    this.enteredHijriEnd = const Value.absent(),
+    required String conventionId,
+    required String evidenceSource,
+    required String reason,
+    required String commandId,
+    required int recordedAtUtc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       state = Value(state),
+       kind = Value(kind),
+       startDate = Value(startDate),
+       enteredCalendar = Value(enteredCalendar),
+       conventionId = Value(conventionId),
+       evidenceSource = Value(evidenceSource),
+       reason = Value(reason),
+       commandId = Value(commandId),
+       recordedAtUtc = Value(recordedAtUtc);
+  static Insertable<StartAssertionRow> custom({
+    Expression<String>? id,
+    Expression<String>? priorId,
+    Expression<String>? state,
+    Expression<String>? kind,
+    Expression<String>? startDate,
+    Expression<String>? endDate,
+    Expression<String>? enteredCalendar,
+    Expression<String>? enteredHijri,
+    Expression<String>? enteredHijriEnd,
+    Expression<String>? conventionId,
+    Expression<String>? evidenceSource,
+    Expression<String>? reason,
+    Expression<String>? commandId,
+    Expression<int>? recordedAtUtc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (priorId != null) 'prior_id': priorId,
+      if (state != null) 'state': state,
+      if (kind != null) 'kind': kind,
+      if (startDate != null) 'start_date': startDate,
+      if (endDate != null) 'end_date': endDate,
+      if (enteredCalendar != null) 'entered_calendar': enteredCalendar,
+      if (enteredHijri != null) 'entered_hijri': enteredHijri,
+      if (enteredHijriEnd != null) 'entered_hijri_end': enteredHijriEnd,
+      if (conventionId != null) 'convention_id': conventionId,
+      if (evidenceSource != null) 'evidence_source': evidenceSource,
+      if (reason != null) 'reason': reason,
+      if (commandId != null) 'command_id': commandId,
+      if (recordedAtUtc != null) 'recorded_at_utc': recordedAtUtc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StartAssertionsCompanion copyWith({
+    Value<String>? id,
+    Value<String?>? priorId,
+    Value<String>? state,
+    Value<String>? kind,
+    Value<String>? startDate,
+    Value<String?>? endDate,
+    Value<String>? enteredCalendar,
+    Value<String?>? enteredHijri,
+    Value<String?>? enteredHijriEnd,
+    Value<String>? conventionId,
+    Value<String>? evidenceSource,
+    Value<String>? reason,
+    Value<String>? commandId,
+    Value<int>? recordedAtUtc,
+    Value<int>? rowid,
+  }) {
+    return StartAssertionsCompanion(
+      id: id ?? this.id,
+      priorId: priorId ?? this.priorId,
+      state: state ?? this.state,
+      kind: kind ?? this.kind,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      enteredCalendar: enteredCalendar ?? this.enteredCalendar,
+      enteredHijri: enteredHijri ?? this.enteredHijri,
+      enteredHijriEnd: enteredHijriEnd ?? this.enteredHijriEnd,
+      conventionId: conventionId ?? this.conventionId,
+      evidenceSource: evidenceSource ?? this.evidenceSource,
+      reason: reason ?? this.reason,
+      commandId: commandId ?? this.commandId,
+      recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (priorId.present) {
+      map['prior_id'] = Variable<String>(priorId.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<String>(startDate.value);
+    }
+    if (endDate.present) {
+      map['end_date'] = Variable<String>(endDate.value);
+    }
+    if (enteredCalendar.present) {
+      map['entered_calendar'] = Variable<String>(enteredCalendar.value);
+    }
+    if (enteredHijri.present) {
+      map['entered_hijri'] = Variable<String>(enteredHijri.value);
+    }
+    if (enteredHijriEnd.present) {
+      map['entered_hijri_end'] = Variable<String>(enteredHijriEnd.value);
+    }
+    if (conventionId.present) {
+      map['convention_id'] = Variable<String>(conventionId.value);
+    }
+    if (evidenceSource.present) {
+      map['evidence_source'] = Variable<String>(evidenceSource.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (commandId.present) {
+      map['command_id'] = Variable<String>(commandId.value);
+    }
+    if (recordedAtUtc.present) {
+      map['recorded_at_utc'] = Variable<int>(recordedAtUtc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StartAssertionsCompanion(')
+          ..write('id: $id, ')
+          ..write('priorId: $priorId, ')
+          ..write('state: $state, ')
+          ..write('kind: $kind, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('enteredCalendar: $enteredCalendar, ')
+          ..write('enteredHijri: $enteredHijri, ')
+          ..write('enteredHijriEnd: $enteredHijriEnd, ')
+          ..write('conventionId: $conventionId, ')
+          ..write('evidenceSource: $evidenceSource, ')
+          ..write('reason: $reason, ')
+          ..write('commandId: $commandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AssessmentSnapshotsTable extends AssessmentSnapshots
+    with TableInfo<$AssessmentSnapshotsTable, AssessmentSnapshotRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AssessmentSnapshotsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _supersedesIdMeta = const VerificationMeta(
+    'supersedesId',
+  );
+  @override
+  late final GeneratedColumn<String> supersedesId = GeneratedColumn<String>(
+    'supersedes_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _asOfDateMeta = const VerificationMeta(
+    'asOfDate',
+  );
+  @override
+  late final GeneratedColumn<String> asOfDate = GeneratedColumn<String>(
+    'as_of_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _anniversaryDateMeta = const VerificationMeta(
+    'anniversaryDate',
+  );
+  @override
+  late final GeneratedColumn<String> anniversaryDate = GeneratedColumn<String>(
+    'anniversary_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _anniversaryHijriMeta = const VerificationMeta(
+    'anniversaryHijri',
+  );
+  @override
+  late final GeneratedColumn<String> anniversaryHijri = GeneratedColumn<String>(
+    'anniversary_hijri',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _hawlStartDateMeta = const VerificationMeta(
+    'hawlStartDate',
+  );
+  @override
+  late final GeneratedColumn<String> hawlStartDate = GeneratedColumn<String>(
+    'hawl_start_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _hawlStartHijriMeta = const VerificationMeta(
+    'hawlStartHijri',
+  );
+  @override
+  late final GeneratedColumn<String> hawlStartHijri = GeneratedColumn<String>(
+    'hawl_start_hijri',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _hawlStartEvidenceMeta = const VerificationMeta(
+    'hawlStartEvidence',
+  );
+  @override
+  late final GeneratedColumn<String> hawlStartEvidence =
+      GeneratedColumn<String>(
+        'hawl_start_evidence',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _conventionIdMeta = const VerificationMeta(
+    'conventionId',
+  );
+  @override
+  late final GeneratedColumn<String> conventionId = GeneratedColumn<String>(
+    'convention_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _policyIdMeta = const VerificationMeta(
+    'policyId',
+  );
+  @override
+  late final GeneratedColumn<String> policyId = GeneratedColumn<String>(
+    'policy_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _policyStatusMeta = const VerificationMeta(
+    'policyStatus',
+  );
+  @override
+  late final GeneratedColumn<String> policyStatus = GeneratedColumn<String>(
+    'policy_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _policyStatusCodeMeta = const VerificationMeta(
+    'policyStatusCode',
+  );
+  @override
+  late final GeneratedColumn<String> policyStatusCode = GeneratedColumn<String>(
+    'policy_status_code',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _displayStatusMeta = const VerificationMeta(
+    'displayStatus',
+  );
+  @override
+  late final GeneratedColumn<String> displayStatus = GeneratedColumn<String>(
+    'display_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _evidenceMeta = const VerificationMeta(
+    'evidence',
+  );
+  @override
+  late final GeneratedColumn<String> evidence = GeneratedColumn<String>(
+    'evidence',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _reasonsMeta = const VerificationMeta(
+    'reasons',
+  );
+  @override
+  late final GeneratedColumn<String> reasons = GeneratedColumn<String>(
+    'reasons',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _inputIssuesMeta = const VerificationMeta(
+    'inputIssues',
+  );
+  @override
+  late final GeneratedColumn<String> inputIssues = GeneratedColumn<String>(
+    'input_issues',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _baseKindMeta = const VerificationMeta(
+    'baseKind',
+  );
+  @override
+  late final GeneratedColumn<String> baseKind = GeneratedColumn<String>(
+    'base_kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _baseMinorMeta = const VerificationMeta(
+    'baseMinor',
+  );
+  @override
+  late final GeneratedColumn<int> baseMinor = GeneratedColumn<int>(
+    'base_minor',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _knownSubtotalMinorMeta =
+      const VerificationMeta('knownSubtotalMinor');
+  @override
+  late final GeneratedColumn<int> knownSubtotalMinor = GeneratedColumn<int>(
+    'known_subtotal_minor',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _thresholdMinorMeta = const VerificationMeta(
+    'thresholdMinor',
+  );
+  @override
+  late final GeneratedColumn<int> thresholdMinor = GeneratedColumn<int>(
+    'threshold_minor',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _thresholdExactNumeratorMeta =
+      const VerificationMeta('thresholdExactNumerator');
+  @override
+  late final GeneratedColumn<String> thresholdExactNumerator =
+      GeneratedColumn<String>(
+        'threshold_exact_numerator',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _thresholdExactDenominatorMeta =
+      const VerificationMeta('thresholdExactDenominator');
+  @override
+  late final GeneratedColumn<String> thresholdExactDenominator =
+      GeneratedColumn<String>(
+        'threshold_exact_denominator',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _amountKindMeta = const VerificationMeta(
+    'amountKind',
+  );
+  @override
+  late final GeneratedColumn<String> amountKind = GeneratedColumn<String>(
+    'amount_kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _zakatMinorMeta = const VerificationMeta(
+    'zakatMinor',
+  );
+  @override
+  late final GeneratedColumn<int> zakatMinor = GeneratedColumn<int>(
+    'zakat_minor',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _zakatExactNumeratorMeta =
+      const VerificationMeta('zakatExactNumerator');
+  @override
+  late final GeneratedColumn<String> zakatExactNumerator =
+      GeneratedColumn<String>(
+        'zakat_exact_numerator',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _zakatExactDenominatorMeta =
+      const VerificationMeta('zakatExactDenominator');
+  @override
+  late final GeneratedColumn<String> zakatExactDenominator =
+      GeneratedColumn<String>(
+        'zakat_exact_denominator',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _wasRoundedMeta = const VerificationMeta(
+    'wasRounded',
+  );
+  @override
+  late final GeneratedColumn<bool> wasRounded = GeneratedColumn<bool>(
+    'was_rounded',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("was_rounded" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _formulaKeyMeta = const VerificationMeta(
+    'formulaKey',
+  );
+  @override
+  late final GeneratedColumn<String> formulaKey = GeneratedColumn<String>(
+    'formula_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ledgerRevisionMeta = const VerificationMeta(
+    'ledgerRevision',
+  );
+  @override
+  late final GeneratedColumn<int> ledgerRevision = GeneratedColumn<int>(
+    'ledger_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _planningRevisionMeta = const VerificationMeta(
+    'planningRevision',
+  );
+  @override
+  late final GeneratedColumn<int> planningRevision = GeneratedColumn<int>(
+    'planning_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _inputsEncodingMeta = const VerificationMeta(
+    'inputsEncoding',
+  );
+  @override
+  late final GeneratedColumn<Uint8List> inputsEncoding =
+      GeneratedColumn<Uint8List>(
+        'inputs_encoding',
+        aliasedName,
+        false,
+        type: DriftSqlType.blob,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _inputsDigestMeta = const VerificationMeta(
+    'inputsDigest',
+  );
+  @override
+  late final GeneratedColumn<String> inputsDigest = GeneratedColumn<String>(
+    'inputs_digest',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _explanationMeta = const VerificationMeta(
+    'explanation',
+  );
+  @override
+  late final GeneratedColumn<String> explanation = GeneratedColumn<String>(
+    'explanation',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _commandIdMeta = const VerificationMeta(
+    'commandId',
+  );
+  @override
+  late final GeneratedColumn<String> commandId = GeneratedColumn<String>(
+    'command_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordedAtUtcMeta = const VerificationMeta(
+    'recordedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> recordedAtUtc = GeneratedColumn<int>(
+    'recorded_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    supersedesId,
+    asOfDate,
+    anniversaryDate,
+    anniversaryHijri,
+    hawlStartDate,
+    hawlStartHijri,
+    hawlStartEvidence,
+    conventionId,
+    policyId,
+    policyStatus,
+    policyStatusCode,
+    displayStatus,
+    evidence,
+    reasons,
+    inputIssues,
+    baseKind,
+    baseMinor,
+    knownSubtotalMinor,
+    thresholdMinor,
+    thresholdExactNumerator,
+    thresholdExactDenominator,
+    amountKind,
+    zakatMinor,
+    zakatExactNumerator,
+    zakatExactDenominator,
+    wasRounded,
+    formulaKey,
+    currency,
+    ledgerRevision,
+    planningRevision,
+    inputsEncoding,
+    inputsDigest,
+    explanation,
+    commandId,
+    recordedAtUtc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'assessment_snapshots';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AssessmentSnapshotRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('supersedes_id')) {
+      context.handle(
+        _supersedesIdMeta,
+        supersedesId.isAcceptableOrUnknown(
+          data['supersedes_id']!,
+          _supersedesIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('as_of_date')) {
+      context.handle(
+        _asOfDateMeta,
+        asOfDate.isAcceptableOrUnknown(data['as_of_date']!, _asOfDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_asOfDateMeta);
+    }
+    if (data.containsKey('anniversary_date')) {
+      context.handle(
+        _anniversaryDateMeta,
+        anniversaryDate.isAcceptableOrUnknown(
+          data['anniversary_date']!,
+          _anniversaryDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_anniversaryDateMeta);
+    }
+    if (data.containsKey('anniversary_hijri')) {
+      context.handle(
+        _anniversaryHijriMeta,
+        anniversaryHijri.isAcceptableOrUnknown(
+          data['anniversary_hijri']!,
+          _anniversaryHijriMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_anniversaryHijriMeta);
+    }
+    if (data.containsKey('hawl_start_date')) {
+      context.handle(
+        _hawlStartDateMeta,
+        hawlStartDate.isAcceptableOrUnknown(
+          data['hawl_start_date']!,
+          _hawlStartDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('hawl_start_hijri')) {
+      context.handle(
+        _hawlStartHijriMeta,
+        hawlStartHijri.isAcceptableOrUnknown(
+          data['hawl_start_hijri']!,
+          _hawlStartHijriMeta,
+        ),
+      );
+    }
+    if (data.containsKey('hawl_start_evidence')) {
+      context.handle(
+        _hawlStartEvidenceMeta,
+        hawlStartEvidence.isAcceptableOrUnknown(
+          data['hawl_start_evidence']!,
+          _hawlStartEvidenceMeta,
+        ),
+      );
+    }
+    if (data.containsKey('convention_id')) {
+      context.handle(
+        _conventionIdMeta,
+        conventionId.isAcceptableOrUnknown(
+          data['convention_id']!,
+          _conventionIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_conventionIdMeta);
+    }
+    if (data.containsKey('policy_id')) {
+      context.handle(
+        _policyIdMeta,
+        policyId.isAcceptableOrUnknown(data['policy_id']!, _policyIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_policyIdMeta);
+    }
+    if (data.containsKey('policy_status')) {
+      context.handle(
+        _policyStatusMeta,
+        policyStatus.isAcceptableOrUnknown(
+          data['policy_status']!,
+          _policyStatusMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_policyStatusMeta);
+    }
+    if (data.containsKey('policy_status_code')) {
+      context.handle(
+        _policyStatusCodeMeta,
+        policyStatusCode.isAcceptableOrUnknown(
+          data['policy_status_code']!,
+          _policyStatusCodeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('display_status')) {
+      context.handle(
+        _displayStatusMeta,
+        displayStatus.isAcceptableOrUnknown(
+          data['display_status']!,
+          _displayStatusMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_displayStatusMeta);
+    }
+    if (data.containsKey('evidence')) {
+      context.handle(
+        _evidenceMeta,
+        evidence.isAcceptableOrUnknown(data['evidence']!, _evidenceMeta),
+      );
+    }
+    if (data.containsKey('reasons')) {
+      context.handle(
+        _reasonsMeta,
+        reasons.isAcceptableOrUnknown(data['reasons']!, _reasonsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_reasonsMeta);
+    }
+    if (data.containsKey('input_issues')) {
+      context.handle(
+        _inputIssuesMeta,
+        inputIssues.isAcceptableOrUnknown(
+          data['input_issues']!,
+          _inputIssuesMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_inputIssuesMeta);
+    }
+    if (data.containsKey('base_kind')) {
+      context.handle(
+        _baseKindMeta,
+        baseKind.isAcceptableOrUnknown(data['base_kind']!, _baseKindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_baseKindMeta);
+    }
+    if (data.containsKey('base_minor')) {
+      context.handle(
+        _baseMinorMeta,
+        baseMinor.isAcceptableOrUnknown(data['base_minor']!, _baseMinorMeta),
+      );
+    }
+    if (data.containsKey('known_subtotal_minor')) {
+      context.handle(
+        _knownSubtotalMinorMeta,
+        knownSubtotalMinor.isAcceptableOrUnknown(
+          data['known_subtotal_minor']!,
+          _knownSubtotalMinorMeta,
+        ),
+      );
+    }
+    if (data.containsKey('threshold_minor')) {
+      context.handle(
+        _thresholdMinorMeta,
+        thresholdMinor.isAcceptableOrUnknown(
+          data['threshold_minor']!,
+          _thresholdMinorMeta,
+        ),
+      );
+    }
+    if (data.containsKey('threshold_exact_numerator')) {
+      context.handle(
+        _thresholdExactNumeratorMeta,
+        thresholdExactNumerator.isAcceptableOrUnknown(
+          data['threshold_exact_numerator']!,
+          _thresholdExactNumeratorMeta,
+        ),
+      );
+    }
+    if (data.containsKey('threshold_exact_denominator')) {
+      context.handle(
+        _thresholdExactDenominatorMeta,
+        thresholdExactDenominator.isAcceptableOrUnknown(
+          data['threshold_exact_denominator']!,
+          _thresholdExactDenominatorMeta,
+        ),
+      );
+    }
+    if (data.containsKey('amount_kind')) {
+      context.handle(
+        _amountKindMeta,
+        amountKind.isAcceptableOrUnknown(data['amount_kind']!, _amountKindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_amountKindMeta);
+    }
+    if (data.containsKey('zakat_minor')) {
+      context.handle(
+        _zakatMinorMeta,
+        zakatMinor.isAcceptableOrUnknown(data['zakat_minor']!, _zakatMinorMeta),
+      );
+    }
+    if (data.containsKey('zakat_exact_numerator')) {
+      context.handle(
+        _zakatExactNumeratorMeta,
+        zakatExactNumerator.isAcceptableOrUnknown(
+          data['zakat_exact_numerator']!,
+          _zakatExactNumeratorMeta,
+        ),
+      );
+    }
+    if (data.containsKey('zakat_exact_denominator')) {
+      context.handle(
+        _zakatExactDenominatorMeta,
+        zakatExactDenominator.isAcceptableOrUnknown(
+          data['zakat_exact_denominator']!,
+          _zakatExactDenominatorMeta,
+        ),
+      );
+    }
+    if (data.containsKey('was_rounded')) {
+      context.handle(
+        _wasRoundedMeta,
+        wasRounded.isAcceptableOrUnknown(data['was_rounded']!, _wasRoundedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_wasRoundedMeta);
+    }
+    if (data.containsKey('formula_key')) {
+      context.handle(
+        _formulaKeyMeta,
+        formulaKey.isAcceptableOrUnknown(data['formula_key']!, _formulaKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_formulaKeyMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_currencyMeta);
+    }
+    if (data.containsKey('ledger_revision')) {
+      context.handle(
+        _ledgerRevisionMeta,
+        ledgerRevision.isAcceptableOrUnknown(
+          data['ledger_revision']!,
+          _ledgerRevisionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_ledgerRevisionMeta);
+    }
+    if (data.containsKey('planning_revision')) {
+      context.handle(
+        _planningRevisionMeta,
+        planningRevision.isAcceptableOrUnknown(
+          data['planning_revision']!,
+          _planningRevisionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_planningRevisionMeta);
+    }
+    if (data.containsKey('inputs_encoding')) {
+      context.handle(
+        _inputsEncodingMeta,
+        inputsEncoding.isAcceptableOrUnknown(
+          data['inputs_encoding']!,
+          _inputsEncodingMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_inputsEncodingMeta);
+    }
+    if (data.containsKey('inputs_digest')) {
+      context.handle(
+        _inputsDigestMeta,
+        inputsDigest.isAcceptableOrUnknown(
+          data['inputs_digest']!,
+          _inputsDigestMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_inputsDigestMeta);
+    }
+    if (data.containsKey('explanation')) {
+      context.handle(
+        _explanationMeta,
+        explanation.isAcceptableOrUnknown(
+          data['explanation']!,
+          _explanationMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_explanationMeta);
+    }
+    if (data.containsKey('command_id')) {
+      context.handle(
+        _commandIdMeta,
+        commandId.isAcceptableOrUnknown(data['command_id']!, _commandIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commandIdMeta);
+    }
+    if (data.containsKey('recorded_at_utc')) {
+      context.handle(
+        _recordedAtUtcMeta,
+        recordedAtUtc.isAcceptableOrUnknown(
+          data['recorded_at_utc']!,
+          _recordedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_recordedAtUtcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AssessmentSnapshotRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AssessmentSnapshotRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      supersedesId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}supersedes_id'],
+      ),
+      asOfDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}as_of_date'],
+      )!,
+      anniversaryDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}anniversary_date'],
+      )!,
+      anniversaryHijri: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}anniversary_hijri'],
+      )!,
+      hawlStartDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hawl_start_date'],
+      ),
+      hawlStartHijri: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hawl_start_hijri'],
+      ),
+      hawlStartEvidence: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hawl_start_evidence'],
+      ),
+      conventionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}convention_id'],
+      )!,
+      policyId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}policy_id'],
+      )!,
+      policyStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}policy_status'],
+      )!,
+      policyStatusCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}policy_status_code'],
+      ),
+      displayStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}display_status'],
+      )!,
+      evidence: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}evidence'],
+      ),
+      reasons: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reasons'],
+      )!,
+      inputIssues: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}input_issues'],
+      )!,
+      baseKind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}base_kind'],
+      )!,
+      baseMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}base_minor'],
+      ),
+      knownSubtotalMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}known_subtotal_minor'],
+      ),
+      thresholdMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}threshold_minor'],
+      ),
+      thresholdExactNumerator: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}threshold_exact_numerator'],
+      ),
+      thresholdExactDenominator: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}threshold_exact_denominator'],
+      ),
+      amountKind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}amount_kind'],
+      )!,
+      zakatMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}zakat_minor'],
+      ),
+      zakatExactNumerator: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}zakat_exact_numerator'],
+      ),
+      zakatExactDenominator: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}zakat_exact_denominator'],
+      ),
+      wasRounded: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}was_rounded'],
+      )!,
+      formulaKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}formula_key'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+      ledgerRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ledger_revision'],
+      )!,
+      planningRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}planning_revision'],
+      )!,
+      inputsEncoding: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}inputs_encoding'],
+      )!,
+      inputsDigest: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}inputs_digest'],
+      )!,
+      explanation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}explanation'],
+      )!,
+      commandId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}command_id'],
+      )!,
+      recordedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}recorded_at_utc'],
+      )!,
+    );
+  }
+
+  @override
+  $AssessmentSnapshotsTable createAlias(String alias) {
+    return $AssessmentSnapshotsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class AssessmentSnapshotRow extends DataClass
+    implements Insertable<AssessmentSnapshotRow> {
+  final String id;
+  final String? supersedesId;
+  final String asOfDate;
+  final String anniversaryDate;
+  final String anniversaryHijri;
+  final String? hawlStartDate;
+  final String? hawlStartHijri;
+  final String? hawlStartEvidence;
+  final String conventionId;
+  final String policyId;
+  final String policyStatus;
+  final String? policyStatusCode;
+  final String displayStatus;
+  final String? evidence;
+  final String reasons;
+  final String inputIssues;
+  final String baseKind;
+  final int? baseMinor;
+  final int? knownSubtotalMinor;
+  final int? thresholdMinor;
+  final String? thresholdExactNumerator;
+  final String? thresholdExactDenominator;
+  final String amountKind;
+  final int? zakatMinor;
+  final String? zakatExactNumerator;
+  final String? zakatExactDenominator;
+  final bool wasRounded;
+  final String formulaKey;
+  final String currency;
+  final int ledgerRevision;
+  final int planningRevision;
+  final Uint8List inputsEncoding;
+  final String inputsDigest;
+  final String explanation;
+  final String commandId;
+  final int recordedAtUtc;
+  const AssessmentSnapshotRow({
+    required this.id,
+    this.supersedesId,
+    required this.asOfDate,
+    required this.anniversaryDate,
+    required this.anniversaryHijri,
+    this.hawlStartDate,
+    this.hawlStartHijri,
+    this.hawlStartEvidence,
+    required this.conventionId,
+    required this.policyId,
+    required this.policyStatus,
+    this.policyStatusCode,
+    required this.displayStatus,
+    this.evidence,
+    required this.reasons,
+    required this.inputIssues,
+    required this.baseKind,
+    this.baseMinor,
+    this.knownSubtotalMinor,
+    this.thresholdMinor,
+    this.thresholdExactNumerator,
+    this.thresholdExactDenominator,
+    required this.amountKind,
+    this.zakatMinor,
+    this.zakatExactNumerator,
+    this.zakatExactDenominator,
+    required this.wasRounded,
+    required this.formulaKey,
+    required this.currency,
+    required this.ledgerRevision,
+    required this.planningRevision,
+    required this.inputsEncoding,
+    required this.inputsDigest,
+    required this.explanation,
+    required this.commandId,
+    required this.recordedAtUtc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    if (!nullToAbsent || supersedesId != null) {
+      map['supersedes_id'] = Variable<String>(supersedesId);
+    }
+    map['as_of_date'] = Variable<String>(asOfDate);
+    map['anniversary_date'] = Variable<String>(anniversaryDate);
+    map['anniversary_hijri'] = Variable<String>(anniversaryHijri);
+    if (!nullToAbsent || hawlStartDate != null) {
+      map['hawl_start_date'] = Variable<String>(hawlStartDate);
+    }
+    if (!nullToAbsent || hawlStartHijri != null) {
+      map['hawl_start_hijri'] = Variable<String>(hawlStartHijri);
+    }
+    if (!nullToAbsent || hawlStartEvidence != null) {
+      map['hawl_start_evidence'] = Variable<String>(hawlStartEvidence);
+    }
+    map['convention_id'] = Variable<String>(conventionId);
+    map['policy_id'] = Variable<String>(policyId);
+    map['policy_status'] = Variable<String>(policyStatus);
+    if (!nullToAbsent || policyStatusCode != null) {
+      map['policy_status_code'] = Variable<String>(policyStatusCode);
+    }
+    map['display_status'] = Variable<String>(displayStatus);
+    if (!nullToAbsent || evidence != null) {
+      map['evidence'] = Variable<String>(evidence);
+    }
+    map['reasons'] = Variable<String>(reasons);
+    map['input_issues'] = Variable<String>(inputIssues);
+    map['base_kind'] = Variable<String>(baseKind);
+    if (!nullToAbsent || baseMinor != null) {
+      map['base_minor'] = Variable<int>(baseMinor);
+    }
+    if (!nullToAbsent || knownSubtotalMinor != null) {
+      map['known_subtotal_minor'] = Variable<int>(knownSubtotalMinor);
+    }
+    if (!nullToAbsent || thresholdMinor != null) {
+      map['threshold_minor'] = Variable<int>(thresholdMinor);
+    }
+    if (!nullToAbsent || thresholdExactNumerator != null) {
+      map['threshold_exact_numerator'] = Variable<String>(
+        thresholdExactNumerator,
+      );
+    }
+    if (!nullToAbsent || thresholdExactDenominator != null) {
+      map['threshold_exact_denominator'] = Variable<String>(
+        thresholdExactDenominator,
+      );
+    }
+    map['amount_kind'] = Variable<String>(amountKind);
+    if (!nullToAbsent || zakatMinor != null) {
+      map['zakat_minor'] = Variable<int>(zakatMinor);
+    }
+    if (!nullToAbsent || zakatExactNumerator != null) {
+      map['zakat_exact_numerator'] = Variable<String>(zakatExactNumerator);
+    }
+    if (!nullToAbsent || zakatExactDenominator != null) {
+      map['zakat_exact_denominator'] = Variable<String>(zakatExactDenominator);
+    }
+    map['was_rounded'] = Variable<bool>(wasRounded);
+    map['formula_key'] = Variable<String>(formulaKey);
+    map['currency'] = Variable<String>(currency);
+    map['ledger_revision'] = Variable<int>(ledgerRevision);
+    map['planning_revision'] = Variable<int>(planningRevision);
+    map['inputs_encoding'] = Variable<Uint8List>(inputsEncoding);
+    map['inputs_digest'] = Variable<String>(inputsDigest);
+    map['explanation'] = Variable<String>(explanation);
+    map['command_id'] = Variable<String>(commandId);
+    map['recorded_at_utc'] = Variable<int>(recordedAtUtc);
+    return map;
+  }
+
+  AssessmentSnapshotsCompanion toCompanion(bool nullToAbsent) {
+    return AssessmentSnapshotsCompanion(
+      id: Value(id),
+      supersedesId: supersedesId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(supersedesId),
+      asOfDate: Value(asOfDate),
+      anniversaryDate: Value(anniversaryDate),
+      anniversaryHijri: Value(anniversaryHijri),
+      hawlStartDate: hawlStartDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(hawlStartDate),
+      hawlStartHijri: hawlStartHijri == null && nullToAbsent
+          ? const Value.absent()
+          : Value(hawlStartHijri),
+      hawlStartEvidence: hawlStartEvidence == null && nullToAbsent
+          ? const Value.absent()
+          : Value(hawlStartEvidence),
+      conventionId: Value(conventionId),
+      policyId: Value(policyId),
+      policyStatus: Value(policyStatus),
+      policyStatusCode: policyStatusCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(policyStatusCode),
+      displayStatus: Value(displayStatus),
+      evidence: evidence == null && nullToAbsent
+          ? const Value.absent()
+          : Value(evidence),
+      reasons: Value(reasons),
+      inputIssues: Value(inputIssues),
+      baseKind: Value(baseKind),
+      baseMinor: baseMinor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(baseMinor),
+      knownSubtotalMinor: knownSubtotalMinor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(knownSubtotalMinor),
+      thresholdMinor: thresholdMinor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(thresholdMinor),
+      thresholdExactNumerator: thresholdExactNumerator == null && nullToAbsent
+          ? const Value.absent()
+          : Value(thresholdExactNumerator),
+      thresholdExactDenominator:
+          thresholdExactDenominator == null && nullToAbsent
+          ? const Value.absent()
+          : Value(thresholdExactDenominator),
+      amountKind: Value(amountKind),
+      zakatMinor: zakatMinor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(zakatMinor),
+      zakatExactNumerator: zakatExactNumerator == null && nullToAbsent
+          ? const Value.absent()
+          : Value(zakatExactNumerator),
+      zakatExactDenominator: zakatExactDenominator == null && nullToAbsent
+          ? const Value.absent()
+          : Value(zakatExactDenominator),
+      wasRounded: Value(wasRounded),
+      formulaKey: Value(formulaKey),
+      currency: Value(currency),
+      ledgerRevision: Value(ledgerRevision),
+      planningRevision: Value(planningRevision),
+      inputsEncoding: Value(inputsEncoding),
+      inputsDigest: Value(inputsDigest),
+      explanation: Value(explanation),
+      commandId: Value(commandId),
+      recordedAtUtc: Value(recordedAtUtc),
+    );
+  }
+
+  factory AssessmentSnapshotRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AssessmentSnapshotRow(
+      id: serializer.fromJson<String>(json['id']),
+      supersedesId: serializer.fromJson<String?>(json['supersedesId']),
+      asOfDate: serializer.fromJson<String>(json['asOfDate']),
+      anniversaryDate: serializer.fromJson<String>(json['anniversaryDate']),
+      anniversaryHijri: serializer.fromJson<String>(json['anniversaryHijri']),
+      hawlStartDate: serializer.fromJson<String?>(json['hawlStartDate']),
+      hawlStartHijri: serializer.fromJson<String?>(json['hawlStartHijri']),
+      hawlStartEvidence: serializer.fromJson<String?>(
+        json['hawlStartEvidence'],
+      ),
+      conventionId: serializer.fromJson<String>(json['conventionId']),
+      policyId: serializer.fromJson<String>(json['policyId']),
+      policyStatus: serializer.fromJson<String>(json['policyStatus']),
+      policyStatusCode: serializer.fromJson<String?>(json['policyStatusCode']),
+      displayStatus: serializer.fromJson<String>(json['displayStatus']),
+      evidence: serializer.fromJson<String?>(json['evidence']),
+      reasons: serializer.fromJson<String>(json['reasons']),
+      inputIssues: serializer.fromJson<String>(json['inputIssues']),
+      baseKind: serializer.fromJson<String>(json['baseKind']),
+      baseMinor: serializer.fromJson<int?>(json['baseMinor']),
+      knownSubtotalMinor: serializer.fromJson<int?>(json['knownSubtotalMinor']),
+      thresholdMinor: serializer.fromJson<int?>(json['thresholdMinor']),
+      thresholdExactNumerator: serializer.fromJson<String?>(
+        json['thresholdExactNumerator'],
+      ),
+      thresholdExactDenominator: serializer.fromJson<String?>(
+        json['thresholdExactDenominator'],
+      ),
+      amountKind: serializer.fromJson<String>(json['amountKind']),
+      zakatMinor: serializer.fromJson<int?>(json['zakatMinor']),
+      zakatExactNumerator: serializer.fromJson<String?>(
+        json['zakatExactNumerator'],
+      ),
+      zakatExactDenominator: serializer.fromJson<String?>(
+        json['zakatExactDenominator'],
+      ),
+      wasRounded: serializer.fromJson<bool>(json['wasRounded']),
+      formulaKey: serializer.fromJson<String>(json['formulaKey']),
+      currency: serializer.fromJson<String>(json['currency']),
+      ledgerRevision: serializer.fromJson<int>(json['ledgerRevision']),
+      planningRevision: serializer.fromJson<int>(json['planningRevision']),
+      inputsEncoding: serializer.fromJson<Uint8List>(json['inputsEncoding']),
+      inputsDigest: serializer.fromJson<String>(json['inputsDigest']),
+      explanation: serializer.fromJson<String>(json['explanation']),
+      commandId: serializer.fromJson<String>(json['commandId']),
+      recordedAtUtc: serializer.fromJson<int>(json['recordedAtUtc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'supersedesId': serializer.toJson<String?>(supersedesId),
+      'asOfDate': serializer.toJson<String>(asOfDate),
+      'anniversaryDate': serializer.toJson<String>(anniversaryDate),
+      'anniversaryHijri': serializer.toJson<String>(anniversaryHijri),
+      'hawlStartDate': serializer.toJson<String?>(hawlStartDate),
+      'hawlStartHijri': serializer.toJson<String?>(hawlStartHijri),
+      'hawlStartEvidence': serializer.toJson<String?>(hawlStartEvidence),
+      'conventionId': serializer.toJson<String>(conventionId),
+      'policyId': serializer.toJson<String>(policyId),
+      'policyStatus': serializer.toJson<String>(policyStatus),
+      'policyStatusCode': serializer.toJson<String?>(policyStatusCode),
+      'displayStatus': serializer.toJson<String>(displayStatus),
+      'evidence': serializer.toJson<String?>(evidence),
+      'reasons': serializer.toJson<String>(reasons),
+      'inputIssues': serializer.toJson<String>(inputIssues),
+      'baseKind': serializer.toJson<String>(baseKind),
+      'baseMinor': serializer.toJson<int?>(baseMinor),
+      'knownSubtotalMinor': serializer.toJson<int?>(knownSubtotalMinor),
+      'thresholdMinor': serializer.toJson<int?>(thresholdMinor),
+      'thresholdExactNumerator': serializer.toJson<String?>(
+        thresholdExactNumerator,
+      ),
+      'thresholdExactDenominator': serializer.toJson<String?>(
+        thresholdExactDenominator,
+      ),
+      'amountKind': serializer.toJson<String>(amountKind),
+      'zakatMinor': serializer.toJson<int?>(zakatMinor),
+      'zakatExactNumerator': serializer.toJson<String?>(zakatExactNumerator),
+      'zakatExactDenominator': serializer.toJson<String?>(
+        zakatExactDenominator,
+      ),
+      'wasRounded': serializer.toJson<bool>(wasRounded),
+      'formulaKey': serializer.toJson<String>(formulaKey),
+      'currency': serializer.toJson<String>(currency),
+      'ledgerRevision': serializer.toJson<int>(ledgerRevision),
+      'planningRevision': serializer.toJson<int>(planningRevision),
+      'inputsEncoding': serializer.toJson<Uint8List>(inputsEncoding),
+      'inputsDigest': serializer.toJson<String>(inputsDigest),
+      'explanation': serializer.toJson<String>(explanation),
+      'commandId': serializer.toJson<String>(commandId),
+      'recordedAtUtc': serializer.toJson<int>(recordedAtUtc),
+    };
+  }
+
+  AssessmentSnapshotRow copyWith({
+    String? id,
+    Value<String?> supersedesId = const Value.absent(),
+    String? asOfDate,
+    String? anniversaryDate,
+    String? anniversaryHijri,
+    Value<String?> hawlStartDate = const Value.absent(),
+    Value<String?> hawlStartHijri = const Value.absent(),
+    Value<String?> hawlStartEvidence = const Value.absent(),
+    String? conventionId,
+    String? policyId,
+    String? policyStatus,
+    Value<String?> policyStatusCode = const Value.absent(),
+    String? displayStatus,
+    Value<String?> evidence = const Value.absent(),
+    String? reasons,
+    String? inputIssues,
+    String? baseKind,
+    Value<int?> baseMinor = const Value.absent(),
+    Value<int?> knownSubtotalMinor = const Value.absent(),
+    Value<int?> thresholdMinor = const Value.absent(),
+    Value<String?> thresholdExactNumerator = const Value.absent(),
+    Value<String?> thresholdExactDenominator = const Value.absent(),
+    String? amountKind,
+    Value<int?> zakatMinor = const Value.absent(),
+    Value<String?> zakatExactNumerator = const Value.absent(),
+    Value<String?> zakatExactDenominator = const Value.absent(),
+    bool? wasRounded,
+    String? formulaKey,
+    String? currency,
+    int? ledgerRevision,
+    int? planningRevision,
+    Uint8List? inputsEncoding,
+    String? inputsDigest,
+    String? explanation,
+    String? commandId,
+    int? recordedAtUtc,
+  }) => AssessmentSnapshotRow(
+    id: id ?? this.id,
+    supersedesId: supersedesId.present ? supersedesId.value : this.supersedesId,
+    asOfDate: asOfDate ?? this.asOfDate,
+    anniversaryDate: anniversaryDate ?? this.anniversaryDate,
+    anniversaryHijri: anniversaryHijri ?? this.anniversaryHijri,
+    hawlStartDate: hawlStartDate.present
+        ? hawlStartDate.value
+        : this.hawlStartDate,
+    hawlStartHijri: hawlStartHijri.present
+        ? hawlStartHijri.value
+        : this.hawlStartHijri,
+    hawlStartEvidence: hawlStartEvidence.present
+        ? hawlStartEvidence.value
+        : this.hawlStartEvidence,
+    conventionId: conventionId ?? this.conventionId,
+    policyId: policyId ?? this.policyId,
+    policyStatus: policyStatus ?? this.policyStatus,
+    policyStatusCode: policyStatusCode.present
+        ? policyStatusCode.value
+        : this.policyStatusCode,
+    displayStatus: displayStatus ?? this.displayStatus,
+    evidence: evidence.present ? evidence.value : this.evidence,
+    reasons: reasons ?? this.reasons,
+    inputIssues: inputIssues ?? this.inputIssues,
+    baseKind: baseKind ?? this.baseKind,
+    baseMinor: baseMinor.present ? baseMinor.value : this.baseMinor,
+    knownSubtotalMinor: knownSubtotalMinor.present
+        ? knownSubtotalMinor.value
+        : this.knownSubtotalMinor,
+    thresholdMinor: thresholdMinor.present
+        ? thresholdMinor.value
+        : this.thresholdMinor,
+    thresholdExactNumerator: thresholdExactNumerator.present
+        ? thresholdExactNumerator.value
+        : this.thresholdExactNumerator,
+    thresholdExactDenominator: thresholdExactDenominator.present
+        ? thresholdExactDenominator.value
+        : this.thresholdExactDenominator,
+    amountKind: amountKind ?? this.amountKind,
+    zakatMinor: zakatMinor.present ? zakatMinor.value : this.zakatMinor,
+    zakatExactNumerator: zakatExactNumerator.present
+        ? zakatExactNumerator.value
+        : this.zakatExactNumerator,
+    zakatExactDenominator: zakatExactDenominator.present
+        ? zakatExactDenominator.value
+        : this.zakatExactDenominator,
+    wasRounded: wasRounded ?? this.wasRounded,
+    formulaKey: formulaKey ?? this.formulaKey,
+    currency: currency ?? this.currency,
+    ledgerRevision: ledgerRevision ?? this.ledgerRevision,
+    planningRevision: planningRevision ?? this.planningRevision,
+    inputsEncoding: inputsEncoding ?? this.inputsEncoding,
+    inputsDigest: inputsDigest ?? this.inputsDigest,
+    explanation: explanation ?? this.explanation,
+    commandId: commandId ?? this.commandId,
+    recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+  );
+  AssessmentSnapshotRow copyWithCompanion(AssessmentSnapshotsCompanion data) {
+    return AssessmentSnapshotRow(
+      id: data.id.present ? data.id.value : this.id,
+      supersedesId: data.supersedesId.present
+          ? data.supersedesId.value
+          : this.supersedesId,
+      asOfDate: data.asOfDate.present ? data.asOfDate.value : this.asOfDate,
+      anniversaryDate: data.anniversaryDate.present
+          ? data.anniversaryDate.value
+          : this.anniversaryDate,
+      anniversaryHijri: data.anniversaryHijri.present
+          ? data.anniversaryHijri.value
+          : this.anniversaryHijri,
+      hawlStartDate: data.hawlStartDate.present
+          ? data.hawlStartDate.value
+          : this.hawlStartDate,
+      hawlStartHijri: data.hawlStartHijri.present
+          ? data.hawlStartHijri.value
+          : this.hawlStartHijri,
+      hawlStartEvidence: data.hawlStartEvidence.present
+          ? data.hawlStartEvidence.value
+          : this.hawlStartEvidence,
+      conventionId: data.conventionId.present
+          ? data.conventionId.value
+          : this.conventionId,
+      policyId: data.policyId.present ? data.policyId.value : this.policyId,
+      policyStatus: data.policyStatus.present
+          ? data.policyStatus.value
+          : this.policyStatus,
+      policyStatusCode: data.policyStatusCode.present
+          ? data.policyStatusCode.value
+          : this.policyStatusCode,
+      displayStatus: data.displayStatus.present
+          ? data.displayStatus.value
+          : this.displayStatus,
+      evidence: data.evidence.present ? data.evidence.value : this.evidence,
+      reasons: data.reasons.present ? data.reasons.value : this.reasons,
+      inputIssues: data.inputIssues.present
+          ? data.inputIssues.value
+          : this.inputIssues,
+      baseKind: data.baseKind.present ? data.baseKind.value : this.baseKind,
+      baseMinor: data.baseMinor.present ? data.baseMinor.value : this.baseMinor,
+      knownSubtotalMinor: data.knownSubtotalMinor.present
+          ? data.knownSubtotalMinor.value
+          : this.knownSubtotalMinor,
+      thresholdMinor: data.thresholdMinor.present
+          ? data.thresholdMinor.value
+          : this.thresholdMinor,
+      thresholdExactNumerator: data.thresholdExactNumerator.present
+          ? data.thresholdExactNumerator.value
+          : this.thresholdExactNumerator,
+      thresholdExactDenominator: data.thresholdExactDenominator.present
+          ? data.thresholdExactDenominator.value
+          : this.thresholdExactDenominator,
+      amountKind: data.amountKind.present
+          ? data.amountKind.value
+          : this.amountKind,
+      zakatMinor: data.zakatMinor.present
+          ? data.zakatMinor.value
+          : this.zakatMinor,
+      zakatExactNumerator: data.zakatExactNumerator.present
+          ? data.zakatExactNumerator.value
+          : this.zakatExactNumerator,
+      zakatExactDenominator: data.zakatExactDenominator.present
+          ? data.zakatExactDenominator.value
+          : this.zakatExactDenominator,
+      wasRounded: data.wasRounded.present
+          ? data.wasRounded.value
+          : this.wasRounded,
+      formulaKey: data.formulaKey.present
+          ? data.formulaKey.value
+          : this.formulaKey,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      ledgerRevision: data.ledgerRevision.present
+          ? data.ledgerRevision.value
+          : this.ledgerRevision,
+      planningRevision: data.planningRevision.present
+          ? data.planningRevision.value
+          : this.planningRevision,
+      inputsEncoding: data.inputsEncoding.present
+          ? data.inputsEncoding.value
+          : this.inputsEncoding,
+      inputsDigest: data.inputsDigest.present
+          ? data.inputsDigest.value
+          : this.inputsDigest,
+      explanation: data.explanation.present
+          ? data.explanation.value
+          : this.explanation,
+      commandId: data.commandId.present ? data.commandId.value : this.commandId,
+      recordedAtUtc: data.recordedAtUtc.present
+          ? data.recordedAtUtc.value
+          : this.recordedAtUtc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssessmentSnapshotRow(')
+          ..write('id: $id, ')
+          ..write('supersedesId: $supersedesId, ')
+          ..write('asOfDate: $asOfDate, ')
+          ..write('anniversaryDate: $anniversaryDate, ')
+          ..write('anniversaryHijri: $anniversaryHijri, ')
+          ..write('hawlStartDate: $hawlStartDate, ')
+          ..write('hawlStartHijri: $hawlStartHijri, ')
+          ..write('hawlStartEvidence: $hawlStartEvidence, ')
+          ..write('conventionId: $conventionId, ')
+          ..write('policyId: $policyId, ')
+          ..write('policyStatus: $policyStatus, ')
+          ..write('policyStatusCode: $policyStatusCode, ')
+          ..write('displayStatus: $displayStatus, ')
+          ..write('evidence: $evidence, ')
+          ..write('reasons: $reasons, ')
+          ..write('inputIssues: $inputIssues, ')
+          ..write('baseKind: $baseKind, ')
+          ..write('baseMinor: $baseMinor, ')
+          ..write('knownSubtotalMinor: $knownSubtotalMinor, ')
+          ..write('thresholdMinor: $thresholdMinor, ')
+          ..write('thresholdExactNumerator: $thresholdExactNumerator, ')
+          ..write('thresholdExactDenominator: $thresholdExactDenominator, ')
+          ..write('amountKind: $amountKind, ')
+          ..write('zakatMinor: $zakatMinor, ')
+          ..write('zakatExactNumerator: $zakatExactNumerator, ')
+          ..write('zakatExactDenominator: $zakatExactDenominator, ')
+          ..write('wasRounded: $wasRounded, ')
+          ..write('formulaKey: $formulaKey, ')
+          ..write('currency: $currency, ')
+          ..write('ledgerRevision: $ledgerRevision, ')
+          ..write('planningRevision: $planningRevision, ')
+          ..write('inputsEncoding: $inputsEncoding, ')
+          ..write('inputsDigest: $inputsDigest, ')
+          ..write('explanation: $explanation, ')
+          ..write('commandId: $commandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    id,
+    supersedesId,
+    asOfDate,
+    anniversaryDate,
+    anniversaryHijri,
+    hawlStartDate,
+    hawlStartHijri,
+    hawlStartEvidence,
+    conventionId,
+    policyId,
+    policyStatus,
+    policyStatusCode,
+    displayStatus,
+    evidence,
+    reasons,
+    inputIssues,
+    baseKind,
+    baseMinor,
+    knownSubtotalMinor,
+    thresholdMinor,
+    thresholdExactNumerator,
+    thresholdExactDenominator,
+    amountKind,
+    zakatMinor,
+    zakatExactNumerator,
+    zakatExactDenominator,
+    wasRounded,
+    formulaKey,
+    currency,
+    ledgerRevision,
+    planningRevision,
+    $driftBlobEquality.hash(inputsEncoding),
+    inputsDigest,
+    explanation,
+    commandId,
+    recordedAtUtc,
+  ]);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AssessmentSnapshotRow &&
+          other.id == this.id &&
+          other.supersedesId == this.supersedesId &&
+          other.asOfDate == this.asOfDate &&
+          other.anniversaryDate == this.anniversaryDate &&
+          other.anniversaryHijri == this.anniversaryHijri &&
+          other.hawlStartDate == this.hawlStartDate &&
+          other.hawlStartHijri == this.hawlStartHijri &&
+          other.hawlStartEvidence == this.hawlStartEvidence &&
+          other.conventionId == this.conventionId &&
+          other.policyId == this.policyId &&
+          other.policyStatus == this.policyStatus &&
+          other.policyStatusCode == this.policyStatusCode &&
+          other.displayStatus == this.displayStatus &&
+          other.evidence == this.evidence &&
+          other.reasons == this.reasons &&
+          other.inputIssues == this.inputIssues &&
+          other.baseKind == this.baseKind &&
+          other.baseMinor == this.baseMinor &&
+          other.knownSubtotalMinor == this.knownSubtotalMinor &&
+          other.thresholdMinor == this.thresholdMinor &&
+          other.thresholdExactNumerator == this.thresholdExactNumerator &&
+          other.thresholdExactDenominator == this.thresholdExactDenominator &&
+          other.amountKind == this.amountKind &&
+          other.zakatMinor == this.zakatMinor &&
+          other.zakatExactNumerator == this.zakatExactNumerator &&
+          other.zakatExactDenominator == this.zakatExactDenominator &&
+          other.wasRounded == this.wasRounded &&
+          other.formulaKey == this.formulaKey &&
+          other.currency == this.currency &&
+          other.ledgerRevision == this.ledgerRevision &&
+          other.planningRevision == this.planningRevision &&
+          $driftBlobEquality.equals(
+            other.inputsEncoding,
+            this.inputsEncoding,
+          ) &&
+          other.inputsDigest == this.inputsDigest &&
+          other.explanation == this.explanation &&
+          other.commandId == this.commandId &&
+          other.recordedAtUtc == this.recordedAtUtc);
+}
+
+class AssessmentSnapshotsCompanion
+    extends UpdateCompanion<AssessmentSnapshotRow> {
+  final Value<String> id;
+  final Value<String?> supersedesId;
+  final Value<String> asOfDate;
+  final Value<String> anniversaryDate;
+  final Value<String> anniversaryHijri;
+  final Value<String?> hawlStartDate;
+  final Value<String?> hawlStartHijri;
+  final Value<String?> hawlStartEvidence;
+  final Value<String> conventionId;
+  final Value<String> policyId;
+  final Value<String> policyStatus;
+  final Value<String?> policyStatusCode;
+  final Value<String> displayStatus;
+  final Value<String?> evidence;
+  final Value<String> reasons;
+  final Value<String> inputIssues;
+  final Value<String> baseKind;
+  final Value<int?> baseMinor;
+  final Value<int?> knownSubtotalMinor;
+  final Value<int?> thresholdMinor;
+  final Value<String?> thresholdExactNumerator;
+  final Value<String?> thresholdExactDenominator;
+  final Value<String> amountKind;
+  final Value<int?> zakatMinor;
+  final Value<String?> zakatExactNumerator;
+  final Value<String?> zakatExactDenominator;
+  final Value<bool> wasRounded;
+  final Value<String> formulaKey;
+  final Value<String> currency;
+  final Value<int> ledgerRevision;
+  final Value<int> planningRevision;
+  final Value<Uint8List> inputsEncoding;
+  final Value<String> inputsDigest;
+  final Value<String> explanation;
+  final Value<String> commandId;
+  final Value<int> recordedAtUtc;
+  final Value<int> rowid;
+  const AssessmentSnapshotsCompanion({
+    this.id = const Value.absent(),
+    this.supersedesId = const Value.absent(),
+    this.asOfDate = const Value.absent(),
+    this.anniversaryDate = const Value.absent(),
+    this.anniversaryHijri = const Value.absent(),
+    this.hawlStartDate = const Value.absent(),
+    this.hawlStartHijri = const Value.absent(),
+    this.hawlStartEvidence = const Value.absent(),
+    this.conventionId = const Value.absent(),
+    this.policyId = const Value.absent(),
+    this.policyStatus = const Value.absent(),
+    this.policyStatusCode = const Value.absent(),
+    this.displayStatus = const Value.absent(),
+    this.evidence = const Value.absent(),
+    this.reasons = const Value.absent(),
+    this.inputIssues = const Value.absent(),
+    this.baseKind = const Value.absent(),
+    this.baseMinor = const Value.absent(),
+    this.knownSubtotalMinor = const Value.absent(),
+    this.thresholdMinor = const Value.absent(),
+    this.thresholdExactNumerator = const Value.absent(),
+    this.thresholdExactDenominator = const Value.absent(),
+    this.amountKind = const Value.absent(),
+    this.zakatMinor = const Value.absent(),
+    this.zakatExactNumerator = const Value.absent(),
+    this.zakatExactDenominator = const Value.absent(),
+    this.wasRounded = const Value.absent(),
+    this.formulaKey = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.ledgerRevision = const Value.absent(),
+    this.planningRevision = const Value.absent(),
+    this.inputsEncoding = const Value.absent(),
+    this.inputsDigest = const Value.absent(),
+    this.explanation = const Value.absent(),
+    this.commandId = const Value.absent(),
+    this.recordedAtUtc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AssessmentSnapshotsCompanion.insert({
+    required String id,
+    this.supersedesId = const Value.absent(),
+    required String asOfDate,
+    required String anniversaryDate,
+    required String anniversaryHijri,
+    this.hawlStartDate = const Value.absent(),
+    this.hawlStartHijri = const Value.absent(),
+    this.hawlStartEvidence = const Value.absent(),
+    required String conventionId,
+    required String policyId,
+    required String policyStatus,
+    this.policyStatusCode = const Value.absent(),
+    required String displayStatus,
+    this.evidence = const Value.absent(),
+    required String reasons,
+    required String inputIssues,
+    required String baseKind,
+    this.baseMinor = const Value.absent(),
+    this.knownSubtotalMinor = const Value.absent(),
+    this.thresholdMinor = const Value.absent(),
+    this.thresholdExactNumerator = const Value.absent(),
+    this.thresholdExactDenominator = const Value.absent(),
+    required String amountKind,
+    this.zakatMinor = const Value.absent(),
+    this.zakatExactNumerator = const Value.absent(),
+    this.zakatExactDenominator = const Value.absent(),
+    required bool wasRounded,
+    required String formulaKey,
+    required String currency,
+    required int ledgerRevision,
+    required int planningRevision,
+    required Uint8List inputsEncoding,
+    required String inputsDigest,
+    required String explanation,
+    required String commandId,
+    required int recordedAtUtc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       asOfDate = Value(asOfDate),
+       anniversaryDate = Value(anniversaryDate),
+       anniversaryHijri = Value(anniversaryHijri),
+       conventionId = Value(conventionId),
+       policyId = Value(policyId),
+       policyStatus = Value(policyStatus),
+       displayStatus = Value(displayStatus),
+       reasons = Value(reasons),
+       inputIssues = Value(inputIssues),
+       baseKind = Value(baseKind),
+       amountKind = Value(amountKind),
+       wasRounded = Value(wasRounded),
+       formulaKey = Value(formulaKey),
+       currency = Value(currency),
+       ledgerRevision = Value(ledgerRevision),
+       planningRevision = Value(planningRevision),
+       inputsEncoding = Value(inputsEncoding),
+       inputsDigest = Value(inputsDigest),
+       explanation = Value(explanation),
+       commandId = Value(commandId),
+       recordedAtUtc = Value(recordedAtUtc);
+  static Insertable<AssessmentSnapshotRow> custom({
+    Expression<String>? id,
+    Expression<String>? supersedesId,
+    Expression<String>? asOfDate,
+    Expression<String>? anniversaryDate,
+    Expression<String>? anniversaryHijri,
+    Expression<String>? hawlStartDate,
+    Expression<String>? hawlStartHijri,
+    Expression<String>? hawlStartEvidence,
+    Expression<String>? conventionId,
+    Expression<String>? policyId,
+    Expression<String>? policyStatus,
+    Expression<String>? policyStatusCode,
+    Expression<String>? displayStatus,
+    Expression<String>? evidence,
+    Expression<String>? reasons,
+    Expression<String>? inputIssues,
+    Expression<String>? baseKind,
+    Expression<int>? baseMinor,
+    Expression<int>? knownSubtotalMinor,
+    Expression<int>? thresholdMinor,
+    Expression<String>? thresholdExactNumerator,
+    Expression<String>? thresholdExactDenominator,
+    Expression<String>? amountKind,
+    Expression<int>? zakatMinor,
+    Expression<String>? zakatExactNumerator,
+    Expression<String>? zakatExactDenominator,
+    Expression<bool>? wasRounded,
+    Expression<String>? formulaKey,
+    Expression<String>? currency,
+    Expression<int>? ledgerRevision,
+    Expression<int>? planningRevision,
+    Expression<Uint8List>? inputsEncoding,
+    Expression<String>? inputsDigest,
+    Expression<String>? explanation,
+    Expression<String>? commandId,
+    Expression<int>? recordedAtUtc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (supersedesId != null) 'supersedes_id': supersedesId,
+      if (asOfDate != null) 'as_of_date': asOfDate,
+      if (anniversaryDate != null) 'anniversary_date': anniversaryDate,
+      if (anniversaryHijri != null) 'anniversary_hijri': anniversaryHijri,
+      if (hawlStartDate != null) 'hawl_start_date': hawlStartDate,
+      if (hawlStartHijri != null) 'hawl_start_hijri': hawlStartHijri,
+      if (hawlStartEvidence != null) 'hawl_start_evidence': hawlStartEvidence,
+      if (conventionId != null) 'convention_id': conventionId,
+      if (policyId != null) 'policy_id': policyId,
+      if (policyStatus != null) 'policy_status': policyStatus,
+      if (policyStatusCode != null) 'policy_status_code': policyStatusCode,
+      if (displayStatus != null) 'display_status': displayStatus,
+      if (evidence != null) 'evidence': evidence,
+      if (reasons != null) 'reasons': reasons,
+      if (inputIssues != null) 'input_issues': inputIssues,
+      if (baseKind != null) 'base_kind': baseKind,
+      if (baseMinor != null) 'base_minor': baseMinor,
+      if (knownSubtotalMinor != null)
+        'known_subtotal_minor': knownSubtotalMinor,
+      if (thresholdMinor != null) 'threshold_minor': thresholdMinor,
+      if (thresholdExactNumerator != null)
+        'threshold_exact_numerator': thresholdExactNumerator,
+      if (thresholdExactDenominator != null)
+        'threshold_exact_denominator': thresholdExactDenominator,
+      if (amountKind != null) 'amount_kind': amountKind,
+      if (zakatMinor != null) 'zakat_minor': zakatMinor,
+      if (zakatExactNumerator != null)
+        'zakat_exact_numerator': zakatExactNumerator,
+      if (zakatExactDenominator != null)
+        'zakat_exact_denominator': zakatExactDenominator,
+      if (wasRounded != null) 'was_rounded': wasRounded,
+      if (formulaKey != null) 'formula_key': formulaKey,
+      if (currency != null) 'currency': currency,
+      if (ledgerRevision != null) 'ledger_revision': ledgerRevision,
+      if (planningRevision != null) 'planning_revision': planningRevision,
+      if (inputsEncoding != null) 'inputs_encoding': inputsEncoding,
+      if (inputsDigest != null) 'inputs_digest': inputsDigest,
+      if (explanation != null) 'explanation': explanation,
+      if (commandId != null) 'command_id': commandId,
+      if (recordedAtUtc != null) 'recorded_at_utc': recordedAtUtc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AssessmentSnapshotsCompanion copyWith({
+    Value<String>? id,
+    Value<String?>? supersedesId,
+    Value<String>? asOfDate,
+    Value<String>? anniversaryDate,
+    Value<String>? anniversaryHijri,
+    Value<String?>? hawlStartDate,
+    Value<String?>? hawlStartHijri,
+    Value<String?>? hawlStartEvidence,
+    Value<String>? conventionId,
+    Value<String>? policyId,
+    Value<String>? policyStatus,
+    Value<String?>? policyStatusCode,
+    Value<String>? displayStatus,
+    Value<String?>? evidence,
+    Value<String>? reasons,
+    Value<String>? inputIssues,
+    Value<String>? baseKind,
+    Value<int?>? baseMinor,
+    Value<int?>? knownSubtotalMinor,
+    Value<int?>? thresholdMinor,
+    Value<String?>? thresholdExactNumerator,
+    Value<String?>? thresholdExactDenominator,
+    Value<String>? amountKind,
+    Value<int?>? zakatMinor,
+    Value<String?>? zakatExactNumerator,
+    Value<String?>? zakatExactDenominator,
+    Value<bool>? wasRounded,
+    Value<String>? formulaKey,
+    Value<String>? currency,
+    Value<int>? ledgerRevision,
+    Value<int>? planningRevision,
+    Value<Uint8List>? inputsEncoding,
+    Value<String>? inputsDigest,
+    Value<String>? explanation,
+    Value<String>? commandId,
+    Value<int>? recordedAtUtc,
+    Value<int>? rowid,
+  }) {
+    return AssessmentSnapshotsCompanion(
+      id: id ?? this.id,
+      supersedesId: supersedesId ?? this.supersedesId,
+      asOfDate: asOfDate ?? this.asOfDate,
+      anniversaryDate: anniversaryDate ?? this.anniversaryDate,
+      anniversaryHijri: anniversaryHijri ?? this.anniversaryHijri,
+      hawlStartDate: hawlStartDate ?? this.hawlStartDate,
+      hawlStartHijri: hawlStartHijri ?? this.hawlStartHijri,
+      hawlStartEvidence: hawlStartEvidence ?? this.hawlStartEvidence,
+      conventionId: conventionId ?? this.conventionId,
+      policyId: policyId ?? this.policyId,
+      policyStatus: policyStatus ?? this.policyStatus,
+      policyStatusCode: policyStatusCode ?? this.policyStatusCode,
+      displayStatus: displayStatus ?? this.displayStatus,
+      evidence: evidence ?? this.evidence,
+      reasons: reasons ?? this.reasons,
+      inputIssues: inputIssues ?? this.inputIssues,
+      baseKind: baseKind ?? this.baseKind,
+      baseMinor: baseMinor ?? this.baseMinor,
+      knownSubtotalMinor: knownSubtotalMinor ?? this.knownSubtotalMinor,
+      thresholdMinor: thresholdMinor ?? this.thresholdMinor,
+      thresholdExactNumerator:
+          thresholdExactNumerator ?? this.thresholdExactNumerator,
+      thresholdExactDenominator:
+          thresholdExactDenominator ?? this.thresholdExactDenominator,
+      amountKind: amountKind ?? this.amountKind,
+      zakatMinor: zakatMinor ?? this.zakatMinor,
+      zakatExactNumerator: zakatExactNumerator ?? this.zakatExactNumerator,
+      zakatExactDenominator:
+          zakatExactDenominator ?? this.zakatExactDenominator,
+      wasRounded: wasRounded ?? this.wasRounded,
+      formulaKey: formulaKey ?? this.formulaKey,
+      currency: currency ?? this.currency,
+      ledgerRevision: ledgerRevision ?? this.ledgerRevision,
+      planningRevision: planningRevision ?? this.planningRevision,
+      inputsEncoding: inputsEncoding ?? this.inputsEncoding,
+      inputsDigest: inputsDigest ?? this.inputsDigest,
+      explanation: explanation ?? this.explanation,
+      commandId: commandId ?? this.commandId,
+      recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (supersedesId.present) {
+      map['supersedes_id'] = Variable<String>(supersedesId.value);
+    }
+    if (asOfDate.present) {
+      map['as_of_date'] = Variable<String>(asOfDate.value);
+    }
+    if (anniversaryDate.present) {
+      map['anniversary_date'] = Variable<String>(anniversaryDate.value);
+    }
+    if (anniversaryHijri.present) {
+      map['anniversary_hijri'] = Variable<String>(anniversaryHijri.value);
+    }
+    if (hawlStartDate.present) {
+      map['hawl_start_date'] = Variable<String>(hawlStartDate.value);
+    }
+    if (hawlStartHijri.present) {
+      map['hawl_start_hijri'] = Variable<String>(hawlStartHijri.value);
+    }
+    if (hawlStartEvidence.present) {
+      map['hawl_start_evidence'] = Variable<String>(hawlStartEvidence.value);
+    }
+    if (conventionId.present) {
+      map['convention_id'] = Variable<String>(conventionId.value);
+    }
+    if (policyId.present) {
+      map['policy_id'] = Variable<String>(policyId.value);
+    }
+    if (policyStatus.present) {
+      map['policy_status'] = Variable<String>(policyStatus.value);
+    }
+    if (policyStatusCode.present) {
+      map['policy_status_code'] = Variable<String>(policyStatusCode.value);
+    }
+    if (displayStatus.present) {
+      map['display_status'] = Variable<String>(displayStatus.value);
+    }
+    if (evidence.present) {
+      map['evidence'] = Variable<String>(evidence.value);
+    }
+    if (reasons.present) {
+      map['reasons'] = Variable<String>(reasons.value);
+    }
+    if (inputIssues.present) {
+      map['input_issues'] = Variable<String>(inputIssues.value);
+    }
+    if (baseKind.present) {
+      map['base_kind'] = Variable<String>(baseKind.value);
+    }
+    if (baseMinor.present) {
+      map['base_minor'] = Variable<int>(baseMinor.value);
+    }
+    if (knownSubtotalMinor.present) {
+      map['known_subtotal_minor'] = Variable<int>(knownSubtotalMinor.value);
+    }
+    if (thresholdMinor.present) {
+      map['threshold_minor'] = Variable<int>(thresholdMinor.value);
+    }
+    if (thresholdExactNumerator.present) {
+      map['threshold_exact_numerator'] = Variable<String>(
+        thresholdExactNumerator.value,
+      );
+    }
+    if (thresholdExactDenominator.present) {
+      map['threshold_exact_denominator'] = Variable<String>(
+        thresholdExactDenominator.value,
+      );
+    }
+    if (amountKind.present) {
+      map['amount_kind'] = Variable<String>(amountKind.value);
+    }
+    if (zakatMinor.present) {
+      map['zakat_minor'] = Variable<int>(zakatMinor.value);
+    }
+    if (zakatExactNumerator.present) {
+      map['zakat_exact_numerator'] = Variable<String>(
+        zakatExactNumerator.value,
+      );
+    }
+    if (zakatExactDenominator.present) {
+      map['zakat_exact_denominator'] = Variable<String>(
+        zakatExactDenominator.value,
+      );
+    }
+    if (wasRounded.present) {
+      map['was_rounded'] = Variable<bool>(wasRounded.value);
+    }
+    if (formulaKey.present) {
+      map['formula_key'] = Variable<String>(formulaKey.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (ledgerRevision.present) {
+      map['ledger_revision'] = Variable<int>(ledgerRevision.value);
+    }
+    if (planningRevision.present) {
+      map['planning_revision'] = Variable<int>(planningRevision.value);
+    }
+    if (inputsEncoding.present) {
+      map['inputs_encoding'] = Variable<Uint8List>(inputsEncoding.value);
+    }
+    if (inputsDigest.present) {
+      map['inputs_digest'] = Variable<String>(inputsDigest.value);
+    }
+    if (explanation.present) {
+      map['explanation'] = Variable<String>(explanation.value);
+    }
+    if (commandId.present) {
+      map['command_id'] = Variable<String>(commandId.value);
+    }
+    if (recordedAtUtc.present) {
+      map['recorded_at_utc'] = Variable<int>(recordedAtUtc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssessmentSnapshotsCompanion(')
+          ..write('id: $id, ')
+          ..write('supersedesId: $supersedesId, ')
+          ..write('asOfDate: $asOfDate, ')
+          ..write('anniversaryDate: $anniversaryDate, ')
+          ..write('anniversaryHijri: $anniversaryHijri, ')
+          ..write('hawlStartDate: $hawlStartDate, ')
+          ..write('hawlStartHijri: $hawlStartHijri, ')
+          ..write('hawlStartEvidence: $hawlStartEvidence, ')
+          ..write('conventionId: $conventionId, ')
+          ..write('policyId: $policyId, ')
+          ..write('policyStatus: $policyStatus, ')
+          ..write('policyStatusCode: $policyStatusCode, ')
+          ..write('displayStatus: $displayStatus, ')
+          ..write('evidence: $evidence, ')
+          ..write('reasons: $reasons, ')
+          ..write('inputIssues: $inputIssues, ')
+          ..write('baseKind: $baseKind, ')
+          ..write('baseMinor: $baseMinor, ')
+          ..write('knownSubtotalMinor: $knownSubtotalMinor, ')
+          ..write('thresholdMinor: $thresholdMinor, ')
+          ..write('thresholdExactNumerator: $thresholdExactNumerator, ')
+          ..write('thresholdExactDenominator: $thresholdExactDenominator, ')
+          ..write('amountKind: $amountKind, ')
+          ..write('zakatMinor: $zakatMinor, ')
+          ..write('zakatExactNumerator: $zakatExactNumerator, ')
+          ..write('zakatExactDenominator: $zakatExactDenominator, ')
+          ..write('wasRounded: $wasRounded, ')
+          ..write('formulaKey: $formulaKey, ')
+          ..write('currency: $currency, ')
+          ..write('ledgerRevision: $ledgerRevision, ')
+          ..write('planningRevision: $planningRevision, ')
+          ..write('inputsEncoding: $inputsEncoding, ')
+          ..write('inputsDigest: $inputsDigest, ')
+          ..write('explanation: $explanation, ')
+          ..write('commandId: $commandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AssessmentContributionsTable extends AssessmentContributions
+    with TableInfo<$AssessmentContributionsTable, AssessmentContributionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AssessmentContributionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _snapshotIdMeta = const VerificationMeta(
+    'snapshotId',
+  );
+  @override
+  late final GeneratedColumn<String> snapshotId = GeneratedColumn<String>(
+    'snapshot_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<String> accountId = GeneratedColumn<String>(
+    'account_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _accountNameAtSaveMeta = const VerificationMeta(
+    'accountNameAtSave',
+  );
+  @override
+  late final GeneratedColumn<String> accountNameAtSave =
+      GeneratedColumn<String>(
+        'account_name_at_save',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _accountTypeMeta = const VerificationMeta(
+    'accountType',
+  );
+  @override
+  late final GeneratedColumn<String> accountType = GeneratedColumn<String>(
+    'account_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ownedMinorMeta = const VerificationMeta(
+    'ownedMinor',
+  );
+  @override
+  late final GeneratedColumn<int> ownedMinor = GeneratedColumn<int>(
+    'owned_minor',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ownedStatusMeta = const VerificationMeta(
+    'ownedStatus',
+  );
+  @override
+  late final GeneratedColumn<String> ownedStatus = GeneratedColumn<String>(
+    'owned_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _selectionModeMeta = const VerificationMeta(
+    'selectionMode',
+  );
+  @override
+  late final GeneratedColumn<String> selectionMode = GeneratedColumn<String>(
+    'selection_mode',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _specifiedMinorMeta = const VerificationMeta(
+    'specifiedMinor',
+  );
+  @override
+  late final GeneratedColumn<int> specifiedMinor = GeneratedColumn<int>(
+    'specified_minor',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _selectionFreshnessMeta =
+      const VerificationMeta('selectionFreshness');
+  @override
+  late final GeneratedColumn<String> selectionFreshness =
+      GeneratedColumn<String>(
+        'selection_freshness',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _contributionMinorMeta = const VerificationMeta(
+    'contributionMinor',
+  );
+  @override
+  late final GeneratedColumn<int> contributionMinor = GeneratedColumn<int>(
+    'contribution_minor',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _contributionStatusMeta =
+      const VerificationMeta('contributionStatus');
+  @override
+  late final GeneratedColumn<String> contributionStatus =
+      GeneratedColumn<String>(
+        'contribution_status',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _fxEvidenceIdMeta = const VerificationMeta(
+    'fxEvidenceId',
+  );
+  @override
+  late final GeneratedColumn<String> fxEvidenceId = GeneratedColumn<String>(
+    'fx_evidence_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fxRateNumeratorMeta = const VerificationMeta(
+    'fxRateNumerator',
+  );
+  @override
+  late final GeneratedColumn<String> fxRateNumerator = GeneratedColumn<String>(
+    'fx_rate_numerator',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fxRateDenominatorMeta = const VerificationMeta(
+    'fxRateDenominator',
+  );
+  @override
+  late final GeneratedColumn<String> fxRateDenominator =
+      GeneratedColumn<String>(
+        'fx_rate_denominator',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _wasRoundedMeta = const VerificationMeta(
+    'wasRounded',
+  );
+  @override
+  late final GeneratedColumn<bool> wasRounded = GeneratedColumn<bool>(
+    'was_rounded',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("was_rounded" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _lastValuationDateMeta = const VerificationMeta(
+    'lastValuationDate',
+  );
+  @override
+  late final GeneratedColumn<String> lastValuationDate =
+      GeneratedColumn<String>(
+        'last_valuation_date',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _anniversaryConfirmationMeta =
+      const VerificationMeta('anniversaryConfirmation');
+  @override
+  late final GeneratedColumn<String> anniversaryConfirmation =
+      GeneratedColumn<String>(
+        'anniversary_confirmation',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [
+    snapshotId,
+    accountId,
+    position,
+    accountNameAtSave,
+    accountType,
+    currency,
+    ownedMinor,
+    ownedStatus,
+    selectionMode,
+    specifiedMinor,
+    selectionFreshness,
+    contributionMinor,
+    contributionStatus,
+    fxEvidenceId,
+    fxRateNumerator,
+    fxRateDenominator,
+    wasRounded,
+    lastValuationDate,
+    anniversaryConfirmation,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'assessment_contributions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AssessmentContributionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('snapshot_id')) {
+      context.handle(
+        _snapshotIdMeta,
+        snapshotId.isAcceptableOrUnknown(data['snapshot_id']!, _snapshotIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_snapshotIdMeta);
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_accountIdMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('account_name_at_save')) {
+      context.handle(
+        _accountNameAtSaveMeta,
+        accountNameAtSave.isAcceptableOrUnknown(
+          data['account_name_at_save']!,
+          _accountNameAtSaveMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_accountNameAtSaveMeta);
+    }
+    if (data.containsKey('account_type')) {
+      context.handle(
+        _accountTypeMeta,
+        accountType.isAcceptableOrUnknown(
+          data['account_type']!,
+          _accountTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_accountTypeMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_currencyMeta);
+    }
+    if (data.containsKey('owned_minor')) {
+      context.handle(
+        _ownedMinorMeta,
+        ownedMinor.isAcceptableOrUnknown(data['owned_minor']!, _ownedMinorMeta),
+      );
+    }
+    if (data.containsKey('owned_status')) {
+      context.handle(
+        _ownedStatusMeta,
+        ownedStatus.isAcceptableOrUnknown(
+          data['owned_status']!,
+          _ownedStatusMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_ownedStatusMeta);
+    }
+    if (data.containsKey('selection_mode')) {
+      context.handle(
+        _selectionModeMeta,
+        selectionMode.isAcceptableOrUnknown(
+          data['selection_mode']!,
+          _selectionModeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('specified_minor')) {
+      context.handle(
+        _specifiedMinorMeta,
+        specifiedMinor.isAcceptableOrUnknown(
+          data['specified_minor']!,
+          _specifiedMinorMeta,
+        ),
+      );
+    }
+    if (data.containsKey('selection_freshness')) {
+      context.handle(
+        _selectionFreshnessMeta,
+        selectionFreshness.isAcceptableOrUnknown(
+          data['selection_freshness']!,
+          _selectionFreshnessMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_selectionFreshnessMeta);
+    }
+    if (data.containsKey('contribution_minor')) {
+      context.handle(
+        _contributionMinorMeta,
+        contributionMinor.isAcceptableOrUnknown(
+          data['contribution_minor']!,
+          _contributionMinorMeta,
+        ),
+      );
+    }
+    if (data.containsKey('contribution_status')) {
+      context.handle(
+        _contributionStatusMeta,
+        contributionStatus.isAcceptableOrUnknown(
+          data['contribution_status']!,
+          _contributionStatusMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_contributionStatusMeta);
+    }
+    if (data.containsKey('fx_evidence_id')) {
+      context.handle(
+        _fxEvidenceIdMeta,
+        fxEvidenceId.isAcceptableOrUnknown(
+          data['fx_evidence_id']!,
+          _fxEvidenceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('fx_rate_numerator')) {
+      context.handle(
+        _fxRateNumeratorMeta,
+        fxRateNumerator.isAcceptableOrUnknown(
+          data['fx_rate_numerator']!,
+          _fxRateNumeratorMeta,
+        ),
+      );
+    }
+    if (data.containsKey('fx_rate_denominator')) {
+      context.handle(
+        _fxRateDenominatorMeta,
+        fxRateDenominator.isAcceptableOrUnknown(
+          data['fx_rate_denominator']!,
+          _fxRateDenominatorMeta,
+        ),
+      );
+    }
+    if (data.containsKey('was_rounded')) {
+      context.handle(
+        _wasRoundedMeta,
+        wasRounded.isAcceptableOrUnknown(data['was_rounded']!, _wasRoundedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_wasRoundedMeta);
+    }
+    if (data.containsKey('last_valuation_date')) {
+      context.handle(
+        _lastValuationDateMeta,
+        lastValuationDate.isAcceptableOrUnknown(
+          data['last_valuation_date']!,
+          _lastValuationDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('anniversary_confirmation')) {
+      context.handle(
+        _anniversaryConfirmationMeta,
+        anniversaryConfirmation.isAcceptableOrUnknown(
+          data['anniversary_confirmation']!,
+          _anniversaryConfirmationMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_anniversaryConfirmationMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {snapshotId, accountId};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {snapshotId, position},
+  ];
+  @override
+  AssessmentContributionRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AssessmentContributionRow(
+      snapshotId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}snapshot_id'],
+      )!,
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_id'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      accountNameAtSave: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_name_at_save'],
+      )!,
+      accountType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_type'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+      ownedMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}owned_minor'],
+      ),
+      ownedStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owned_status'],
+      )!,
+      selectionMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}selection_mode'],
+      ),
+      specifiedMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}specified_minor'],
+      ),
+      selectionFreshness: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}selection_freshness'],
+      )!,
+      contributionMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}contribution_minor'],
+      ),
+      contributionStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}contribution_status'],
+      )!,
+      fxEvidenceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fx_evidence_id'],
+      ),
+      fxRateNumerator: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fx_rate_numerator'],
+      ),
+      fxRateDenominator: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fx_rate_denominator'],
+      ),
+      wasRounded: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}was_rounded'],
+      )!,
+      lastValuationDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_valuation_date'],
+      ),
+      anniversaryConfirmation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}anniversary_confirmation'],
+      )!,
+    );
+  }
+
+  @override
+  $AssessmentContributionsTable createAlias(String alias) {
+    return $AssessmentContributionsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class AssessmentContributionRow extends DataClass
+    implements Insertable<AssessmentContributionRow> {
+  final String snapshotId;
+  final String accountId;
+  final int position;
+  final String accountNameAtSave;
+  final String accountType;
+  final String currency;
+  final int? ownedMinor;
+  final String ownedStatus;
+  final String? selectionMode;
+  final int? specifiedMinor;
+  final String selectionFreshness;
+  final int? contributionMinor;
+  final String contributionStatus;
+
+  /// Stored FX evidence ID or an implied-rate ID; no foreign key, because
+  /// rates implied by transfers have no `fx_evidence` row. The rate itself
+  /// is copied below.
+  final String? fxEvidenceId;
+  final String? fxRateNumerator;
+  final String? fxRateDenominator;
+  final bool wasRounded;
+  final String? lastValuationDate;
+  final String anniversaryConfirmation;
+  const AssessmentContributionRow({
+    required this.snapshotId,
+    required this.accountId,
+    required this.position,
+    required this.accountNameAtSave,
+    required this.accountType,
+    required this.currency,
+    this.ownedMinor,
+    required this.ownedStatus,
+    this.selectionMode,
+    this.specifiedMinor,
+    required this.selectionFreshness,
+    this.contributionMinor,
+    required this.contributionStatus,
+    this.fxEvidenceId,
+    this.fxRateNumerator,
+    this.fxRateDenominator,
+    required this.wasRounded,
+    this.lastValuationDate,
+    required this.anniversaryConfirmation,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['snapshot_id'] = Variable<String>(snapshotId);
+    map['account_id'] = Variable<String>(accountId);
+    map['position'] = Variable<int>(position);
+    map['account_name_at_save'] = Variable<String>(accountNameAtSave);
+    map['account_type'] = Variable<String>(accountType);
+    map['currency'] = Variable<String>(currency);
+    if (!nullToAbsent || ownedMinor != null) {
+      map['owned_minor'] = Variable<int>(ownedMinor);
+    }
+    map['owned_status'] = Variable<String>(ownedStatus);
+    if (!nullToAbsent || selectionMode != null) {
+      map['selection_mode'] = Variable<String>(selectionMode);
+    }
+    if (!nullToAbsent || specifiedMinor != null) {
+      map['specified_minor'] = Variable<int>(specifiedMinor);
+    }
+    map['selection_freshness'] = Variable<String>(selectionFreshness);
+    if (!nullToAbsent || contributionMinor != null) {
+      map['contribution_minor'] = Variable<int>(contributionMinor);
+    }
+    map['contribution_status'] = Variable<String>(contributionStatus);
+    if (!nullToAbsent || fxEvidenceId != null) {
+      map['fx_evidence_id'] = Variable<String>(fxEvidenceId);
+    }
+    if (!nullToAbsent || fxRateNumerator != null) {
+      map['fx_rate_numerator'] = Variable<String>(fxRateNumerator);
+    }
+    if (!nullToAbsent || fxRateDenominator != null) {
+      map['fx_rate_denominator'] = Variable<String>(fxRateDenominator);
+    }
+    map['was_rounded'] = Variable<bool>(wasRounded);
+    if (!nullToAbsent || lastValuationDate != null) {
+      map['last_valuation_date'] = Variable<String>(lastValuationDate);
+    }
+    map['anniversary_confirmation'] = Variable<String>(anniversaryConfirmation);
+    return map;
+  }
+
+  AssessmentContributionsCompanion toCompanion(bool nullToAbsent) {
+    return AssessmentContributionsCompanion(
+      snapshotId: Value(snapshotId),
+      accountId: Value(accountId),
+      position: Value(position),
+      accountNameAtSave: Value(accountNameAtSave),
+      accountType: Value(accountType),
+      currency: Value(currency),
+      ownedMinor: ownedMinor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ownedMinor),
+      ownedStatus: Value(ownedStatus),
+      selectionMode: selectionMode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(selectionMode),
+      specifiedMinor: specifiedMinor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(specifiedMinor),
+      selectionFreshness: Value(selectionFreshness),
+      contributionMinor: contributionMinor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(contributionMinor),
+      contributionStatus: Value(contributionStatus),
+      fxEvidenceId: fxEvidenceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fxEvidenceId),
+      fxRateNumerator: fxRateNumerator == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fxRateNumerator),
+      fxRateDenominator: fxRateDenominator == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fxRateDenominator),
+      wasRounded: Value(wasRounded),
+      lastValuationDate: lastValuationDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastValuationDate),
+      anniversaryConfirmation: Value(anniversaryConfirmation),
+    );
+  }
+
+  factory AssessmentContributionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AssessmentContributionRow(
+      snapshotId: serializer.fromJson<String>(json['snapshotId']),
+      accountId: serializer.fromJson<String>(json['accountId']),
+      position: serializer.fromJson<int>(json['position']),
+      accountNameAtSave: serializer.fromJson<String>(json['accountNameAtSave']),
+      accountType: serializer.fromJson<String>(json['accountType']),
+      currency: serializer.fromJson<String>(json['currency']),
+      ownedMinor: serializer.fromJson<int?>(json['ownedMinor']),
+      ownedStatus: serializer.fromJson<String>(json['ownedStatus']),
+      selectionMode: serializer.fromJson<String?>(json['selectionMode']),
+      specifiedMinor: serializer.fromJson<int?>(json['specifiedMinor']),
+      selectionFreshness: serializer.fromJson<String>(
+        json['selectionFreshness'],
+      ),
+      contributionMinor: serializer.fromJson<int?>(json['contributionMinor']),
+      contributionStatus: serializer.fromJson<String>(
+        json['contributionStatus'],
+      ),
+      fxEvidenceId: serializer.fromJson<String?>(json['fxEvidenceId']),
+      fxRateNumerator: serializer.fromJson<String?>(json['fxRateNumerator']),
+      fxRateDenominator: serializer.fromJson<String?>(
+        json['fxRateDenominator'],
+      ),
+      wasRounded: serializer.fromJson<bool>(json['wasRounded']),
+      lastValuationDate: serializer.fromJson<String?>(
+        json['lastValuationDate'],
+      ),
+      anniversaryConfirmation: serializer.fromJson<String>(
+        json['anniversaryConfirmation'],
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'snapshotId': serializer.toJson<String>(snapshotId),
+      'accountId': serializer.toJson<String>(accountId),
+      'position': serializer.toJson<int>(position),
+      'accountNameAtSave': serializer.toJson<String>(accountNameAtSave),
+      'accountType': serializer.toJson<String>(accountType),
+      'currency': serializer.toJson<String>(currency),
+      'ownedMinor': serializer.toJson<int?>(ownedMinor),
+      'ownedStatus': serializer.toJson<String>(ownedStatus),
+      'selectionMode': serializer.toJson<String?>(selectionMode),
+      'specifiedMinor': serializer.toJson<int?>(specifiedMinor),
+      'selectionFreshness': serializer.toJson<String>(selectionFreshness),
+      'contributionMinor': serializer.toJson<int?>(contributionMinor),
+      'contributionStatus': serializer.toJson<String>(contributionStatus),
+      'fxEvidenceId': serializer.toJson<String?>(fxEvidenceId),
+      'fxRateNumerator': serializer.toJson<String?>(fxRateNumerator),
+      'fxRateDenominator': serializer.toJson<String?>(fxRateDenominator),
+      'wasRounded': serializer.toJson<bool>(wasRounded),
+      'lastValuationDate': serializer.toJson<String?>(lastValuationDate),
+      'anniversaryConfirmation': serializer.toJson<String>(
+        anniversaryConfirmation,
+      ),
+    };
+  }
+
+  AssessmentContributionRow copyWith({
+    String? snapshotId,
+    String? accountId,
+    int? position,
+    String? accountNameAtSave,
+    String? accountType,
+    String? currency,
+    Value<int?> ownedMinor = const Value.absent(),
+    String? ownedStatus,
+    Value<String?> selectionMode = const Value.absent(),
+    Value<int?> specifiedMinor = const Value.absent(),
+    String? selectionFreshness,
+    Value<int?> contributionMinor = const Value.absent(),
+    String? contributionStatus,
+    Value<String?> fxEvidenceId = const Value.absent(),
+    Value<String?> fxRateNumerator = const Value.absent(),
+    Value<String?> fxRateDenominator = const Value.absent(),
+    bool? wasRounded,
+    Value<String?> lastValuationDate = const Value.absent(),
+    String? anniversaryConfirmation,
+  }) => AssessmentContributionRow(
+    snapshotId: snapshotId ?? this.snapshotId,
+    accountId: accountId ?? this.accountId,
+    position: position ?? this.position,
+    accountNameAtSave: accountNameAtSave ?? this.accountNameAtSave,
+    accountType: accountType ?? this.accountType,
+    currency: currency ?? this.currency,
+    ownedMinor: ownedMinor.present ? ownedMinor.value : this.ownedMinor,
+    ownedStatus: ownedStatus ?? this.ownedStatus,
+    selectionMode: selectionMode.present
+        ? selectionMode.value
+        : this.selectionMode,
+    specifiedMinor: specifiedMinor.present
+        ? specifiedMinor.value
+        : this.specifiedMinor,
+    selectionFreshness: selectionFreshness ?? this.selectionFreshness,
+    contributionMinor: contributionMinor.present
+        ? contributionMinor.value
+        : this.contributionMinor,
+    contributionStatus: contributionStatus ?? this.contributionStatus,
+    fxEvidenceId: fxEvidenceId.present ? fxEvidenceId.value : this.fxEvidenceId,
+    fxRateNumerator: fxRateNumerator.present
+        ? fxRateNumerator.value
+        : this.fxRateNumerator,
+    fxRateDenominator: fxRateDenominator.present
+        ? fxRateDenominator.value
+        : this.fxRateDenominator,
+    wasRounded: wasRounded ?? this.wasRounded,
+    lastValuationDate: lastValuationDate.present
+        ? lastValuationDate.value
+        : this.lastValuationDate,
+    anniversaryConfirmation:
+        anniversaryConfirmation ?? this.anniversaryConfirmation,
+  );
+  AssessmentContributionRow copyWithCompanion(
+    AssessmentContributionsCompanion data,
+  ) {
+    return AssessmentContributionRow(
+      snapshotId: data.snapshotId.present
+          ? data.snapshotId.value
+          : this.snapshotId,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      position: data.position.present ? data.position.value : this.position,
+      accountNameAtSave: data.accountNameAtSave.present
+          ? data.accountNameAtSave.value
+          : this.accountNameAtSave,
+      accountType: data.accountType.present
+          ? data.accountType.value
+          : this.accountType,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      ownedMinor: data.ownedMinor.present
+          ? data.ownedMinor.value
+          : this.ownedMinor,
+      ownedStatus: data.ownedStatus.present
+          ? data.ownedStatus.value
+          : this.ownedStatus,
+      selectionMode: data.selectionMode.present
+          ? data.selectionMode.value
+          : this.selectionMode,
+      specifiedMinor: data.specifiedMinor.present
+          ? data.specifiedMinor.value
+          : this.specifiedMinor,
+      selectionFreshness: data.selectionFreshness.present
+          ? data.selectionFreshness.value
+          : this.selectionFreshness,
+      contributionMinor: data.contributionMinor.present
+          ? data.contributionMinor.value
+          : this.contributionMinor,
+      contributionStatus: data.contributionStatus.present
+          ? data.contributionStatus.value
+          : this.contributionStatus,
+      fxEvidenceId: data.fxEvidenceId.present
+          ? data.fxEvidenceId.value
+          : this.fxEvidenceId,
+      fxRateNumerator: data.fxRateNumerator.present
+          ? data.fxRateNumerator.value
+          : this.fxRateNumerator,
+      fxRateDenominator: data.fxRateDenominator.present
+          ? data.fxRateDenominator.value
+          : this.fxRateDenominator,
+      wasRounded: data.wasRounded.present
+          ? data.wasRounded.value
+          : this.wasRounded,
+      lastValuationDate: data.lastValuationDate.present
+          ? data.lastValuationDate.value
+          : this.lastValuationDate,
+      anniversaryConfirmation: data.anniversaryConfirmation.present
+          ? data.anniversaryConfirmation.value
+          : this.anniversaryConfirmation,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssessmentContributionRow(')
+          ..write('snapshotId: $snapshotId, ')
+          ..write('accountId: $accountId, ')
+          ..write('position: $position, ')
+          ..write('accountNameAtSave: $accountNameAtSave, ')
+          ..write('accountType: $accountType, ')
+          ..write('currency: $currency, ')
+          ..write('ownedMinor: $ownedMinor, ')
+          ..write('ownedStatus: $ownedStatus, ')
+          ..write('selectionMode: $selectionMode, ')
+          ..write('specifiedMinor: $specifiedMinor, ')
+          ..write('selectionFreshness: $selectionFreshness, ')
+          ..write('contributionMinor: $contributionMinor, ')
+          ..write('contributionStatus: $contributionStatus, ')
+          ..write('fxEvidenceId: $fxEvidenceId, ')
+          ..write('fxRateNumerator: $fxRateNumerator, ')
+          ..write('fxRateDenominator: $fxRateDenominator, ')
+          ..write('wasRounded: $wasRounded, ')
+          ..write('lastValuationDate: $lastValuationDate, ')
+          ..write('anniversaryConfirmation: $anniversaryConfirmation')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    snapshotId,
+    accountId,
+    position,
+    accountNameAtSave,
+    accountType,
+    currency,
+    ownedMinor,
+    ownedStatus,
+    selectionMode,
+    specifiedMinor,
+    selectionFreshness,
+    contributionMinor,
+    contributionStatus,
+    fxEvidenceId,
+    fxRateNumerator,
+    fxRateDenominator,
+    wasRounded,
+    lastValuationDate,
+    anniversaryConfirmation,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AssessmentContributionRow &&
+          other.snapshotId == this.snapshotId &&
+          other.accountId == this.accountId &&
+          other.position == this.position &&
+          other.accountNameAtSave == this.accountNameAtSave &&
+          other.accountType == this.accountType &&
+          other.currency == this.currency &&
+          other.ownedMinor == this.ownedMinor &&
+          other.ownedStatus == this.ownedStatus &&
+          other.selectionMode == this.selectionMode &&
+          other.specifiedMinor == this.specifiedMinor &&
+          other.selectionFreshness == this.selectionFreshness &&
+          other.contributionMinor == this.contributionMinor &&
+          other.contributionStatus == this.contributionStatus &&
+          other.fxEvidenceId == this.fxEvidenceId &&
+          other.fxRateNumerator == this.fxRateNumerator &&
+          other.fxRateDenominator == this.fxRateDenominator &&
+          other.wasRounded == this.wasRounded &&
+          other.lastValuationDate == this.lastValuationDate &&
+          other.anniversaryConfirmation == this.anniversaryConfirmation);
+}
+
+class AssessmentContributionsCompanion
+    extends UpdateCompanion<AssessmentContributionRow> {
+  final Value<String> snapshotId;
+  final Value<String> accountId;
+  final Value<int> position;
+  final Value<String> accountNameAtSave;
+  final Value<String> accountType;
+  final Value<String> currency;
+  final Value<int?> ownedMinor;
+  final Value<String> ownedStatus;
+  final Value<String?> selectionMode;
+  final Value<int?> specifiedMinor;
+  final Value<String> selectionFreshness;
+  final Value<int?> contributionMinor;
+  final Value<String> contributionStatus;
+  final Value<String?> fxEvidenceId;
+  final Value<String?> fxRateNumerator;
+  final Value<String?> fxRateDenominator;
+  final Value<bool> wasRounded;
+  final Value<String?> lastValuationDate;
+  final Value<String> anniversaryConfirmation;
+  final Value<int> rowid;
+  const AssessmentContributionsCompanion({
+    this.snapshotId = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.position = const Value.absent(),
+    this.accountNameAtSave = const Value.absent(),
+    this.accountType = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.ownedMinor = const Value.absent(),
+    this.ownedStatus = const Value.absent(),
+    this.selectionMode = const Value.absent(),
+    this.specifiedMinor = const Value.absent(),
+    this.selectionFreshness = const Value.absent(),
+    this.contributionMinor = const Value.absent(),
+    this.contributionStatus = const Value.absent(),
+    this.fxEvidenceId = const Value.absent(),
+    this.fxRateNumerator = const Value.absent(),
+    this.fxRateDenominator = const Value.absent(),
+    this.wasRounded = const Value.absent(),
+    this.lastValuationDate = const Value.absent(),
+    this.anniversaryConfirmation = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AssessmentContributionsCompanion.insert({
+    required String snapshotId,
+    required String accountId,
+    required int position,
+    required String accountNameAtSave,
+    required String accountType,
+    required String currency,
+    this.ownedMinor = const Value.absent(),
+    required String ownedStatus,
+    this.selectionMode = const Value.absent(),
+    this.specifiedMinor = const Value.absent(),
+    required String selectionFreshness,
+    this.contributionMinor = const Value.absent(),
+    required String contributionStatus,
+    this.fxEvidenceId = const Value.absent(),
+    this.fxRateNumerator = const Value.absent(),
+    this.fxRateDenominator = const Value.absent(),
+    required bool wasRounded,
+    this.lastValuationDate = const Value.absent(),
+    required String anniversaryConfirmation,
+    this.rowid = const Value.absent(),
+  }) : snapshotId = Value(snapshotId),
+       accountId = Value(accountId),
+       position = Value(position),
+       accountNameAtSave = Value(accountNameAtSave),
+       accountType = Value(accountType),
+       currency = Value(currency),
+       ownedStatus = Value(ownedStatus),
+       selectionFreshness = Value(selectionFreshness),
+       contributionStatus = Value(contributionStatus),
+       wasRounded = Value(wasRounded),
+       anniversaryConfirmation = Value(anniversaryConfirmation);
+  static Insertable<AssessmentContributionRow> custom({
+    Expression<String>? snapshotId,
+    Expression<String>? accountId,
+    Expression<int>? position,
+    Expression<String>? accountNameAtSave,
+    Expression<String>? accountType,
+    Expression<String>? currency,
+    Expression<int>? ownedMinor,
+    Expression<String>? ownedStatus,
+    Expression<String>? selectionMode,
+    Expression<int>? specifiedMinor,
+    Expression<String>? selectionFreshness,
+    Expression<int>? contributionMinor,
+    Expression<String>? contributionStatus,
+    Expression<String>? fxEvidenceId,
+    Expression<String>? fxRateNumerator,
+    Expression<String>? fxRateDenominator,
+    Expression<bool>? wasRounded,
+    Expression<String>? lastValuationDate,
+    Expression<String>? anniversaryConfirmation,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (snapshotId != null) 'snapshot_id': snapshotId,
+      if (accountId != null) 'account_id': accountId,
+      if (position != null) 'position': position,
+      if (accountNameAtSave != null) 'account_name_at_save': accountNameAtSave,
+      if (accountType != null) 'account_type': accountType,
+      if (currency != null) 'currency': currency,
+      if (ownedMinor != null) 'owned_minor': ownedMinor,
+      if (ownedStatus != null) 'owned_status': ownedStatus,
+      if (selectionMode != null) 'selection_mode': selectionMode,
+      if (specifiedMinor != null) 'specified_minor': specifiedMinor,
+      if (selectionFreshness != null) 'selection_freshness': selectionFreshness,
+      if (contributionMinor != null) 'contribution_minor': contributionMinor,
+      if (contributionStatus != null) 'contribution_status': contributionStatus,
+      if (fxEvidenceId != null) 'fx_evidence_id': fxEvidenceId,
+      if (fxRateNumerator != null) 'fx_rate_numerator': fxRateNumerator,
+      if (fxRateDenominator != null) 'fx_rate_denominator': fxRateDenominator,
+      if (wasRounded != null) 'was_rounded': wasRounded,
+      if (lastValuationDate != null) 'last_valuation_date': lastValuationDate,
+      if (anniversaryConfirmation != null)
+        'anniversary_confirmation': anniversaryConfirmation,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AssessmentContributionsCompanion copyWith({
+    Value<String>? snapshotId,
+    Value<String>? accountId,
+    Value<int>? position,
+    Value<String>? accountNameAtSave,
+    Value<String>? accountType,
+    Value<String>? currency,
+    Value<int?>? ownedMinor,
+    Value<String>? ownedStatus,
+    Value<String?>? selectionMode,
+    Value<int?>? specifiedMinor,
+    Value<String>? selectionFreshness,
+    Value<int?>? contributionMinor,
+    Value<String>? contributionStatus,
+    Value<String?>? fxEvidenceId,
+    Value<String?>? fxRateNumerator,
+    Value<String?>? fxRateDenominator,
+    Value<bool>? wasRounded,
+    Value<String?>? lastValuationDate,
+    Value<String>? anniversaryConfirmation,
+    Value<int>? rowid,
+  }) {
+    return AssessmentContributionsCompanion(
+      snapshotId: snapshotId ?? this.snapshotId,
+      accountId: accountId ?? this.accountId,
+      position: position ?? this.position,
+      accountNameAtSave: accountNameAtSave ?? this.accountNameAtSave,
+      accountType: accountType ?? this.accountType,
+      currency: currency ?? this.currency,
+      ownedMinor: ownedMinor ?? this.ownedMinor,
+      ownedStatus: ownedStatus ?? this.ownedStatus,
+      selectionMode: selectionMode ?? this.selectionMode,
+      specifiedMinor: specifiedMinor ?? this.specifiedMinor,
+      selectionFreshness: selectionFreshness ?? this.selectionFreshness,
+      contributionMinor: contributionMinor ?? this.contributionMinor,
+      contributionStatus: contributionStatus ?? this.contributionStatus,
+      fxEvidenceId: fxEvidenceId ?? this.fxEvidenceId,
+      fxRateNumerator: fxRateNumerator ?? this.fxRateNumerator,
+      fxRateDenominator: fxRateDenominator ?? this.fxRateDenominator,
+      wasRounded: wasRounded ?? this.wasRounded,
+      lastValuationDate: lastValuationDate ?? this.lastValuationDate,
+      anniversaryConfirmation:
+          anniversaryConfirmation ?? this.anniversaryConfirmation,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (snapshotId.present) {
+      map['snapshot_id'] = Variable<String>(snapshotId.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<String>(accountId.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (accountNameAtSave.present) {
+      map['account_name_at_save'] = Variable<String>(accountNameAtSave.value);
+    }
+    if (accountType.present) {
+      map['account_type'] = Variable<String>(accountType.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (ownedMinor.present) {
+      map['owned_minor'] = Variable<int>(ownedMinor.value);
+    }
+    if (ownedStatus.present) {
+      map['owned_status'] = Variable<String>(ownedStatus.value);
+    }
+    if (selectionMode.present) {
+      map['selection_mode'] = Variable<String>(selectionMode.value);
+    }
+    if (specifiedMinor.present) {
+      map['specified_minor'] = Variable<int>(specifiedMinor.value);
+    }
+    if (selectionFreshness.present) {
+      map['selection_freshness'] = Variable<String>(selectionFreshness.value);
+    }
+    if (contributionMinor.present) {
+      map['contribution_minor'] = Variable<int>(contributionMinor.value);
+    }
+    if (contributionStatus.present) {
+      map['contribution_status'] = Variable<String>(contributionStatus.value);
+    }
+    if (fxEvidenceId.present) {
+      map['fx_evidence_id'] = Variable<String>(fxEvidenceId.value);
+    }
+    if (fxRateNumerator.present) {
+      map['fx_rate_numerator'] = Variable<String>(fxRateNumerator.value);
+    }
+    if (fxRateDenominator.present) {
+      map['fx_rate_denominator'] = Variable<String>(fxRateDenominator.value);
+    }
+    if (wasRounded.present) {
+      map['was_rounded'] = Variable<bool>(wasRounded.value);
+    }
+    if (lastValuationDate.present) {
+      map['last_valuation_date'] = Variable<String>(lastValuationDate.value);
+    }
+    if (anniversaryConfirmation.present) {
+      map['anniversary_confirmation'] = Variable<String>(
+        anniversaryConfirmation.value,
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssessmentContributionsCompanion(')
+          ..write('snapshotId: $snapshotId, ')
+          ..write('accountId: $accountId, ')
+          ..write('position: $position, ')
+          ..write('accountNameAtSave: $accountNameAtSave, ')
+          ..write('accountType: $accountType, ')
+          ..write('currency: $currency, ')
+          ..write('ownedMinor: $ownedMinor, ')
+          ..write('ownedStatus: $ownedStatus, ')
+          ..write('selectionMode: $selectionMode, ')
+          ..write('specifiedMinor: $specifiedMinor, ')
+          ..write('selectionFreshness: $selectionFreshness, ')
+          ..write('contributionMinor: $contributionMinor, ')
+          ..write('contributionStatus: $contributionStatus, ')
+          ..write('fxEvidenceId: $fxEvidenceId, ')
+          ..write('fxRateNumerator: $fxRateNumerator, ')
+          ..write('fxRateDenominator: $fxRateDenominator, ')
+          ..write('wasRounded: $wasRounded, ')
+          ..write('lastValuationDate: $lastValuationDate, ')
+          ..write('anniversaryConfirmation: $anniversaryConfirmation, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AssessmentBenchmarksUsedTable extends AssessmentBenchmarksUsed
+    with TableInfo<$AssessmentBenchmarksUsedTable, AssessmentBenchmarkRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AssessmentBenchmarksUsedTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _snapshotIdMeta = const VerificationMeta(
+    'snapshotId',
+  );
+  @override
+  late final GeneratedColumn<String> snapshotId = GeneratedColumn<String>(
+    'snapshot_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pointDateMeta = const VerificationMeta(
+    'pointDate',
+  );
+  @override
+  late final GeneratedColumn<String> pointDate = GeneratedColumn<String>(
+    'point_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _benchmarkPriceIdMeta = const VerificationMeta(
+    'benchmarkPriceId',
+  );
+  @override
+  late final GeneratedColumn<String> benchmarkPriceId = GeneratedColumn<String>(
+    'benchmark_price_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _priceDateMeta = const VerificationMeta(
+    'priceDate',
+  );
+  @override
+  late final GeneratedColumn<String> priceDate = GeneratedColumn<String>(
+    'price_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _priceMinorMeta = const VerificationMeta(
+    'priceMinor',
+  );
+  @override
+  late final GeneratedColumn<int> priceMinor = GeneratedColumn<int>(
+    'price_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _priceCurrencyMeta = const VerificationMeta(
+    'priceCurrency',
+  );
+  @override
+  late final GeneratedColumn<String> priceCurrency = GeneratedColumn<String>(
+    'price_currency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitCodeMeta = const VerificationMeta(
+    'unitCode',
+  );
+  @override
+  late final GeneratedColumn<String> unitCode = GeneratedColumn<String>(
+    'unit_code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitMassMgMeta = const VerificationMeta(
+    'unitMassMg',
+  );
+  @override
+  late final GeneratedColumn<int> unitMassMg = GeneratedColumn<int>(
+    'unit_mass_mg',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _purityNumeratorMeta = const VerificationMeta(
+    'purityNumerator',
+  );
+  @override
+  late final GeneratedColumn<String> purityNumerator = GeneratedColumn<String>(
+    'purity_numerator',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _purityDenominatorMeta = const VerificationMeta(
+    'purityDenominator',
+  );
+  @override
+  late final GeneratedColumn<String> purityDenominator =
+      GeneratedColumn<String>(
+        'purity_denominator',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _userSuppliedMeta = const VerificationMeta(
+    'userSupplied',
+  );
+  @override
+  late final GeneratedColumn<bool> userSupplied = GeneratedColumn<bool>(
+    'user_supplied',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("user_supplied" IN (0, 1))',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    snapshotId,
+    pointDate,
+    benchmarkPriceId,
+    priceDate,
+    priceMinor,
+    priceCurrency,
+    unitCode,
+    unitMassMg,
+    purityNumerator,
+    purityDenominator,
+    source,
+    userSupplied,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'assessment_benchmarks_used';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AssessmentBenchmarkRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('snapshot_id')) {
+      context.handle(
+        _snapshotIdMeta,
+        snapshotId.isAcceptableOrUnknown(data['snapshot_id']!, _snapshotIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_snapshotIdMeta);
+    }
+    if (data.containsKey('point_date')) {
+      context.handle(
+        _pointDateMeta,
+        pointDate.isAcceptableOrUnknown(data['point_date']!, _pointDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pointDateMeta);
+    }
+    if (data.containsKey('benchmark_price_id')) {
+      context.handle(
+        _benchmarkPriceIdMeta,
+        benchmarkPriceId.isAcceptableOrUnknown(
+          data['benchmark_price_id']!,
+          _benchmarkPriceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_benchmarkPriceIdMeta);
+    }
+    if (data.containsKey('price_date')) {
+      context.handle(
+        _priceDateMeta,
+        priceDate.isAcceptableOrUnknown(data['price_date']!, _priceDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_priceDateMeta);
+    }
+    if (data.containsKey('price_minor')) {
+      context.handle(
+        _priceMinorMeta,
+        priceMinor.isAcceptableOrUnknown(data['price_minor']!, _priceMinorMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_priceMinorMeta);
+    }
+    if (data.containsKey('price_currency')) {
+      context.handle(
+        _priceCurrencyMeta,
+        priceCurrency.isAcceptableOrUnknown(
+          data['price_currency']!,
+          _priceCurrencyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_priceCurrencyMeta);
+    }
+    if (data.containsKey('unit_code')) {
+      context.handle(
+        _unitCodeMeta,
+        unitCode.isAcceptableOrUnknown(data['unit_code']!, _unitCodeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_unitCodeMeta);
+    }
+    if (data.containsKey('unit_mass_mg')) {
+      context.handle(
+        _unitMassMgMeta,
+        unitMassMg.isAcceptableOrUnknown(
+          data['unit_mass_mg']!,
+          _unitMassMgMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_unitMassMgMeta);
+    }
+    if (data.containsKey('purity_numerator')) {
+      context.handle(
+        _purityNumeratorMeta,
+        purityNumerator.isAcceptableOrUnknown(
+          data['purity_numerator']!,
+          _purityNumeratorMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_purityNumeratorMeta);
+    }
+    if (data.containsKey('purity_denominator')) {
+      context.handle(
+        _purityDenominatorMeta,
+        purityDenominator.isAcceptableOrUnknown(
+          data['purity_denominator']!,
+          _purityDenominatorMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_purityDenominatorMeta);
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sourceMeta);
+    }
+    if (data.containsKey('user_supplied')) {
+      context.handle(
+        _userSuppliedMeta,
+        userSupplied.isAcceptableOrUnknown(
+          data['user_supplied']!,
+          _userSuppliedMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_userSuppliedMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {snapshotId, pointDate};
+  @override
+  AssessmentBenchmarkRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AssessmentBenchmarkRow(
+      snapshotId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}snapshot_id'],
+      )!,
+      pointDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}point_date'],
+      )!,
+      benchmarkPriceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}benchmark_price_id'],
+      )!,
+      priceDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}price_date'],
+      )!,
+      priceMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}price_minor'],
+      )!,
+      priceCurrency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}price_currency'],
+      )!,
+      unitCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_code'],
+      )!,
+      unitMassMg: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}unit_mass_mg'],
+      )!,
+      purityNumerator: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}purity_numerator'],
+      )!,
+      purityDenominator: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}purity_denominator'],
+      )!,
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+      userSupplied: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}user_supplied'],
+      )!,
+    );
+  }
+
+  @override
+  $AssessmentBenchmarksUsedTable createAlias(String alias) {
+    return $AssessmentBenchmarksUsedTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class AssessmentBenchmarkRow extends DataClass
+    implements Insertable<AssessmentBenchmarkRow> {
+  final String snapshotId;
+  final String pointDate;
+  final String benchmarkPriceId;
+  final String priceDate;
+  final int priceMinor;
+  final String priceCurrency;
+  final String unitCode;
+  final int unitMassMg;
+  final String purityNumerator;
+  final String purityDenominator;
+  final String source;
+  final bool userSupplied;
+  const AssessmentBenchmarkRow({
+    required this.snapshotId,
+    required this.pointDate,
+    required this.benchmarkPriceId,
+    required this.priceDate,
+    required this.priceMinor,
+    required this.priceCurrency,
+    required this.unitCode,
+    required this.unitMassMg,
+    required this.purityNumerator,
+    required this.purityDenominator,
+    required this.source,
+    required this.userSupplied,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['snapshot_id'] = Variable<String>(snapshotId);
+    map['point_date'] = Variable<String>(pointDate);
+    map['benchmark_price_id'] = Variable<String>(benchmarkPriceId);
+    map['price_date'] = Variable<String>(priceDate);
+    map['price_minor'] = Variable<int>(priceMinor);
+    map['price_currency'] = Variable<String>(priceCurrency);
+    map['unit_code'] = Variable<String>(unitCode);
+    map['unit_mass_mg'] = Variable<int>(unitMassMg);
+    map['purity_numerator'] = Variable<String>(purityNumerator);
+    map['purity_denominator'] = Variable<String>(purityDenominator);
+    map['source'] = Variable<String>(source);
+    map['user_supplied'] = Variable<bool>(userSupplied);
+    return map;
+  }
+
+  AssessmentBenchmarksUsedCompanion toCompanion(bool nullToAbsent) {
+    return AssessmentBenchmarksUsedCompanion(
+      snapshotId: Value(snapshotId),
+      pointDate: Value(pointDate),
+      benchmarkPriceId: Value(benchmarkPriceId),
+      priceDate: Value(priceDate),
+      priceMinor: Value(priceMinor),
+      priceCurrency: Value(priceCurrency),
+      unitCode: Value(unitCode),
+      unitMassMg: Value(unitMassMg),
+      purityNumerator: Value(purityNumerator),
+      purityDenominator: Value(purityDenominator),
+      source: Value(source),
+      userSupplied: Value(userSupplied),
+    );
+  }
+
+  factory AssessmentBenchmarkRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AssessmentBenchmarkRow(
+      snapshotId: serializer.fromJson<String>(json['snapshotId']),
+      pointDate: serializer.fromJson<String>(json['pointDate']),
+      benchmarkPriceId: serializer.fromJson<String>(json['benchmarkPriceId']),
+      priceDate: serializer.fromJson<String>(json['priceDate']),
+      priceMinor: serializer.fromJson<int>(json['priceMinor']),
+      priceCurrency: serializer.fromJson<String>(json['priceCurrency']),
+      unitCode: serializer.fromJson<String>(json['unitCode']),
+      unitMassMg: serializer.fromJson<int>(json['unitMassMg']),
+      purityNumerator: serializer.fromJson<String>(json['purityNumerator']),
+      purityDenominator: serializer.fromJson<String>(json['purityDenominator']),
+      source: serializer.fromJson<String>(json['source']),
+      userSupplied: serializer.fromJson<bool>(json['userSupplied']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'snapshotId': serializer.toJson<String>(snapshotId),
+      'pointDate': serializer.toJson<String>(pointDate),
+      'benchmarkPriceId': serializer.toJson<String>(benchmarkPriceId),
+      'priceDate': serializer.toJson<String>(priceDate),
+      'priceMinor': serializer.toJson<int>(priceMinor),
+      'priceCurrency': serializer.toJson<String>(priceCurrency),
+      'unitCode': serializer.toJson<String>(unitCode),
+      'unitMassMg': serializer.toJson<int>(unitMassMg),
+      'purityNumerator': serializer.toJson<String>(purityNumerator),
+      'purityDenominator': serializer.toJson<String>(purityDenominator),
+      'source': serializer.toJson<String>(source),
+      'userSupplied': serializer.toJson<bool>(userSupplied),
+    };
+  }
+
+  AssessmentBenchmarkRow copyWith({
+    String? snapshotId,
+    String? pointDate,
+    String? benchmarkPriceId,
+    String? priceDate,
+    int? priceMinor,
+    String? priceCurrency,
+    String? unitCode,
+    int? unitMassMg,
+    String? purityNumerator,
+    String? purityDenominator,
+    String? source,
+    bool? userSupplied,
+  }) => AssessmentBenchmarkRow(
+    snapshotId: snapshotId ?? this.snapshotId,
+    pointDate: pointDate ?? this.pointDate,
+    benchmarkPriceId: benchmarkPriceId ?? this.benchmarkPriceId,
+    priceDate: priceDate ?? this.priceDate,
+    priceMinor: priceMinor ?? this.priceMinor,
+    priceCurrency: priceCurrency ?? this.priceCurrency,
+    unitCode: unitCode ?? this.unitCode,
+    unitMassMg: unitMassMg ?? this.unitMassMg,
+    purityNumerator: purityNumerator ?? this.purityNumerator,
+    purityDenominator: purityDenominator ?? this.purityDenominator,
+    source: source ?? this.source,
+    userSupplied: userSupplied ?? this.userSupplied,
+  );
+  AssessmentBenchmarkRow copyWithCompanion(
+    AssessmentBenchmarksUsedCompanion data,
+  ) {
+    return AssessmentBenchmarkRow(
+      snapshotId: data.snapshotId.present
+          ? data.snapshotId.value
+          : this.snapshotId,
+      pointDate: data.pointDate.present ? data.pointDate.value : this.pointDate,
+      benchmarkPriceId: data.benchmarkPriceId.present
+          ? data.benchmarkPriceId.value
+          : this.benchmarkPriceId,
+      priceDate: data.priceDate.present ? data.priceDate.value : this.priceDate,
+      priceMinor: data.priceMinor.present
+          ? data.priceMinor.value
+          : this.priceMinor,
+      priceCurrency: data.priceCurrency.present
+          ? data.priceCurrency.value
+          : this.priceCurrency,
+      unitCode: data.unitCode.present ? data.unitCode.value : this.unitCode,
+      unitMassMg: data.unitMassMg.present
+          ? data.unitMassMg.value
+          : this.unitMassMg,
+      purityNumerator: data.purityNumerator.present
+          ? data.purityNumerator.value
+          : this.purityNumerator,
+      purityDenominator: data.purityDenominator.present
+          ? data.purityDenominator.value
+          : this.purityDenominator,
+      source: data.source.present ? data.source.value : this.source,
+      userSupplied: data.userSupplied.present
+          ? data.userSupplied.value
+          : this.userSupplied,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssessmentBenchmarkRow(')
+          ..write('snapshotId: $snapshotId, ')
+          ..write('pointDate: $pointDate, ')
+          ..write('benchmarkPriceId: $benchmarkPriceId, ')
+          ..write('priceDate: $priceDate, ')
+          ..write('priceMinor: $priceMinor, ')
+          ..write('priceCurrency: $priceCurrency, ')
+          ..write('unitCode: $unitCode, ')
+          ..write('unitMassMg: $unitMassMg, ')
+          ..write('purityNumerator: $purityNumerator, ')
+          ..write('purityDenominator: $purityDenominator, ')
+          ..write('source: $source, ')
+          ..write('userSupplied: $userSupplied')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    snapshotId,
+    pointDate,
+    benchmarkPriceId,
+    priceDate,
+    priceMinor,
+    priceCurrency,
+    unitCode,
+    unitMassMg,
+    purityNumerator,
+    purityDenominator,
+    source,
+    userSupplied,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AssessmentBenchmarkRow &&
+          other.snapshotId == this.snapshotId &&
+          other.pointDate == this.pointDate &&
+          other.benchmarkPriceId == this.benchmarkPriceId &&
+          other.priceDate == this.priceDate &&
+          other.priceMinor == this.priceMinor &&
+          other.priceCurrency == this.priceCurrency &&
+          other.unitCode == this.unitCode &&
+          other.unitMassMg == this.unitMassMg &&
+          other.purityNumerator == this.purityNumerator &&
+          other.purityDenominator == this.purityDenominator &&
+          other.source == this.source &&
+          other.userSupplied == this.userSupplied);
+}
+
+class AssessmentBenchmarksUsedCompanion
+    extends UpdateCompanion<AssessmentBenchmarkRow> {
+  final Value<String> snapshotId;
+  final Value<String> pointDate;
+  final Value<String> benchmarkPriceId;
+  final Value<String> priceDate;
+  final Value<int> priceMinor;
+  final Value<String> priceCurrency;
+  final Value<String> unitCode;
+  final Value<int> unitMassMg;
+  final Value<String> purityNumerator;
+  final Value<String> purityDenominator;
+  final Value<String> source;
+  final Value<bool> userSupplied;
+  final Value<int> rowid;
+  const AssessmentBenchmarksUsedCompanion({
+    this.snapshotId = const Value.absent(),
+    this.pointDate = const Value.absent(),
+    this.benchmarkPriceId = const Value.absent(),
+    this.priceDate = const Value.absent(),
+    this.priceMinor = const Value.absent(),
+    this.priceCurrency = const Value.absent(),
+    this.unitCode = const Value.absent(),
+    this.unitMassMg = const Value.absent(),
+    this.purityNumerator = const Value.absent(),
+    this.purityDenominator = const Value.absent(),
+    this.source = const Value.absent(),
+    this.userSupplied = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AssessmentBenchmarksUsedCompanion.insert({
+    required String snapshotId,
+    required String pointDate,
+    required String benchmarkPriceId,
+    required String priceDate,
+    required int priceMinor,
+    required String priceCurrency,
+    required String unitCode,
+    required int unitMassMg,
+    required String purityNumerator,
+    required String purityDenominator,
+    required String source,
+    required bool userSupplied,
+    this.rowid = const Value.absent(),
+  }) : snapshotId = Value(snapshotId),
+       pointDate = Value(pointDate),
+       benchmarkPriceId = Value(benchmarkPriceId),
+       priceDate = Value(priceDate),
+       priceMinor = Value(priceMinor),
+       priceCurrency = Value(priceCurrency),
+       unitCode = Value(unitCode),
+       unitMassMg = Value(unitMassMg),
+       purityNumerator = Value(purityNumerator),
+       purityDenominator = Value(purityDenominator),
+       source = Value(source),
+       userSupplied = Value(userSupplied);
+  static Insertable<AssessmentBenchmarkRow> custom({
+    Expression<String>? snapshotId,
+    Expression<String>? pointDate,
+    Expression<String>? benchmarkPriceId,
+    Expression<String>? priceDate,
+    Expression<int>? priceMinor,
+    Expression<String>? priceCurrency,
+    Expression<String>? unitCode,
+    Expression<int>? unitMassMg,
+    Expression<String>? purityNumerator,
+    Expression<String>? purityDenominator,
+    Expression<String>? source,
+    Expression<bool>? userSupplied,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (snapshotId != null) 'snapshot_id': snapshotId,
+      if (pointDate != null) 'point_date': pointDate,
+      if (benchmarkPriceId != null) 'benchmark_price_id': benchmarkPriceId,
+      if (priceDate != null) 'price_date': priceDate,
+      if (priceMinor != null) 'price_minor': priceMinor,
+      if (priceCurrency != null) 'price_currency': priceCurrency,
+      if (unitCode != null) 'unit_code': unitCode,
+      if (unitMassMg != null) 'unit_mass_mg': unitMassMg,
+      if (purityNumerator != null) 'purity_numerator': purityNumerator,
+      if (purityDenominator != null) 'purity_denominator': purityDenominator,
+      if (source != null) 'source': source,
+      if (userSupplied != null) 'user_supplied': userSupplied,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AssessmentBenchmarksUsedCompanion copyWith({
+    Value<String>? snapshotId,
+    Value<String>? pointDate,
+    Value<String>? benchmarkPriceId,
+    Value<String>? priceDate,
+    Value<int>? priceMinor,
+    Value<String>? priceCurrency,
+    Value<String>? unitCode,
+    Value<int>? unitMassMg,
+    Value<String>? purityNumerator,
+    Value<String>? purityDenominator,
+    Value<String>? source,
+    Value<bool>? userSupplied,
+    Value<int>? rowid,
+  }) {
+    return AssessmentBenchmarksUsedCompanion(
+      snapshotId: snapshotId ?? this.snapshotId,
+      pointDate: pointDate ?? this.pointDate,
+      benchmarkPriceId: benchmarkPriceId ?? this.benchmarkPriceId,
+      priceDate: priceDate ?? this.priceDate,
+      priceMinor: priceMinor ?? this.priceMinor,
+      priceCurrency: priceCurrency ?? this.priceCurrency,
+      unitCode: unitCode ?? this.unitCode,
+      unitMassMg: unitMassMg ?? this.unitMassMg,
+      purityNumerator: purityNumerator ?? this.purityNumerator,
+      purityDenominator: purityDenominator ?? this.purityDenominator,
+      source: source ?? this.source,
+      userSupplied: userSupplied ?? this.userSupplied,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (snapshotId.present) {
+      map['snapshot_id'] = Variable<String>(snapshotId.value);
+    }
+    if (pointDate.present) {
+      map['point_date'] = Variable<String>(pointDate.value);
+    }
+    if (benchmarkPriceId.present) {
+      map['benchmark_price_id'] = Variable<String>(benchmarkPriceId.value);
+    }
+    if (priceDate.present) {
+      map['price_date'] = Variable<String>(priceDate.value);
+    }
+    if (priceMinor.present) {
+      map['price_minor'] = Variable<int>(priceMinor.value);
+    }
+    if (priceCurrency.present) {
+      map['price_currency'] = Variable<String>(priceCurrency.value);
+    }
+    if (unitCode.present) {
+      map['unit_code'] = Variable<String>(unitCode.value);
+    }
+    if (unitMassMg.present) {
+      map['unit_mass_mg'] = Variable<int>(unitMassMg.value);
+    }
+    if (purityNumerator.present) {
+      map['purity_numerator'] = Variable<String>(purityNumerator.value);
+    }
+    if (purityDenominator.present) {
+      map['purity_denominator'] = Variable<String>(purityDenominator.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (userSupplied.present) {
+      map['user_supplied'] = Variable<bool>(userSupplied.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssessmentBenchmarksUsedCompanion(')
+          ..write('snapshotId: $snapshotId, ')
+          ..write('pointDate: $pointDate, ')
+          ..write('benchmarkPriceId: $benchmarkPriceId, ')
+          ..write('priceDate: $priceDate, ')
+          ..write('priceMinor: $priceMinor, ')
+          ..write('priceCurrency: $priceCurrency, ')
+          ..write('unitCode: $unitCode, ')
+          ..write('unitMassMg: $unitMassMg, ')
+          ..write('purityNumerator: $purityNumerator, ')
+          ..write('purityDenominator: $purityDenominator, ')
+          ..write('source: $source, ')
+          ..write('userSupplied: $userSupplied, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AssessmentReceiptsTable extends AssessmentReceipts
+    with TableInfo<$AssessmentReceiptsTable, AssessmentReceiptRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AssessmentReceiptsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _snapshotIdMeta = const VerificationMeta(
+    'snapshotId',
+  );
+  @override
+  late final GeneratedColumn<String> snapshotId = GeneratedColumn<String>(
+    'snapshot_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _operationIdMeta = const VerificationMeta(
+    'operationId',
+  );
+  @override
+  late final GeneratedColumn<String> operationId = GeneratedColumn<String>(
+    'operation_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _effectiveDateMeta = const VerificationMeta(
+    'effectiveDate',
+  );
+  @override
+  late final GeneratedColumn<String> effectiveDate = GeneratedColumn<String>(
+    'effective_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMinorMeta = const VerificationMeta(
+    'amountMinor',
+  );
+  @override
+  late final GeneratedColumn<int> amountMinor = GeneratedColumn<int>(
+    'amount_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    snapshotId,
+    position,
+    operationId,
+    effectiveDate,
+    amountMinor,
+    currency,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'assessment_receipts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AssessmentReceiptRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('snapshot_id')) {
+      context.handle(
+        _snapshotIdMeta,
+        snapshotId.isAcceptableOrUnknown(data['snapshot_id']!, _snapshotIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_snapshotIdMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('operation_id')) {
+      context.handle(
+        _operationIdMeta,
+        operationId.isAcceptableOrUnknown(
+          data['operation_id']!,
+          _operationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_operationIdMeta);
+    }
+    if (data.containsKey('effective_date')) {
+      context.handle(
+        _effectiveDateMeta,
+        effectiveDate.isAcceptableOrUnknown(
+          data['effective_date']!,
+          _effectiveDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_effectiveDateMeta);
+    }
+    if (data.containsKey('amount_minor')) {
+      context.handle(
+        _amountMinorMeta,
+        amountMinor.isAcceptableOrUnknown(
+          data['amount_minor']!,
+          _amountMinorMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMinorMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_currencyMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {snapshotId, position};
+  @override
+  AssessmentReceiptRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AssessmentReceiptRow(
+      snapshotId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}snapshot_id'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      operationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation_id'],
+      )!,
+      effectiveDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}effective_date'],
+      )!,
+      amountMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_minor'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+    );
+  }
+
+  @override
+  $AssessmentReceiptsTable createAlias(String alias) {
+    return $AssessmentReceiptsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class AssessmentReceiptRow extends DataClass
+    implements Insertable<AssessmentReceiptRow> {
+  final String snapshotId;
+  final int position;
+  final String operationId;
+  final String effectiveDate;
+  final int amountMinor;
+  final String currency;
+  const AssessmentReceiptRow({
+    required this.snapshotId,
+    required this.position,
+    required this.operationId,
+    required this.effectiveDate,
+    required this.amountMinor,
+    required this.currency,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['snapshot_id'] = Variable<String>(snapshotId);
+    map['position'] = Variable<int>(position);
+    map['operation_id'] = Variable<String>(operationId);
+    map['effective_date'] = Variable<String>(effectiveDate);
+    map['amount_minor'] = Variable<int>(amountMinor);
+    map['currency'] = Variable<String>(currency);
+    return map;
+  }
+
+  AssessmentReceiptsCompanion toCompanion(bool nullToAbsent) {
+    return AssessmentReceiptsCompanion(
+      snapshotId: Value(snapshotId),
+      position: Value(position),
+      operationId: Value(operationId),
+      effectiveDate: Value(effectiveDate),
+      amountMinor: Value(amountMinor),
+      currency: Value(currency),
+    );
+  }
+
+  factory AssessmentReceiptRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AssessmentReceiptRow(
+      snapshotId: serializer.fromJson<String>(json['snapshotId']),
+      position: serializer.fromJson<int>(json['position']),
+      operationId: serializer.fromJson<String>(json['operationId']),
+      effectiveDate: serializer.fromJson<String>(json['effectiveDate']),
+      amountMinor: serializer.fromJson<int>(json['amountMinor']),
+      currency: serializer.fromJson<String>(json['currency']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'snapshotId': serializer.toJson<String>(snapshotId),
+      'position': serializer.toJson<int>(position),
+      'operationId': serializer.toJson<String>(operationId),
+      'effectiveDate': serializer.toJson<String>(effectiveDate),
+      'amountMinor': serializer.toJson<int>(amountMinor),
+      'currency': serializer.toJson<String>(currency),
+    };
+  }
+
+  AssessmentReceiptRow copyWith({
+    String? snapshotId,
+    int? position,
+    String? operationId,
+    String? effectiveDate,
+    int? amountMinor,
+    String? currency,
+  }) => AssessmentReceiptRow(
+    snapshotId: snapshotId ?? this.snapshotId,
+    position: position ?? this.position,
+    operationId: operationId ?? this.operationId,
+    effectiveDate: effectiveDate ?? this.effectiveDate,
+    amountMinor: amountMinor ?? this.amountMinor,
+    currency: currency ?? this.currency,
+  );
+  AssessmentReceiptRow copyWithCompanion(AssessmentReceiptsCompanion data) {
+    return AssessmentReceiptRow(
+      snapshotId: data.snapshotId.present
+          ? data.snapshotId.value
+          : this.snapshotId,
+      position: data.position.present ? data.position.value : this.position,
+      operationId: data.operationId.present
+          ? data.operationId.value
+          : this.operationId,
+      effectiveDate: data.effectiveDate.present
+          ? data.effectiveDate.value
+          : this.effectiveDate,
+      amountMinor: data.amountMinor.present
+          ? data.amountMinor.value
+          : this.amountMinor,
+      currency: data.currency.present ? data.currency.value : this.currency,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssessmentReceiptRow(')
+          ..write('snapshotId: $snapshotId, ')
+          ..write('position: $position, ')
+          ..write('operationId: $operationId, ')
+          ..write('effectiveDate: $effectiveDate, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('currency: $currency')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    snapshotId,
+    position,
+    operationId,
+    effectiveDate,
+    amountMinor,
+    currency,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AssessmentReceiptRow &&
+          other.snapshotId == this.snapshotId &&
+          other.position == this.position &&
+          other.operationId == this.operationId &&
+          other.effectiveDate == this.effectiveDate &&
+          other.amountMinor == this.amountMinor &&
+          other.currency == this.currency);
+}
+
+class AssessmentReceiptsCompanion
+    extends UpdateCompanion<AssessmentReceiptRow> {
+  final Value<String> snapshotId;
+  final Value<int> position;
+  final Value<String> operationId;
+  final Value<String> effectiveDate;
+  final Value<int> amountMinor;
+  final Value<String> currency;
+  final Value<int> rowid;
+  const AssessmentReceiptsCompanion({
+    this.snapshotId = const Value.absent(),
+    this.position = const Value.absent(),
+    this.operationId = const Value.absent(),
+    this.effectiveDate = const Value.absent(),
+    this.amountMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AssessmentReceiptsCompanion.insert({
+    required String snapshotId,
+    required int position,
+    required String operationId,
+    required String effectiveDate,
+    required int amountMinor,
+    required String currency,
+    this.rowid = const Value.absent(),
+  }) : snapshotId = Value(snapshotId),
+       position = Value(position),
+       operationId = Value(operationId),
+       effectiveDate = Value(effectiveDate),
+       amountMinor = Value(amountMinor),
+       currency = Value(currency);
+  static Insertable<AssessmentReceiptRow> custom({
+    Expression<String>? snapshotId,
+    Expression<int>? position,
+    Expression<String>? operationId,
+    Expression<String>? effectiveDate,
+    Expression<int>? amountMinor,
+    Expression<String>? currency,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (snapshotId != null) 'snapshot_id': snapshotId,
+      if (position != null) 'position': position,
+      if (operationId != null) 'operation_id': operationId,
+      if (effectiveDate != null) 'effective_date': effectiveDate,
+      if (amountMinor != null) 'amount_minor': amountMinor,
+      if (currency != null) 'currency': currency,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AssessmentReceiptsCompanion copyWith({
+    Value<String>? snapshotId,
+    Value<int>? position,
+    Value<String>? operationId,
+    Value<String>? effectiveDate,
+    Value<int>? amountMinor,
+    Value<String>? currency,
+    Value<int>? rowid,
+  }) {
+    return AssessmentReceiptsCompanion(
+      snapshotId: snapshotId ?? this.snapshotId,
+      position: position ?? this.position,
+      operationId: operationId ?? this.operationId,
+      effectiveDate: effectiveDate ?? this.effectiveDate,
+      amountMinor: amountMinor ?? this.amountMinor,
+      currency: currency ?? this.currency,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (snapshotId.present) {
+      map['snapshot_id'] = Variable<String>(snapshotId.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (operationId.present) {
+      map['operation_id'] = Variable<String>(operationId.value);
+    }
+    if (effectiveDate.present) {
+      map['effective_date'] = Variable<String>(effectiveDate.value);
+    }
+    if (amountMinor.present) {
+      map['amount_minor'] = Variable<int>(amountMinor.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AssessmentReceiptsCompanion(')
+          ..write('snapshotId: $snapshotId, ')
+          ..write('position: $position, ')
+          ..write('operationId: $operationId, ')
+          ..write('effectiveDate: $effectiveDate, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('currency: $currency, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SnapshotAnnotationsTable extends SnapshotAnnotations
+    with TableInfo<$SnapshotAnnotationsTable, SnapshotAnnotationRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SnapshotAnnotationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _snapshotIdMeta = const VerificationMeta(
+    'snapshotId',
+  );
+  @override
+  late final GeneratedColumn<String> snapshotId = GeneratedColumn<String>(
+    'snapshot_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _commandIdMeta = const VerificationMeta(
+    'commandId',
+  );
+  @override
+  late final GeneratedColumn<String> commandId = GeneratedColumn<String>(
+    'command_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordedAtUtcMeta = const VerificationMeta(
+    'recordedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> recordedAtUtc = GeneratedColumn<int>(
+    'recorded_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    snapshotId,
+    kind,
+    reason,
+    commandId,
+    recordedAtUtc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'snapshot_annotations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SnapshotAnnotationRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('snapshot_id')) {
+      context.handle(
+        _snapshotIdMeta,
+        snapshotId.isAcceptableOrUnknown(data['snapshot_id']!, _snapshotIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_snapshotIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('reason')) {
+      context.handle(
+        _reasonMeta,
+        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_reasonMeta);
+    }
+    if (data.containsKey('command_id')) {
+      context.handle(
+        _commandIdMeta,
+        commandId.isAcceptableOrUnknown(data['command_id']!, _commandIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commandIdMeta);
+    }
+    if (data.containsKey('recorded_at_utc')) {
+      context.handle(
+        _recordedAtUtcMeta,
+        recordedAtUtc.isAcceptableOrUnknown(
+          data['recorded_at_utc']!,
+          _recordedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_recordedAtUtcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {snapshotId, kind},
+  ];
+  @override
+  SnapshotAnnotationRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SnapshotAnnotationRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      snapshotId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}snapshot_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      )!,
+      commandId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}command_id'],
+      )!,
+      recordedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}recorded_at_utc'],
+      )!,
+    );
+  }
+
+  @override
+  $SnapshotAnnotationsTable createAlias(String alias) {
+    return $SnapshotAnnotationsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class SnapshotAnnotationRow extends DataClass
+    implements Insertable<SnapshotAnnotationRow> {
+  final String id;
+  final String snapshotId;
+  final String kind;
+  final String reason;
+  final String commandId;
+  final int recordedAtUtc;
+  const SnapshotAnnotationRow({
+    required this.id,
+    required this.snapshotId,
+    required this.kind,
+    required this.reason,
+    required this.commandId,
+    required this.recordedAtUtc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['snapshot_id'] = Variable<String>(snapshotId);
+    map['kind'] = Variable<String>(kind);
+    map['reason'] = Variable<String>(reason);
+    map['command_id'] = Variable<String>(commandId);
+    map['recorded_at_utc'] = Variable<int>(recordedAtUtc);
+    return map;
+  }
+
+  SnapshotAnnotationsCompanion toCompanion(bool nullToAbsent) {
+    return SnapshotAnnotationsCompanion(
+      id: Value(id),
+      snapshotId: Value(snapshotId),
+      kind: Value(kind),
+      reason: Value(reason),
+      commandId: Value(commandId),
+      recordedAtUtc: Value(recordedAtUtc),
+    );
+  }
+
+  factory SnapshotAnnotationRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SnapshotAnnotationRow(
+      id: serializer.fromJson<String>(json['id']),
+      snapshotId: serializer.fromJson<String>(json['snapshotId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      reason: serializer.fromJson<String>(json['reason']),
+      commandId: serializer.fromJson<String>(json['commandId']),
+      recordedAtUtc: serializer.fromJson<int>(json['recordedAtUtc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'snapshotId': serializer.toJson<String>(snapshotId),
+      'kind': serializer.toJson<String>(kind),
+      'reason': serializer.toJson<String>(reason),
+      'commandId': serializer.toJson<String>(commandId),
+      'recordedAtUtc': serializer.toJson<int>(recordedAtUtc),
+    };
+  }
+
+  SnapshotAnnotationRow copyWith({
+    String? id,
+    String? snapshotId,
+    String? kind,
+    String? reason,
+    String? commandId,
+    int? recordedAtUtc,
+  }) => SnapshotAnnotationRow(
+    id: id ?? this.id,
+    snapshotId: snapshotId ?? this.snapshotId,
+    kind: kind ?? this.kind,
+    reason: reason ?? this.reason,
+    commandId: commandId ?? this.commandId,
+    recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+  );
+  SnapshotAnnotationRow copyWithCompanion(SnapshotAnnotationsCompanion data) {
+    return SnapshotAnnotationRow(
+      id: data.id.present ? data.id.value : this.id,
+      snapshotId: data.snapshotId.present
+          ? data.snapshotId.value
+          : this.snapshotId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      reason: data.reason.present ? data.reason.value : this.reason,
+      commandId: data.commandId.present ? data.commandId.value : this.commandId,
+      recordedAtUtc: data.recordedAtUtc.present
+          ? data.recordedAtUtc.value
+          : this.recordedAtUtc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SnapshotAnnotationRow(')
+          ..write('id: $id, ')
+          ..write('snapshotId: $snapshotId, ')
+          ..write('kind: $kind, ')
+          ..write('reason: $reason, ')
+          ..write('commandId: $commandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, snapshotId, kind, reason, commandId, recordedAtUtc);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SnapshotAnnotationRow &&
+          other.id == this.id &&
+          other.snapshotId == this.snapshotId &&
+          other.kind == this.kind &&
+          other.reason == this.reason &&
+          other.commandId == this.commandId &&
+          other.recordedAtUtc == this.recordedAtUtc);
+}
+
+class SnapshotAnnotationsCompanion
+    extends UpdateCompanion<SnapshotAnnotationRow> {
+  final Value<String> id;
+  final Value<String> snapshotId;
+  final Value<String> kind;
+  final Value<String> reason;
+  final Value<String> commandId;
+  final Value<int> recordedAtUtc;
+  final Value<int> rowid;
+  const SnapshotAnnotationsCompanion({
+    this.id = const Value.absent(),
+    this.snapshotId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.commandId = const Value.absent(),
+    this.recordedAtUtc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SnapshotAnnotationsCompanion.insert({
+    required String id,
+    required String snapshotId,
+    required String kind,
+    required String reason,
+    required String commandId,
+    required int recordedAtUtc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       snapshotId = Value(snapshotId),
+       kind = Value(kind),
+       reason = Value(reason),
+       commandId = Value(commandId),
+       recordedAtUtc = Value(recordedAtUtc);
+  static Insertable<SnapshotAnnotationRow> custom({
+    Expression<String>? id,
+    Expression<String>? snapshotId,
+    Expression<String>? kind,
+    Expression<String>? reason,
+    Expression<String>? commandId,
+    Expression<int>? recordedAtUtc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (snapshotId != null) 'snapshot_id': snapshotId,
+      if (kind != null) 'kind': kind,
+      if (reason != null) 'reason': reason,
+      if (commandId != null) 'command_id': commandId,
+      if (recordedAtUtc != null) 'recorded_at_utc': recordedAtUtc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SnapshotAnnotationsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? snapshotId,
+    Value<String>? kind,
+    Value<String>? reason,
+    Value<String>? commandId,
+    Value<int>? recordedAtUtc,
+    Value<int>? rowid,
+  }) {
+    return SnapshotAnnotationsCompanion(
+      id: id ?? this.id,
+      snapshotId: snapshotId ?? this.snapshotId,
+      kind: kind ?? this.kind,
+      reason: reason ?? this.reason,
+      commandId: commandId ?? this.commandId,
+      recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (snapshotId.present) {
+      map['snapshot_id'] = Variable<String>(snapshotId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (commandId.present) {
+      map['command_id'] = Variable<String>(commandId.value);
+    }
+    if (recordedAtUtc.present) {
+      map['recorded_at_utc'] = Variable<int>(recordedAtUtc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SnapshotAnnotationsCompanion(')
+          ..write('id: $id, ')
+          ..write('snapshotId: $snapshotId, ')
+          ..write('kind: $kind, ')
+          ..write('reason: $reason, ')
+          ..write('commandId: $commandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ZakatPaymentsTable extends ZakatPayments
+    with TableInfo<$ZakatPaymentsTable, ZakatPaymentRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ZakatPaymentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currentRevisionMeta = const VerificationMeta(
+    'currentRevision',
+  );
+  @override
+  late final GeneratedColumn<int> currentRevision = GeneratedColumn<int>(
+    'current_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, currentRevision];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'zakat_payments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ZakatPaymentRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('current_revision')) {
+      context.handle(
+        _currentRevisionMeta,
+        currentRevision.isAcceptableOrUnknown(
+          data['current_revision']!,
+          _currentRevisionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_currentRevisionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ZakatPaymentRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ZakatPaymentRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      currentRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}current_revision'],
+      )!,
+    );
+  }
+
+  @override
+  $ZakatPaymentsTable createAlias(String alias) {
+    return $ZakatPaymentsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class ZakatPaymentRow extends DataClass implements Insertable<ZakatPaymentRow> {
+  final String id;
+  final int currentRevision;
+  const ZakatPaymentRow({required this.id, required this.currentRevision});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['current_revision'] = Variable<int>(currentRevision);
+    return map;
+  }
+
+  ZakatPaymentsCompanion toCompanion(bool nullToAbsent) {
+    return ZakatPaymentsCompanion(
+      id: Value(id),
+      currentRevision: Value(currentRevision),
+    );
+  }
+
+  factory ZakatPaymentRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ZakatPaymentRow(
+      id: serializer.fromJson<String>(json['id']),
+      currentRevision: serializer.fromJson<int>(json['currentRevision']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'currentRevision': serializer.toJson<int>(currentRevision),
+    };
+  }
+
+  ZakatPaymentRow copyWith({String? id, int? currentRevision}) =>
+      ZakatPaymentRow(
+        id: id ?? this.id,
+        currentRevision: currentRevision ?? this.currentRevision,
+      );
+  ZakatPaymentRow copyWithCompanion(ZakatPaymentsCompanion data) {
+    return ZakatPaymentRow(
+      id: data.id.present ? data.id.value : this.id,
+      currentRevision: data.currentRevision.present
+          ? data.currentRevision.value
+          : this.currentRevision,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ZakatPaymentRow(')
+          ..write('id: $id, ')
+          ..write('currentRevision: $currentRevision')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, currentRevision);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ZakatPaymentRow &&
+          other.id == this.id &&
+          other.currentRevision == this.currentRevision);
+}
+
+class ZakatPaymentsCompanion extends UpdateCompanion<ZakatPaymentRow> {
+  final Value<String> id;
+  final Value<int> currentRevision;
+  final Value<int> rowid;
+  const ZakatPaymentsCompanion({
+    this.id = const Value.absent(),
+    this.currentRevision = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ZakatPaymentsCompanion.insert({
+    required String id,
+    required int currentRevision,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       currentRevision = Value(currentRevision);
+  static Insertable<ZakatPaymentRow> custom({
+    Expression<String>? id,
+    Expression<int>? currentRevision,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (currentRevision != null) 'current_revision': currentRevision,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ZakatPaymentsCompanion copyWith({
+    Value<String>? id,
+    Value<int>? currentRevision,
+    Value<int>? rowid,
+  }) {
+    return ZakatPaymentsCompanion(
+      id: id ?? this.id,
+      currentRevision: currentRevision ?? this.currentRevision,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (currentRevision.present) {
+      map['current_revision'] = Variable<int>(currentRevision.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ZakatPaymentsCompanion(')
+          ..write('id: $id, ')
+          ..write('currentRevision: $currentRevision, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ZakatPaymentRevisionsTable extends ZakatPaymentRevisions
+    with TableInfo<$ZakatPaymentRevisionsTable, ZakatPaymentRevisionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ZakatPaymentRevisionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _paymentIdMeta = const VerificationMeta(
+    'paymentId',
+  );
+  @override
+  late final GeneratedColumn<String> paymentId = GeneratedColumn<String>(
+    'payment_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _revisionMeta = const VerificationMeta(
+    'revision',
+  );
+  @override
+  late final GeneratedColumn<int> revision = GeneratedColumn<int>(
+    'revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _priorRevisionMeta = const VerificationMeta(
+    'priorRevision',
+  );
+  @override
+  late final GeneratedColumn<int> priorRevision = GeneratedColumn<int>(
+    'prior_revision',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMinorMeta = const VerificationMeta(
+    'amountMinor',
+  );
+  @override
+  late final GeneratedColumn<int> amountMinor = GeneratedColumn<int>(
+    'amount_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _effectiveDateMeta = const VerificationMeta(
+    'effectiveDate',
+  );
+  @override
+  late final GeneratedColumn<String> effectiveDate = GeneratedColumn<String>(
+    'effective_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _timeZoneIdMeta = const VerificationMeta(
+    'timeZoneId',
+  );
+  @override
+  late final GeneratedColumn<String> timeZoneId = GeneratedColumn<String>(
+    'time_zone_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dateSourceMeta = const VerificationMeta(
+    'dateSource',
+  );
+  @override
+  late final GeneratedColumn<String> dateSource = GeneratedColumn<String>(
+    'date_source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _timePrecisionMeta = const VerificationMeta(
+    'timePrecision',
+  );
+  @override
+  late final GeneratedColumn<String> timePrecision = GeneratedColumn<String>(
+    'time_precision',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localTimeSecondsMeta = const VerificationMeta(
+    'localTimeSeconds',
+  );
+  @override
+  late final GeneratedColumn<int> localTimeSeconds = GeneratedColumn<int>(
+    'local_time_seconds',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _utcOffsetMinutesMeta = const VerificationMeta(
+    'utcOffsetMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> utcOffsetMinutes = GeneratedColumn<int>(
+    'utc_offset_minutes',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _instantUtcMicrosMeta = const VerificationMeta(
+    'instantUtcMicros',
+  );
+  @override
+  late final GeneratedColumn<int> instantUtcMicros = GeneratedColumn<int>(
+    'instant_utc_micros',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _interpretationCalendarMeta =
+      const VerificationMeta('interpretationCalendar');
+  @override
+  late final GeneratedColumn<String> interpretationCalendar =
+      GeneratedColumn<String>(
+        'interpretation_calendar',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _interpretationOrderMeta =
+      const VerificationMeta('interpretationOrder');
+  @override
+  late final GeneratedColumn<String> interpretationOrder =
+      GeneratedColumn<String>(
+        'interpretation_order',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _interpretationTextMeta =
+      const VerificationMeta('interpretationText');
+  @override
+  late final GeneratedColumn<String> interpretationText =
+      GeneratedColumn<String>(
+        'interpretation_text',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ledgerLinkMeta = const VerificationMeta(
+    'ledgerLink',
+  );
+  @override
+  late final GeneratedColumn<String> ledgerLink = GeneratedColumn<String>(
+    'ledger_link',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _linkedOperationIdMeta = const VerificationMeta(
+    'linkedOperationId',
+  );
+  @override
+  late final GeneratedColumn<String> linkedOperationId =
+      GeneratedColumn<String>(
+        'linked_operation_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _commandIdMeta = const VerificationMeta(
+    'commandId',
+  );
+  @override
+  late final GeneratedColumn<String> commandId = GeneratedColumn<String>(
+    'command_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordedAtUtcMeta = const VerificationMeta(
+    'recordedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> recordedAtUtc = GeneratedColumn<int>(
+    'recorded_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    paymentId,
+    revision,
+    priorRevision,
+    state,
+    amountMinor,
+    currency,
+    effectiveDate,
+    timeZoneId,
+    dateSource,
+    timePrecision,
+    localTimeSeconds,
+    utcOffsetMinutes,
+    instantUtcMicros,
+    interpretationCalendar,
+    interpretationOrder,
+    interpretationText,
+    note,
+    ledgerLink,
+    linkedOperationId,
+    reason,
+    commandId,
+    recordedAtUtc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'zakat_payment_revisions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ZakatPaymentRevisionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('payment_id')) {
+      context.handle(
+        _paymentIdMeta,
+        paymentId.isAcceptableOrUnknown(data['payment_id']!, _paymentIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_paymentIdMeta);
+    }
+    if (data.containsKey('revision')) {
+      context.handle(
+        _revisionMeta,
+        revision.isAcceptableOrUnknown(data['revision']!, _revisionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_revisionMeta);
+    }
+    if (data.containsKey('prior_revision')) {
+      context.handle(
+        _priorRevisionMeta,
+        priorRevision.isAcceptableOrUnknown(
+          data['prior_revision']!,
+          _priorRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('amount_minor')) {
+      context.handle(
+        _amountMinorMeta,
+        amountMinor.isAcceptableOrUnknown(
+          data['amount_minor']!,
+          _amountMinorMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMinorMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_currencyMeta);
+    }
+    if (data.containsKey('effective_date')) {
+      context.handle(
+        _effectiveDateMeta,
+        effectiveDate.isAcceptableOrUnknown(
+          data['effective_date']!,
+          _effectiveDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_effectiveDateMeta);
+    }
+    if (data.containsKey('time_zone_id')) {
+      context.handle(
+        _timeZoneIdMeta,
+        timeZoneId.isAcceptableOrUnknown(
+          data['time_zone_id']!,
+          _timeZoneIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_timeZoneIdMeta);
+    }
+    if (data.containsKey('date_source')) {
+      context.handle(
+        _dateSourceMeta,
+        dateSource.isAcceptableOrUnknown(data['date_source']!, _dateSourceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dateSourceMeta);
+    }
+    if (data.containsKey('time_precision')) {
+      context.handle(
+        _timePrecisionMeta,
+        timePrecision.isAcceptableOrUnknown(
+          data['time_precision']!,
+          _timePrecisionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_timePrecisionMeta);
+    }
+    if (data.containsKey('local_time_seconds')) {
+      context.handle(
+        _localTimeSecondsMeta,
+        localTimeSeconds.isAcceptableOrUnknown(
+          data['local_time_seconds']!,
+          _localTimeSecondsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('utc_offset_minutes')) {
+      context.handle(
+        _utcOffsetMinutesMeta,
+        utcOffsetMinutes.isAcceptableOrUnknown(
+          data['utc_offset_minutes']!,
+          _utcOffsetMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('instant_utc_micros')) {
+      context.handle(
+        _instantUtcMicrosMeta,
+        instantUtcMicros.isAcceptableOrUnknown(
+          data['instant_utc_micros']!,
+          _instantUtcMicrosMeta,
+        ),
+      );
+    }
+    if (data.containsKey('interpretation_calendar')) {
+      context.handle(
+        _interpretationCalendarMeta,
+        interpretationCalendar.isAcceptableOrUnknown(
+          data['interpretation_calendar']!,
+          _interpretationCalendarMeta,
+        ),
+      );
+    }
+    if (data.containsKey('interpretation_order')) {
+      context.handle(
+        _interpretationOrderMeta,
+        interpretationOrder.isAcceptableOrUnknown(
+          data['interpretation_order']!,
+          _interpretationOrderMeta,
+        ),
+      );
+    }
+    if (data.containsKey('interpretation_text')) {
+      context.handle(
+        _interpretationTextMeta,
+        interpretationText.isAcceptableOrUnknown(
+          data['interpretation_text']!,
+          _interpretationTextMeta,
+        ),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('ledger_link')) {
+      context.handle(
+        _ledgerLinkMeta,
+        ledgerLink.isAcceptableOrUnknown(data['ledger_link']!, _ledgerLinkMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ledgerLinkMeta);
+    }
+    if (data.containsKey('linked_operation_id')) {
+      context.handle(
+        _linkedOperationIdMeta,
+        linkedOperationId.isAcceptableOrUnknown(
+          data['linked_operation_id']!,
+          _linkedOperationIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reason')) {
+      context.handle(
+        _reasonMeta,
+        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+      );
+    }
+    if (data.containsKey('command_id')) {
+      context.handle(
+        _commandIdMeta,
+        commandId.isAcceptableOrUnknown(data['command_id']!, _commandIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commandIdMeta);
+    }
+    if (data.containsKey('recorded_at_utc')) {
+      context.handle(
+        _recordedAtUtcMeta,
+        recordedAtUtc.isAcceptableOrUnknown(
+          data['recorded_at_utc']!,
+          _recordedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_recordedAtUtcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {paymentId, revision};
+  @override
+  ZakatPaymentRevisionRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ZakatPaymentRevisionRow(
+      paymentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_id'],
+      )!,
+      revision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}revision'],
+      )!,
+      priorRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}prior_revision'],
+      ),
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      amountMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_minor'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+      effectiveDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}effective_date'],
+      )!,
+      timeZoneId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}time_zone_id'],
+      )!,
+      dateSource: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}date_source'],
+      )!,
+      timePrecision: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}time_precision'],
+      )!,
+      localTimeSeconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_time_seconds'],
+      ),
+      utcOffsetMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}utc_offset_minutes'],
+      ),
+      instantUtcMicros: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}instant_utc_micros'],
+      ),
+      interpretationCalendar: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}interpretation_calendar'],
+      ),
+      interpretationOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}interpretation_order'],
+      ),
+      interpretationText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}interpretation_text'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      ledgerLink: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ledger_link'],
+      )!,
+      linkedOperationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}linked_operation_id'],
+      ),
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      ),
+      commandId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}command_id'],
+      )!,
+      recordedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}recorded_at_utc'],
+      )!,
+    );
+  }
+
+  @override
+  $ZakatPaymentRevisionsTable createAlias(String alias) {
+    return $ZakatPaymentRevisionsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class ZakatPaymentRevisionRow extends DataClass
+    implements Insertable<ZakatPaymentRevisionRow> {
+  final String paymentId;
+  final int revision;
+  final int? priorRevision;
+  final String state;
+  final int amountMinor;
+  final String currency;
+  final String effectiveDate;
+  final String timeZoneId;
+  final String dateSource;
+  final String timePrecision;
+  final int? localTimeSeconds;
+  final int? utcOffsetMinutes;
+  final int? instantUtcMicros;
+  final String? interpretationCalendar;
+  final String? interpretationOrder;
+  final String? interpretationText;
+  final String? note;
+  final String ledgerLink;
+  final String? linkedOperationId;
+  final String? reason;
+  final String commandId;
+  final int recordedAtUtc;
+  const ZakatPaymentRevisionRow({
+    required this.paymentId,
+    required this.revision,
+    this.priorRevision,
+    required this.state,
+    required this.amountMinor,
+    required this.currency,
+    required this.effectiveDate,
+    required this.timeZoneId,
+    required this.dateSource,
+    required this.timePrecision,
+    this.localTimeSeconds,
+    this.utcOffsetMinutes,
+    this.instantUtcMicros,
+    this.interpretationCalendar,
+    this.interpretationOrder,
+    this.interpretationText,
+    this.note,
+    required this.ledgerLink,
+    this.linkedOperationId,
+    this.reason,
+    required this.commandId,
+    required this.recordedAtUtc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['payment_id'] = Variable<String>(paymentId);
+    map['revision'] = Variable<int>(revision);
+    if (!nullToAbsent || priorRevision != null) {
+      map['prior_revision'] = Variable<int>(priorRevision);
+    }
+    map['state'] = Variable<String>(state);
+    map['amount_minor'] = Variable<int>(amountMinor);
+    map['currency'] = Variable<String>(currency);
+    map['effective_date'] = Variable<String>(effectiveDate);
+    map['time_zone_id'] = Variable<String>(timeZoneId);
+    map['date_source'] = Variable<String>(dateSource);
+    map['time_precision'] = Variable<String>(timePrecision);
+    if (!nullToAbsent || localTimeSeconds != null) {
+      map['local_time_seconds'] = Variable<int>(localTimeSeconds);
+    }
+    if (!nullToAbsent || utcOffsetMinutes != null) {
+      map['utc_offset_minutes'] = Variable<int>(utcOffsetMinutes);
+    }
+    if (!nullToAbsent || instantUtcMicros != null) {
+      map['instant_utc_micros'] = Variable<int>(instantUtcMicros);
+    }
+    if (!nullToAbsent || interpretationCalendar != null) {
+      map['interpretation_calendar'] = Variable<String>(interpretationCalendar);
+    }
+    if (!nullToAbsent || interpretationOrder != null) {
+      map['interpretation_order'] = Variable<String>(interpretationOrder);
+    }
+    if (!nullToAbsent || interpretationText != null) {
+      map['interpretation_text'] = Variable<String>(interpretationText);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['ledger_link'] = Variable<String>(ledgerLink);
+    if (!nullToAbsent || linkedOperationId != null) {
+      map['linked_operation_id'] = Variable<String>(linkedOperationId);
+    }
+    if (!nullToAbsent || reason != null) {
+      map['reason'] = Variable<String>(reason);
+    }
+    map['command_id'] = Variable<String>(commandId);
+    map['recorded_at_utc'] = Variable<int>(recordedAtUtc);
+    return map;
+  }
+
+  ZakatPaymentRevisionsCompanion toCompanion(bool nullToAbsent) {
+    return ZakatPaymentRevisionsCompanion(
+      paymentId: Value(paymentId),
+      revision: Value(revision),
+      priorRevision: priorRevision == null && nullToAbsent
+          ? const Value.absent()
+          : Value(priorRevision),
+      state: Value(state),
+      amountMinor: Value(amountMinor),
+      currency: Value(currency),
+      effectiveDate: Value(effectiveDate),
+      timeZoneId: Value(timeZoneId),
+      dateSource: Value(dateSource),
+      timePrecision: Value(timePrecision),
+      localTimeSeconds: localTimeSeconds == null && nullToAbsent
+          ? const Value.absent()
+          : Value(localTimeSeconds),
+      utcOffsetMinutes: utcOffsetMinutes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(utcOffsetMinutes),
+      instantUtcMicros: instantUtcMicros == null && nullToAbsent
+          ? const Value.absent()
+          : Value(instantUtcMicros),
+      interpretationCalendar: interpretationCalendar == null && nullToAbsent
+          ? const Value.absent()
+          : Value(interpretationCalendar),
+      interpretationOrder: interpretationOrder == null && nullToAbsent
+          ? const Value.absent()
+          : Value(interpretationOrder),
+      interpretationText: interpretationText == null && nullToAbsent
+          ? const Value.absent()
+          : Value(interpretationText),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      ledgerLink: Value(ledgerLink),
+      linkedOperationId: linkedOperationId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(linkedOperationId),
+      reason: reason == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reason),
+      commandId: Value(commandId),
+      recordedAtUtc: Value(recordedAtUtc),
+    );
+  }
+
+  factory ZakatPaymentRevisionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ZakatPaymentRevisionRow(
+      paymentId: serializer.fromJson<String>(json['paymentId']),
+      revision: serializer.fromJson<int>(json['revision']),
+      priorRevision: serializer.fromJson<int?>(json['priorRevision']),
+      state: serializer.fromJson<String>(json['state']),
+      amountMinor: serializer.fromJson<int>(json['amountMinor']),
+      currency: serializer.fromJson<String>(json['currency']),
+      effectiveDate: serializer.fromJson<String>(json['effectiveDate']),
+      timeZoneId: serializer.fromJson<String>(json['timeZoneId']),
+      dateSource: serializer.fromJson<String>(json['dateSource']),
+      timePrecision: serializer.fromJson<String>(json['timePrecision']),
+      localTimeSeconds: serializer.fromJson<int?>(json['localTimeSeconds']),
+      utcOffsetMinutes: serializer.fromJson<int?>(json['utcOffsetMinutes']),
+      instantUtcMicros: serializer.fromJson<int?>(json['instantUtcMicros']),
+      interpretationCalendar: serializer.fromJson<String?>(
+        json['interpretationCalendar'],
+      ),
+      interpretationOrder: serializer.fromJson<String?>(
+        json['interpretationOrder'],
+      ),
+      interpretationText: serializer.fromJson<String?>(
+        json['interpretationText'],
+      ),
+      note: serializer.fromJson<String?>(json['note']),
+      ledgerLink: serializer.fromJson<String>(json['ledgerLink']),
+      linkedOperationId: serializer.fromJson<String?>(
+        json['linkedOperationId'],
+      ),
+      reason: serializer.fromJson<String?>(json['reason']),
+      commandId: serializer.fromJson<String>(json['commandId']),
+      recordedAtUtc: serializer.fromJson<int>(json['recordedAtUtc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'paymentId': serializer.toJson<String>(paymentId),
+      'revision': serializer.toJson<int>(revision),
+      'priorRevision': serializer.toJson<int?>(priorRevision),
+      'state': serializer.toJson<String>(state),
+      'amountMinor': serializer.toJson<int>(amountMinor),
+      'currency': serializer.toJson<String>(currency),
+      'effectiveDate': serializer.toJson<String>(effectiveDate),
+      'timeZoneId': serializer.toJson<String>(timeZoneId),
+      'dateSource': serializer.toJson<String>(dateSource),
+      'timePrecision': serializer.toJson<String>(timePrecision),
+      'localTimeSeconds': serializer.toJson<int?>(localTimeSeconds),
+      'utcOffsetMinutes': serializer.toJson<int?>(utcOffsetMinutes),
+      'instantUtcMicros': serializer.toJson<int?>(instantUtcMicros),
+      'interpretationCalendar': serializer.toJson<String?>(
+        interpretationCalendar,
+      ),
+      'interpretationOrder': serializer.toJson<String?>(interpretationOrder),
+      'interpretationText': serializer.toJson<String?>(interpretationText),
+      'note': serializer.toJson<String?>(note),
+      'ledgerLink': serializer.toJson<String>(ledgerLink),
+      'linkedOperationId': serializer.toJson<String?>(linkedOperationId),
+      'reason': serializer.toJson<String?>(reason),
+      'commandId': serializer.toJson<String>(commandId),
+      'recordedAtUtc': serializer.toJson<int>(recordedAtUtc),
+    };
+  }
+
+  ZakatPaymentRevisionRow copyWith({
+    String? paymentId,
+    int? revision,
+    Value<int?> priorRevision = const Value.absent(),
+    String? state,
+    int? amountMinor,
+    String? currency,
+    String? effectiveDate,
+    String? timeZoneId,
+    String? dateSource,
+    String? timePrecision,
+    Value<int?> localTimeSeconds = const Value.absent(),
+    Value<int?> utcOffsetMinutes = const Value.absent(),
+    Value<int?> instantUtcMicros = const Value.absent(),
+    Value<String?> interpretationCalendar = const Value.absent(),
+    Value<String?> interpretationOrder = const Value.absent(),
+    Value<String?> interpretationText = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    String? ledgerLink,
+    Value<String?> linkedOperationId = const Value.absent(),
+    Value<String?> reason = const Value.absent(),
+    String? commandId,
+    int? recordedAtUtc,
+  }) => ZakatPaymentRevisionRow(
+    paymentId: paymentId ?? this.paymentId,
+    revision: revision ?? this.revision,
+    priorRevision: priorRevision.present
+        ? priorRevision.value
+        : this.priorRevision,
+    state: state ?? this.state,
+    amountMinor: amountMinor ?? this.amountMinor,
+    currency: currency ?? this.currency,
+    effectiveDate: effectiveDate ?? this.effectiveDate,
+    timeZoneId: timeZoneId ?? this.timeZoneId,
+    dateSource: dateSource ?? this.dateSource,
+    timePrecision: timePrecision ?? this.timePrecision,
+    localTimeSeconds: localTimeSeconds.present
+        ? localTimeSeconds.value
+        : this.localTimeSeconds,
+    utcOffsetMinutes: utcOffsetMinutes.present
+        ? utcOffsetMinutes.value
+        : this.utcOffsetMinutes,
+    instantUtcMicros: instantUtcMicros.present
+        ? instantUtcMicros.value
+        : this.instantUtcMicros,
+    interpretationCalendar: interpretationCalendar.present
+        ? interpretationCalendar.value
+        : this.interpretationCalendar,
+    interpretationOrder: interpretationOrder.present
+        ? interpretationOrder.value
+        : this.interpretationOrder,
+    interpretationText: interpretationText.present
+        ? interpretationText.value
+        : this.interpretationText,
+    note: note.present ? note.value : this.note,
+    ledgerLink: ledgerLink ?? this.ledgerLink,
+    linkedOperationId: linkedOperationId.present
+        ? linkedOperationId.value
+        : this.linkedOperationId,
+    reason: reason.present ? reason.value : this.reason,
+    commandId: commandId ?? this.commandId,
+    recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+  );
+  ZakatPaymentRevisionRow copyWithCompanion(
+    ZakatPaymentRevisionsCompanion data,
+  ) {
+    return ZakatPaymentRevisionRow(
+      paymentId: data.paymentId.present ? data.paymentId.value : this.paymentId,
+      revision: data.revision.present ? data.revision.value : this.revision,
+      priorRevision: data.priorRevision.present
+          ? data.priorRevision.value
+          : this.priorRevision,
+      state: data.state.present ? data.state.value : this.state,
+      amountMinor: data.amountMinor.present
+          ? data.amountMinor.value
+          : this.amountMinor,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      effectiveDate: data.effectiveDate.present
+          ? data.effectiveDate.value
+          : this.effectiveDate,
+      timeZoneId: data.timeZoneId.present
+          ? data.timeZoneId.value
+          : this.timeZoneId,
+      dateSource: data.dateSource.present
+          ? data.dateSource.value
+          : this.dateSource,
+      timePrecision: data.timePrecision.present
+          ? data.timePrecision.value
+          : this.timePrecision,
+      localTimeSeconds: data.localTimeSeconds.present
+          ? data.localTimeSeconds.value
+          : this.localTimeSeconds,
+      utcOffsetMinutes: data.utcOffsetMinutes.present
+          ? data.utcOffsetMinutes.value
+          : this.utcOffsetMinutes,
+      instantUtcMicros: data.instantUtcMicros.present
+          ? data.instantUtcMicros.value
+          : this.instantUtcMicros,
+      interpretationCalendar: data.interpretationCalendar.present
+          ? data.interpretationCalendar.value
+          : this.interpretationCalendar,
+      interpretationOrder: data.interpretationOrder.present
+          ? data.interpretationOrder.value
+          : this.interpretationOrder,
+      interpretationText: data.interpretationText.present
+          ? data.interpretationText.value
+          : this.interpretationText,
+      note: data.note.present ? data.note.value : this.note,
+      ledgerLink: data.ledgerLink.present
+          ? data.ledgerLink.value
+          : this.ledgerLink,
+      linkedOperationId: data.linkedOperationId.present
+          ? data.linkedOperationId.value
+          : this.linkedOperationId,
+      reason: data.reason.present ? data.reason.value : this.reason,
+      commandId: data.commandId.present ? data.commandId.value : this.commandId,
+      recordedAtUtc: data.recordedAtUtc.present
+          ? data.recordedAtUtc.value
+          : this.recordedAtUtc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ZakatPaymentRevisionRow(')
+          ..write('paymentId: $paymentId, ')
+          ..write('revision: $revision, ')
+          ..write('priorRevision: $priorRevision, ')
+          ..write('state: $state, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('currency: $currency, ')
+          ..write('effectiveDate: $effectiveDate, ')
+          ..write('timeZoneId: $timeZoneId, ')
+          ..write('dateSource: $dateSource, ')
+          ..write('timePrecision: $timePrecision, ')
+          ..write('localTimeSeconds: $localTimeSeconds, ')
+          ..write('utcOffsetMinutes: $utcOffsetMinutes, ')
+          ..write('instantUtcMicros: $instantUtcMicros, ')
+          ..write('interpretationCalendar: $interpretationCalendar, ')
+          ..write('interpretationOrder: $interpretationOrder, ')
+          ..write('interpretationText: $interpretationText, ')
+          ..write('note: $note, ')
+          ..write('ledgerLink: $ledgerLink, ')
+          ..write('linkedOperationId: $linkedOperationId, ')
+          ..write('reason: $reason, ')
+          ..write('commandId: $commandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    paymentId,
+    revision,
+    priorRevision,
+    state,
+    amountMinor,
+    currency,
+    effectiveDate,
+    timeZoneId,
+    dateSource,
+    timePrecision,
+    localTimeSeconds,
+    utcOffsetMinutes,
+    instantUtcMicros,
+    interpretationCalendar,
+    interpretationOrder,
+    interpretationText,
+    note,
+    ledgerLink,
+    linkedOperationId,
+    reason,
+    commandId,
+    recordedAtUtc,
+  ]);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ZakatPaymentRevisionRow &&
+          other.paymentId == this.paymentId &&
+          other.revision == this.revision &&
+          other.priorRevision == this.priorRevision &&
+          other.state == this.state &&
+          other.amountMinor == this.amountMinor &&
+          other.currency == this.currency &&
+          other.effectiveDate == this.effectiveDate &&
+          other.timeZoneId == this.timeZoneId &&
+          other.dateSource == this.dateSource &&
+          other.timePrecision == this.timePrecision &&
+          other.localTimeSeconds == this.localTimeSeconds &&
+          other.utcOffsetMinutes == this.utcOffsetMinutes &&
+          other.instantUtcMicros == this.instantUtcMicros &&
+          other.interpretationCalendar == this.interpretationCalendar &&
+          other.interpretationOrder == this.interpretationOrder &&
+          other.interpretationText == this.interpretationText &&
+          other.note == this.note &&
+          other.ledgerLink == this.ledgerLink &&
+          other.linkedOperationId == this.linkedOperationId &&
+          other.reason == this.reason &&
+          other.commandId == this.commandId &&
+          other.recordedAtUtc == this.recordedAtUtc);
+}
+
+class ZakatPaymentRevisionsCompanion
+    extends UpdateCompanion<ZakatPaymentRevisionRow> {
+  final Value<String> paymentId;
+  final Value<int> revision;
+  final Value<int?> priorRevision;
+  final Value<String> state;
+  final Value<int> amountMinor;
+  final Value<String> currency;
+  final Value<String> effectiveDate;
+  final Value<String> timeZoneId;
+  final Value<String> dateSource;
+  final Value<String> timePrecision;
+  final Value<int?> localTimeSeconds;
+  final Value<int?> utcOffsetMinutes;
+  final Value<int?> instantUtcMicros;
+  final Value<String?> interpretationCalendar;
+  final Value<String?> interpretationOrder;
+  final Value<String?> interpretationText;
+  final Value<String?> note;
+  final Value<String> ledgerLink;
+  final Value<String?> linkedOperationId;
+  final Value<String?> reason;
+  final Value<String> commandId;
+  final Value<int> recordedAtUtc;
+  final Value<int> rowid;
+  const ZakatPaymentRevisionsCompanion({
+    this.paymentId = const Value.absent(),
+    this.revision = const Value.absent(),
+    this.priorRevision = const Value.absent(),
+    this.state = const Value.absent(),
+    this.amountMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.effectiveDate = const Value.absent(),
+    this.timeZoneId = const Value.absent(),
+    this.dateSource = const Value.absent(),
+    this.timePrecision = const Value.absent(),
+    this.localTimeSeconds = const Value.absent(),
+    this.utcOffsetMinutes = const Value.absent(),
+    this.instantUtcMicros = const Value.absent(),
+    this.interpretationCalendar = const Value.absent(),
+    this.interpretationOrder = const Value.absent(),
+    this.interpretationText = const Value.absent(),
+    this.note = const Value.absent(),
+    this.ledgerLink = const Value.absent(),
+    this.linkedOperationId = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.commandId = const Value.absent(),
+    this.recordedAtUtc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ZakatPaymentRevisionsCompanion.insert({
+    required String paymentId,
+    required int revision,
+    this.priorRevision = const Value.absent(),
+    required String state,
+    required int amountMinor,
+    required String currency,
+    required String effectiveDate,
+    required String timeZoneId,
+    required String dateSource,
+    required String timePrecision,
+    this.localTimeSeconds = const Value.absent(),
+    this.utcOffsetMinutes = const Value.absent(),
+    this.instantUtcMicros = const Value.absent(),
+    this.interpretationCalendar = const Value.absent(),
+    this.interpretationOrder = const Value.absent(),
+    this.interpretationText = const Value.absent(),
+    this.note = const Value.absent(),
+    required String ledgerLink,
+    this.linkedOperationId = const Value.absent(),
+    this.reason = const Value.absent(),
+    required String commandId,
+    required int recordedAtUtc,
+    this.rowid = const Value.absent(),
+  }) : paymentId = Value(paymentId),
+       revision = Value(revision),
+       state = Value(state),
+       amountMinor = Value(amountMinor),
+       currency = Value(currency),
+       effectiveDate = Value(effectiveDate),
+       timeZoneId = Value(timeZoneId),
+       dateSource = Value(dateSource),
+       timePrecision = Value(timePrecision),
+       ledgerLink = Value(ledgerLink),
+       commandId = Value(commandId),
+       recordedAtUtc = Value(recordedAtUtc);
+  static Insertable<ZakatPaymentRevisionRow> custom({
+    Expression<String>? paymentId,
+    Expression<int>? revision,
+    Expression<int>? priorRevision,
+    Expression<String>? state,
+    Expression<int>? amountMinor,
+    Expression<String>? currency,
+    Expression<String>? effectiveDate,
+    Expression<String>? timeZoneId,
+    Expression<String>? dateSource,
+    Expression<String>? timePrecision,
+    Expression<int>? localTimeSeconds,
+    Expression<int>? utcOffsetMinutes,
+    Expression<int>? instantUtcMicros,
+    Expression<String>? interpretationCalendar,
+    Expression<String>? interpretationOrder,
+    Expression<String>? interpretationText,
+    Expression<String>? note,
+    Expression<String>? ledgerLink,
+    Expression<String>? linkedOperationId,
+    Expression<String>? reason,
+    Expression<String>? commandId,
+    Expression<int>? recordedAtUtc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (paymentId != null) 'payment_id': paymentId,
+      if (revision != null) 'revision': revision,
+      if (priorRevision != null) 'prior_revision': priorRevision,
+      if (state != null) 'state': state,
+      if (amountMinor != null) 'amount_minor': amountMinor,
+      if (currency != null) 'currency': currency,
+      if (effectiveDate != null) 'effective_date': effectiveDate,
+      if (timeZoneId != null) 'time_zone_id': timeZoneId,
+      if (dateSource != null) 'date_source': dateSource,
+      if (timePrecision != null) 'time_precision': timePrecision,
+      if (localTimeSeconds != null) 'local_time_seconds': localTimeSeconds,
+      if (utcOffsetMinutes != null) 'utc_offset_minutes': utcOffsetMinutes,
+      if (instantUtcMicros != null) 'instant_utc_micros': instantUtcMicros,
+      if (interpretationCalendar != null)
+        'interpretation_calendar': interpretationCalendar,
+      if (interpretationOrder != null)
+        'interpretation_order': interpretationOrder,
+      if (interpretationText != null) 'interpretation_text': interpretationText,
+      if (note != null) 'note': note,
+      if (ledgerLink != null) 'ledger_link': ledgerLink,
+      if (linkedOperationId != null) 'linked_operation_id': linkedOperationId,
+      if (reason != null) 'reason': reason,
+      if (commandId != null) 'command_id': commandId,
+      if (recordedAtUtc != null) 'recorded_at_utc': recordedAtUtc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ZakatPaymentRevisionsCompanion copyWith({
+    Value<String>? paymentId,
+    Value<int>? revision,
+    Value<int?>? priorRevision,
+    Value<String>? state,
+    Value<int>? amountMinor,
+    Value<String>? currency,
+    Value<String>? effectiveDate,
+    Value<String>? timeZoneId,
+    Value<String>? dateSource,
+    Value<String>? timePrecision,
+    Value<int?>? localTimeSeconds,
+    Value<int?>? utcOffsetMinutes,
+    Value<int?>? instantUtcMicros,
+    Value<String?>? interpretationCalendar,
+    Value<String?>? interpretationOrder,
+    Value<String?>? interpretationText,
+    Value<String?>? note,
+    Value<String>? ledgerLink,
+    Value<String?>? linkedOperationId,
+    Value<String?>? reason,
+    Value<String>? commandId,
+    Value<int>? recordedAtUtc,
+    Value<int>? rowid,
+  }) {
+    return ZakatPaymentRevisionsCompanion(
+      paymentId: paymentId ?? this.paymentId,
+      revision: revision ?? this.revision,
+      priorRevision: priorRevision ?? this.priorRevision,
+      state: state ?? this.state,
+      amountMinor: amountMinor ?? this.amountMinor,
+      currency: currency ?? this.currency,
+      effectiveDate: effectiveDate ?? this.effectiveDate,
+      timeZoneId: timeZoneId ?? this.timeZoneId,
+      dateSource: dateSource ?? this.dateSource,
+      timePrecision: timePrecision ?? this.timePrecision,
+      localTimeSeconds: localTimeSeconds ?? this.localTimeSeconds,
+      utcOffsetMinutes: utcOffsetMinutes ?? this.utcOffsetMinutes,
+      instantUtcMicros: instantUtcMicros ?? this.instantUtcMicros,
+      interpretationCalendar:
+          interpretationCalendar ?? this.interpretationCalendar,
+      interpretationOrder: interpretationOrder ?? this.interpretationOrder,
+      interpretationText: interpretationText ?? this.interpretationText,
+      note: note ?? this.note,
+      ledgerLink: ledgerLink ?? this.ledgerLink,
+      linkedOperationId: linkedOperationId ?? this.linkedOperationId,
+      reason: reason ?? this.reason,
+      commandId: commandId ?? this.commandId,
+      recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (paymentId.present) {
+      map['payment_id'] = Variable<String>(paymentId.value);
+    }
+    if (revision.present) {
+      map['revision'] = Variable<int>(revision.value);
+    }
+    if (priorRevision.present) {
+      map['prior_revision'] = Variable<int>(priorRevision.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (amountMinor.present) {
+      map['amount_minor'] = Variable<int>(amountMinor.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (effectiveDate.present) {
+      map['effective_date'] = Variable<String>(effectiveDate.value);
+    }
+    if (timeZoneId.present) {
+      map['time_zone_id'] = Variable<String>(timeZoneId.value);
+    }
+    if (dateSource.present) {
+      map['date_source'] = Variable<String>(dateSource.value);
+    }
+    if (timePrecision.present) {
+      map['time_precision'] = Variable<String>(timePrecision.value);
+    }
+    if (localTimeSeconds.present) {
+      map['local_time_seconds'] = Variable<int>(localTimeSeconds.value);
+    }
+    if (utcOffsetMinutes.present) {
+      map['utc_offset_minutes'] = Variable<int>(utcOffsetMinutes.value);
+    }
+    if (instantUtcMicros.present) {
+      map['instant_utc_micros'] = Variable<int>(instantUtcMicros.value);
+    }
+    if (interpretationCalendar.present) {
+      map['interpretation_calendar'] = Variable<String>(
+        interpretationCalendar.value,
+      );
+    }
+    if (interpretationOrder.present) {
+      map['interpretation_order'] = Variable<String>(interpretationOrder.value);
+    }
+    if (interpretationText.present) {
+      map['interpretation_text'] = Variable<String>(interpretationText.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (ledgerLink.present) {
+      map['ledger_link'] = Variable<String>(ledgerLink.value);
+    }
+    if (linkedOperationId.present) {
+      map['linked_operation_id'] = Variable<String>(linkedOperationId.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (commandId.present) {
+      map['command_id'] = Variable<String>(commandId.value);
+    }
+    if (recordedAtUtc.present) {
+      map['recorded_at_utc'] = Variable<int>(recordedAtUtc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ZakatPaymentRevisionsCompanion(')
+          ..write('paymentId: $paymentId, ')
+          ..write('revision: $revision, ')
+          ..write('priorRevision: $priorRevision, ')
+          ..write('state: $state, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('currency: $currency, ')
+          ..write('effectiveDate: $effectiveDate, ')
+          ..write('timeZoneId: $timeZoneId, ')
+          ..write('dateSource: $dateSource, ')
+          ..write('timePrecision: $timePrecision, ')
+          ..write('localTimeSeconds: $localTimeSeconds, ')
+          ..write('utcOffsetMinutes: $utcOffsetMinutes, ')
+          ..write('instantUtcMicros: $instantUtcMicros, ')
+          ..write('interpretationCalendar: $interpretationCalendar, ')
+          ..write('interpretationOrder: $interpretationOrder, ')
+          ..write('interpretationText: $interpretationText, ')
+          ..write('note: $note, ')
+          ..write('ledgerLink: $ledgerLink, ')
+          ..write('linkedOperationId: $linkedOperationId, ')
+          ..write('reason: $reason, ')
+          ..write('commandId: $commandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PaymentAllocationsTable extends PaymentAllocations
+    with TableInfo<$PaymentAllocationsTable, PaymentAllocationRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PaymentAllocationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paymentIdMeta = const VerificationMeta(
+    'paymentId',
+  );
+  @override
+  late final GeneratedColumn<String> paymentId = GeneratedColumn<String>(
+    'payment_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _snapshotIdMeta = const VerificationMeta(
+    'snapshotId',
+  );
+  @override
+  late final GeneratedColumn<String> snapshotId = GeneratedColumn<String>(
+    'snapshot_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMinorMeta = const VerificationMeta(
+    'amountMinor',
+  );
+  @override
+  late final GeneratedColumn<int> amountMinor = GeneratedColumn<int>(
+    'amount_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stateMeta = const VerificationMeta('state');
+  @override
+  late final GeneratedColumn<String> state = GeneratedColumn<String>(
+    'state',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _priorIdMeta = const VerificationMeta(
+    'priorId',
+  );
+  @override
+  late final GeneratedColumn<String> priorId = GeneratedColumn<String>(
+    'prior_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _reviewNoteMeta = const VerificationMeta(
+    'reviewNote',
+  );
+  @override
+  late final GeneratedColumn<String> reviewNote = GeneratedColumn<String>(
+    'review_note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _commandIdMeta = const VerificationMeta(
+    'commandId',
+  );
+  @override
+  late final GeneratedColumn<String> commandId = GeneratedColumn<String>(
+    'command_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _recordedAtUtcMeta = const VerificationMeta(
+    'recordedAtUtc',
+  );
+  @override
+  late final GeneratedColumn<int> recordedAtUtc = GeneratedColumn<int>(
+    'recorded_at_utc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    paymentId,
+    snapshotId,
+    amountMinor,
+    currency,
+    state,
+    priorId,
+    reviewNote,
+    commandId,
+    recordedAtUtc,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'payment_allocations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PaymentAllocationRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('payment_id')) {
+      context.handle(
+        _paymentIdMeta,
+        paymentId.isAcceptableOrUnknown(data['payment_id']!, _paymentIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_paymentIdMeta);
+    }
+    if (data.containsKey('snapshot_id')) {
+      context.handle(
+        _snapshotIdMeta,
+        snapshotId.isAcceptableOrUnknown(data['snapshot_id']!, _snapshotIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_snapshotIdMeta);
+    }
+    if (data.containsKey('amount_minor')) {
+      context.handle(
+        _amountMinorMeta,
+        amountMinor.isAcceptableOrUnknown(
+          data['amount_minor']!,
+          _amountMinorMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMinorMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_currencyMeta);
+    }
+    if (data.containsKey('state')) {
+      context.handle(
+        _stateMeta,
+        state.isAcceptableOrUnknown(data['state']!, _stateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stateMeta);
+    }
+    if (data.containsKey('prior_id')) {
+      context.handle(
+        _priorIdMeta,
+        priorId.isAcceptableOrUnknown(data['prior_id']!, _priorIdMeta),
+      );
+    }
+    if (data.containsKey('review_note')) {
+      context.handle(
+        _reviewNoteMeta,
+        reviewNote.isAcceptableOrUnknown(data['review_note']!, _reviewNoteMeta),
+      );
+    }
+    if (data.containsKey('command_id')) {
+      context.handle(
+        _commandIdMeta,
+        commandId.isAcceptableOrUnknown(data['command_id']!, _commandIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commandIdMeta);
+    }
+    if (data.containsKey('recorded_at_utc')) {
+      context.handle(
+        _recordedAtUtcMeta,
+        recordedAtUtc.isAcceptableOrUnknown(
+          data['recorded_at_utc']!,
+          _recordedAtUtcMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_recordedAtUtcMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PaymentAllocationRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PaymentAllocationRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      paymentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_id'],
+      )!,
+      snapshotId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}snapshot_id'],
+      )!,
+      amountMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_minor'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+      state: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}state'],
+      )!,
+      priorId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}prior_id'],
+      ),
+      reviewNote: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}review_note'],
+      ),
+      commandId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}command_id'],
+      )!,
+      recordedAtUtc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}recorded_at_utc'],
+      )!,
+    );
+  }
+
+  @override
+  $PaymentAllocationsTable createAlias(String alias) {
+    return $PaymentAllocationsTable(attachedDatabase, alias);
+  }
+
+  @override
+  bool get isStrict => true;
+}
+
+class PaymentAllocationRow extends DataClass
+    implements Insertable<PaymentAllocationRow> {
+  final String id;
+  final String paymentId;
+  final String snapshotId;
+  final int amountMinor;
+  final String currency;
+  final String state;
+  final String? priorId;
+  final String? reviewNote;
+  final String commandId;
+  final int recordedAtUtc;
+  const PaymentAllocationRow({
+    required this.id,
+    required this.paymentId,
+    required this.snapshotId,
+    required this.amountMinor,
+    required this.currency,
+    required this.state,
+    this.priorId,
+    this.reviewNote,
+    required this.commandId,
+    required this.recordedAtUtc,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['payment_id'] = Variable<String>(paymentId);
+    map['snapshot_id'] = Variable<String>(snapshotId);
+    map['amount_minor'] = Variable<int>(amountMinor);
+    map['currency'] = Variable<String>(currency);
+    map['state'] = Variable<String>(state);
+    if (!nullToAbsent || priorId != null) {
+      map['prior_id'] = Variable<String>(priorId);
+    }
+    if (!nullToAbsent || reviewNote != null) {
+      map['review_note'] = Variable<String>(reviewNote);
+    }
+    map['command_id'] = Variable<String>(commandId);
+    map['recorded_at_utc'] = Variable<int>(recordedAtUtc);
+    return map;
+  }
+
+  PaymentAllocationsCompanion toCompanion(bool nullToAbsent) {
+    return PaymentAllocationsCompanion(
+      id: Value(id),
+      paymentId: Value(paymentId),
+      snapshotId: Value(snapshotId),
+      amountMinor: Value(amountMinor),
+      currency: Value(currency),
+      state: Value(state),
+      priorId: priorId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(priorId),
+      reviewNote: reviewNote == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reviewNote),
+      commandId: Value(commandId),
+      recordedAtUtc: Value(recordedAtUtc),
+    );
+  }
+
+  factory PaymentAllocationRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PaymentAllocationRow(
+      id: serializer.fromJson<String>(json['id']),
+      paymentId: serializer.fromJson<String>(json['paymentId']),
+      snapshotId: serializer.fromJson<String>(json['snapshotId']),
+      amountMinor: serializer.fromJson<int>(json['amountMinor']),
+      currency: serializer.fromJson<String>(json['currency']),
+      state: serializer.fromJson<String>(json['state']),
+      priorId: serializer.fromJson<String?>(json['priorId']),
+      reviewNote: serializer.fromJson<String?>(json['reviewNote']),
+      commandId: serializer.fromJson<String>(json['commandId']),
+      recordedAtUtc: serializer.fromJson<int>(json['recordedAtUtc']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'paymentId': serializer.toJson<String>(paymentId),
+      'snapshotId': serializer.toJson<String>(snapshotId),
+      'amountMinor': serializer.toJson<int>(amountMinor),
+      'currency': serializer.toJson<String>(currency),
+      'state': serializer.toJson<String>(state),
+      'priorId': serializer.toJson<String?>(priorId),
+      'reviewNote': serializer.toJson<String?>(reviewNote),
+      'commandId': serializer.toJson<String>(commandId),
+      'recordedAtUtc': serializer.toJson<int>(recordedAtUtc),
+    };
+  }
+
+  PaymentAllocationRow copyWith({
+    String? id,
+    String? paymentId,
+    String? snapshotId,
+    int? amountMinor,
+    String? currency,
+    String? state,
+    Value<String?> priorId = const Value.absent(),
+    Value<String?> reviewNote = const Value.absent(),
+    String? commandId,
+    int? recordedAtUtc,
+  }) => PaymentAllocationRow(
+    id: id ?? this.id,
+    paymentId: paymentId ?? this.paymentId,
+    snapshotId: snapshotId ?? this.snapshotId,
+    amountMinor: amountMinor ?? this.amountMinor,
+    currency: currency ?? this.currency,
+    state: state ?? this.state,
+    priorId: priorId.present ? priorId.value : this.priorId,
+    reviewNote: reviewNote.present ? reviewNote.value : this.reviewNote,
+    commandId: commandId ?? this.commandId,
+    recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+  );
+  PaymentAllocationRow copyWithCompanion(PaymentAllocationsCompanion data) {
+    return PaymentAllocationRow(
+      id: data.id.present ? data.id.value : this.id,
+      paymentId: data.paymentId.present ? data.paymentId.value : this.paymentId,
+      snapshotId: data.snapshotId.present
+          ? data.snapshotId.value
+          : this.snapshotId,
+      amountMinor: data.amountMinor.present
+          ? data.amountMinor.value
+          : this.amountMinor,
+      currency: data.currency.present ? data.currency.value : this.currency,
+      state: data.state.present ? data.state.value : this.state,
+      priorId: data.priorId.present ? data.priorId.value : this.priorId,
+      reviewNote: data.reviewNote.present
+          ? data.reviewNote.value
+          : this.reviewNote,
+      commandId: data.commandId.present ? data.commandId.value : this.commandId,
+      recordedAtUtc: data.recordedAtUtc.present
+          ? data.recordedAtUtc.value
+          : this.recordedAtUtc,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PaymentAllocationRow(')
+          ..write('id: $id, ')
+          ..write('paymentId: $paymentId, ')
+          ..write('snapshotId: $snapshotId, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('currency: $currency, ')
+          ..write('state: $state, ')
+          ..write('priorId: $priorId, ')
+          ..write('reviewNote: $reviewNote, ')
+          ..write('commandId: $commandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    paymentId,
+    snapshotId,
+    amountMinor,
+    currency,
+    state,
+    priorId,
+    reviewNote,
+    commandId,
+    recordedAtUtc,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PaymentAllocationRow &&
+          other.id == this.id &&
+          other.paymentId == this.paymentId &&
+          other.snapshotId == this.snapshotId &&
+          other.amountMinor == this.amountMinor &&
+          other.currency == this.currency &&
+          other.state == this.state &&
+          other.priorId == this.priorId &&
+          other.reviewNote == this.reviewNote &&
+          other.commandId == this.commandId &&
+          other.recordedAtUtc == this.recordedAtUtc);
+}
+
+class PaymentAllocationsCompanion
+    extends UpdateCompanion<PaymentAllocationRow> {
+  final Value<String> id;
+  final Value<String> paymentId;
+  final Value<String> snapshotId;
+  final Value<int> amountMinor;
+  final Value<String> currency;
+  final Value<String> state;
+  final Value<String?> priorId;
+  final Value<String?> reviewNote;
+  final Value<String> commandId;
+  final Value<int> recordedAtUtc;
+  final Value<int> rowid;
+  const PaymentAllocationsCompanion({
+    this.id = const Value.absent(),
+    this.paymentId = const Value.absent(),
+    this.snapshotId = const Value.absent(),
+    this.amountMinor = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.state = const Value.absent(),
+    this.priorId = const Value.absent(),
+    this.reviewNote = const Value.absent(),
+    this.commandId = const Value.absent(),
+    this.recordedAtUtc = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PaymentAllocationsCompanion.insert({
+    required String id,
+    required String paymentId,
+    required String snapshotId,
+    required int amountMinor,
+    required String currency,
+    required String state,
+    this.priorId = const Value.absent(),
+    this.reviewNote = const Value.absent(),
+    required String commandId,
+    required int recordedAtUtc,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       paymentId = Value(paymentId),
+       snapshotId = Value(snapshotId),
+       amountMinor = Value(amountMinor),
+       currency = Value(currency),
+       state = Value(state),
+       commandId = Value(commandId),
+       recordedAtUtc = Value(recordedAtUtc);
+  static Insertable<PaymentAllocationRow> custom({
+    Expression<String>? id,
+    Expression<String>? paymentId,
+    Expression<String>? snapshotId,
+    Expression<int>? amountMinor,
+    Expression<String>? currency,
+    Expression<String>? state,
+    Expression<String>? priorId,
+    Expression<String>? reviewNote,
+    Expression<String>? commandId,
+    Expression<int>? recordedAtUtc,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (paymentId != null) 'payment_id': paymentId,
+      if (snapshotId != null) 'snapshot_id': snapshotId,
+      if (amountMinor != null) 'amount_minor': amountMinor,
+      if (currency != null) 'currency': currency,
+      if (state != null) 'state': state,
+      if (priorId != null) 'prior_id': priorId,
+      if (reviewNote != null) 'review_note': reviewNote,
+      if (commandId != null) 'command_id': commandId,
+      if (recordedAtUtc != null) 'recorded_at_utc': recordedAtUtc,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PaymentAllocationsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? paymentId,
+    Value<String>? snapshotId,
+    Value<int>? amountMinor,
+    Value<String>? currency,
+    Value<String>? state,
+    Value<String?>? priorId,
+    Value<String?>? reviewNote,
+    Value<String>? commandId,
+    Value<int>? recordedAtUtc,
+    Value<int>? rowid,
+  }) {
+    return PaymentAllocationsCompanion(
+      id: id ?? this.id,
+      paymentId: paymentId ?? this.paymentId,
+      snapshotId: snapshotId ?? this.snapshotId,
+      amountMinor: amountMinor ?? this.amountMinor,
+      currency: currency ?? this.currency,
+      state: state ?? this.state,
+      priorId: priorId ?? this.priorId,
+      reviewNote: reviewNote ?? this.reviewNote,
+      commandId: commandId ?? this.commandId,
+      recordedAtUtc: recordedAtUtc ?? this.recordedAtUtc,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (paymentId.present) {
+      map['payment_id'] = Variable<String>(paymentId.value);
+    }
+    if (snapshotId.present) {
+      map['snapshot_id'] = Variable<String>(snapshotId.value);
+    }
+    if (amountMinor.present) {
+      map['amount_minor'] = Variable<int>(amountMinor.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (state.present) {
+      map['state'] = Variable<String>(state.value);
+    }
+    if (priorId.present) {
+      map['prior_id'] = Variable<String>(priorId.value);
+    }
+    if (reviewNote.present) {
+      map['review_note'] = Variable<String>(reviewNote.value);
+    }
+    if (commandId.present) {
+      map['command_id'] = Variable<String>(commandId.value);
+    }
+    if (recordedAtUtc.present) {
+      map['recorded_at_utc'] = Variable<int>(recordedAtUtc.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PaymentAllocationsCompanion(')
+          ..write('id: $id, ')
+          ..write('paymentId: $paymentId, ')
+          ..write('snapshotId: $snapshotId, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('currency: $currency, ')
+          ..write('state: $state, ')
+          ..write('priorId: $priorId, ')
+          ..write('reviewNote: $reviewNote, ')
+          ..write('commandId: $commandId, ')
+          ..write('recordedAtUtc: $recordedAtUtc, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$LedgerDatabase extends GeneratedDatabase {
   _$LedgerDatabase(QueryExecutor e) : super(e);
   $LedgerDatabaseManager get managers => $LedgerDatabaseManager(this);
@@ -15732,6 +25490,32 @@ abstract class _$LedgerDatabase extends GeneratedDatabase {
       $BalanceProjectionTable(this);
   late final $ReviewItemsTable reviewItems = $ReviewItemsTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
+  late final $PlanningMetaTable planningMeta = $PlanningMetaTable(this);
+  late final $PlanningCommandReceiptsTable planningCommandReceipts =
+      $PlanningCommandReceiptsTable(this);
+  late final $BenchmarkPricesTable benchmarkPrices = $BenchmarkPricesTable(
+    this,
+  );
+  late final $BenchmarkPriceRetirementsTable benchmarkPriceRetirements =
+      $BenchmarkPriceRetirementsTable(this);
+  late final $StartAssertionsTable startAssertions = $StartAssertionsTable(
+    this,
+  );
+  late final $AssessmentSnapshotsTable assessmentSnapshots =
+      $AssessmentSnapshotsTable(this);
+  late final $AssessmentContributionsTable assessmentContributions =
+      $AssessmentContributionsTable(this);
+  late final $AssessmentBenchmarksUsedTable assessmentBenchmarksUsed =
+      $AssessmentBenchmarksUsedTable(this);
+  late final $AssessmentReceiptsTable assessmentReceipts =
+      $AssessmentReceiptsTable(this);
+  late final $SnapshotAnnotationsTable snapshotAnnotations =
+      $SnapshotAnnotationsTable(this);
+  late final $ZakatPaymentsTable zakatPayments = $ZakatPaymentsTable(this);
+  late final $ZakatPaymentRevisionsTable zakatPaymentRevisions =
+      $ZakatPaymentRevisionsTable(this);
+  late final $PaymentAllocationsTable paymentAllocations =
+      $PaymentAllocationsTable(this);
   late final Index operationRevisionsDisplay = Index(
     'operation_revisions_display',
     'CREATE INDEX operation_revisions_display ON operation_revisions (display_key)',
@@ -15778,6 +25562,19 @@ abstract class _$LedgerDatabase extends GeneratedDatabase {
     balanceProjection,
     reviewItems,
     settings,
+    planningMeta,
+    planningCommandReceipts,
+    benchmarkPrices,
+    benchmarkPriceRetirements,
+    startAssertions,
+    assessmentSnapshots,
+    assessmentContributions,
+    assessmentBenchmarksUsed,
+    assessmentReceipts,
+    snapshotAnnotations,
+    zakatPayments,
+    zakatPaymentRevisions,
+    paymentAllocations,
     operationRevisionsDisplay,
     operationRevisionsDate,
     movementsAccount,
@@ -23372,6 +33169,4670 @@ typedef $$SettingsTableProcessedTableManager =
       SettingRow,
       PrefetchHooks Function()
     >;
+typedef $$PlanningMetaTableCreateCompanionBuilder =
+    PlanningMetaCompanion Function({
+      Value<int> singleton,
+      required int planningRevision,
+      required int createdAtUtc,
+    });
+typedef $$PlanningMetaTableUpdateCompanionBuilder =
+    PlanningMetaCompanion Function({
+      Value<int> singleton,
+      Value<int> planningRevision,
+      Value<int> createdAtUtc,
+    });
+
+class $$PlanningMetaTableFilterComposer
+    extends Composer<_$LedgerDatabase, $PlanningMetaTable> {
+  $$PlanningMetaTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get singleton => $composableBuilder(
+    column: $table.singleton,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get planningRevision => $composableBuilder(
+    column: $table.planningRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PlanningMetaTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $PlanningMetaTable> {
+  $$PlanningMetaTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get singleton => $composableBuilder(
+    column: $table.singleton,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get planningRevision => $composableBuilder(
+    column: $table.planningRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PlanningMetaTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $PlanningMetaTable> {
+  $$PlanningMetaTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get singleton =>
+      $composableBuilder(column: $table.singleton, builder: (column) => column);
+
+  GeneratedColumn<int> get planningRevision => $composableBuilder(
+    column: $table.planningRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get createdAtUtc => $composableBuilder(
+    column: $table.createdAtUtc,
+    builder: (column) => column,
+  );
+}
+
+class $$PlanningMetaTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $PlanningMetaTable,
+          PlanningMetaRow,
+          $$PlanningMetaTableFilterComposer,
+          $$PlanningMetaTableOrderingComposer,
+          $$PlanningMetaTableAnnotationComposer,
+          $$PlanningMetaTableCreateCompanionBuilder,
+          $$PlanningMetaTableUpdateCompanionBuilder,
+          (
+            PlanningMetaRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $PlanningMetaTable,
+              PlanningMetaRow
+            >,
+          ),
+          PlanningMetaRow,
+          PrefetchHooks Function()
+        > {
+  $$PlanningMetaTableTableManager(_$LedgerDatabase db, $PlanningMetaTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlanningMetaTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PlanningMetaTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlanningMetaTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> singleton = const Value.absent(),
+                Value<int> planningRevision = const Value.absent(),
+                Value<int> createdAtUtc = const Value.absent(),
+              }) => PlanningMetaCompanion(
+                singleton: singleton,
+                planningRevision: planningRevision,
+                createdAtUtc: createdAtUtc,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> singleton = const Value.absent(),
+                required int planningRevision,
+                required int createdAtUtc,
+              }) => PlanningMetaCompanion.insert(
+                singleton: singleton,
+                planningRevision: planningRevision,
+                createdAtUtc: createdAtUtc,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PlanningMetaTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $PlanningMetaTable,
+      PlanningMetaRow,
+      $$PlanningMetaTableFilterComposer,
+      $$PlanningMetaTableOrderingComposer,
+      $$PlanningMetaTableAnnotationComposer,
+      $$PlanningMetaTableCreateCompanionBuilder,
+      $$PlanningMetaTableUpdateCompanionBuilder,
+      (
+        PlanningMetaRow,
+        BaseReferences<_$LedgerDatabase, $PlanningMetaTable, PlanningMetaRow>,
+      ),
+      PlanningMetaRow,
+      PrefetchHooks Function()
+    >;
+typedef $$PlanningCommandReceiptsTableCreateCompanionBuilder =
+    PlanningCommandReceiptsCompanion Function({
+      required String commandId,
+      required String kind,
+      required String payloadDigest,
+      required int resultingPlanningRevision,
+      Value<String?> ledgerCommandId,
+      required int recordedAtUtc,
+      Value<int> rowid,
+    });
+typedef $$PlanningCommandReceiptsTableUpdateCompanionBuilder =
+    PlanningCommandReceiptsCompanion Function({
+      Value<String> commandId,
+      Value<String> kind,
+      Value<String> payloadDigest,
+      Value<int> resultingPlanningRevision,
+      Value<String?> ledgerCommandId,
+      Value<int> recordedAtUtc,
+      Value<int> rowid,
+    });
+
+class $$PlanningCommandReceiptsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $PlanningCommandReceiptsTable> {
+  $$PlanningCommandReceiptsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payloadDigest => $composableBuilder(
+    column: $table.payloadDigest,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get resultingPlanningRevision => $composableBuilder(
+    column: $table.resultingPlanningRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ledgerCommandId => $composableBuilder(
+    column: $table.ledgerCommandId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PlanningCommandReceiptsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $PlanningCommandReceiptsTable> {
+  $$PlanningCommandReceiptsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payloadDigest => $composableBuilder(
+    column: $table.payloadDigest,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get resultingPlanningRevision => $composableBuilder(
+    column: $table.resultingPlanningRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ledgerCommandId => $composableBuilder(
+    column: $table.ledgerCommandId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PlanningCommandReceiptsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $PlanningCommandReceiptsTable> {
+  $$PlanningCommandReceiptsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get commandId =>
+      $composableBuilder(column: $table.commandId, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get payloadDigest => $composableBuilder(
+    column: $table.payloadDigest,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get resultingPlanningRevision => $composableBuilder(
+    column: $table.resultingPlanningRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get ledgerCommandId => $composableBuilder(
+    column: $table.ledgerCommandId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => column,
+  );
+}
+
+class $$PlanningCommandReceiptsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $PlanningCommandReceiptsTable,
+          PlanningReceiptRow,
+          $$PlanningCommandReceiptsTableFilterComposer,
+          $$PlanningCommandReceiptsTableOrderingComposer,
+          $$PlanningCommandReceiptsTableAnnotationComposer,
+          $$PlanningCommandReceiptsTableCreateCompanionBuilder,
+          $$PlanningCommandReceiptsTableUpdateCompanionBuilder,
+          (
+            PlanningReceiptRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $PlanningCommandReceiptsTable,
+              PlanningReceiptRow
+            >,
+          ),
+          PlanningReceiptRow,
+          PrefetchHooks Function()
+        > {
+  $$PlanningCommandReceiptsTableTableManager(
+    _$LedgerDatabase db,
+    $PlanningCommandReceiptsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlanningCommandReceiptsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$PlanningCommandReceiptsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$PlanningCommandReceiptsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> commandId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> payloadDigest = const Value.absent(),
+                Value<int> resultingPlanningRevision = const Value.absent(),
+                Value<String?> ledgerCommandId = const Value.absent(),
+                Value<int> recordedAtUtc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PlanningCommandReceiptsCompanion(
+                commandId: commandId,
+                kind: kind,
+                payloadDigest: payloadDigest,
+                resultingPlanningRevision: resultingPlanningRevision,
+                ledgerCommandId: ledgerCommandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String commandId,
+                required String kind,
+                required String payloadDigest,
+                required int resultingPlanningRevision,
+                Value<String?> ledgerCommandId = const Value.absent(),
+                required int recordedAtUtc,
+                Value<int> rowid = const Value.absent(),
+              }) => PlanningCommandReceiptsCompanion.insert(
+                commandId: commandId,
+                kind: kind,
+                payloadDigest: payloadDigest,
+                resultingPlanningRevision: resultingPlanningRevision,
+                ledgerCommandId: ledgerCommandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PlanningCommandReceiptsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $PlanningCommandReceiptsTable,
+      PlanningReceiptRow,
+      $$PlanningCommandReceiptsTableFilterComposer,
+      $$PlanningCommandReceiptsTableOrderingComposer,
+      $$PlanningCommandReceiptsTableAnnotationComposer,
+      $$PlanningCommandReceiptsTableCreateCompanionBuilder,
+      $$PlanningCommandReceiptsTableUpdateCompanionBuilder,
+      (
+        PlanningReceiptRow,
+        BaseReferences<
+          _$LedgerDatabase,
+          $PlanningCommandReceiptsTable,
+          PlanningReceiptRow
+        >,
+      ),
+      PlanningReceiptRow,
+      PrefetchHooks Function()
+    >;
+typedef $$BenchmarkPricesTableCreateCompanionBuilder =
+    BenchmarkPricesCompanion Function({
+      required String id,
+      required String priceDate,
+      required String currency,
+      required int priceMinor,
+      required String unitCode,
+      required int unitMassMg,
+      required String purityNumerator,
+      required String purityDenominator,
+      required String source,
+      required bool userSupplied,
+      Value<String?> replacesId,
+      Value<String?> replacementReason,
+      required String commandId,
+      required int recordedAtUtc,
+      Value<int> rowid,
+    });
+typedef $$BenchmarkPricesTableUpdateCompanionBuilder =
+    BenchmarkPricesCompanion Function({
+      Value<String> id,
+      Value<String> priceDate,
+      Value<String> currency,
+      Value<int> priceMinor,
+      Value<String> unitCode,
+      Value<int> unitMassMg,
+      Value<String> purityNumerator,
+      Value<String> purityDenominator,
+      Value<String> source,
+      Value<bool> userSupplied,
+      Value<String?> replacesId,
+      Value<String?> replacementReason,
+      Value<String> commandId,
+      Value<int> recordedAtUtc,
+      Value<int> rowid,
+    });
+
+class $$BenchmarkPricesTableFilterComposer
+    extends Composer<_$LedgerDatabase, $BenchmarkPricesTable> {
+  $$BenchmarkPricesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get priceDate => $composableBuilder(
+    column: $table.priceDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get priceMinor => $composableBuilder(
+    column: $table.priceMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitCode => $composableBuilder(
+    column: $table.unitCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get unitMassMg => $composableBuilder(
+    column: $table.unitMassMg,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get purityNumerator => $composableBuilder(
+    column: $table.purityNumerator,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get purityDenominator => $composableBuilder(
+    column: $table.purityDenominator,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get userSupplied => $composableBuilder(
+    column: $table.userSupplied,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get replacesId => $composableBuilder(
+    column: $table.replacesId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get replacementReason => $composableBuilder(
+    column: $table.replacementReason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$BenchmarkPricesTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $BenchmarkPricesTable> {
+  $$BenchmarkPricesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get priceDate => $composableBuilder(
+    column: $table.priceDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get priceMinor => $composableBuilder(
+    column: $table.priceMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitCode => $composableBuilder(
+    column: $table.unitCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get unitMassMg => $composableBuilder(
+    column: $table.unitMassMg,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get purityNumerator => $composableBuilder(
+    column: $table.purityNumerator,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get purityDenominator => $composableBuilder(
+    column: $table.purityDenominator,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get userSupplied => $composableBuilder(
+    column: $table.userSupplied,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get replacesId => $composableBuilder(
+    column: $table.replacesId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get replacementReason => $composableBuilder(
+    column: $table.replacementReason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$BenchmarkPricesTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $BenchmarkPricesTable> {
+  $$BenchmarkPricesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get priceDate =>
+      $composableBuilder(column: $table.priceDate, builder: (column) => column);
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<int> get priceMinor => $composableBuilder(
+    column: $table.priceMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get unitCode =>
+      $composableBuilder(column: $table.unitCode, builder: (column) => column);
+
+  GeneratedColumn<int> get unitMassMg => $composableBuilder(
+    column: $table.unitMassMg,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get purityNumerator => $composableBuilder(
+    column: $table.purityNumerator,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get purityDenominator => $composableBuilder(
+    column: $table.purityDenominator,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  GeneratedColumn<bool> get userSupplied => $composableBuilder(
+    column: $table.userSupplied,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get replacesId => $composableBuilder(
+    column: $table.replacesId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get replacementReason => $composableBuilder(
+    column: $table.replacementReason,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get commandId =>
+      $composableBuilder(column: $table.commandId, builder: (column) => column);
+
+  GeneratedColumn<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => column,
+  );
+}
+
+class $$BenchmarkPricesTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $BenchmarkPricesTable,
+          BenchmarkPriceRow,
+          $$BenchmarkPricesTableFilterComposer,
+          $$BenchmarkPricesTableOrderingComposer,
+          $$BenchmarkPricesTableAnnotationComposer,
+          $$BenchmarkPricesTableCreateCompanionBuilder,
+          $$BenchmarkPricesTableUpdateCompanionBuilder,
+          (
+            BenchmarkPriceRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $BenchmarkPricesTable,
+              BenchmarkPriceRow
+            >,
+          ),
+          BenchmarkPriceRow,
+          PrefetchHooks Function()
+        > {
+  $$BenchmarkPricesTableTableManager(
+    _$LedgerDatabase db,
+    $BenchmarkPricesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BenchmarkPricesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BenchmarkPricesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BenchmarkPricesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> priceDate = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<int> priceMinor = const Value.absent(),
+                Value<String> unitCode = const Value.absent(),
+                Value<int> unitMassMg = const Value.absent(),
+                Value<String> purityNumerator = const Value.absent(),
+                Value<String> purityDenominator = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<bool> userSupplied = const Value.absent(),
+                Value<String?> replacesId = const Value.absent(),
+                Value<String?> replacementReason = const Value.absent(),
+                Value<String> commandId = const Value.absent(),
+                Value<int> recordedAtUtc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BenchmarkPricesCompanion(
+                id: id,
+                priceDate: priceDate,
+                currency: currency,
+                priceMinor: priceMinor,
+                unitCode: unitCode,
+                unitMassMg: unitMassMg,
+                purityNumerator: purityNumerator,
+                purityDenominator: purityDenominator,
+                source: source,
+                userSupplied: userSupplied,
+                replacesId: replacesId,
+                replacementReason: replacementReason,
+                commandId: commandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String priceDate,
+                required String currency,
+                required int priceMinor,
+                required String unitCode,
+                required int unitMassMg,
+                required String purityNumerator,
+                required String purityDenominator,
+                required String source,
+                required bool userSupplied,
+                Value<String?> replacesId = const Value.absent(),
+                Value<String?> replacementReason = const Value.absent(),
+                required String commandId,
+                required int recordedAtUtc,
+                Value<int> rowid = const Value.absent(),
+              }) => BenchmarkPricesCompanion.insert(
+                id: id,
+                priceDate: priceDate,
+                currency: currency,
+                priceMinor: priceMinor,
+                unitCode: unitCode,
+                unitMassMg: unitMassMg,
+                purityNumerator: purityNumerator,
+                purityDenominator: purityDenominator,
+                source: source,
+                userSupplied: userSupplied,
+                replacesId: replacesId,
+                replacementReason: replacementReason,
+                commandId: commandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$BenchmarkPricesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $BenchmarkPricesTable,
+      BenchmarkPriceRow,
+      $$BenchmarkPricesTableFilterComposer,
+      $$BenchmarkPricesTableOrderingComposer,
+      $$BenchmarkPricesTableAnnotationComposer,
+      $$BenchmarkPricesTableCreateCompanionBuilder,
+      $$BenchmarkPricesTableUpdateCompanionBuilder,
+      (
+        BenchmarkPriceRow,
+        BaseReferences<
+          _$LedgerDatabase,
+          $BenchmarkPricesTable,
+          BenchmarkPriceRow
+        >,
+      ),
+      BenchmarkPriceRow,
+      PrefetchHooks Function()
+    >;
+typedef $$BenchmarkPriceRetirementsTableCreateCompanionBuilder =
+    BenchmarkPriceRetirementsCompanion Function({
+      required String priceId,
+      required String reason,
+      required String commandId,
+      required int recordedAtUtc,
+      Value<int> rowid,
+    });
+typedef $$BenchmarkPriceRetirementsTableUpdateCompanionBuilder =
+    BenchmarkPriceRetirementsCompanion Function({
+      Value<String> priceId,
+      Value<String> reason,
+      Value<String> commandId,
+      Value<int> recordedAtUtc,
+      Value<int> rowid,
+    });
+
+class $$BenchmarkPriceRetirementsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $BenchmarkPriceRetirementsTable> {
+  $$BenchmarkPriceRetirementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get priceId => $composableBuilder(
+    column: $table.priceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$BenchmarkPriceRetirementsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $BenchmarkPriceRetirementsTable> {
+  $$BenchmarkPriceRetirementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get priceId => $composableBuilder(
+    column: $table.priceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$BenchmarkPriceRetirementsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $BenchmarkPriceRetirementsTable> {
+  $$BenchmarkPriceRetirementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get priceId =>
+      $composableBuilder(column: $table.priceId, builder: (column) => column);
+
+  GeneratedColumn<String> get reason =>
+      $composableBuilder(column: $table.reason, builder: (column) => column);
+
+  GeneratedColumn<String> get commandId =>
+      $composableBuilder(column: $table.commandId, builder: (column) => column);
+
+  GeneratedColumn<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => column,
+  );
+}
+
+class $$BenchmarkPriceRetirementsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $BenchmarkPriceRetirementsTable,
+          BenchmarkRetirementRow,
+          $$BenchmarkPriceRetirementsTableFilterComposer,
+          $$BenchmarkPriceRetirementsTableOrderingComposer,
+          $$BenchmarkPriceRetirementsTableAnnotationComposer,
+          $$BenchmarkPriceRetirementsTableCreateCompanionBuilder,
+          $$BenchmarkPriceRetirementsTableUpdateCompanionBuilder,
+          (
+            BenchmarkRetirementRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $BenchmarkPriceRetirementsTable,
+              BenchmarkRetirementRow
+            >,
+          ),
+          BenchmarkRetirementRow,
+          PrefetchHooks Function()
+        > {
+  $$BenchmarkPriceRetirementsTableTableManager(
+    _$LedgerDatabase db,
+    $BenchmarkPriceRetirementsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BenchmarkPriceRetirementsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$BenchmarkPriceRetirementsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$BenchmarkPriceRetirementsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> priceId = const Value.absent(),
+                Value<String> reason = const Value.absent(),
+                Value<String> commandId = const Value.absent(),
+                Value<int> recordedAtUtc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BenchmarkPriceRetirementsCompanion(
+                priceId: priceId,
+                reason: reason,
+                commandId: commandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String priceId,
+                required String reason,
+                required String commandId,
+                required int recordedAtUtc,
+                Value<int> rowid = const Value.absent(),
+              }) => BenchmarkPriceRetirementsCompanion.insert(
+                priceId: priceId,
+                reason: reason,
+                commandId: commandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$BenchmarkPriceRetirementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $BenchmarkPriceRetirementsTable,
+      BenchmarkRetirementRow,
+      $$BenchmarkPriceRetirementsTableFilterComposer,
+      $$BenchmarkPriceRetirementsTableOrderingComposer,
+      $$BenchmarkPriceRetirementsTableAnnotationComposer,
+      $$BenchmarkPriceRetirementsTableCreateCompanionBuilder,
+      $$BenchmarkPriceRetirementsTableUpdateCompanionBuilder,
+      (
+        BenchmarkRetirementRow,
+        BaseReferences<
+          _$LedgerDatabase,
+          $BenchmarkPriceRetirementsTable,
+          BenchmarkRetirementRow
+        >,
+      ),
+      BenchmarkRetirementRow,
+      PrefetchHooks Function()
+    >;
+typedef $$StartAssertionsTableCreateCompanionBuilder =
+    StartAssertionsCompanion Function({
+      required String id,
+      Value<String?> priorId,
+      required String state,
+      required String kind,
+      required String startDate,
+      Value<String?> endDate,
+      required String enteredCalendar,
+      Value<String?> enteredHijri,
+      Value<String?> enteredHijriEnd,
+      required String conventionId,
+      required String evidenceSource,
+      required String reason,
+      required String commandId,
+      required int recordedAtUtc,
+      Value<int> rowid,
+    });
+typedef $$StartAssertionsTableUpdateCompanionBuilder =
+    StartAssertionsCompanion Function({
+      Value<String> id,
+      Value<String?> priorId,
+      Value<String> state,
+      Value<String> kind,
+      Value<String> startDate,
+      Value<String?> endDate,
+      Value<String> enteredCalendar,
+      Value<String?> enteredHijri,
+      Value<String?> enteredHijriEnd,
+      Value<String> conventionId,
+      Value<String> evidenceSource,
+      Value<String> reason,
+      Value<String> commandId,
+      Value<int> recordedAtUtc,
+      Value<int> rowid,
+    });
+
+class $$StartAssertionsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $StartAssertionsTable> {
+  $$StartAssertionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get priorId => $composableBuilder(
+    column: $table.priorId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get enteredCalendar => $composableBuilder(
+    column: $table.enteredCalendar,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get enteredHijri => $composableBuilder(
+    column: $table.enteredHijri,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get enteredHijriEnd => $composableBuilder(
+    column: $table.enteredHijriEnd,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get conventionId => $composableBuilder(
+    column: $table.conventionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get evidenceSource => $composableBuilder(
+    column: $table.evidenceSource,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$StartAssertionsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $StartAssertionsTable> {
+  $$StartAssertionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get priorId => $composableBuilder(
+    column: $table.priorId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get enteredCalendar => $composableBuilder(
+    column: $table.enteredCalendar,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get enteredHijri => $composableBuilder(
+    column: $table.enteredHijri,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get enteredHijriEnd => $composableBuilder(
+    column: $table.enteredHijriEnd,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get conventionId => $composableBuilder(
+    column: $table.conventionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get evidenceSource => $composableBuilder(
+    column: $table.evidenceSource,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$StartAssertionsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $StartAssertionsTable> {
+  $$StartAssertionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get priorId =>
+      $composableBuilder(column: $table.priorId, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<String> get endDate =>
+      $composableBuilder(column: $table.endDate, builder: (column) => column);
+
+  GeneratedColumn<String> get enteredCalendar => $composableBuilder(
+    column: $table.enteredCalendar,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get enteredHijri => $composableBuilder(
+    column: $table.enteredHijri,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get enteredHijriEnd => $composableBuilder(
+    column: $table.enteredHijriEnd,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get conventionId => $composableBuilder(
+    column: $table.conventionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get evidenceSource => $composableBuilder(
+    column: $table.evidenceSource,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reason =>
+      $composableBuilder(column: $table.reason, builder: (column) => column);
+
+  GeneratedColumn<String> get commandId =>
+      $composableBuilder(column: $table.commandId, builder: (column) => column);
+
+  GeneratedColumn<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => column,
+  );
+}
+
+class $$StartAssertionsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $StartAssertionsTable,
+          StartAssertionRow,
+          $$StartAssertionsTableFilterComposer,
+          $$StartAssertionsTableOrderingComposer,
+          $$StartAssertionsTableAnnotationComposer,
+          $$StartAssertionsTableCreateCompanionBuilder,
+          $$StartAssertionsTableUpdateCompanionBuilder,
+          (
+            StartAssertionRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $StartAssertionsTable,
+              StartAssertionRow
+            >,
+          ),
+          StartAssertionRow,
+          PrefetchHooks Function()
+        > {
+  $$StartAssertionsTableTableManager(
+    _$LedgerDatabase db,
+    $StartAssertionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StartAssertionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StartAssertionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StartAssertionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String?> priorId = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> startDate = const Value.absent(),
+                Value<String?> endDate = const Value.absent(),
+                Value<String> enteredCalendar = const Value.absent(),
+                Value<String?> enteredHijri = const Value.absent(),
+                Value<String?> enteredHijriEnd = const Value.absent(),
+                Value<String> conventionId = const Value.absent(),
+                Value<String> evidenceSource = const Value.absent(),
+                Value<String> reason = const Value.absent(),
+                Value<String> commandId = const Value.absent(),
+                Value<int> recordedAtUtc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StartAssertionsCompanion(
+                id: id,
+                priorId: priorId,
+                state: state,
+                kind: kind,
+                startDate: startDate,
+                endDate: endDate,
+                enteredCalendar: enteredCalendar,
+                enteredHijri: enteredHijri,
+                enteredHijriEnd: enteredHijriEnd,
+                conventionId: conventionId,
+                evidenceSource: evidenceSource,
+                reason: reason,
+                commandId: commandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<String?> priorId = const Value.absent(),
+                required String state,
+                required String kind,
+                required String startDate,
+                Value<String?> endDate = const Value.absent(),
+                required String enteredCalendar,
+                Value<String?> enteredHijri = const Value.absent(),
+                Value<String?> enteredHijriEnd = const Value.absent(),
+                required String conventionId,
+                required String evidenceSource,
+                required String reason,
+                required String commandId,
+                required int recordedAtUtc,
+                Value<int> rowid = const Value.absent(),
+              }) => StartAssertionsCompanion.insert(
+                id: id,
+                priorId: priorId,
+                state: state,
+                kind: kind,
+                startDate: startDate,
+                endDate: endDate,
+                enteredCalendar: enteredCalendar,
+                enteredHijri: enteredHijri,
+                enteredHijriEnd: enteredHijriEnd,
+                conventionId: conventionId,
+                evidenceSource: evidenceSource,
+                reason: reason,
+                commandId: commandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StartAssertionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $StartAssertionsTable,
+      StartAssertionRow,
+      $$StartAssertionsTableFilterComposer,
+      $$StartAssertionsTableOrderingComposer,
+      $$StartAssertionsTableAnnotationComposer,
+      $$StartAssertionsTableCreateCompanionBuilder,
+      $$StartAssertionsTableUpdateCompanionBuilder,
+      (
+        StartAssertionRow,
+        BaseReferences<
+          _$LedgerDatabase,
+          $StartAssertionsTable,
+          StartAssertionRow
+        >,
+      ),
+      StartAssertionRow,
+      PrefetchHooks Function()
+    >;
+typedef $$AssessmentSnapshotsTableCreateCompanionBuilder =
+    AssessmentSnapshotsCompanion Function({
+      required String id,
+      Value<String?> supersedesId,
+      required String asOfDate,
+      required String anniversaryDate,
+      required String anniversaryHijri,
+      Value<String?> hawlStartDate,
+      Value<String?> hawlStartHijri,
+      Value<String?> hawlStartEvidence,
+      required String conventionId,
+      required String policyId,
+      required String policyStatus,
+      Value<String?> policyStatusCode,
+      required String displayStatus,
+      Value<String?> evidence,
+      required String reasons,
+      required String inputIssues,
+      required String baseKind,
+      Value<int?> baseMinor,
+      Value<int?> knownSubtotalMinor,
+      Value<int?> thresholdMinor,
+      Value<String?> thresholdExactNumerator,
+      Value<String?> thresholdExactDenominator,
+      required String amountKind,
+      Value<int?> zakatMinor,
+      Value<String?> zakatExactNumerator,
+      Value<String?> zakatExactDenominator,
+      required bool wasRounded,
+      required String formulaKey,
+      required String currency,
+      required int ledgerRevision,
+      required int planningRevision,
+      required Uint8List inputsEncoding,
+      required String inputsDigest,
+      required String explanation,
+      required String commandId,
+      required int recordedAtUtc,
+      Value<int> rowid,
+    });
+typedef $$AssessmentSnapshotsTableUpdateCompanionBuilder =
+    AssessmentSnapshotsCompanion Function({
+      Value<String> id,
+      Value<String?> supersedesId,
+      Value<String> asOfDate,
+      Value<String> anniversaryDate,
+      Value<String> anniversaryHijri,
+      Value<String?> hawlStartDate,
+      Value<String?> hawlStartHijri,
+      Value<String?> hawlStartEvidence,
+      Value<String> conventionId,
+      Value<String> policyId,
+      Value<String> policyStatus,
+      Value<String?> policyStatusCode,
+      Value<String> displayStatus,
+      Value<String?> evidence,
+      Value<String> reasons,
+      Value<String> inputIssues,
+      Value<String> baseKind,
+      Value<int?> baseMinor,
+      Value<int?> knownSubtotalMinor,
+      Value<int?> thresholdMinor,
+      Value<String?> thresholdExactNumerator,
+      Value<String?> thresholdExactDenominator,
+      Value<String> amountKind,
+      Value<int?> zakatMinor,
+      Value<String?> zakatExactNumerator,
+      Value<String?> zakatExactDenominator,
+      Value<bool> wasRounded,
+      Value<String> formulaKey,
+      Value<String> currency,
+      Value<int> ledgerRevision,
+      Value<int> planningRevision,
+      Value<Uint8List> inputsEncoding,
+      Value<String> inputsDigest,
+      Value<String> explanation,
+      Value<String> commandId,
+      Value<int> recordedAtUtc,
+      Value<int> rowid,
+    });
+
+class $$AssessmentSnapshotsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $AssessmentSnapshotsTable> {
+  $$AssessmentSnapshotsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get supersedesId => $composableBuilder(
+    column: $table.supersedesId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get asOfDate => $composableBuilder(
+    column: $table.asOfDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get anniversaryDate => $composableBuilder(
+    column: $table.anniversaryDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get anniversaryHijri => $composableBuilder(
+    column: $table.anniversaryHijri,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get hawlStartDate => $composableBuilder(
+    column: $table.hawlStartDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get hawlStartHijri => $composableBuilder(
+    column: $table.hawlStartHijri,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get hawlStartEvidence => $composableBuilder(
+    column: $table.hawlStartEvidence,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get conventionId => $composableBuilder(
+    column: $table.conventionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get policyId => $composableBuilder(
+    column: $table.policyId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get policyStatus => $composableBuilder(
+    column: $table.policyStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get policyStatusCode => $composableBuilder(
+    column: $table.policyStatusCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get displayStatus => $composableBuilder(
+    column: $table.displayStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get evidence => $composableBuilder(
+    column: $table.evidence,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reasons => $composableBuilder(
+    column: $table.reasons,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get inputIssues => $composableBuilder(
+    column: $table.inputIssues,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get baseKind => $composableBuilder(
+    column: $table.baseKind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get baseMinor => $composableBuilder(
+    column: $table.baseMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get knownSubtotalMinor => $composableBuilder(
+    column: $table.knownSubtotalMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get thresholdMinor => $composableBuilder(
+    column: $table.thresholdMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get thresholdExactNumerator => $composableBuilder(
+    column: $table.thresholdExactNumerator,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get thresholdExactDenominator => $composableBuilder(
+    column: $table.thresholdExactDenominator,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get amountKind => $composableBuilder(
+    column: $table.amountKind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get zakatMinor => $composableBuilder(
+    column: $table.zakatMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get zakatExactNumerator => $composableBuilder(
+    column: $table.zakatExactNumerator,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get zakatExactDenominator => $composableBuilder(
+    column: $table.zakatExactDenominator,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get wasRounded => $composableBuilder(
+    column: $table.wasRounded,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get formulaKey => $composableBuilder(
+    column: $table.formulaKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get ledgerRevision => $composableBuilder(
+    column: $table.ledgerRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get planningRevision => $composableBuilder(
+    column: $table.planningRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get inputsEncoding => $composableBuilder(
+    column: $table.inputsEncoding,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get inputsDigest => $composableBuilder(
+    column: $table.inputsDigest,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get explanation => $composableBuilder(
+    column: $table.explanation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AssessmentSnapshotsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $AssessmentSnapshotsTable> {
+  $$AssessmentSnapshotsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get supersedesId => $composableBuilder(
+    column: $table.supersedesId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get asOfDate => $composableBuilder(
+    column: $table.asOfDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get anniversaryDate => $composableBuilder(
+    column: $table.anniversaryDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get anniversaryHijri => $composableBuilder(
+    column: $table.anniversaryHijri,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get hawlStartDate => $composableBuilder(
+    column: $table.hawlStartDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get hawlStartHijri => $composableBuilder(
+    column: $table.hawlStartHijri,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get hawlStartEvidence => $composableBuilder(
+    column: $table.hawlStartEvidence,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get conventionId => $composableBuilder(
+    column: $table.conventionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get policyId => $composableBuilder(
+    column: $table.policyId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get policyStatus => $composableBuilder(
+    column: $table.policyStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get policyStatusCode => $composableBuilder(
+    column: $table.policyStatusCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get displayStatus => $composableBuilder(
+    column: $table.displayStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get evidence => $composableBuilder(
+    column: $table.evidence,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reasons => $composableBuilder(
+    column: $table.reasons,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get inputIssues => $composableBuilder(
+    column: $table.inputIssues,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get baseKind => $composableBuilder(
+    column: $table.baseKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get baseMinor => $composableBuilder(
+    column: $table.baseMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get knownSubtotalMinor => $composableBuilder(
+    column: $table.knownSubtotalMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get thresholdMinor => $composableBuilder(
+    column: $table.thresholdMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get thresholdExactNumerator => $composableBuilder(
+    column: $table.thresholdExactNumerator,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get thresholdExactDenominator => $composableBuilder(
+    column: $table.thresholdExactDenominator,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get amountKind => $composableBuilder(
+    column: $table.amountKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get zakatMinor => $composableBuilder(
+    column: $table.zakatMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get zakatExactNumerator => $composableBuilder(
+    column: $table.zakatExactNumerator,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get zakatExactDenominator => $composableBuilder(
+    column: $table.zakatExactDenominator,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get wasRounded => $composableBuilder(
+    column: $table.wasRounded,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get formulaKey => $composableBuilder(
+    column: $table.formulaKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get ledgerRevision => $composableBuilder(
+    column: $table.ledgerRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get planningRevision => $composableBuilder(
+    column: $table.planningRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get inputsEncoding => $composableBuilder(
+    column: $table.inputsEncoding,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get inputsDigest => $composableBuilder(
+    column: $table.inputsDigest,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get explanation => $composableBuilder(
+    column: $table.explanation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AssessmentSnapshotsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $AssessmentSnapshotsTable> {
+  $$AssessmentSnapshotsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get supersedesId => $composableBuilder(
+    column: $table.supersedesId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get asOfDate =>
+      $composableBuilder(column: $table.asOfDate, builder: (column) => column);
+
+  GeneratedColumn<String> get anniversaryDate => $composableBuilder(
+    column: $table.anniversaryDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get anniversaryHijri => $composableBuilder(
+    column: $table.anniversaryHijri,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get hawlStartDate => $composableBuilder(
+    column: $table.hawlStartDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get hawlStartHijri => $composableBuilder(
+    column: $table.hawlStartHijri,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get hawlStartEvidence => $composableBuilder(
+    column: $table.hawlStartEvidence,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get conventionId => $composableBuilder(
+    column: $table.conventionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get policyId =>
+      $composableBuilder(column: $table.policyId, builder: (column) => column);
+
+  GeneratedColumn<String> get policyStatus => $composableBuilder(
+    column: $table.policyStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get policyStatusCode => $composableBuilder(
+    column: $table.policyStatusCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get displayStatus => $composableBuilder(
+    column: $table.displayStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get evidence =>
+      $composableBuilder(column: $table.evidence, builder: (column) => column);
+
+  GeneratedColumn<String> get reasons =>
+      $composableBuilder(column: $table.reasons, builder: (column) => column);
+
+  GeneratedColumn<String> get inputIssues => $composableBuilder(
+    column: $table.inputIssues,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get baseKind =>
+      $composableBuilder(column: $table.baseKind, builder: (column) => column);
+
+  GeneratedColumn<int> get baseMinor =>
+      $composableBuilder(column: $table.baseMinor, builder: (column) => column);
+
+  GeneratedColumn<int> get knownSubtotalMinor => $composableBuilder(
+    column: $table.knownSubtotalMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get thresholdMinor => $composableBuilder(
+    column: $table.thresholdMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get thresholdExactNumerator => $composableBuilder(
+    column: $table.thresholdExactNumerator,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get thresholdExactDenominator => $composableBuilder(
+    column: $table.thresholdExactDenominator,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get amountKind => $composableBuilder(
+    column: $table.amountKind,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get zakatMinor => $composableBuilder(
+    column: $table.zakatMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get zakatExactNumerator => $composableBuilder(
+    column: $table.zakatExactNumerator,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get zakatExactDenominator => $composableBuilder(
+    column: $table.zakatExactDenominator,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get wasRounded => $composableBuilder(
+    column: $table.wasRounded,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get formulaKey => $composableBuilder(
+    column: $table.formulaKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<int> get ledgerRevision => $composableBuilder(
+    column: $table.ledgerRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get planningRevision => $composableBuilder(
+    column: $table.planningRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<Uint8List> get inputsEncoding => $composableBuilder(
+    column: $table.inputsEncoding,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get inputsDigest => $composableBuilder(
+    column: $table.inputsDigest,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get explanation => $composableBuilder(
+    column: $table.explanation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get commandId =>
+      $composableBuilder(column: $table.commandId, builder: (column) => column);
+
+  GeneratedColumn<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => column,
+  );
+}
+
+class $$AssessmentSnapshotsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $AssessmentSnapshotsTable,
+          AssessmentSnapshotRow,
+          $$AssessmentSnapshotsTableFilterComposer,
+          $$AssessmentSnapshotsTableOrderingComposer,
+          $$AssessmentSnapshotsTableAnnotationComposer,
+          $$AssessmentSnapshotsTableCreateCompanionBuilder,
+          $$AssessmentSnapshotsTableUpdateCompanionBuilder,
+          (
+            AssessmentSnapshotRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $AssessmentSnapshotsTable,
+              AssessmentSnapshotRow
+            >,
+          ),
+          AssessmentSnapshotRow,
+          PrefetchHooks Function()
+        > {
+  $$AssessmentSnapshotsTableTableManager(
+    _$LedgerDatabase db,
+    $AssessmentSnapshotsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AssessmentSnapshotsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AssessmentSnapshotsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$AssessmentSnapshotsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String?> supersedesId = const Value.absent(),
+                Value<String> asOfDate = const Value.absent(),
+                Value<String> anniversaryDate = const Value.absent(),
+                Value<String> anniversaryHijri = const Value.absent(),
+                Value<String?> hawlStartDate = const Value.absent(),
+                Value<String?> hawlStartHijri = const Value.absent(),
+                Value<String?> hawlStartEvidence = const Value.absent(),
+                Value<String> conventionId = const Value.absent(),
+                Value<String> policyId = const Value.absent(),
+                Value<String> policyStatus = const Value.absent(),
+                Value<String?> policyStatusCode = const Value.absent(),
+                Value<String> displayStatus = const Value.absent(),
+                Value<String?> evidence = const Value.absent(),
+                Value<String> reasons = const Value.absent(),
+                Value<String> inputIssues = const Value.absent(),
+                Value<String> baseKind = const Value.absent(),
+                Value<int?> baseMinor = const Value.absent(),
+                Value<int?> knownSubtotalMinor = const Value.absent(),
+                Value<int?> thresholdMinor = const Value.absent(),
+                Value<String?> thresholdExactNumerator = const Value.absent(),
+                Value<String?> thresholdExactDenominator = const Value.absent(),
+                Value<String> amountKind = const Value.absent(),
+                Value<int?> zakatMinor = const Value.absent(),
+                Value<String?> zakatExactNumerator = const Value.absent(),
+                Value<String?> zakatExactDenominator = const Value.absent(),
+                Value<bool> wasRounded = const Value.absent(),
+                Value<String> formulaKey = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<int> ledgerRevision = const Value.absent(),
+                Value<int> planningRevision = const Value.absent(),
+                Value<Uint8List> inputsEncoding = const Value.absent(),
+                Value<String> inputsDigest = const Value.absent(),
+                Value<String> explanation = const Value.absent(),
+                Value<String> commandId = const Value.absent(),
+                Value<int> recordedAtUtc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AssessmentSnapshotsCompanion(
+                id: id,
+                supersedesId: supersedesId,
+                asOfDate: asOfDate,
+                anniversaryDate: anniversaryDate,
+                anniversaryHijri: anniversaryHijri,
+                hawlStartDate: hawlStartDate,
+                hawlStartHijri: hawlStartHijri,
+                hawlStartEvidence: hawlStartEvidence,
+                conventionId: conventionId,
+                policyId: policyId,
+                policyStatus: policyStatus,
+                policyStatusCode: policyStatusCode,
+                displayStatus: displayStatus,
+                evidence: evidence,
+                reasons: reasons,
+                inputIssues: inputIssues,
+                baseKind: baseKind,
+                baseMinor: baseMinor,
+                knownSubtotalMinor: knownSubtotalMinor,
+                thresholdMinor: thresholdMinor,
+                thresholdExactNumerator: thresholdExactNumerator,
+                thresholdExactDenominator: thresholdExactDenominator,
+                amountKind: amountKind,
+                zakatMinor: zakatMinor,
+                zakatExactNumerator: zakatExactNumerator,
+                zakatExactDenominator: zakatExactDenominator,
+                wasRounded: wasRounded,
+                formulaKey: formulaKey,
+                currency: currency,
+                ledgerRevision: ledgerRevision,
+                planningRevision: planningRevision,
+                inputsEncoding: inputsEncoding,
+                inputsDigest: inputsDigest,
+                explanation: explanation,
+                commandId: commandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<String?> supersedesId = const Value.absent(),
+                required String asOfDate,
+                required String anniversaryDate,
+                required String anniversaryHijri,
+                Value<String?> hawlStartDate = const Value.absent(),
+                Value<String?> hawlStartHijri = const Value.absent(),
+                Value<String?> hawlStartEvidence = const Value.absent(),
+                required String conventionId,
+                required String policyId,
+                required String policyStatus,
+                Value<String?> policyStatusCode = const Value.absent(),
+                required String displayStatus,
+                Value<String?> evidence = const Value.absent(),
+                required String reasons,
+                required String inputIssues,
+                required String baseKind,
+                Value<int?> baseMinor = const Value.absent(),
+                Value<int?> knownSubtotalMinor = const Value.absent(),
+                Value<int?> thresholdMinor = const Value.absent(),
+                Value<String?> thresholdExactNumerator = const Value.absent(),
+                Value<String?> thresholdExactDenominator = const Value.absent(),
+                required String amountKind,
+                Value<int?> zakatMinor = const Value.absent(),
+                Value<String?> zakatExactNumerator = const Value.absent(),
+                Value<String?> zakatExactDenominator = const Value.absent(),
+                required bool wasRounded,
+                required String formulaKey,
+                required String currency,
+                required int ledgerRevision,
+                required int planningRevision,
+                required Uint8List inputsEncoding,
+                required String inputsDigest,
+                required String explanation,
+                required String commandId,
+                required int recordedAtUtc,
+                Value<int> rowid = const Value.absent(),
+              }) => AssessmentSnapshotsCompanion.insert(
+                id: id,
+                supersedesId: supersedesId,
+                asOfDate: asOfDate,
+                anniversaryDate: anniversaryDate,
+                anniversaryHijri: anniversaryHijri,
+                hawlStartDate: hawlStartDate,
+                hawlStartHijri: hawlStartHijri,
+                hawlStartEvidence: hawlStartEvidence,
+                conventionId: conventionId,
+                policyId: policyId,
+                policyStatus: policyStatus,
+                policyStatusCode: policyStatusCode,
+                displayStatus: displayStatus,
+                evidence: evidence,
+                reasons: reasons,
+                inputIssues: inputIssues,
+                baseKind: baseKind,
+                baseMinor: baseMinor,
+                knownSubtotalMinor: knownSubtotalMinor,
+                thresholdMinor: thresholdMinor,
+                thresholdExactNumerator: thresholdExactNumerator,
+                thresholdExactDenominator: thresholdExactDenominator,
+                amountKind: amountKind,
+                zakatMinor: zakatMinor,
+                zakatExactNumerator: zakatExactNumerator,
+                zakatExactDenominator: zakatExactDenominator,
+                wasRounded: wasRounded,
+                formulaKey: formulaKey,
+                currency: currency,
+                ledgerRevision: ledgerRevision,
+                planningRevision: planningRevision,
+                inputsEncoding: inputsEncoding,
+                inputsDigest: inputsDigest,
+                explanation: explanation,
+                commandId: commandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AssessmentSnapshotsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $AssessmentSnapshotsTable,
+      AssessmentSnapshotRow,
+      $$AssessmentSnapshotsTableFilterComposer,
+      $$AssessmentSnapshotsTableOrderingComposer,
+      $$AssessmentSnapshotsTableAnnotationComposer,
+      $$AssessmentSnapshotsTableCreateCompanionBuilder,
+      $$AssessmentSnapshotsTableUpdateCompanionBuilder,
+      (
+        AssessmentSnapshotRow,
+        BaseReferences<
+          _$LedgerDatabase,
+          $AssessmentSnapshotsTable,
+          AssessmentSnapshotRow
+        >,
+      ),
+      AssessmentSnapshotRow,
+      PrefetchHooks Function()
+    >;
+typedef $$AssessmentContributionsTableCreateCompanionBuilder =
+    AssessmentContributionsCompanion Function({
+      required String snapshotId,
+      required String accountId,
+      required int position,
+      required String accountNameAtSave,
+      required String accountType,
+      required String currency,
+      Value<int?> ownedMinor,
+      required String ownedStatus,
+      Value<String?> selectionMode,
+      Value<int?> specifiedMinor,
+      required String selectionFreshness,
+      Value<int?> contributionMinor,
+      required String contributionStatus,
+      Value<String?> fxEvidenceId,
+      Value<String?> fxRateNumerator,
+      Value<String?> fxRateDenominator,
+      required bool wasRounded,
+      Value<String?> lastValuationDate,
+      required String anniversaryConfirmation,
+      Value<int> rowid,
+    });
+typedef $$AssessmentContributionsTableUpdateCompanionBuilder =
+    AssessmentContributionsCompanion Function({
+      Value<String> snapshotId,
+      Value<String> accountId,
+      Value<int> position,
+      Value<String> accountNameAtSave,
+      Value<String> accountType,
+      Value<String> currency,
+      Value<int?> ownedMinor,
+      Value<String> ownedStatus,
+      Value<String?> selectionMode,
+      Value<int?> specifiedMinor,
+      Value<String> selectionFreshness,
+      Value<int?> contributionMinor,
+      Value<String> contributionStatus,
+      Value<String?> fxEvidenceId,
+      Value<String?> fxRateNumerator,
+      Value<String?> fxRateDenominator,
+      Value<bool> wasRounded,
+      Value<String?> lastValuationDate,
+      Value<String> anniversaryConfirmation,
+      Value<int> rowid,
+    });
+
+class $$AssessmentContributionsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $AssessmentContributionsTable> {
+  $$AssessmentContributionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accountId => $composableBuilder(
+    column: $table.accountId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accountNameAtSave => $composableBuilder(
+    column: $table.accountNameAtSave,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accountType => $composableBuilder(
+    column: $table.accountType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get ownedMinor => $composableBuilder(
+    column: $table.ownedMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownedStatus => $composableBuilder(
+    column: $table.ownedStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get selectionMode => $composableBuilder(
+    column: $table.selectionMode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get specifiedMinor => $composableBuilder(
+    column: $table.specifiedMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get selectionFreshness => $composableBuilder(
+    column: $table.selectionFreshness,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get contributionMinor => $composableBuilder(
+    column: $table.contributionMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get contributionStatus => $composableBuilder(
+    column: $table.contributionStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fxEvidenceId => $composableBuilder(
+    column: $table.fxEvidenceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fxRateNumerator => $composableBuilder(
+    column: $table.fxRateNumerator,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fxRateDenominator => $composableBuilder(
+    column: $table.fxRateDenominator,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get wasRounded => $composableBuilder(
+    column: $table.wasRounded,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastValuationDate => $composableBuilder(
+    column: $table.lastValuationDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get anniversaryConfirmation => $composableBuilder(
+    column: $table.anniversaryConfirmation,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AssessmentContributionsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $AssessmentContributionsTable> {
+  $$AssessmentContributionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get accountId => $composableBuilder(
+    column: $table.accountId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get accountNameAtSave => $composableBuilder(
+    column: $table.accountNameAtSave,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get accountType => $composableBuilder(
+    column: $table.accountType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get ownedMinor => $composableBuilder(
+    column: $table.ownedMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownedStatus => $composableBuilder(
+    column: $table.ownedStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get selectionMode => $composableBuilder(
+    column: $table.selectionMode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get specifiedMinor => $composableBuilder(
+    column: $table.specifiedMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get selectionFreshness => $composableBuilder(
+    column: $table.selectionFreshness,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get contributionMinor => $composableBuilder(
+    column: $table.contributionMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get contributionStatus => $composableBuilder(
+    column: $table.contributionStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fxEvidenceId => $composableBuilder(
+    column: $table.fxEvidenceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fxRateNumerator => $composableBuilder(
+    column: $table.fxRateNumerator,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fxRateDenominator => $composableBuilder(
+    column: $table.fxRateDenominator,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get wasRounded => $composableBuilder(
+    column: $table.wasRounded,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastValuationDate => $composableBuilder(
+    column: $table.lastValuationDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get anniversaryConfirmation => $composableBuilder(
+    column: $table.anniversaryConfirmation,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AssessmentContributionsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $AssessmentContributionsTable> {
+  $$AssessmentContributionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get accountId =>
+      $composableBuilder(column: $table.accountId, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get accountNameAtSave => $composableBuilder(
+    column: $table.accountNameAtSave,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get accountType => $composableBuilder(
+    column: $table.accountType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<int> get ownedMinor => $composableBuilder(
+    column: $table.ownedMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get ownedStatus => $composableBuilder(
+    column: $table.ownedStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get selectionMode => $composableBuilder(
+    column: $table.selectionMode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get specifiedMinor => $composableBuilder(
+    column: $table.specifiedMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get selectionFreshness => $composableBuilder(
+    column: $table.selectionFreshness,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get contributionMinor => $composableBuilder(
+    column: $table.contributionMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get contributionStatus => $composableBuilder(
+    column: $table.contributionStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fxEvidenceId => $composableBuilder(
+    column: $table.fxEvidenceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fxRateNumerator => $composableBuilder(
+    column: $table.fxRateNumerator,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fxRateDenominator => $composableBuilder(
+    column: $table.fxRateDenominator,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get wasRounded => $composableBuilder(
+    column: $table.wasRounded,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lastValuationDate => $composableBuilder(
+    column: $table.lastValuationDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get anniversaryConfirmation => $composableBuilder(
+    column: $table.anniversaryConfirmation,
+    builder: (column) => column,
+  );
+}
+
+class $$AssessmentContributionsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $AssessmentContributionsTable,
+          AssessmentContributionRow,
+          $$AssessmentContributionsTableFilterComposer,
+          $$AssessmentContributionsTableOrderingComposer,
+          $$AssessmentContributionsTableAnnotationComposer,
+          $$AssessmentContributionsTableCreateCompanionBuilder,
+          $$AssessmentContributionsTableUpdateCompanionBuilder,
+          (
+            AssessmentContributionRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $AssessmentContributionsTable,
+              AssessmentContributionRow
+            >,
+          ),
+          AssessmentContributionRow,
+          PrefetchHooks Function()
+        > {
+  $$AssessmentContributionsTableTableManager(
+    _$LedgerDatabase db,
+    $AssessmentContributionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AssessmentContributionsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$AssessmentContributionsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$AssessmentContributionsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> snapshotId = const Value.absent(),
+                Value<String> accountId = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<String> accountNameAtSave = const Value.absent(),
+                Value<String> accountType = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<int?> ownedMinor = const Value.absent(),
+                Value<String> ownedStatus = const Value.absent(),
+                Value<String?> selectionMode = const Value.absent(),
+                Value<int?> specifiedMinor = const Value.absent(),
+                Value<String> selectionFreshness = const Value.absent(),
+                Value<int?> contributionMinor = const Value.absent(),
+                Value<String> contributionStatus = const Value.absent(),
+                Value<String?> fxEvidenceId = const Value.absent(),
+                Value<String?> fxRateNumerator = const Value.absent(),
+                Value<String?> fxRateDenominator = const Value.absent(),
+                Value<bool> wasRounded = const Value.absent(),
+                Value<String?> lastValuationDate = const Value.absent(),
+                Value<String> anniversaryConfirmation = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AssessmentContributionsCompanion(
+                snapshotId: snapshotId,
+                accountId: accountId,
+                position: position,
+                accountNameAtSave: accountNameAtSave,
+                accountType: accountType,
+                currency: currency,
+                ownedMinor: ownedMinor,
+                ownedStatus: ownedStatus,
+                selectionMode: selectionMode,
+                specifiedMinor: specifiedMinor,
+                selectionFreshness: selectionFreshness,
+                contributionMinor: contributionMinor,
+                contributionStatus: contributionStatus,
+                fxEvidenceId: fxEvidenceId,
+                fxRateNumerator: fxRateNumerator,
+                fxRateDenominator: fxRateDenominator,
+                wasRounded: wasRounded,
+                lastValuationDate: lastValuationDate,
+                anniversaryConfirmation: anniversaryConfirmation,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String snapshotId,
+                required String accountId,
+                required int position,
+                required String accountNameAtSave,
+                required String accountType,
+                required String currency,
+                Value<int?> ownedMinor = const Value.absent(),
+                required String ownedStatus,
+                Value<String?> selectionMode = const Value.absent(),
+                Value<int?> specifiedMinor = const Value.absent(),
+                required String selectionFreshness,
+                Value<int?> contributionMinor = const Value.absent(),
+                required String contributionStatus,
+                Value<String?> fxEvidenceId = const Value.absent(),
+                Value<String?> fxRateNumerator = const Value.absent(),
+                Value<String?> fxRateDenominator = const Value.absent(),
+                required bool wasRounded,
+                Value<String?> lastValuationDate = const Value.absent(),
+                required String anniversaryConfirmation,
+                Value<int> rowid = const Value.absent(),
+              }) => AssessmentContributionsCompanion.insert(
+                snapshotId: snapshotId,
+                accountId: accountId,
+                position: position,
+                accountNameAtSave: accountNameAtSave,
+                accountType: accountType,
+                currency: currency,
+                ownedMinor: ownedMinor,
+                ownedStatus: ownedStatus,
+                selectionMode: selectionMode,
+                specifiedMinor: specifiedMinor,
+                selectionFreshness: selectionFreshness,
+                contributionMinor: contributionMinor,
+                contributionStatus: contributionStatus,
+                fxEvidenceId: fxEvidenceId,
+                fxRateNumerator: fxRateNumerator,
+                fxRateDenominator: fxRateDenominator,
+                wasRounded: wasRounded,
+                lastValuationDate: lastValuationDate,
+                anniversaryConfirmation: anniversaryConfirmation,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AssessmentContributionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $AssessmentContributionsTable,
+      AssessmentContributionRow,
+      $$AssessmentContributionsTableFilterComposer,
+      $$AssessmentContributionsTableOrderingComposer,
+      $$AssessmentContributionsTableAnnotationComposer,
+      $$AssessmentContributionsTableCreateCompanionBuilder,
+      $$AssessmentContributionsTableUpdateCompanionBuilder,
+      (
+        AssessmentContributionRow,
+        BaseReferences<
+          _$LedgerDatabase,
+          $AssessmentContributionsTable,
+          AssessmentContributionRow
+        >,
+      ),
+      AssessmentContributionRow,
+      PrefetchHooks Function()
+    >;
+typedef $$AssessmentBenchmarksUsedTableCreateCompanionBuilder =
+    AssessmentBenchmarksUsedCompanion Function({
+      required String snapshotId,
+      required String pointDate,
+      required String benchmarkPriceId,
+      required String priceDate,
+      required int priceMinor,
+      required String priceCurrency,
+      required String unitCode,
+      required int unitMassMg,
+      required String purityNumerator,
+      required String purityDenominator,
+      required String source,
+      required bool userSupplied,
+      Value<int> rowid,
+    });
+typedef $$AssessmentBenchmarksUsedTableUpdateCompanionBuilder =
+    AssessmentBenchmarksUsedCompanion Function({
+      Value<String> snapshotId,
+      Value<String> pointDate,
+      Value<String> benchmarkPriceId,
+      Value<String> priceDate,
+      Value<int> priceMinor,
+      Value<String> priceCurrency,
+      Value<String> unitCode,
+      Value<int> unitMassMg,
+      Value<String> purityNumerator,
+      Value<String> purityDenominator,
+      Value<String> source,
+      Value<bool> userSupplied,
+      Value<int> rowid,
+    });
+
+class $$AssessmentBenchmarksUsedTableFilterComposer
+    extends Composer<_$LedgerDatabase, $AssessmentBenchmarksUsedTable> {
+  $$AssessmentBenchmarksUsedTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pointDate => $composableBuilder(
+    column: $table.pointDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get benchmarkPriceId => $composableBuilder(
+    column: $table.benchmarkPriceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get priceDate => $composableBuilder(
+    column: $table.priceDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get priceMinor => $composableBuilder(
+    column: $table.priceMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get priceCurrency => $composableBuilder(
+    column: $table.priceCurrency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitCode => $composableBuilder(
+    column: $table.unitCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get unitMassMg => $composableBuilder(
+    column: $table.unitMassMg,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get purityNumerator => $composableBuilder(
+    column: $table.purityNumerator,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get purityDenominator => $composableBuilder(
+    column: $table.purityDenominator,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get userSupplied => $composableBuilder(
+    column: $table.userSupplied,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AssessmentBenchmarksUsedTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $AssessmentBenchmarksUsedTable> {
+  $$AssessmentBenchmarksUsedTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pointDate => $composableBuilder(
+    column: $table.pointDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get benchmarkPriceId => $composableBuilder(
+    column: $table.benchmarkPriceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get priceDate => $composableBuilder(
+    column: $table.priceDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get priceMinor => $composableBuilder(
+    column: $table.priceMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get priceCurrency => $composableBuilder(
+    column: $table.priceCurrency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitCode => $composableBuilder(
+    column: $table.unitCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get unitMassMg => $composableBuilder(
+    column: $table.unitMassMg,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get purityNumerator => $composableBuilder(
+    column: $table.purityNumerator,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get purityDenominator => $composableBuilder(
+    column: $table.purityDenominator,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get userSupplied => $composableBuilder(
+    column: $table.userSupplied,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AssessmentBenchmarksUsedTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $AssessmentBenchmarksUsedTable> {
+  $$AssessmentBenchmarksUsedTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get pointDate =>
+      $composableBuilder(column: $table.pointDate, builder: (column) => column);
+
+  GeneratedColumn<String> get benchmarkPriceId => $composableBuilder(
+    column: $table.benchmarkPriceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get priceDate =>
+      $composableBuilder(column: $table.priceDate, builder: (column) => column);
+
+  GeneratedColumn<int> get priceMinor => $composableBuilder(
+    column: $table.priceMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get priceCurrency => $composableBuilder(
+    column: $table.priceCurrency,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get unitCode =>
+      $composableBuilder(column: $table.unitCode, builder: (column) => column);
+
+  GeneratedColumn<int> get unitMassMg => $composableBuilder(
+    column: $table.unitMassMg,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get purityNumerator => $composableBuilder(
+    column: $table.purityNumerator,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get purityDenominator => $composableBuilder(
+    column: $table.purityDenominator,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  GeneratedColumn<bool> get userSupplied => $composableBuilder(
+    column: $table.userSupplied,
+    builder: (column) => column,
+  );
+}
+
+class $$AssessmentBenchmarksUsedTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $AssessmentBenchmarksUsedTable,
+          AssessmentBenchmarkRow,
+          $$AssessmentBenchmarksUsedTableFilterComposer,
+          $$AssessmentBenchmarksUsedTableOrderingComposer,
+          $$AssessmentBenchmarksUsedTableAnnotationComposer,
+          $$AssessmentBenchmarksUsedTableCreateCompanionBuilder,
+          $$AssessmentBenchmarksUsedTableUpdateCompanionBuilder,
+          (
+            AssessmentBenchmarkRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $AssessmentBenchmarksUsedTable,
+              AssessmentBenchmarkRow
+            >,
+          ),
+          AssessmentBenchmarkRow,
+          PrefetchHooks Function()
+        > {
+  $$AssessmentBenchmarksUsedTableTableManager(
+    _$LedgerDatabase db,
+    $AssessmentBenchmarksUsedTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AssessmentBenchmarksUsedTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$AssessmentBenchmarksUsedTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$AssessmentBenchmarksUsedTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> snapshotId = const Value.absent(),
+                Value<String> pointDate = const Value.absent(),
+                Value<String> benchmarkPriceId = const Value.absent(),
+                Value<String> priceDate = const Value.absent(),
+                Value<int> priceMinor = const Value.absent(),
+                Value<String> priceCurrency = const Value.absent(),
+                Value<String> unitCode = const Value.absent(),
+                Value<int> unitMassMg = const Value.absent(),
+                Value<String> purityNumerator = const Value.absent(),
+                Value<String> purityDenominator = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<bool> userSupplied = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AssessmentBenchmarksUsedCompanion(
+                snapshotId: snapshotId,
+                pointDate: pointDate,
+                benchmarkPriceId: benchmarkPriceId,
+                priceDate: priceDate,
+                priceMinor: priceMinor,
+                priceCurrency: priceCurrency,
+                unitCode: unitCode,
+                unitMassMg: unitMassMg,
+                purityNumerator: purityNumerator,
+                purityDenominator: purityDenominator,
+                source: source,
+                userSupplied: userSupplied,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String snapshotId,
+                required String pointDate,
+                required String benchmarkPriceId,
+                required String priceDate,
+                required int priceMinor,
+                required String priceCurrency,
+                required String unitCode,
+                required int unitMassMg,
+                required String purityNumerator,
+                required String purityDenominator,
+                required String source,
+                required bool userSupplied,
+                Value<int> rowid = const Value.absent(),
+              }) => AssessmentBenchmarksUsedCompanion.insert(
+                snapshotId: snapshotId,
+                pointDate: pointDate,
+                benchmarkPriceId: benchmarkPriceId,
+                priceDate: priceDate,
+                priceMinor: priceMinor,
+                priceCurrency: priceCurrency,
+                unitCode: unitCode,
+                unitMassMg: unitMassMg,
+                purityNumerator: purityNumerator,
+                purityDenominator: purityDenominator,
+                source: source,
+                userSupplied: userSupplied,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AssessmentBenchmarksUsedTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $AssessmentBenchmarksUsedTable,
+      AssessmentBenchmarkRow,
+      $$AssessmentBenchmarksUsedTableFilterComposer,
+      $$AssessmentBenchmarksUsedTableOrderingComposer,
+      $$AssessmentBenchmarksUsedTableAnnotationComposer,
+      $$AssessmentBenchmarksUsedTableCreateCompanionBuilder,
+      $$AssessmentBenchmarksUsedTableUpdateCompanionBuilder,
+      (
+        AssessmentBenchmarkRow,
+        BaseReferences<
+          _$LedgerDatabase,
+          $AssessmentBenchmarksUsedTable,
+          AssessmentBenchmarkRow
+        >,
+      ),
+      AssessmentBenchmarkRow,
+      PrefetchHooks Function()
+    >;
+typedef $$AssessmentReceiptsTableCreateCompanionBuilder =
+    AssessmentReceiptsCompanion Function({
+      required String snapshotId,
+      required int position,
+      required String operationId,
+      required String effectiveDate,
+      required int amountMinor,
+      required String currency,
+      Value<int> rowid,
+    });
+typedef $$AssessmentReceiptsTableUpdateCompanionBuilder =
+    AssessmentReceiptsCompanion Function({
+      Value<String> snapshotId,
+      Value<int> position,
+      Value<String> operationId,
+      Value<String> effectiveDate,
+      Value<int> amountMinor,
+      Value<String> currency,
+      Value<int> rowid,
+    });
+
+class $$AssessmentReceiptsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $AssessmentReceiptsTable> {
+  $$AssessmentReceiptsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get effectiveDate => $composableBuilder(
+    column: $table.effectiveDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AssessmentReceiptsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $AssessmentReceiptsTable> {
+  $$AssessmentReceiptsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get effectiveDate => $composableBuilder(
+    column: $table.effectiveDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AssessmentReceiptsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $AssessmentReceiptsTable> {
+  $$AssessmentReceiptsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get operationId => $composableBuilder(
+    column: $table.operationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get effectiveDate => $composableBuilder(
+    column: $table.effectiveDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+}
+
+class $$AssessmentReceiptsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $AssessmentReceiptsTable,
+          AssessmentReceiptRow,
+          $$AssessmentReceiptsTableFilterComposer,
+          $$AssessmentReceiptsTableOrderingComposer,
+          $$AssessmentReceiptsTableAnnotationComposer,
+          $$AssessmentReceiptsTableCreateCompanionBuilder,
+          $$AssessmentReceiptsTableUpdateCompanionBuilder,
+          (
+            AssessmentReceiptRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $AssessmentReceiptsTable,
+              AssessmentReceiptRow
+            >,
+          ),
+          AssessmentReceiptRow,
+          PrefetchHooks Function()
+        > {
+  $$AssessmentReceiptsTableTableManager(
+    _$LedgerDatabase db,
+    $AssessmentReceiptsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AssessmentReceiptsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AssessmentReceiptsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AssessmentReceiptsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> snapshotId = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<String> operationId = const Value.absent(),
+                Value<String> effectiveDate = const Value.absent(),
+                Value<int> amountMinor = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AssessmentReceiptsCompanion(
+                snapshotId: snapshotId,
+                position: position,
+                operationId: operationId,
+                effectiveDate: effectiveDate,
+                amountMinor: amountMinor,
+                currency: currency,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String snapshotId,
+                required int position,
+                required String operationId,
+                required String effectiveDate,
+                required int amountMinor,
+                required String currency,
+                Value<int> rowid = const Value.absent(),
+              }) => AssessmentReceiptsCompanion.insert(
+                snapshotId: snapshotId,
+                position: position,
+                operationId: operationId,
+                effectiveDate: effectiveDate,
+                amountMinor: amountMinor,
+                currency: currency,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AssessmentReceiptsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $AssessmentReceiptsTable,
+      AssessmentReceiptRow,
+      $$AssessmentReceiptsTableFilterComposer,
+      $$AssessmentReceiptsTableOrderingComposer,
+      $$AssessmentReceiptsTableAnnotationComposer,
+      $$AssessmentReceiptsTableCreateCompanionBuilder,
+      $$AssessmentReceiptsTableUpdateCompanionBuilder,
+      (
+        AssessmentReceiptRow,
+        BaseReferences<
+          _$LedgerDatabase,
+          $AssessmentReceiptsTable,
+          AssessmentReceiptRow
+        >,
+      ),
+      AssessmentReceiptRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SnapshotAnnotationsTableCreateCompanionBuilder =
+    SnapshotAnnotationsCompanion Function({
+      required String id,
+      required String snapshotId,
+      required String kind,
+      required String reason,
+      required String commandId,
+      required int recordedAtUtc,
+      Value<int> rowid,
+    });
+typedef $$SnapshotAnnotationsTableUpdateCompanionBuilder =
+    SnapshotAnnotationsCompanion Function({
+      Value<String> id,
+      Value<String> snapshotId,
+      Value<String> kind,
+      Value<String> reason,
+      Value<String> commandId,
+      Value<int> recordedAtUtc,
+      Value<int> rowid,
+    });
+
+class $$SnapshotAnnotationsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $SnapshotAnnotationsTable> {
+  $$SnapshotAnnotationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SnapshotAnnotationsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $SnapshotAnnotationsTable> {
+  $$SnapshotAnnotationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SnapshotAnnotationsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $SnapshotAnnotationsTable> {
+  $$SnapshotAnnotationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get reason =>
+      $composableBuilder(column: $table.reason, builder: (column) => column);
+
+  GeneratedColumn<String> get commandId =>
+      $composableBuilder(column: $table.commandId, builder: (column) => column);
+
+  GeneratedColumn<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => column,
+  );
+}
+
+class $$SnapshotAnnotationsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $SnapshotAnnotationsTable,
+          SnapshotAnnotationRow,
+          $$SnapshotAnnotationsTableFilterComposer,
+          $$SnapshotAnnotationsTableOrderingComposer,
+          $$SnapshotAnnotationsTableAnnotationComposer,
+          $$SnapshotAnnotationsTableCreateCompanionBuilder,
+          $$SnapshotAnnotationsTableUpdateCompanionBuilder,
+          (
+            SnapshotAnnotationRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $SnapshotAnnotationsTable,
+              SnapshotAnnotationRow
+            >,
+          ),
+          SnapshotAnnotationRow,
+          PrefetchHooks Function()
+        > {
+  $$SnapshotAnnotationsTableTableManager(
+    _$LedgerDatabase db,
+    $SnapshotAnnotationsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SnapshotAnnotationsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SnapshotAnnotationsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$SnapshotAnnotationsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> snapshotId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> reason = const Value.absent(),
+                Value<String> commandId = const Value.absent(),
+                Value<int> recordedAtUtc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SnapshotAnnotationsCompanion(
+                id: id,
+                snapshotId: snapshotId,
+                kind: kind,
+                reason: reason,
+                commandId: commandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String snapshotId,
+                required String kind,
+                required String reason,
+                required String commandId,
+                required int recordedAtUtc,
+                Value<int> rowid = const Value.absent(),
+              }) => SnapshotAnnotationsCompanion.insert(
+                id: id,
+                snapshotId: snapshotId,
+                kind: kind,
+                reason: reason,
+                commandId: commandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SnapshotAnnotationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $SnapshotAnnotationsTable,
+      SnapshotAnnotationRow,
+      $$SnapshotAnnotationsTableFilterComposer,
+      $$SnapshotAnnotationsTableOrderingComposer,
+      $$SnapshotAnnotationsTableAnnotationComposer,
+      $$SnapshotAnnotationsTableCreateCompanionBuilder,
+      $$SnapshotAnnotationsTableUpdateCompanionBuilder,
+      (
+        SnapshotAnnotationRow,
+        BaseReferences<
+          _$LedgerDatabase,
+          $SnapshotAnnotationsTable,
+          SnapshotAnnotationRow
+        >,
+      ),
+      SnapshotAnnotationRow,
+      PrefetchHooks Function()
+    >;
+typedef $$ZakatPaymentsTableCreateCompanionBuilder =
+    ZakatPaymentsCompanion Function({
+      required String id,
+      required int currentRevision,
+      Value<int> rowid,
+    });
+typedef $$ZakatPaymentsTableUpdateCompanionBuilder =
+    ZakatPaymentsCompanion Function({
+      Value<String> id,
+      Value<int> currentRevision,
+      Value<int> rowid,
+    });
+
+class $$ZakatPaymentsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $ZakatPaymentsTable> {
+  $$ZakatPaymentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get currentRevision => $composableBuilder(
+    column: $table.currentRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ZakatPaymentsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $ZakatPaymentsTable> {
+  $$ZakatPaymentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get currentRevision => $composableBuilder(
+    column: $table.currentRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ZakatPaymentsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $ZakatPaymentsTable> {
+  $$ZakatPaymentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get currentRevision => $composableBuilder(
+    column: $table.currentRevision,
+    builder: (column) => column,
+  );
+}
+
+class $$ZakatPaymentsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $ZakatPaymentsTable,
+          ZakatPaymentRow,
+          $$ZakatPaymentsTableFilterComposer,
+          $$ZakatPaymentsTableOrderingComposer,
+          $$ZakatPaymentsTableAnnotationComposer,
+          $$ZakatPaymentsTableCreateCompanionBuilder,
+          $$ZakatPaymentsTableUpdateCompanionBuilder,
+          (
+            ZakatPaymentRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $ZakatPaymentsTable,
+              ZakatPaymentRow
+            >,
+          ),
+          ZakatPaymentRow,
+          PrefetchHooks Function()
+        > {
+  $$ZakatPaymentsTableTableManager(
+    _$LedgerDatabase db,
+    $ZakatPaymentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ZakatPaymentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ZakatPaymentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ZakatPaymentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<int> currentRevision = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ZakatPaymentsCompanion(
+                id: id,
+                currentRevision: currentRevision,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required int currentRevision,
+                Value<int> rowid = const Value.absent(),
+              }) => ZakatPaymentsCompanion.insert(
+                id: id,
+                currentRevision: currentRevision,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ZakatPaymentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $ZakatPaymentsTable,
+      ZakatPaymentRow,
+      $$ZakatPaymentsTableFilterComposer,
+      $$ZakatPaymentsTableOrderingComposer,
+      $$ZakatPaymentsTableAnnotationComposer,
+      $$ZakatPaymentsTableCreateCompanionBuilder,
+      $$ZakatPaymentsTableUpdateCompanionBuilder,
+      (
+        ZakatPaymentRow,
+        BaseReferences<_$LedgerDatabase, $ZakatPaymentsTable, ZakatPaymentRow>,
+      ),
+      ZakatPaymentRow,
+      PrefetchHooks Function()
+    >;
+typedef $$ZakatPaymentRevisionsTableCreateCompanionBuilder =
+    ZakatPaymentRevisionsCompanion Function({
+      required String paymentId,
+      required int revision,
+      Value<int?> priorRevision,
+      required String state,
+      required int amountMinor,
+      required String currency,
+      required String effectiveDate,
+      required String timeZoneId,
+      required String dateSource,
+      required String timePrecision,
+      Value<int?> localTimeSeconds,
+      Value<int?> utcOffsetMinutes,
+      Value<int?> instantUtcMicros,
+      Value<String?> interpretationCalendar,
+      Value<String?> interpretationOrder,
+      Value<String?> interpretationText,
+      Value<String?> note,
+      required String ledgerLink,
+      Value<String?> linkedOperationId,
+      Value<String?> reason,
+      required String commandId,
+      required int recordedAtUtc,
+      Value<int> rowid,
+    });
+typedef $$ZakatPaymentRevisionsTableUpdateCompanionBuilder =
+    ZakatPaymentRevisionsCompanion Function({
+      Value<String> paymentId,
+      Value<int> revision,
+      Value<int?> priorRevision,
+      Value<String> state,
+      Value<int> amountMinor,
+      Value<String> currency,
+      Value<String> effectiveDate,
+      Value<String> timeZoneId,
+      Value<String> dateSource,
+      Value<String> timePrecision,
+      Value<int?> localTimeSeconds,
+      Value<int?> utcOffsetMinutes,
+      Value<int?> instantUtcMicros,
+      Value<String?> interpretationCalendar,
+      Value<String?> interpretationOrder,
+      Value<String?> interpretationText,
+      Value<String?> note,
+      Value<String> ledgerLink,
+      Value<String?> linkedOperationId,
+      Value<String?> reason,
+      Value<String> commandId,
+      Value<int> recordedAtUtc,
+      Value<int> rowid,
+    });
+
+class $$ZakatPaymentRevisionsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $ZakatPaymentRevisionsTable> {
+  $$ZakatPaymentRevisionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get paymentId => $composableBuilder(
+    column: $table.paymentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get revision => $composableBuilder(
+    column: $table.revision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get priorRevision => $composableBuilder(
+    column: $table.priorRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get effectiveDate => $composableBuilder(
+    column: $table.effectiveDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get timeZoneId => $composableBuilder(
+    column: $table.timeZoneId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dateSource => $composableBuilder(
+    column: $table.dateSource,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get timePrecision => $composableBuilder(
+    column: $table.timePrecision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localTimeSeconds => $composableBuilder(
+    column: $table.localTimeSeconds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get utcOffsetMinutes => $composableBuilder(
+    column: $table.utcOffsetMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get instantUtcMicros => $composableBuilder(
+    column: $table.instantUtcMicros,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get interpretationCalendar => $composableBuilder(
+    column: $table.interpretationCalendar,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get interpretationOrder => $composableBuilder(
+    column: $table.interpretationOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get interpretationText => $composableBuilder(
+    column: $table.interpretationText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ledgerLink => $composableBuilder(
+    column: $table.ledgerLink,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get linkedOperationId => $composableBuilder(
+    column: $table.linkedOperationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ZakatPaymentRevisionsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $ZakatPaymentRevisionsTable> {
+  $$ZakatPaymentRevisionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get paymentId => $composableBuilder(
+    column: $table.paymentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get revision => $composableBuilder(
+    column: $table.revision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get priorRevision => $composableBuilder(
+    column: $table.priorRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get effectiveDate => $composableBuilder(
+    column: $table.effectiveDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get timeZoneId => $composableBuilder(
+    column: $table.timeZoneId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dateSource => $composableBuilder(
+    column: $table.dateSource,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get timePrecision => $composableBuilder(
+    column: $table.timePrecision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localTimeSeconds => $composableBuilder(
+    column: $table.localTimeSeconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get utcOffsetMinutes => $composableBuilder(
+    column: $table.utcOffsetMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get instantUtcMicros => $composableBuilder(
+    column: $table.instantUtcMicros,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get interpretationCalendar => $composableBuilder(
+    column: $table.interpretationCalendar,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get interpretationOrder => $composableBuilder(
+    column: $table.interpretationOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get interpretationText => $composableBuilder(
+    column: $table.interpretationText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ledgerLink => $composableBuilder(
+    column: $table.ledgerLink,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get linkedOperationId => $composableBuilder(
+    column: $table.linkedOperationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ZakatPaymentRevisionsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $ZakatPaymentRevisionsTable> {
+  $$ZakatPaymentRevisionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get paymentId =>
+      $composableBuilder(column: $table.paymentId, builder: (column) => column);
+
+  GeneratedColumn<int> get revision =>
+      $composableBuilder(column: $table.revision, builder: (column) => column);
+
+  GeneratedColumn<int> get priorRevision => $composableBuilder(
+    column: $table.priorRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<String> get effectiveDate => $composableBuilder(
+    column: $table.effectiveDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get timeZoneId => $composableBuilder(
+    column: $table.timeZoneId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get dateSource => $composableBuilder(
+    column: $table.dateSource,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get timePrecision => $composableBuilder(
+    column: $table.timePrecision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get localTimeSeconds => $composableBuilder(
+    column: $table.localTimeSeconds,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get utcOffsetMinutes => $composableBuilder(
+    column: $table.utcOffsetMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get instantUtcMicros => $composableBuilder(
+    column: $table.instantUtcMicros,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get interpretationCalendar => $composableBuilder(
+    column: $table.interpretationCalendar,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get interpretationOrder => $composableBuilder(
+    column: $table.interpretationOrder,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get interpretationText => $composableBuilder(
+    column: $table.interpretationText,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get ledgerLink => $composableBuilder(
+    column: $table.ledgerLink,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get linkedOperationId => $composableBuilder(
+    column: $table.linkedOperationId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reason =>
+      $composableBuilder(column: $table.reason, builder: (column) => column);
+
+  GeneratedColumn<String> get commandId =>
+      $composableBuilder(column: $table.commandId, builder: (column) => column);
+
+  GeneratedColumn<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => column,
+  );
+}
+
+class $$ZakatPaymentRevisionsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $ZakatPaymentRevisionsTable,
+          ZakatPaymentRevisionRow,
+          $$ZakatPaymentRevisionsTableFilterComposer,
+          $$ZakatPaymentRevisionsTableOrderingComposer,
+          $$ZakatPaymentRevisionsTableAnnotationComposer,
+          $$ZakatPaymentRevisionsTableCreateCompanionBuilder,
+          $$ZakatPaymentRevisionsTableUpdateCompanionBuilder,
+          (
+            ZakatPaymentRevisionRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $ZakatPaymentRevisionsTable,
+              ZakatPaymentRevisionRow
+            >,
+          ),
+          ZakatPaymentRevisionRow,
+          PrefetchHooks Function()
+        > {
+  $$ZakatPaymentRevisionsTableTableManager(
+    _$LedgerDatabase db,
+    $ZakatPaymentRevisionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ZakatPaymentRevisionsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$ZakatPaymentRevisionsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$ZakatPaymentRevisionsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> paymentId = const Value.absent(),
+                Value<int> revision = const Value.absent(),
+                Value<int?> priorRevision = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<int> amountMinor = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<String> effectiveDate = const Value.absent(),
+                Value<String> timeZoneId = const Value.absent(),
+                Value<String> dateSource = const Value.absent(),
+                Value<String> timePrecision = const Value.absent(),
+                Value<int?> localTimeSeconds = const Value.absent(),
+                Value<int?> utcOffsetMinutes = const Value.absent(),
+                Value<int?> instantUtcMicros = const Value.absent(),
+                Value<String?> interpretationCalendar = const Value.absent(),
+                Value<String?> interpretationOrder = const Value.absent(),
+                Value<String?> interpretationText = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String> ledgerLink = const Value.absent(),
+                Value<String?> linkedOperationId = const Value.absent(),
+                Value<String?> reason = const Value.absent(),
+                Value<String> commandId = const Value.absent(),
+                Value<int> recordedAtUtc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ZakatPaymentRevisionsCompanion(
+                paymentId: paymentId,
+                revision: revision,
+                priorRevision: priorRevision,
+                state: state,
+                amountMinor: amountMinor,
+                currency: currency,
+                effectiveDate: effectiveDate,
+                timeZoneId: timeZoneId,
+                dateSource: dateSource,
+                timePrecision: timePrecision,
+                localTimeSeconds: localTimeSeconds,
+                utcOffsetMinutes: utcOffsetMinutes,
+                instantUtcMicros: instantUtcMicros,
+                interpretationCalendar: interpretationCalendar,
+                interpretationOrder: interpretationOrder,
+                interpretationText: interpretationText,
+                note: note,
+                ledgerLink: ledgerLink,
+                linkedOperationId: linkedOperationId,
+                reason: reason,
+                commandId: commandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String paymentId,
+                required int revision,
+                Value<int?> priorRevision = const Value.absent(),
+                required String state,
+                required int amountMinor,
+                required String currency,
+                required String effectiveDate,
+                required String timeZoneId,
+                required String dateSource,
+                required String timePrecision,
+                Value<int?> localTimeSeconds = const Value.absent(),
+                Value<int?> utcOffsetMinutes = const Value.absent(),
+                Value<int?> instantUtcMicros = const Value.absent(),
+                Value<String?> interpretationCalendar = const Value.absent(),
+                Value<String?> interpretationOrder = const Value.absent(),
+                Value<String?> interpretationText = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                required String ledgerLink,
+                Value<String?> linkedOperationId = const Value.absent(),
+                Value<String?> reason = const Value.absent(),
+                required String commandId,
+                required int recordedAtUtc,
+                Value<int> rowid = const Value.absent(),
+              }) => ZakatPaymentRevisionsCompanion.insert(
+                paymentId: paymentId,
+                revision: revision,
+                priorRevision: priorRevision,
+                state: state,
+                amountMinor: amountMinor,
+                currency: currency,
+                effectiveDate: effectiveDate,
+                timeZoneId: timeZoneId,
+                dateSource: dateSource,
+                timePrecision: timePrecision,
+                localTimeSeconds: localTimeSeconds,
+                utcOffsetMinutes: utcOffsetMinutes,
+                instantUtcMicros: instantUtcMicros,
+                interpretationCalendar: interpretationCalendar,
+                interpretationOrder: interpretationOrder,
+                interpretationText: interpretationText,
+                note: note,
+                ledgerLink: ledgerLink,
+                linkedOperationId: linkedOperationId,
+                reason: reason,
+                commandId: commandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ZakatPaymentRevisionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $ZakatPaymentRevisionsTable,
+      ZakatPaymentRevisionRow,
+      $$ZakatPaymentRevisionsTableFilterComposer,
+      $$ZakatPaymentRevisionsTableOrderingComposer,
+      $$ZakatPaymentRevisionsTableAnnotationComposer,
+      $$ZakatPaymentRevisionsTableCreateCompanionBuilder,
+      $$ZakatPaymentRevisionsTableUpdateCompanionBuilder,
+      (
+        ZakatPaymentRevisionRow,
+        BaseReferences<
+          _$LedgerDatabase,
+          $ZakatPaymentRevisionsTable,
+          ZakatPaymentRevisionRow
+        >,
+      ),
+      ZakatPaymentRevisionRow,
+      PrefetchHooks Function()
+    >;
+typedef $$PaymentAllocationsTableCreateCompanionBuilder =
+    PaymentAllocationsCompanion Function({
+      required String id,
+      required String paymentId,
+      required String snapshotId,
+      required int amountMinor,
+      required String currency,
+      required String state,
+      Value<String?> priorId,
+      Value<String?> reviewNote,
+      required String commandId,
+      required int recordedAtUtc,
+      Value<int> rowid,
+    });
+typedef $$PaymentAllocationsTableUpdateCompanionBuilder =
+    PaymentAllocationsCompanion Function({
+      Value<String> id,
+      Value<String> paymentId,
+      Value<String> snapshotId,
+      Value<int> amountMinor,
+      Value<String> currency,
+      Value<String> state,
+      Value<String?> priorId,
+      Value<String?> reviewNote,
+      Value<String> commandId,
+      Value<int> recordedAtUtc,
+      Value<int> rowid,
+    });
+
+class $$PaymentAllocationsTableFilterComposer
+    extends Composer<_$LedgerDatabase, $PaymentAllocationsTable> {
+  $$PaymentAllocationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentId => $composableBuilder(
+    column: $table.paymentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get priorId => $composableBuilder(
+    column: $table.priorId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reviewNote => $composableBuilder(
+    column: $table.reviewNote,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PaymentAllocationsTableOrderingComposer
+    extends Composer<_$LedgerDatabase, $PaymentAllocationsTable> {
+  $$PaymentAllocationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentId => $composableBuilder(
+    column: $table.paymentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get state => $composableBuilder(
+    column: $table.state,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get priorId => $composableBuilder(
+    column: $table.priorId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reviewNote => $composableBuilder(
+    column: $table.reviewNote,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commandId => $composableBuilder(
+    column: $table.commandId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PaymentAllocationsTableAnnotationComposer
+    extends Composer<_$LedgerDatabase, $PaymentAllocationsTable> {
+  $$PaymentAllocationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get paymentId =>
+      $composableBuilder(column: $table.paymentId, builder: (column) => column);
+
+  GeneratedColumn<String> get snapshotId => $composableBuilder(
+    column: $table.snapshotId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  GeneratedColumn<String> get state =>
+      $composableBuilder(column: $table.state, builder: (column) => column);
+
+  GeneratedColumn<String> get priorId =>
+      $composableBuilder(column: $table.priorId, builder: (column) => column);
+
+  GeneratedColumn<String> get reviewNote => $composableBuilder(
+    column: $table.reviewNote,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get commandId =>
+      $composableBuilder(column: $table.commandId, builder: (column) => column);
+
+  GeneratedColumn<int> get recordedAtUtc => $composableBuilder(
+    column: $table.recordedAtUtc,
+    builder: (column) => column,
+  );
+}
+
+class $$PaymentAllocationsTableTableManager
+    extends
+        RootTableManager<
+          _$LedgerDatabase,
+          $PaymentAllocationsTable,
+          PaymentAllocationRow,
+          $$PaymentAllocationsTableFilterComposer,
+          $$PaymentAllocationsTableOrderingComposer,
+          $$PaymentAllocationsTableAnnotationComposer,
+          $$PaymentAllocationsTableCreateCompanionBuilder,
+          $$PaymentAllocationsTableUpdateCompanionBuilder,
+          (
+            PaymentAllocationRow,
+            BaseReferences<
+              _$LedgerDatabase,
+              $PaymentAllocationsTable,
+              PaymentAllocationRow
+            >,
+          ),
+          PaymentAllocationRow,
+          PrefetchHooks Function()
+        > {
+  $$PaymentAllocationsTableTableManager(
+    _$LedgerDatabase db,
+    $PaymentAllocationsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PaymentAllocationsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PaymentAllocationsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PaymentAllocationsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> paymentId = const Value.absent(),
+                Value<String> snapshotId = const Value.absent(),
+                Value<int> amountMinor = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<String> state = const Value.absent(),
+                Value<String?> priorId = const Value.absent(),
+                Value<String?> reviewNote = const Value.absent(),
+                Value<String> commandId = const Value.absent(),
+                Value<int> recordedAtUtc = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PaymentAllocationsCompanion(
+                id: id,
+                paymentId: paymentId,
+                snapshotId: snapshotId,
+                amountMinor: amountMinor,
+                currency: currency,
+                state: state,
+                priorId: priorId,
+                reviewNote: reviewNote,
+                commandId: commandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String paymentId,
+                required String snapshotId,
+                required int amountMinor,
+                required String currency,
+                required String state,
+                Value<String?> priorId = const Value.absent(),
+                Value<String?> reviewNote = const Value.absent(),
+                required String commandId,
+                required int recordedAtUtc,
+                Value<int> rowid = const Value.absent(),
+              }) => PaymentAllocationsCompanion.insert(
+                id: id,
+                paymentId: paymentId,
+                snapshotId: snapshotId,
+                amountMinor: amountMinor,
+                currency: currency,
+                state: state,
+                priorId: priorId,
+                reviewNote: reviewNote,
+                commandId: commandId,
+                recordedAtUtc: recordedAtUtc,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PaymentAllocationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LedgerDatabase,
+      $PaymentAllocationsTable,
+      PaymentAllocationRow,
+      $$PaymentAllocationsTableFilterComposer,
+      $$PaymentAllocationsTableOrderingComposer,
+      $$PaymentAllocationsTableAnnotationComposer,
+      $$PaymentAllocationsTableCreateCompanionBuilder,
+      $$PaymentAllocationsTableUpdateCompanionBuilder,
+      (
+        PaymentAllocationRow,
+        BaseReferences<
+          _$LedgerDatabase,
+          $PaymentAllocationsTable,
+          PaymentAllocationRow
+        >,
+      ),
+      PaymentAllocationRow,
+      PrefetchHooks Function()
+    >;
 
 class $LedgerDatabaseManager {
   final _$LedgerDatabase _db;
@@ -23432,4 +37893,42 @@ class $LedgerDatabaseManager {
       $$ReviewItemsTableTableManager(_db, _db.reviewItems);
   $$SettingsTableTableManager get settings =>
       $$SettingsTableTableManager(_db, _db.settings);
+  $$PlanningMetaTableTableManager get planningMeta =>
+      $$PlanningMetaTableTableManager(_db, _db.planningMeta);
+  $$PlanningCommandReceiptsTableTableManager get planningCommandReceipts =>
+      $$PlanningCommandReceiptsTableTableManager(
+        _db,
+        _db.planningCommandReceipts,
+      );
+  $$BenchmarkPricesTableTableManager get benchmarkPrices =>
+      $$BenchmarkPricesTableTableManager(_db, _db.benchmarkPrices);
+  $$BenchmarkPriceRetirementsTableTableManager get benchmarkPriceRetirements =>
+      $$BenchmarkPriceRetirementsTableTableManager(
+        _db,
+        _db.benchmarkPriceRetirements,
+      );
+  $$StartAssertionsTableTableManager get startAssertions =>
+      $$StartAssertionsTableTableManager(_db, _db.startAssertions);
+  $$AssessmentSnapshotsTableTableManager get assessmentSnapshots =>
+      $$AssessmentSnapshotsTableTableManager(_db, _db.assessmentSnapshots);
+  $$AssessmentContributionsTableTableManager get assessmentContributions =>
+      $$AssessmentContributionsTableTableManager(
+        _db,
+        _db.assessmentContributions,
+      );
+  $$AssessmentBenchmarksUsedTableTableManager get assessmentBenchmarksUsed =>
+      $$AssessmentBenchmarksUsedTableTableManager(
+        _db,
+        _db.assessmentBenchmarksUsed,
+      );
+  $$AssessmentReceiptsTableTableManager get assessmentReceipts =>
+      $$AssessmentReceiptsTableTableManager(_db, _db.assessmentReceipts);
+  $$SnapshotAnnotationsTableTableManager get snapshotAnnotations =>
+      $$SnapshotAnnotationsTableTableManager(_db, _db.snapshotAnnotations);
+  $$ZakatPaymentsTableTableManager get zakatPayments =>
+      $$ZakatPaymentsTableTableManager(_db, _db.zakatPayments);
+  $$ZakatPaymentRevisionsTableTableManager get zakatPaymentRevisions =>
+      $$ZakatPaymentRevisionsTableTableManager(_db, _db.zakatPaymentRevisions);
+  $$PaymentAllocationsTableTableManager get paymentAllocations =>
+      $$PaymentAllocationsTableTableManager(_db, _db.paymentAllocations);
 }

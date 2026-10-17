@@ -1,11 +1,12 @@
 // T016: encrypted schema creation, integrity constraints and non-destructive
 // migrations, on real SQLite3MultipleCiphers files on the host.
 //
-// Schema version 1 is the first schema, so there is no shipped prior
-// version. The upgrade tests use an explicit TEST-ONLY version-2 step
-// (`_probeStep`) as the "prior schema" fixture: a database created at v1 is
-// upgraded to v2. Future shipped upgrades need fixtures created by the real
-// previous release. Synthetic data only.
+// The shipped schema is v2 (004 planning step; its upgrade from a real v1
+// fixture is tested in migrations_planning_test.dart). The upgrade tests
+// here use an explicit TEST-ONLY step (`_probeStep`) one version above the
+// shipped schema: a database created at the current version is upgraded
+// to it. Future shipped upgrades need fixtures created by the real previous
+// release. Synthetic data only.
 import 'dart:io';
 
 import 'package:drift/drift.dart' hide isNull, isNotNull;
@@ -58,10 +59,17 @@ Future<void> _failingStep(LedgerDatabase db, Migrator m) async {
   throw StateError('simulated failure mid-upgrade');
 }
 
-const _v2 = LedgerMigrationPlan(targetVersion: 2, steps: {2: _probeStep});
-const _v2Failing = LedgerMigrationPlan(
-  targetVersion: 2,
-  steps: {2: _failingStep},
+/// The shipped version and the test-only version above it.
+final int _current = LedgerMigrationPlan.current.targetVersion;
+final int _next = _current + 1;
+
+final _vNext = LedgerMigrationPlan(
+  targetVersion: _next,
+  steps: {...LedgerMigrationPlan.current.steps, _next: _probeStep},
+);
+final _nextFailing = LedgerMigrationPlan(
+  targetVersion: _next,
+  steps: {...LedgerMigrationPlan.current.steps, _next: _failingStep},
 );
 
 /// Commits one synthetic account the way the repository will: receipt,
@@ -126,11 +134,11 @@ void main() {
           await _names(db, 'trigger'),
           containsAll(ledgerSchemaTriggers.keys),
         );
-        expect(await _userVersion(db), 1);
+        expect(await _userVersion(db), _current);
         final meta = await db.select(db.datasetMeta).getSingle();
         expect(meta.datasetId, testIdentity.datasetId);
         expect(meta.generation, 1);
-        expect(meta.schemaVersion, 1);
+        expect(meta.schemaVersion, _current);
         expect(meta.ledgerRevision, 0);
         final fk = await db.customSelect('PRAGMA foreign_keys').getSingle();
         expect(fk.data.values.first, 1);
@@ -340,7 +348,7 @@ void main() {
     });
   });
 
-  group('upgrade from the test-only prior schema (v1 -> v2)', () {
+  group('upgrade from the current schema to a test-only next version', () {
     setUp(() async {
       final ledger = await ds.openReady();
       await _seedAccount(ledger.db, 'acc_cash');
@@ -349,21 +357,21 @@ void main() {
     });
 
     test(
-      'a failing step rolls back; the v1 schema and rows stay intact',
+      'a failing step rolls back; the current schema and rows stay intact',
       () async {
         await ds.open(
-          plan: _v2Failing,
+          plan: _nextFailing,
           expectOutcome: LedgerOpenOutcome.migrationFailed,
         );
         final ledger = await ds.openReady();
-        expect(await _userVersion(ledger.db), 1);
+        expect(await _userVersion(ledger.db), _current);
         expect(
           await _names(ledger.db, 'table'),
           isNot(contains('upgrade_probe')),
         );
         expect(await _count(ledger.db, 'accounts'), 2);
         final meta = await ledger.db.select(ledger.db.datasetMeta).getSingle();
-        expect(meta.schemaVersion, 1);
+        expect(meta.schemaVersion, _current);
         expect(meta.ledgerRevision, 2);
         await ledger.close();
       },
@@ -373,20 +381,20 @@ void main() {
       'a later successful upgrade keeps every row and is not repeated',
       () async {
         await ds.open(
-          plan: _v2Failing,
+          plan: _nextFailing,
           expectOutcome: LedgerOpenOutcome.migrationFailed,
         );
-        var ledger = (await ds.open(plan: _v2))!;
-        expect(await _userVersion(ledger.db), 2);
+        var ledger = (await ds.open(plan: _vNext))!;
+        expect(await _userVersion(ledger.db), _next);
         expect(await _count(ledger.db, 'upgrade_probe'), 2);
         expect(await _count(ledger.db, 'accounts'), 2);
         expect(
           (await ledger.db.select(ledger.db.datasetMeta).getSingle())
               .schemaVersion,
-          2,
+          _next,
         );
         await ledger.close();
-        ledger = (await ds.open(plan: _v2))!;
+        ledger = (await ds.open(plan: _vNext))!;
         expect(await _count(ledger.db, 'upgrade_probe'), 2);
         await ledger.close();
       },
@@ -394,9 +402,9 @@ void main() {
 
     test('a missing upgrade step fails closed', () async {
       await ds.open(
-        plan: const LedgerMigrationPlan(
-          targetVersion: 3,
-          steps: {2: _probeStep},
+        plan: LedgerMigrationPlan(
+          targetVersion: _next + 1,
+          steps: {...LedgerMigrationPlan.current.steps, _next: _probeStep},
         ),
         expectOutcome: LedgerOpenOutcome.migrationFailed,
       );
@@ -411,10 +419,10 @@ void main() {
     test(
       'a newer schema is refused by an older build, never downgraded',
       () async {
-        await (await ds.open(plan: _v2))!.close();
+        await (await ds.open(plan: _vNext))!.close();
         final before = File(ds.path).readAsBytesSync();
         await ds.open(expectOutcome: LedgerOpenOutcome.schemaTooNew);
-        final ledger = (await ds.open(plan: _v2))!;
+        final ledger = (await ds.open(plan: _vNext))!;
         expect(await _count(ledger.db, 'accounts'), 2);
         expect(await _count(ledger.db, 'upgrade_probe'), 2);
         await ledger.close();

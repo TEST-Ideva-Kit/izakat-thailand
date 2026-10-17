@@ -956,6 +956,580 @@ class Settings extends Table {
   ];
 }
 
+// ---------------------------------------------------------------------------
+// Schema v2: 004 Zakat planning (provisional). Additive tables only; no 002
+// table is altered. History tables are append-only (triggers in
+// migrations.dart). Rows written by a planning command reference its
+// planning receipt with a deferred foreign key, as 002 rows reference
+// `command_receipts`. Every amount here is a provisional planning value or
+// a copy of a value used by a saved estimate; no balance other views read.
+
+/// The planning revision (singleton). Advanced only by one, with a matching
+/// planning receipt (trigger).
+@DataClassName('PlanningMetaRow')
+class PlanningMeta extends Table {
+  IntColumn get singleton => integer()();
+  IntColumn get planningRevision => integer()();
+  IntColumn get createdAtUtc => integer()();
+
+  @override
+  Set<Column> get primaryKey => {singleton};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK (singleton = 1)',
+    'CHECK (planning_revision >= 0)',
+  ];
+}
+
+@DataClassName('PlanningReceiptRow')
+class PlanningCommandReceipts extends Table {
+  TextColumn get commandId => text()();
+  TextColumn get kind => text()();
+  TextColumn get payloadDigest => text()();
+  IntColumn get resultingPlanningRevision => integer().unique()();
+
+  /// The 002 command committed in the same transaction (combined
+  /// payment-and-expense command only).
+  TextColumn get ledgerCommandId => text().nullable().unique()();
+  IntColumn get recordedAtUtc => integer()();
+
+  @override
+  Set<Column> get primaryKey => {commandId};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK (length(command_id) BETWEEN 1 AND 64 AND '
+        "command_id NOT GLOB '*[^A-Za-z0-9_-]*')",
+    "CHECK (kind IN ('recordBenchmarkPrice', 'replaceBenchmarkPrice', "
+        "'retireBenchmarkPrice', 'assertStartDate', 'reviseStartAssertion', "
+        "'withdrawStartAssertion', 'saveSnapshot', 'withdrawSnapshot', "
+        "'recordPayment', 'recordPaymentWithExpense', 'revisePayment', "
+        "'voidPayment', 'allocatePayment', 'withdrawAllocation'))",
+    'CHECK (length(payload_digest) > 0)',
+    'CHECK (resulting_planning_revision >= 1)',
+    "CHECK ((ledger_command_id IS NOT NULL) = "
+        "(kind = 'recordPaymentWithExpense'))",
+    'FOREIGN KEY (ledger_command_id) REFERENCES command_receipts '
+        '(command_id) DEFERRABLE INITIALLY DEFERRED',
+  ];
+}
+
+/// A user-entered dated gold price. Unit mass and purity are copies of the
+/// 003 unit table at entry time.
+@DataClassName('BenchmarkPriceRow')
+class BenchmarkPrices extends Table {
+  TextColumn get id => text()();
+  TextColumn get priceDate => text()();
+  TextColumn get currency => text()();
+  IntColumn get priceMinor => integer()();
+  TextColumn get unitCode => text()();
+  IntColumn get unitMassMg => integer()();
+  TextColumn get purityNumerator => text()();
+  TextColumn get purityDenominator => text()();
+  TextColumn get source => text()();
+  BoolColumn get userSupplied => boolean()();
+  TextColumn get replacesId => text().nullable().unique()();
+
+  /// Why the replaced record was corrected; set exactly for a replacement.
+  TextColumn get replacementReason => text().nullable()();
+  TextColumn get commandId => text()();
+  IntColumn get recordedAtUtc => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (length(id) BETWEEN 1 AND 64 AND id NOT GLOB '*[^A-Za-z0-9_-]*')",
+    "CHECK (price_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')",
+    "CHECK (currency GLOB 'THB:2:[0-9]*')",
+    'CHECK (price_minor > 0)',
+    "CHECK (unit_code IN ('fineGram', 'thaiBar965'))",
+    'CHECK (unit_mass_mg > 0)',
+    "CHECK (purity_numerator <> '' AND purity_numerator NOT GLOB '*[^0-9]*' "
+        "AND purity_numerator NOT GLOB '0*' AND purity_denominator <> '' AND "
+        "purity_denominator NOT GLOB '*[^0-9]*' AND "
+        "purity_denominator NOT GLOB '0*' AND "
+        'length(purity_numerator) <= 18 AND length(purity_denominator) <= 18 '
+        'AND CAST(purity_numerator AS INTEGER) <= '
+        'CAST(purity_denominator AS INTEGER))',
+    'CHECK (length(trim(source)) > 0)',
+    'CHECK (user_supplied = 1)',
+    'CHECK (replaces_id IS NULL OR replaces_id <> id)',
+    'CHECK ((replaces_id IS NULL) = (replacement_reason IS NULL))',
+    'CHECK (replacement_reason IS NULL OR '
+        'length(trim(replacement_reason)) > 0)',
+    'FOREIGN KEY (replaces_id) REFERENCES benchmark_prices (id)',
+    'FOREIGN KEY (command_id) REFERENCES planning_command_receipts '
+        '(command_id) DEFERRABLE INITIALLY DEFERRED',
+  ];
+}
+
+@DataClassName('BenchmarkRetirementRow')
+class BenchmarkPriceRetirements extends Table {
+  TextColumn get priceId => text()();
+  TextColumn get reason => text()();
+  TextColumn get commandId => text()();
+  IntColumn get recordedAtUtc => integer()();
+
+  @override
+  Set<Column> get primaryKey => {priceId};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK (length(trim(reason)) > 0)',
+    'FOREIGN KEY (price_id) REFERENCES benchmark_prices (id)',
+    'FOREIGN KEY (command_id) REFERENCES planning_command_receipts '
+        '(command_id) DEFERRABLE INITIALLY DEFERRED',
+  ];
+}
+
+/// Start-date assertion revisions (a withdrawal is a revision too).
+@DataClassName('StartAssertionRow')
+class StartAssertions extends Table {
+  TextColumn get id => text()();
+  TextColumn get priorId => text().nullable().unique()();
+  TextColumn get state => text()();
+  TextColumn get kind => text()();
+  TextColumn get startDate => text()();
+  TextColumn get endDate => text().nullable()();
+  TextColumn get enteredCalendar => text()();
+  TextColumn get enteredHijri => text().nullable()();
+  TextColumn get enteredHijriEnd => text().nullable()();
+  TextColumn get conventionId => text()();
+  TextColumn get evidenceSource => text()();
+  TextColumn get reason => text()();
+  TextColumn get commandId => text()();
+  IntColumn get recordedAtUtc => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (length(id) BETWEEN 1 AND 64 AND id NOT GLOB '*[^A-Za-z0-9_-]*')",
+    'CHECK (prior_id IS NULL OR prior_id <> id)',
+    "CHECK (state IN ('active', 'withdrawn'))",
+    "CHECK (state = 'active' OR prior_id IS NOT NULL)",
+    "CHECK (kind IN ('exactDate', 'dateRange'))",
+    "CHECK (start_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')",
+    "CHECK ((kind = 'dateRange') = (end_date IS NOT NULL))",
+    "CHECK (end_date IS NULL OR (end_date GLOB "
+        "'[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND "
+        'end_date >= start_date))',
+    "CHECK (entered_calendar IN ('gregorian', 'hijri'))",
+    "CHECK ((entered_calendar = 'hijri') = (entered_hijri IS NOT NULL))",
+    "CHECK (entered_hijri IS NULL OR entered_hijri GLOB "
+        "'[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')",
+    "CHECK (entered_hijri_end IS NULL OR (kind = 'dateRange' AND "
+        "entered_hijri_end GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'))",
+    'CHECK (length(convention_id) > 0)',
+    "CHECK (evidence_source IN ('recordedEvidence', 'recollection', "
+        "'estimate'))",
+    'CHECK (length(trim(reason)) > 0)',
+    'FOREIGN KEY (prior_id) REFERENCES start_assertions (id)',
+    'FOREIGN KEY (command_id) REFERENCES planning_command_receipts '
+        '(command_id) DEFERRABLE INITIALLY DEFERRED',
+  ];
+}
+
+/// An immutable saved estimate: the result fields, the canonical inputs
+/// and their digest. `is_certified` is derived (always false) and never
+/// stored.
+@DataClassName('AssessmentSnapshotRow')
+class AssessmentSnapshots extends Table {
+  TextColumn get id => text()();
+  TextColumn get supersedesId => text().nullable().unique()();
+  TextColumn get asOfDate => text()();
+  TextColumn get anniversaryDate => text()();
+  TextColumn get anniversaryHijri => text()();
+  TextColumn get hawlStartDate => text().nullable()();
+  TextColumn get hawlStartHijri => text().nullable()();
+  TextColumn get hawlStartEvidence => text().nullable()();
+  TextColumn get conventionId => text()();
+  TextColumn get policyId => text()();
+  TextColumn get policyStatus => text()();
+  TextColumn get policyStatusCode => text().nullable()();
+  TextColumn get displayStatus => text()();
+  TextColumn get evidence => text().nullable()();
+  TextColumn get reasons => text()();
+  TextColumn get inputIssues => text()();
+  TextColumn get baseKind => text()();
+  IntColumn get baseMinor => integer().nullable()();
+  IntColumn get knownSubtotalMinor => integer().nullable()();
+  IntColumn get thresholdMinor => integer().nullable()();
+  TextColumn get thresholdExactNumerator => text().nullable()();
+  TextColumn get thresholdExactDenominator => text().nullable()();
+  TextColumn get amountKind => text()();
+  IntColumn get zakatMinor => integer().nullable()();
+  TextColumn get zakatExactNumerator => text().nullable()();
+  TextColumn get zakatExactDenominator => text().nullable()();
+  BoolColumn get wasRounded => boolean()();
+  TextColumn get formulaKey => text()();
+  TextColumn get currency => text()();
+  IntColumn get ledgerRevision => integer()();
+  IntColumn get planningRevision => integer()();
+  BlobColumn get inputsEncoding => blob()();
+  TextColumn get inputsDigest => text()();
+  TextColumn get explanation => text()();
+  TextColumn get commandId => text()();
+  IntColumn get recordedAtUtc => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (length(id) BETWEEN 1 AND 64 AND id NOT GLOB '*[^A-Za-z0-9_-]*')",
+    'CHECK (supersedes_id IS NULL OR supersedes_id <> id)',
+    "CHECK (as_of_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')",
+    "CHECK (anniversary_date GLOB "
+        "'[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')",
+    "CHECK (anniversary_hijri GLOB "
+        "'[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')",
+    'CHECK ((hawl_start_date IS NULL) = (hawl_start_hijri IS NULL) AND '
+        '(hawl_start_date IS NULL) = (hawl_start_evidence IS NULL))',
+    "CHECK (hawl_start_evidence IS NULL OR hawl_start_evidence IN "
+        "('supportedByRecords', 'userAttested', 'estimated', 'incomplete'))",
+    'CHECK (length(convention_id) > 0)',
+    'CHECK (length(policy_id) > 0)',
+    "CHECK (policy_status IN ('unapproved', 'approved'))",
+    "CHECK (policy_status_code IS NULL OR policy_status_code IN "
+        "('belowNisab', 'hawlRunning', 'dueProvisional', 'needsReview'))",
+    "CHECK (display_status IN ('belowNisab', 'hawlRunning', "
+        "'dueProvisional', 'needsReview'))",
+    "CHECK (evidence IS NULL OR evidence IN ('supportedByRecords', "
+        "'userAttested', 'estimated', 'incomplete'))",
+    "CHECK (base_kind IN ('complete', 'subtotal', 'unknown'))",
+    "CHECK ((base_kind = 'complete') = (base_minor IS NOT NULL) AND "
+        "(base_kind = 'subtotal') = (known_subtotal_minor IS NOT NULL))",
+    'CHECK ((threshold_minor IS NULL) = (threshold_exact_numerator IS NULL) '
+        'AND (threshold_minor IS NULL) = '
+        '(threshold_exact_denominator IS NULL))',
+    "CHECK (amount_kind IN ('provisional', 'illustrative', 'none'))",
+    "CHECK ((amount_kind = 'none') = (zakat_minor IS NULL))",
+    'CHECK ((zakat_minor IS NULL) = (zakat_exact_numerator IS NULL) AND '
+        '(zakat_minor IS NULL) = (zakat_exact_denominator IS NULL))',
+    "CHECK (amount_kind <> 'provisional' OR (policy_status_code = "
+        "'dueProvisional' AND display_status = 'dueProvisional'))",
+    "CHECK (amount_kind <> 'none' OR was_rounded = 0)",
+    'CHECK (length(formula_key) > 0)',
+    "CHECK (currency GLOB 'THB:2:[0-9]*')",
+    'CHECK (ledger_revision >= 0 AND planning_revision >= 0)',
+    'CHECK (length(inputs_encoding) > 0)',
+    "CHECK (length(inputs_digest) = 64 AND "
+        "inputs_digest NOT GLOB '*[^0-9a-f]*')",
+    'CHECK (length(explanation) > 0)',
+    'FOREIGN KEY (supersedes_id) REFERENCES assessment_snapshots (id)',
+    'FOREIGN KEY (command_id) REFERENCES planning_command_receipts '
+        '(command_id) DEFERRABLE INITIALLY DEFERRED',
+  ];
+}
+
+/// One account line of a saved estimate, as of its anniversary.
+@DataClassName('AssessmentContributionRow')
+class AssessmentContributions extends Table {
+  TextColumn get snapshotId => text()();
+  TextColumn get accountId => text()();
+  IntColumn get position => integer()();
+  TextColumn get accountNameAtSave => text()();
+  TextColumn get accountType => text()();
+  TextColumn get currency => text()();
+  IntColumn get ownedMinor => integer().nullable()();
+  TextColumn get ownedStatus => text()();
+  TextColumn get selectionMode => text().nullable()();
+  IntColumn get specifiedMinor => integer().nullable()();
+  TextColumn get selectionFreshness => text()();
+  IntColumn get contributionMinor => integer().nullable()();
+  TextColumn get contributionStatus => text()();
+
+  /// Stored FX evidence ID or an implied-rate ID; no foreign key, because
+  /// rates implied by transfers have no `fx_evidence` row. The rate itself
+  /// is copied below.
+  TextColumn get fxEvidenceId => text().nullable()();
+  TextColumn get fxRateNumerator => text().nullable()();
+  TextColumn get fxRateDenominator => text().nullable()();
+  BoolColumn get wasRounded => boolean()();
+  TextColumn get lastValuationDate => text().nullable()();
+  TextColumn get anniversaryConfirmation => text()();
+
+  @override
+  Set<Column> get primaryKey => {snapshotId, accountId};
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {snapshotId, position},
+  ];
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK (position >= 0)',
+    'CHECK (length(trim(account_name_at_save)) > 0)',
+    "CHECK (account_type IN ('cash', 'bank', 'eWallet', 'investment'))",
+    "CHECK (currency GLOB '[A-Z][A-Z][A-Z]:[0-6]:[0-9]*')",
+    "CHECK (owned_status IN ('known', 'unknown'))",
+    "CHECK ((owned_status = 'known') = (owned_minor IS NOT NULL))",
+    "CHECK (selection_mode IS NULL OR selection_mode IN ('full', "
+        "'specified', 'excluded', 'undecided'))",
+    "CHECK (selection_freshness IN ('fresh', 'stale', 'none'))",
+    "CHECK (contribution_status IN ('included', 'excluded', 'undecided', "
+        "'stale', 'unknown', 'missingFx'))",
+    "CHECK (contribution_minor IS NULL OR contribution_status IN "
+        "('included', 'excluded'))",
+    'CHECK ((fx_rate_numerator IS NULL) = (fx_rate_denominator IS NULL))',
+    "CHECK (last_valuation_date IS NULL OR last_valuation_date GLOB "
+        "'[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')",
+    "CHECK (anniversary_confirmation IN ('observedOnDate', 'userConfirmed', "
+        "'notRequired', 'unresolved'))",
+    'FOREIGN KEY (snapshot_id) REFERENCES assessment_snapshots (id)',
+    'FOREIGN KEY (account_id) REFERENCES accounts (id)',
+  ];
+}
+
+/// A benchmark record used at an evaluation point, copied at save time.
+@DataClassName('AssessmentBenchmarkRow')
+class AssessmentBenchmarksUsed extends Table {
+  TextColumn get snapshotId => text()();
+  TextColumn get pointDate => text()();
+  TextColumn get benchmarkPriceId => text()();
+  TextColumn get priceDate => text()();
+  IntColumn get priceMinor => integer()();
+  TextColumn get priceCurrency => text()();
+  TextColumn get unitCode => text()();
+  IntColumn get unitMassMg => integer()();
+  TextColumn get purityNumerator => text()();
+  TextColumn get purityDenominator => text()();
+  TextColumn get source => text()();
+  BoolColumn get userSupplied => boolean()();
+
+  @override
+  Set<Column> get primaryKey => {snapshotId, pointDate};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (point_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')",
+    "CHECK (price_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')",
+    'CHECK (price_minor > 0)',
+    "CHECK (price_currency GLOB 'THB:2:[0-9]*')",
+    "CHECK (unit_code IN ('fineGram', 'thaiBar965'))",
+    'CHECK (unit_mass_mg > 0)',
+    "CHECK (purity_numerator <> '' AND purity_numerator NOT GLOB '*[^0-9]*' "
+        "AND purity_denominator <> '' AND "
+        "purity_denominator NOT GLOB '*[^0-9]*')",
+    'CHECK (length(trim(source)) > 0)',
+    'FOREIGN KEY (snapshot_id) REFERENCES assessment_snapshots (id)',
+    'FOREIGN KEY (benchmark_price_id) REFERENCES benchmark_prices (id)',
+  ];
+}
+
+/// RCP-01 itemisation: receipts during the hawl of a saved estimate.
+@DataClassName('AssessmentReceiptRow')
+class AssessmentReceipts extends Table {
+  TextColumn get snapshotId => text()();
+  IntColumn get position => integer()();
+  TextColumn get operationId => text()();
+  TextColumn get effectiveDate => text()();
+  IntColumn get amountMinor => integer()();
+  TextColumn get currency => text()();
+
+  @override
+  Set<Column> get primaryKey => {snapshotId, position};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK (position >= 0)',
+    "CHECK (effective_date GLOB "
+        "'[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')",
+    "CHECK (currency GLOB '[A-Z][A-Z][A-Z]:[0-6]:[0-9]*')",
+    'FOREIGN KEY (snapshot_id) REFERENCES assessment_snapshots (id)',
+    'FOREIGN KEY (operation_id) REFERENCES operations (id)',
+  ];
+}
+
+@DataClassName('SnapshotAnnotationRow')
+class SnapshotAnnotations extends Table {
+  TextColumn get id => text()();
+  TextColumn get snapshotId => text()();
+  TextColumn get kind => text()();
+  TextColumn get reason => text()();
+  TextColumn get commandId => text()();
+  IntColumn get recordedAtUtc => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {snapshotId, kind},
+  ];
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (length(id) BETWEEN 1 AND 64 AND id NOT GLOB '*[^A-Za-z0-9_-]*')",
+    "CHECK (kind IN ('withdrawn'))",
+    'CHECK (length(trim(reason)) > 0)',
+    'FOREIGN KEY (snapshot_id) REFERENCES assessment_snapshots (id)',
+    'FOREIGN KEY (command_id) REFERENCES planning_command_receipts '
+        '(command_id) DEFERRABLE INITIALLY DEFERRED',
+  ];
+}
+
+/// Payment identity. [currentRevision] must name its latest revision
+/// (pointer trigger, as 002 `operations`).
+@DataClassName('ZakatPaymentRow')
+class ZakatPayments extends Table {
+  TextColumn get id => text()();
+  IntColumn get currentRevision => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (length(id) BETWEEN 1 AND 64 AND id NOT GLOB '*[^A-Za-z0-9_-]*')",
+    'CHECK (current_revision >= 1)',
+  ];
+}
+
+/// A payment declaration revision. Its only balance effect is a linked 002
+/// expense.
+@DataClassName('ZakatPaymentRevisionRow')
+class ZakatPaymentRevisions extends Table {
+  TextColumn get paymentId => text()();
+  IntColumn get revision => integer()();
+  IntColumn get priorRevision => integer().nullable()();
+  TextColumn get state => text()();
+  IntColumn get amountMinor => integer()();
+  TextColumn get currency => text()();
+  TextColumn get effectiveDate => text()();
+  TextColumn get timeZoneId => text()();
+  TextColumn get dateSource => text()();
+  TextColumn get timePrecision => text()();
+  IntColumn get localTimeSeconds => integer().nullable()();
+  IntColumn get utcOffsetMinutes => integer().nullable()();
+  IntColumn get instantUtcMicros => integer().nullable()();
+  TextColumn get interpretationCalendar => text().nullable()();
+  TextColumn get interpretationOrder => text().nullable()();
+  TextColumn get interpretationText => text().nullable()();
+  TextColumn get note => text().nullable()();
+  TextColumn get ledgerLink => text()();
+  TextColumn get linkedOperationId => text().nullable()();
+  TextColumn get reason => text().nullable()();
+  TextColumn get commandId => text()();
+  IntColumn get recordedAtUtc => integer()();
+
+  @override
+  Set<Column> get primaryKey => {paymentId, revision};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK ((revision = 1 AND prior_revision IS NULL) OR '
+        'prior_revision = revision - 1)',
+    "CHECK (state IN ('confirmed', 'void'))",
+    'CHECK (amount_minor > 0)',
+    "CHECK (currency GLOB '[A-Z][A-Z][A-Z]:[0-6]:[0-9]*')",
+    "CHECK (effective_date GLOB "
+        "'[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]')",
+    'CHECK (length(time_zone_id) > 0)',
+    "CHECK (date_source IN ('quickEntryDefault', 'userEntered', 'pasted', "
+        "'template'))",
+    "CHECK ((time_precision = 'dateOnly' AND local_time_seconds IS NULL AND "
+        'utc_offset_minutes IS NULL AND instant_utc_micros IS NULL) OR '
+        "(time_precision = 'instant' AND local_time_seconds BETWEEN 0 AND "
+        '86399 AND utc_offset_minutes BETWEEN -1080 AND 1080 AND '
+        'instant_utc_micros IS NOT NULL))',
+    'CHECK ((interpretation_calendar IS NULL) = (interpretation_order IS NULL) '
+        'AND (interpretation_order IS NULL) = (interpretation_text IS NULL))',
+    "CHECK (ledger_link IN ('none', 'existingExpense', 'createdExpense'))",
+    "CHECK ((ledger_link = 'none') = (linked_operation_id IS NULL))",
+    'CHECK (revision = 1 OR (reason IS NOT NULL AND '
+        'length(trim(reason)) > 0))',
+    'FOREIGN KEY (payment_id) REFERENCES zakat_payments (id) '
+        'DEFERRABLE INITIALLY DEFERRED',
+    'FOREIGN KEY (payment_id, prior_revision) REFERENCES '
+        'zakat_payment_revisions (payment_id, revision)',
+    'FOREIGN KEY (linked_operation_id) REFERENCES operations (id) '
+        'DEFERRABLE INITIALLY DEFERRED',
+    'FOREIGN KEY (command_id) REFERENCES planning_command_receipts '
+        '(command_id) DEFERRABLE INITIALLY DEFERRED',
+  ];
+}
+
+/// Same-currency allocation of a payment to a saved estimate; a withdrawal
+/// is a new row naming the allocation it withdraws.
+@DataClassName('PaymentAllocationRow')
+class PaymentAllocations extends Table {
+  TextColumn get id => text()();
+  TextColumn get paymentId => text()();
+  TextColumn get snapshotId => text()();
+  IntColumn get amountMinor => integer()();
+  TextColumn get currency => text()();
+  TextColumn get state => text()();
+  TextColumn get priorId => text().nullable().unique()();
+  TextColumn get reviewNote => text().nullable()();
+  TextColumn get commandId => text()();
+  IntColumn get recordedAtUtc => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  bool get isStrict => true;
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (length(id) BETWEEN 1 AND 64 AND id NOT GLOB '*[^A-Za-z0-9_-]*')",
+    'CHECK (amount_minor > 0)',
+    "CHECK (currency GLOB '[A-Z][A-Z][A-Z]:[0-6]:[0-9]*')",
+    "CHECK (state IN ('active', 'withdrawn'))",
+    "CHECK ((state = 'withdrawn') = (prior_id IS NOT NULL))",
+    'CHECK (prior_id IS NULL OR prior_id <> id)',
+    "CHECK (review_note IS NULL OR review_note IN ('advancePayment'))",
+    'FOREIGN KEY (payment_id) REFERENCES zakat_payments (id)',
+    'FOREIGN KEY (snapshot_id) REFERENCES assessment_snapshots (id)',
+    'FOREIGN KEY (prior_id) REFERENCES payment_allocations (id)',
+    'FOREIGN KEY (command_id) REFERENCES planning_command_receipts '
+        '(command_id) DEFERRABLE INITIALLY DEFERRED',
+  ];
+}
+
 /// Identity the database must belong to: the non-financial bootstrap
 /// marker's dataset ID and generation.
 final class LedgerDatasetIdentity {
@@ -992,6 +1566,20 @@ final class LedgerDatasetIdentity {
     BalanceProjection,
     ReviewItems,
     Settings,
+    // Schema v2 (004 Zakat planning).
+    PlanningMeta,
+    PlanningCommandReceipts,
+    BenchmarkPrices,
+    BenchmarkPriceRetirements,
+    StartAssertions,
+    AssessmentSnapshots,
+    AssessmentContributions,
+    AssessmentBenchmarksUsed,
+    AssessmentReceipts,
+    SnapshotAnnotations,
+    ZakatPayments,
+    ZakatPaymentRevisions,
+    PaymentAllocations,
   ],
 )
 class LedgerDatabase extends _$LedgerDatabase {
@@ -1020,6 +1608,27 @@ class LedgerDatabase extends _$LedgerDatabase {
     identity: identity,
     createdAtUtc: () => _clock().toUtc().microsecondsSinceEpoch,
   );
+
+  /// The schema-v2 tables (004 Zakat planning), created by
+  /// `planningSchemaStep` or by fresh creation at v2.
+  List<TableInfo<Table, Object?>> get planningTables => [
+    planningMeta,
+    planningCommandReceipts,
+    benchmarkPrices,
+    benchmarkPriceRetirements,
+    startAssertions,
+    assessmentSnapshots,
+    assessmentContributions,
+    assessmentBenchmarksUsed,
+    assessmentReceipts,
+    snapshotAnnotations,
+    zakatPayments,
+    zakatPaymentRevisions,
+    paymentAllocations,
+  ];
+
+  /// The injected clock as UTC microseconds (audit time only).
+  int nowUtcMicros() => _clock().toUtc().microsecondsSinceEpoch;
 
   /// Set by the migration strategy when creation, upgrade or the open checks
   /// fail. Sanitized; never carries SQL or content.

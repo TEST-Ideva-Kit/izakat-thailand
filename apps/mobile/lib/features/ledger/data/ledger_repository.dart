@@ -123,6 +123,77 @@ final class _WriteRejection implements Exception {
   final CommandResult result;
 }
 
+/// A ledger command inside [LedgerRepository.transact] was refused while
+/// writing (for example conflicting FX evidence); the whole transaction,
+/// including the caller's part, rolled back. Carries only the result.
+final class LedgerWriteRejected implements Exception {
+  const LedgerWriteRejected(this.result);
+
+  final CommandResult result;
+
+  @override
+  String toString() => 'LedgerWriteRejected';
+}
+
+/// What one ledger command did inside a write transaction.
+final class _Submission {
+  CommandResult? result;
+  LedgerRevision? committed;
+  LedgerSnapshot? base;
+  LedgerChanges? written;
+  CommandId? commandId;
+}
+
+/// The ledger side of one write transaction opened by
+/// [LedgerRepository.transact]. [submit] runs the same receipt-first check,
+/// planner, writes, receipt and revision bump as [LedgerRepository.submit],
+/// inside the caller's transaction instead of its own (no nested
+/// transaction). Valid only while the transaction body runs.
+final class LedgerTransaction {
+  LedgerTransaction._(this._repository, this.today, this.recordedAtUtc);
+
+  final LedgerRepository _repository;
+  final CalendarDate today;
+  final DateTime recordedAtUtc;
+  final _Submission _submission = _Submission();
+  bool _submitted = false;
+
+  /// The open database. The caller writes only its own (non-ledger) tables
+  /// through it; ledger rows are written only by [submit].
+  LedgerDatabase get db => _repository._db;
+
+  Future<LedgerRevision> currentRevision() async =>
+      LedgerRevision((await _repository._meta()).ledgerRevision);
+
+  /// The confirmed ledger at the current revision of this transaction.
+  Future<LedgerSnapshot> snapshot() async => _repository._loadSnapshot(
+    await currentRevision(),
+    today: today,
+    recordedAtUtc: recordedAtUtc,
+  );
+
+  Future<CommandReceipt?> receiptFor(CommandId id) => _repository._receipt(id);
+
+  /// Submits one ledger command in this transaction (at most once). A
+  /// returned rejection wrote nothing; a refusal while writing throws and
+  /// rolls the whole transaction back.
+  Future<CommandResult> submit(
+    LedgerCommand command, {
+    required LedgerPlanner planner,
+  }) async {
+    if (_submitted) throw StateError('one ledger command per transaction');
+    _submitted = true;
+    await _repository._submitIn(
+      _submission,
+      command,
+      planner: planner,
+      today: today,
+      recordedAtUtc: recordedAtUtc,
+    );
+    return _submission.result!;
+  }
+}
+
 /// Raised once the repository is quiescing or closed.
 final class LedgerStoreClosed implements Exception {
   const LedgerStoreClosed();
@@ -424,82 +495,24 @@ class LedgerRepository {
     String? clearDraftId,
     DateTime? clearDraftUpdatedAtUtc,
   }) async {
-    CommandResult? result;
-    LedgerRevision? committed;
-    LedgerSnapshot? base;
-    LedgerChanges? written;
+    final submission = _Submission();
     try {
       await _serial(() async {
-        await _db.transaction(() async {
-          final current = LedgerRevision((await _meta()).ledgerRevision);
-          final existing = await _receipt(command.id);
-          switch (preflight(
+        await _db.transaction(
+          () => _submitIn(
+            submission,
             command,
-            existingReceipt: existing,
-            currentRevision: current,
-          )) {
-            case RespondWith(result: final early):
-              if (early is AlreadyCommitted && clearDraftId != null) {
-                await _deleteDraft(clearDraftId, clearDraftUpdatedAtUtc);
-              }
-              result = early;
-              return;
-            case ProceedWithCommand():
-              break;
-          }
-          final snapshot = await _loadSnapshot(
-            current,
+            planner: planner,
             today: today,
             recordedAtUtc: recordedAtUtc,
-          );
-          final plan = planner(snapshot);
-          final WriteChanges accepted;
-          switch (plan) {
-            case WriteRejected(result: final rejected):
-              result = rejected;
-              return;
-            case final WriteChanges changes:
-              accepted = changes;
-          }
-          final changes = accepted.changes;
-          final next = current.next();
-          base = snapshot;
-          written = changes;
-          await _fault(FaultPoint.beforeWrite, command.id);
-          await _writeChanges(command, changes, snapshot, next);
-          await _invalidate(changes, snapshot);
-          if (clearDraftId != null) {
-            await _deleteDraft(clearDraftId, clearDraftUpdatedAtUtc);
-          }
-          await _fault(FaultPoint.beforeReceipt, command.id);
-          final receipt = CommandReceipt(
-            commandId: command.id,
-            payloadDigest: command.payloadDigest,
-            operationIds: changes.operationIds,
-            resultingRevision: next,
-          );
-          await _writeReceipt(command, receipt, recordedAtUtc);
-          final bumped = await _db.customUpdate(
-            'UPDATE dataset_meta SET ledger_revision = ? '
-            'WHERE singleton = 1 AND ledger_revision = ?',
-            variables: [
-              Variable.withInt(next.value),
-              Variable.withInt(current.value),
-            ],
-            updates: {_db.datasetMeta},
-          );
-          if (bumped != 1) throw const LedgerDataCorrupt('revision');
-          await _fault(FaultPoint.afterReceiptBeforeCommit, command.id);
-          result = Committed(receipt);
-          committed = next;
-        });
+            clearDraftId: clearDraftId,
+            clearDraftUpdatedAtUtc: clearDraftUpdatedAtUtc,
+          ),
+        );
         // Still on the serial queue, right after COMMIT: no queued access
         // (for example an exclusive() write) can run between the commit and
         // the cache advancing, so the cache never hides a later write.
-        final next = committed;
-        if (next != null) {
-          _cache = _failed == null ? _advance(base!, written!, next) : null;
-        }
+        _advanceAfterCommit(submission);
       });
     } on _WriteRejection catch (rejection) {
       // Rolled back; nothing changed.
@@ -508,12 +521,136 @@ class LedgerRepository {
       // The transaction rolled back (or never started): nothing changed.
       return const StorageUnavailable();
     }
-    final revision = committed;
+    await _acknowledge(submission);
+    return submission.result!;
+  }
+
+  /// Runs [body] in one write transaction on the serial queue (004 combined
+  /// payment-and-expense command). [body] may submit one ledger command
+  /// through [LedgerTransaction.submit] and write its own non-ledger
+  /// tables; it must never write ledger tables directly. Throwing from
+  /// [body] rolls everything back; a refusal while writing the ledger
+  /// command surfaces as [LedgerWriteRejected]. A committed ledger command
+  /// advances the cache and is announced only after COMMIT; the caller owns
+  /// the acknowledgement point of the whole transaction.
+  Future<T> transact<T>(
+    Future<T> Function(LedgerTransaction tx) body, {
+    required CalendarDate today,
+    required DateTime recordedAtUtc,
+  }) async {
+    final tx = LedgerTransaction._(this, today, recordedAtUtc);
+    final T value;
+    try {
+      value = await _serial(() async {
+        final result = await _db.transaction(() => body(tx));
+        _advanceAfterCommit(tx._submission);
+        return result;
+      });
+    } on _WriteRejection catch (rejection) {
+      throw LedgerWriteRejected(rejection.result);
+    }
+    await _acknowledge(tx._submission, ackFault: false);
+    return value;
+  }
+
+  /// The in-transaction steps of one command (library documentation),
+  /// shared by [submit] and [LedgerTransaction.submit].
+  Future<void> _submitIn(
+    _Submission out,
+    LedgerCommand command, {
+    required LedgerPlanner planner,
+    required CalendarDate today,
+    required DateTime recordedAtUtc,
+    String? clearDraftId,
+    DateTime? clearDraftUpdatedAtUtc,
+  }) async {
+    out.commandId = command.id;
+    final current = LedgerRevision((await _meta()).ledgerRevision);
+    final existing = await _receipt(command.id);
+    switch (preflight(
+      command,
+      existingReceipt: existing,
+      currentRevision: current,
+    )) {
+      case RespondWith(result: final early):
+        if (early is AlreadyCommitted && clearDraftId != null) {
+          await _deleteDraft(clearDraftId, clearDraftUpdatedAtUtc);
+        }
+        out.result = early;
+        return;
+      case ProceedWithCommand():
+        break;
+    }
+    final snapshot = await _loadSnapshot(
+      current,
+      today: today,
+      recordedAtUtc: recordedAtUtc,
+    );
+    final plan = planner(snapshot);
+    final WriteChanges accepted;
+    switch (plan) {
+      case WriteRejected(result: final rejected):
+        out.result = rejected;
+        return;
+      case final WriteChanges changes:
+        accepted = changes;
+    }
+    final changes = accepted.changes;
+    final next = current.next();
+    out.base = snapshot;
+    out.written = changes;
+    await _fault(FaultPoint.beforeWrite, command.id);
+    await _writeChanges(command, changes, snapshot, next);
+    await _invalidate(changes, snapshot);
+    if (clearDraftId != null) {
+      await _deleteDraft(clearDraftId, clearDraftUpdatedAtUtc);
+    }
+    await _fault(FaultPoint.beforeReceipt, command.id);
+    final receipt = CommandReceipt(
+      commandId: command.id,
+      payloadDigest: command.payloadDigest,
+      operationIds: changes.operationIds,
+      resultingRevision: next,
+    );
+    await _writeReceipt(command, receipt, recordedAtUtc);
+    final bumped = await _db.customUpdate(
+      'UPDATE dataset_meta SET ledger_revision = ? '
+      'WHERE singleton = 1 AND ledger_revision = ?',
+      variables: [
+        Variable.withInt(next.value),
+        Variable.withInt(current.value),
+      ],
+      updates: {_db.datasetMeta},
+    );
+    if (bumped != 1) throw const LedgerDataCorrupt('revision');
+    await _fault(FaultPoint.afterReceiptBeforeCommit, command.id);
+    out.result = Committed(receipt);
+    out.committed = next;
+  }
+
+  /// Advances the decoded-snapshot cache after a COMMIT that included
+  /// [submission]. Runs on the serial queue.
+  void _advanceAfterCommit(_Submission submission) {
+    final next = submission.committed;
+    if (next != null) {
+      _cache = _failed == null
+          ? _advance(submission.base!, submission.written!, next)
+          : null;
+    }
+  }
+
+  /// Announces a committed revision, then passes the acknowledgement point.
+  Future<void> _acknowledge(
+    _Submission submission, {
+    bool ackFault = true,
+  }) async {
+    final revision = submission.committed;
     if (revision != null) {
       if (!_commits.isClosed) _commits.add(revision);
-      await _fault(FaultPoint.afterCommitBeforeAck, command.id);
+      if (ackFault) {
+        await _fault(FaultPoint.afterCommitBeforeAck, submission.commandId!);
+      }
     }
-    return result!;
   }
 
   /// A consistent read of the confirmed ledger.

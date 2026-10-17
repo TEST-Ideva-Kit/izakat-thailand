@@ -178,19 +178,35 @@ DecodedInputs decodeInputs(String encoding) {
       PolicyInputRejected() => throw const FormatException('invalid input'),
     };
   }
-  final issues = [
-    for (final raw in _list(top[3]))
-      () {
-        final fields = _list(raw);
-        return PlanningInputIssue(
-          _enum(PlanningInputIssueCode.values, fields[0]),
-          [for (final s in _list(fields[1])) s! as String],
-        );
-      }(),
-  ];
+  final issues = [for (final raw in _list(top[3])) _issue(raw)];
   return DecodedInputs(input, issues, {
     for (final id in _list(top[4])) AccountId(id! as String),
   });
+}
+
+/// Decodes a stored canonical list of enum names (for example a snapshot's
+/// reason codes). Throws [FormatException] for anything else.
+List<T> decodeEnumList<T extends Enum>(String encoding, List<T> values) {
+  final reader = _Reader(encoding);
+  final items = _list(reader.read());
+  if (!reader.done) throw const FormatException('trailing data');
+  return [for (final item in items) _enum(values, item)];
+}
+
+/// Decodes a stored canonical list of planning input issues. Throws
+/// [FormatException] for anything else.
+List<PlanningInputIssue> decodeIssueList(String encoding) {
+  final reader = _Reader(encoding);
+  final items = _list(reader.read());
+  if (!reader.done) throw const FormatException('trailing data');
+  return [for (final raw in items) _issue(raw)];
+}
+
+PlanningInputIssue _issue(Object? raw) {
+  final fields = _list(raw);
+  return PlanningInputIssue(_enum(PlanningInputIssueCode.values, fields[0]), [
+    for (final s in _list(fields[1])) s! as String,
+  ]);
 }
 
 final class _EnumName {
