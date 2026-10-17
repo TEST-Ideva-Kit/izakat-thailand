@@ -398,6 +398,25 @@ class LedgerQueries {
     return (s.revision, LedgerReplay.of(s.context).balanceAt(accountId, asOf));
   }
 
+  /// The confirmed ledger and the command kind of every receipt, read in
+  /// one transaction at one revision, for the read-only history read model
+  /// (004 T003). Kinds this build does not know are left out. Nothing is
+  /// written.
+  Future<(LedgerSnapshot, Map<CommandId, OperationKind>)> historyRows({
+    required CalendarDate today,
+    required DateTime recordedAtUtc,
+  }) => _repository.readSnapshotWith(
+    (db) async {
+      final names = {for (final k in OperationKind.values) k.name: k};
+      return {
+        for (final row in await db.select(db.commandReceipts).get())
+          CommandId(row.commandId): ?names[row.kind],
+      };
+    },
+    today: today,
+    recordedAtUtc: recordedAtUtc,
+  );
+
   /// The overview at the current revision. The last result per query is
   /// memoized by ledger revision: an overview depends only on the confirmed
   /// ledger at that revision and the query, so a repeated read at the same

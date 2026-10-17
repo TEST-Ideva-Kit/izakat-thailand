@@ -59,6 +59,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - lengths above 2³² bits by arithmetic check.
 
     Done when all vectors pass, the code has no Flutter, IO or network imports and the code comment says it is for integrity and fingerprints only. If the user approves `crypto` (D-11), replace the code behind the same function and keep the tests.
+    - Evidence (2026-10-17, from 004 T009 under D-10): `apps/mobile/lib/core/crypto/sha256.dart` implements this contract (streaming `Sha256`, `sha256`, `sha256Hex`, `sha256Padding`; no imports; documented as for integrity and fingerprints only). `flutter test test/core/sha256_test.dart` 15 passed: NIST empty, `abc`, 448-bit, 896-bit and one million `a`; lengths 0–130 against digests generated once with Python `hashlib` and committed; random chunk splits equal one-shot; length fields above 2³² bits. The shared test lives at `test/core/sha256_test.dart`, not `test/domain/`. See [004 validation/domain.md](../004-zakat-planning/validation/domain.md). Left unchecked here: 005 completion is recorded by the 005 owner (T001 is open).
 
 - [ ] T003 Add schema v2 with capture, attachment, history and provenance tables.
   - Files: `apps/mobile/lib/features/ledger/data/ledger_database.dart`, `apps/mobile/lib/features/ledger/data/migrations.dart`, `apps/mobile/lib/features/ledger/domain/ledger_models.dart`, `apps/mobile/test/fixtures/schema_v1_fixture.dart`, `apps/mobile/test/data/migrations_v2_test.dart`.

@@ -525,6 +525,22 @@ class LedgerRepository {
     return _loadSnapshot(current, today: today, recordedAtUtc: recordedAtUtc);
   });
 
+  /// [readSnapshot] plus [extra] rows read in the same transaction, so both
+  /// belong to one ledger revision. Read-only.
+  Future<(LedgerSnapshot, T)> readSnapshotWith<T>(
+    Future<T> Function(LedgerDatabase db) extra, {
+    required CalendarDate today,
+    required DateTime recordedAtUtc,
+  }) => exclusiveLocal((db) async {
+    final current = LedgerRevision((await _meta()).ledgerRevision);
+    final snapshot = await _loadSnapshot(
+      current,
+      today: today,
+      recordedAtUtc: recordedAtUtc,
+    );
+    return (snapshot, await extra(db));
+  });
+
   Future<LedgerRevision> currentRevision() => exclusiveLocal(
     (_) async => LedgerRevision((await _meta()).ledgerRevision),
   );

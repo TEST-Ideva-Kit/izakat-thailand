@@ -163,7 +163,9 @@ void main() {
   });
 
   group('T012 domain purity and scope', () {
-    final files = Directory('lib/features/zakat')
+    // The 003 domain only; 004 planning code lives beside it in
+    // application/ and has its own purity test.
+    final files = Directory('lib/features/zakat/domain')
         .listSync(recursive: true)
         .whereType<File>()
         .where((f) => f.path.endsWith('.dart'))

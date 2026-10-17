@@ -33,6 +33,7 @@ import '../domain/sales.dart';
 import '../domain/selections.dart';
 import '../domain/templates.dart' as templates;
 import '../domain/transfers.dart';
+import 'ledger_history.dart';
 import 'ledger_views.dart';
 import 'ports.dart';
 
@@ -1686,6 +1687,34 @@ class LedgerService {
             ),
         ];
       }(),
+    );
+  }
+
+  /// The read-only history read model (004 T003): the confirmed ledger up
+  /// to [asOf], read in one transaction and stamped with its ledger
+  /// revision. A future [asOf] is rejected with [ArgumentError]. Nothing is
+  /// written.
+  Future<LedgerHistorySnapshot> readHistorySnapshot({
+    required CalendarDate asOf,
+  }) async {
+    if (asOf.isAfter(_clock.today())) {
+      throw ArgumentError.value(asOf, 'asOf', 'must not be in the future');
+    }
+    final (s, kinds) = await _read(
+      (session) => session.queries.historyRows(
+        today: _clock.today(),
+        recordedAtUtc: _clock.nowUtc(),
+      ),
+    );
+    return LedgerHistorySnapshot.fromLedger(
+      revision: s.revision,
+      asOf: asOf,
+      context: s.context,
+      selections: s.selections,
+      suppliedRates: s.suppliedRates,
+      rateReplacements: s.rateReplacements,
+      rateRetirements: s.rateRetirements,
+      commandKinds: kinds,
     );
   }
 

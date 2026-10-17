@@ -2,7 +2,7 @@
 
 **Feature:** 004-zakat-planning
 **Generated:** 2026-10-17
-**Status:** Not started. All 29 tasks are unchecked. T002 and T025–T027 are deferred device/human gates and T028 is blocked on 005; they stay unchecked in this increment by design. User decisions 2026-10-17: emulators substitute devices; device and human validation is deferred; host tests are required; no new packages.
+**Status:** In progress. T001 and T003–T010 (Phase 1 record and Phase 2 pure planning domain) are checked with host evidence in [validation/prerequisites.md](validation/prerequisites.md) and [validation/domain.md](validation/domain.md) (2026-10-17). T011–T024 and T029 are open. T002 and T025–T027 are deferred device/human gates and T028 is blocked on 005; they stay unchecked in this increment by design. User decisions 2026-10-17: emulators substitute devices; device and human validation is deferred; host tests are required; no new packages.
 
 **Inputs:** [Specification](spec.md), [plan](plan.md), [data model](data-model.md), [contracts](contracts/planning.md), [002 tasks](../002-core-ledger/tasks.md), [003 plan](../003-zakat-policy/plan.md), [003 tasks](../003-zakat-policy/tasks.md), [003 fixtures.json](../003-zakat-policy/policy/fixtures.json), [005 data model](../005-capture-recovery/data-model.md), [constitution](../../.specify/memory/constitution.md).
 
@@ -22,7 +22,7 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
 
 ## Phase 1 — Prerequisites and gates
 
-- [ ] T001 Confirm the 003 domain API and record the prerequisites.
+- [x] T001 Confirm the 003 domain API and record the prerequisites.
   - Files: `specs/004-zakat-planning/validation/prerequisites.md`.
   - Depends: 003 T010–T012 (external). Trace: FR-002, FR-007, FR-024; ACC-14.
   - Verify / done:
@@ -33,6 +33,7 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     5. Run `flutter analyze` and the full `flutter test` as a baseline and record the counts.
 
     Done when the record exists and has no unresolved gap that blocks Phase 2.
+    - Evidence (2026-10-17): [validation/prerequisites.md](validation/prerequisites.md) records the 003 names used, gaps G1–G6 (none blocks Phase 2; G4 fixed by scoping the 003 purity test to `domain/`), schema version 1 with 005 T003 not landed (004 lands as v2), the `PlanningBuild.syntheticPrototype` designation for T013, and the baseline `flutter analyze` clean / `flutter test` 824 passed.
 
 - [ ] T002 [DEFERRED — scholarly gate] Enable non-provisional planning results only under an approved policy version.
   - Files: `apps/mobile/lib/features/zakat/application/planning_availability.dart`, `specs/004-zakat-planning/validation/policy-enablement.md`.
@@ -41,7 +42,7 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
 
 ## Phase 2 — Pure planning domain
 
-- [ ] T003 Add the read-only ledger history read model.
+- [x] T003 Add the read-only ledger history read model.
   - Files: `apps/mobile/lib/features/ledger/application/ledger_history.dart`, `apps/mobile/lib/features/ledger/data/ledger_queries.dart`, `apps/mobile/lib/features/ledger/application/ledger_service.dart`, `apps/mobile/test/data/ledger_history_test.dart`.
   - Depends: T001. Trace: FR-002, FR-003, FR-005, FR-011; ACC-01.
   - Verify / done: On a real encrypted database seeded with the 002 story fixtures, test that `readHistorySnapshot(asOf)`:
@@ -53,8 +54,9 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - makes no write (ledger revision and file hash unchanged).
 
     Done when the tests pass and all 002 host suites stay green.
+    - Evidence (2026-10-17): `flutter test test/data/ledger_history_test.dart` 9 passed on a real encrypted database seeded through `LedgerService`; full host suite 977 passed. `LedgerService.readHistorySnapshot` reads through `LedgerQueries.historyRows` / `LedgerRepository.readSnapshotWith` in one transaction; no schema change. See [validation/domain.md](validation/domain.md).
 
-- [ ] T004 Implement the ledger-to-policy input assembler.
+- [x] T004 Implement the ledger-to-policy input assembler.
   - Files: `apps/mobile/lib/features/zakat/application/policy_input_assembler.dart`, `apps/mobile/lib/features/zakat/application/planning_models.dart`, `apps/mobile/test/zakat/planning_input_test.dart`.
   - Depends: T003. Trace: FR-002, FR-003, FR-005, FR-026; ACC-01; SCO-01–03, FXR-01, INV-01–03, MIX-02–03.
   - Verify / done: Test that:
@@ -68,8 +70,9 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - the output is identical for shuffled input order and IDs.
 
     Done when every case passes and the file imports no Flutter, `dart:io` or network code.
+    - Evidence (2026-10-17): `flutter test test/zakat/planning_input_test.dart` 39 passed, including FX-01–FX-16 and the FX-02, FX-11 and FX-16 variants executed through the 002 history, the assembler and the 003 evaluator, and the application purity check. Design decisions 1–6 in [validation/domain.md](validation/domain.md).
 
-- [ ] T005 Implement benchmark price record rules.
+- [x] T005 Implement benchmark price record rules.
   - Files: `apps/mobile/lib/features/zakat/application/benchmark_records.dart`, `apps/mobile/test/zakat/benchmark_records_test.dart`.
   - Depends: T004. Trace: FR-004, FR-006; ACC-02; NIS-03–06.
   - Verify / done: Test that:
@@ -80,8 +83,9 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - a price dated 30 days before a point applies and one dated 31 days before gives `missingBenchmark`.
 
     Done with exact minor units and no `double`.
+    - Evidence (2026-10-17): `flutter test test/zakat/benchmark_records_test.dart` 25 passed (FX-01 34,000,000; FX-13 34,074,054; 30/31-day window; all fixtures with prices entered as records).
 
-- [ ] T006 Implement start-date assertion rules.
+- [x] T006 Implement start-date assertion rules.
   - Files: `apps/mobile/lib/features/zakat/application/start_assertions.dart`, `apps/mobile/test/zakat/start_assertion_test.dart`.
   - Depends: T005. Trace: FR-009, FR-010; ACC-04; HWL-02, HWL-09, CAL-01–03.
   - Verify / done: Test that:
@@ -95,8 +99,9 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - out-of-range dates give `dateOutOfRange`.
 
     Done when every case passes.
+    - Evidence (2026-10-17): `flutter test test/zakat/start_assertion_test.dart` 12 passed (Hijri 1447-05-29 → 2025-11-20; FX-05 with and without the assertion; FX-06 conflict and withdrawal; range window; `dateOutOfRange`).
 
-- [ ] T007 Compose the planning evaluation, display status and timeline model.
+- [x] T007 Compose the planning evaluation, display status and timeline model.
   - Files: `apps/mobile/lib/features/zakat/application/planning_models.dart`, `apps/mobile/lib/features/zakat/application/policy_evaluator.dart`, `apps/mobile/test/zakat/planning_evaluation_test.dart`.
   - Depends: T006. Trace: FR-006, FR-007, FR-008, FR-026; ACC-03; RES-01–02, HWL-01–08, THR-01.
   - Verify / done: Test that:
@@ -107,8 +112,9 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - FX-06 shows the interruption on 2025-06-15, the new start on 2025-08-01 and no reached old anniversary; FX-10, FX-14, FX-15 and FX-16 show their reasons.
 
     Done when the views match the fixtures and are deterministic.
+    - Evidence (2026-10-17): `flutter test test/zakat/planning_evaluation_test.dart` 16 passed (display rule, label keys and `isCertified == false` on every fixture view, FX-06 timeline, FX-03 task, FX-10/14/15/16 reasons, determinism under shuffles).
 
-- [ ] T008 Implement the anniversary review itemisation.
+- [x] T008 Implement the anniversary review itemisation.
   - Files: `apps/mobile/lib/features/zakat/application/anniversary_review.dart`, `apps/mobile/test/zakat/anniversary_review_test.dart`.
   - Depends: T007. Trace: FR-012, FR-013; ACC-06; HWL-08, PRC-03, INV-02.
   - Verify / done: Test that:
@@ -119,8 +125,9 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - the formula and amount match FX-03 and FX-07 (875,001, rounded).
 
     Done when every case passes and no code path reads today's balance for a past anniversary.
+    - Evidence (2026-10-17): `flutter test test/zakat/anniversary_review_test.dart` 10 passed (FX-03 unchanged by later spending; FX-07 875,001; itemisation; `anniversaryValueUnconfirmed` and its two resolutions; illustrative 1,025,000; later records never change a past review).
 
-- [ ] T009 Implement the snapshot builder, inputs digest and revision causes.
+- [x] T009 Implement the snapshot builder, inputs digest and revision causes.
   - Files: `apps/mobile/lib/features/zakat/application/snapshots.dart`, `apps/mobile/lib/core/crypto/sha256.dart` (only if 005 T002 has not landed), `apps/mobile/test/zakat/snapshot_test.dart`, `apps/mobile/test/core/sha256_test.dart` (same condition).
   - Depends: T008. Trace: FR-014, FR-015, FR-016; ACC-07, ACC-08; RES-03, DEB-04.
   - Verify / done:
@@ -132,8 +139,9 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     6. An unknown policy ID gives `notReevaluable(policyUnknownToBuild)`.
 
     Done when every case passes.
+    - Evidence (2026-10-17): `core/crypto/sha256.dart` did not exist; implemented to the 005 T002 contract (no package, no imports), `flutter test test/core/sha256_test.dart` 15 passed (FIPS 180-4 vectors, lengths 0–130, streaming, >2³² bits). `flutter test test/zakat/snapshot_test.dart` 18 passed (fields, canonical encoding and digest, reproducibility for every fixture, amount kinds, six causes, `policyUnknownToBuild`). Persistence fields (`command_id`, `recorded_at_utc`) belong to T012.
 
-- [ ] T010 Implement payment, ledger link and allocation rules.
+- [x] T010 Implement payment, ledger link and allocation rules.
   - Files: `apps/mobile/lib/features/zakat/application/payments.dart`, `apps/mobile/test/zakat/payments_test.dart`.
   - Depends: T009. Trace: FR-017, FR-018, FR-019; ACC-09; DEB-03–05.
   - Verify / done: Test that:
@@ -146,6 +154,7 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - no text or view field names an outstanding obligation.
 
     Done when every case passes.
+    - Evidence (2026-10-17): `flutter test test/zakat/payments_test.dart` 9 passed (002 rules, `existingExpense` checks, count once through the assembler, voided links, same-currency allocation, advance payments, invariant 8 including negative remaining, no obligation wording). Full host suite 977 passed; `flutter analyze` clean.
 
 ## Phase 3 — Persistence, service and ports
 
