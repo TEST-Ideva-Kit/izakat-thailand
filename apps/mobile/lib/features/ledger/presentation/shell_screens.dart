@@ -16,6 +16,7 @@ abstract final class ShellKeys {
   static const about = ValueKey<String>('shell-about');
   static const primaryAction = ValueKey<String>('shell-primary-action');
   static const resetAction = ValueKey<String>('shell-reset-action');
+  static const restoreAction = ValueKey<String>('shell-restore-action');
   static const notice = ValueKey<String>('shell-notice');
 }
 
@@ -146,11 +147,16 @@ class StorageGate extends StatelessWidget {
     required this.language,
     required this.onAbout,
     required this.openBuilder,
+    this.onRestore,
   });
 
   final StorageViewModel storage;
   final LanguageController language;
   final VoidCallback onAbout;
+
+  /// Opens restore from a backup kept in the app (005); offered on the
+  /// unavailable screen when the dataset could be reset.
+  final VoidCallback? onRestore;
 
   /// Builds the ledger home; called only while a session is open.
   final WidgetBuilder openBuilder;
@@ -174,7 +180,10 @@ class StorageGate extends StatelessWidget {
           key: ObjectKey(storage.openSession),
           child: openBuilder(context),
         ),
-        StorageView.unavailable => _UnavailableView(storage),
+        StorageView.unavailable => _UnavailableView(
+          storage,
+          onRestore: onRestore,
+        ),
         StorageView.deletionPending => _DeletionPendingView(storage),
       };
       return ShellScaffold(
@@ -338,9 +347,10 @@ class _WelcomeView extends StatelessWidget {
 }
 
 class _UnavailableView extends StatelessWidget {
-  const _UnavailableView(this.storage);
+  const _UnavailableView(this.storage, {this.onRestore});
 
   final StorageViewModel storage;
+  final VoidCallback? onRestore;
 
   @override
   Widget build(BuildContext context) {
@@ -376,6 +386,14 @@ class _UnavailableView extends StatelessWidget {
                   ? l10n.removeKeysAction
                   : l10n.resetAction,
             ),
+          ),
+        // Restoring over an unreadable dataset needs the same reset
+        // confirmation, given on the restore screen (005 FR-019).
+        if (actions.resetDataset && onRestore != null)
+          OutlinedButton(
+            key: ShellKeys.restoreAction,
+            onPressed: onRestore,
+            child: Text(l10n.restoreBackupTitle),
           ),
       ],
     );

@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../core/time/effective_date.dart';
+import '../features/capture/adapters/unavailable_image_source.dart';
+import '../features/capture/application/capture_service.dart';
+import '../features/capture/application/ports.dart';
+import '../features/capture/domain/capture_item.dart';
+import '../features/capture/presentation/capture_review_screen.dart';
+import '../features/capture/presentation/inbox_screen.dart';
 import '../features/ledger/application/ledger_service.dart';
 import '../features/ledger/application/ports.dart';
 import '../features/ledger/data/draft_repository.dart';
@@ -32,6 +38,13 @@ import '../features/ledger/presentation/storage_view_model.dart';
 import '../features/ledger/presentation/templates_screen.dart';
 import '../features/ledger/presentation/transfer_screen.dart';
 import '../features/ledger/presentation/untracked_transfer_review.dart';
+import '../features/recovery/adapters/app_private_delivery.dart';
+import '../features/recovery/application/backup_service.dart';
+import '../features/recovery/application/ports.dart';
+import '../features/recovery/application/restore_service.dart';
+import '../features/recovery/data/outbox_store.dart';
+import '../features/recovery/presentation/backup_screen.dart';
+import '../features/recovery/presentation/restore_screen.dart';
 import '../features/zakat/application/planning_service.dart';
 import '../features/zakat/presentation/anniversary_review_screen.dart';
 import '../features/zakat/presentation/benchmark_screen.dart';
@@ -84,6 +97,14 @@ abstract final class AppRoutes {
   static const accountAudit = '/accounts/details';
   static const settings = '/settings';
 
+  // Capture and recovery (005).
+  static const inbox = '/inbox';
+
+  /// Arguments: the [CaptureItemId] to review.
+  static const inboxReview = '/inbox/review';
+  static const backup = '/settings/backup';
+  static const restore = '/settings/restore';
+
   // Zakat planning (004). Every route renders the provisional banner
   // (release-scope rules 6 and 7); no route name uses planning terms.
   static const planningHome = '/zakat-planning';
@@ -118,6 +139,12 @@ final class AppRouter {
     required this.clock,
     required this.editors,
     required this.planning,
+    this.capture,
+    this.imageSource = const UnavailableImageSource(),
+    this.backup,
+    this.restore,
+    this.outbox,
+    this.delivery = const AppPrivateDelivery(),
   });
 
   final StorageViewModel storage;
@@ -126,6 +153,16 @@ final class AppRouter {
   final Clock clock;
   final OpenEditors editors;
   final ZakatPlanningService planning;
+
+  /// The slip inbox (005); its routes fall back home when not wired.
+  final CaptureService? capture;
+  final ImageSourcePort imageSource;
+
+  /// Backup and restore (005); their routes fall back home when not wired.
+  final BackupService? backup;
+  final RestoreService? restore;
+  final OutboxStore? outbox;
+  final ExportDeliveryPort delivery;
 
   /// The screen that edits a draft of this kind.
   Future<String> _draftRoute(String draftId) async {
@@ -223,8 +260,54 @@ final class AppRouter {
         ),
       ),
       AppRoutes.settings => page(
-        (_) => DatasetSettingsScreen(storage: storage),
+        (context) => DatasetSettingsScreen(
+          storage: storage,
+          onBackup: backup == null || outbox == null
+              ? null
+              : () => Navigator.of(context).pushNamed<void>(AppRoutes.backup),
+          onRestore: restore == null
+              ? null
+              : () => Navigator.of(context).pushNamed<void>(AppRoutes.restore),
+        ),
       ),
+      AppRoutes.backup when backup != null && outbox != null => page(
+        (_) =>
+            BackupScreen(backup: backup!, delivery: delivery, outbox: outbox!),
+      ),
+      AppRoutes.restore when restore != null => page(
+        (context) => RestoreScreen(
+          restore: restore!,
+          storage: storage,
+          onBackupFirst: backup == null || outbox == null
+              ? null
+              : () => Navigator.of(context).pushNamed<void>(AppRoutes.backup),
+        ),
+      ),
+      AppRoutes.inbox when capture != null => page(
+        (context) => InboxScreen(
+          capture: capture!,
+          imageSource: imageSource,
+          onReview: (id) =>
+              Navigator.of(context)
+                  .pushNamed<void>(AppRoutes.inboxReview, arguments: id),
+        ),
+      ),
+      AppRoutes.inboxReview
+          when capture != null && settings.arguments is CaptureItemId =>
+        page(
+          (context) => CaptureReviewScreen(
+            capture: capture!,
+            service: service,
+            clock: clock,
+            itemId: settings.arguments! as CaptureItemId,
+            onOpenCapture: (id) =>
+                Navigator.of(context)
+                    .pushNamed<void>(AppRoutes.inboxReview, arguments: id),
+            onOpenEntry: (id) =>
+                Navigator.of(context)
+                    .pushNamed<void>(AppRoutes.operationAudit, arguments: id),
+          ),
+        ),
       AppRoutes.newAccount => page(
         (_) => AccountScreen(service: service, clock: clock),
       ),
@@ -433,6 +516,9 @@ final class AppRouter {
           storage: storage,
           language: language,
           onAbout: () => Navigator.of(context).pushNamed(AppRoutes.about),
+          onRestore: restore == null
+              ? null
+              : () => Navigator.of(context).pushNamed(AppRoutes.restore),
           openBuilder: (context) => OverviewScreen(
             service: service,
             clock: clock,
@@ -457,6 +543,9 @@ final class AppRouter {
                 Navigator.of(context).pushNamed(AppRoutes.settings),
             onZakatPlanning: () =>
                 Navigator.of(context).pushNamed(AppRoutes.planningHome),
+            onInbox: capture == null
+                ? null
+                : () => Navigator.of(context).pushNamed(AppRoutes.inbox),
           ),
         ),
       ),

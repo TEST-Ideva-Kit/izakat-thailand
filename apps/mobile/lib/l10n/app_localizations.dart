@@ -3202,7 +3202,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteDataExplanation.
   ///
   /// In en, this message translates to:
-  /// **'This permanently removes every account, entry, draft and setting this app stored on this device, and its encryption key. It can\'t be undone, and there is no backup to restore from.'**
+  /// **'This permanently removes every account, entry, draft, setting, inbox slip and backup this app stored on this device, and its encryption key. It can\'t be undone.'**
   String get deleteDataExplanation;
 
   /// No description provided for @deleteDataDistinct.
@@ -3214,7 +3214,7 @@ abstract class AppLocalizations {
   /// No description provided for @deletionSeparateCopies.
   ///
   /// In en, this message translates to:
-  /// **'Original photos and files you exported are stored separately and are not removed.'**
+  /// **'Backups or files you exported, copies you shared with other apps or people, and original photos are stored separately and are not deleted.'**
   String get deletionSeparateCopies;
 
   /// No description provided for @deleteDataAction.
@@ -5062,6 +5062,1044 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Advance payment: needs review'**
   String get zakatPlanningAllocationAdvance;
+
+  /// No description provided for @captureInboxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Slip inbox'**
+  String get captureInboxTitle;
+
+  /// No description provided for @captureInboxIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Slips wait here until you check them. Nothing is added to your records until you confirm.'**
+  String get captureInboxIntro;
+
+  /// No description provided for @captureInboxEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No slips in the inbox.'**
+  String get captureInboxEmpty;
+
+  /// No description provided for @captureAddPhotoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add slip from photo'**
+  String get captureAddPhotoAction;
+
+  /// No description provided for @captureEnterManuallyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter manually'**
+  String get captureEnterManuallyAction;
+
+  /// No description provided for @captureImageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding a slip from a photo is not available in this build. You can enter it manually.'**
+  String get captureImageUnavailable;
+
+  /// No description provided for @captureImageCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo was chosen. Nothing was added.'**
+  String get captureImageCancelled;
+
+  /// No description provided for @captureImagePermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'iZakat can\'t open your photos because access was not allowed. You can enter the slip manually.'**
+  String get captureImagePermissionDenied;
+
+  /// No description provided for @captureImagePermissionLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'iZakat can see only some of your photos, and no slip was chosen. You can enter it manually.'**
+  String get captureImagePermissionLimited;
+
+  /// No description provided for @captureImagePermissionRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo access was turned off. Slips already in the inbox are kept. You can enter the slip manually.'**
+  String get captureImagePermissionRevoked;
+
+  /// No description provided for @captureImageTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This image is larger than 15 MB and was not added.'**
+  String get captureImageTooLarge;
+
+  /// No description provided for @captureImageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo couldn\'t be read. Nothing was added.'**
+  String get captureImageFailed;
+
+  /// No description provided for @captureImportEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This image is empty and was not added.'**
+  String get captureImportEmpty;
+
+  /// No description provided for @captureImportUnsupportedType.
+  ///
+  /// In en, this message translates to:
+  /// **'Only JPEG, PNG, HEIC or WebP images can be added.'**
+  String get captureImportUnsupportedType;
+
+  /// No description provided for @captureImportExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'This image is already in the inbox, so that slip was opened.'**
+  String get captureImportExisting;
+
+  /// No description provided for @captureStateAwaitingReview.
+  ///
+  /// In en, this message translates to:
+  /// **'To review'**
+  String get captureStateAwaitingReview;
+
+  /// No description provided for @captureStateConfirming.
+  ///
+  /// In en, this message translates to:
+  /// **'Finishing — completes when your data is available again'**
+  String get captureStateConfirming;
+
+  /// No description provided for @captureStatePosted.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted'**
+  String get captureStatePosted;
+
+  /// No description provided for @captureStateDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismissed'**
+  String get captureStateDismissed;
+
+  /// No description provided for @captureItemLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}'**
+  String captureItemLine(String label, String value);
+
+  /// No description provided for @captureItemPossibleDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible duplicate'**
+  String get captureItemPossibleDuplicate;
+
+  /// No description provided for @captureReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check slip'**
+  String get captureReviewTitle;
+
+  /// No description provided for @captureReviewIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Check each value against the slip. Nothing is posted until you choose what it records, the account and the date, and confirm.'**
+  String get captureReviewIntro;
+
+  /// No description provided for @captureSourceManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered manually, without an image.'**
+  String get captureSourceManual;
+
+  /// No description provided for @captureOcrNotRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Text has not been read from this image yet. Enter the values from the slip.'**
+  String get captureOcrNotRun;
+
+  /// No description provided for @captureOcrRecognized.
+  ///
+  /// In en, this message translates to:
+  /// **'Text was read on this phone. Check every value.'**
+  String get captureOcrRecognized;
+
+  /// No description provided for @captureOcrUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading text from images is not available in this build. Enter the values from the slip.'**
+  String get captureOcrUnavailable;
+
+  /// No description provided for @captureOcrUnsupportedImage.
+  ///
+  /// In en, this message translates to:
+  /// **'This image can\'t be read. Enter the values from the slip.'**
+  String get captureOcrUnsupportedImage;
+
+  /// No description provided for @captureOcrFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the text failed. Enter the values from the slip.'**
+  String get captureOcrFailed;
+
+  /// No description provided for @captureFieldsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Slip values'**
+  String get captureFieldsHeading;
+
+  /// No description provided for @captureFieldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get captureFieldAmount;
+
+  /// No description provided for @captureFieldCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get captureFieldCurrency;
+
+  /// No description provided for @captureFieldCurrencyHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Three-letter code, for example THB'**
+  String get captureFieldCurrencyHelper;
+
+  /// No description provided for @captureFieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get captureFieldDate;
+
+  /// No description provided for @captureFieldTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get captureFieldTime;
+
+  /// No description provided for @captureFieldReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference number'**
+  String get captureFieldReference;
+
+  /// No description provided for @captureFieldCounterparty.
+  ///
+  /// In en, this message translates to:
+  /// **'Other party'**
+  String get captureFieldCounterparty;
+
+  /// No description provided for @captureFieldFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get captureFieldFee;
+
+  /// No description provided for @captureFieldRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read from the slip'**
+  String get captureFieldRead;
+
+  /// No description provided for @captureFieldNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Not read'**
+  String get captureFieldNotRead;
+
+  /// No description provided for @captureFieldAmbiguous.
+  ///
+  /// In en, this message translates to:
+  /// **'Several readings — choose one'**
+  String get captureFieldAmbiguous;
+
+  /// No description provided for @captureFieldUserEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered by you'**
+  String get captureFieldUserEntered;
+
+  /// No description provided for @captureFieldUserCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected by you'**
+  String get captureFieldUserCorrected;
+
+  /// No description provided for @captureFieldOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Read from the slip as {value}'**
+  String captureFieldOriginal(String value);
+
+  /// No description provided for @captureFieldNotReadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type it from the slip'**
+  String get captureFieldNotReadHint;
+
+  /// No description provided for @captureDateHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of the payment'**
+  String get captureDateHeading;
+
+  /// No description provided for @captureDateSlipReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'Readings of the slip date'**
+  String get captureDateSlipReadings;
+
+  /// No description provided for @captureDateOtherHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Or type the date. A Buddhist Era year such as 2569 is accepted. A typed date replaces the slip date.'**
+  String get captureDateOtherHint;
+
+  /// No description provided for @captureDirectionHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'What does this slip record?'**
+  String get captureDirectionHeading;
+
+  /// No description provided for @captureDirectionIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Money received (income)'**
+  String get captureDirectionIncome;
+
+  /// No description provided for @captureDirectionSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Money paid (spending)'**
+  String get captureDirectionSpending;
+
+  /// No description provided for @captureDirectionTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer between my own accounts'**
+  String get captureDirectionTransfer;
+
+  /// No description provided for @captureAccountHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get captureAccountHeading;
+
+  /// No description provided for @captureFromAccountHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'From account'**
+  String get captureFromAccountHeading;
+
+  /// No description provided for @captureToAccountHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'To account'**
+  String get captureToAccountHeading;
+
+  /// No description provided for @captureNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account first.'**
+  String get captureNoAccounts;
+
+  /// No description provided for @captureCategoryHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Category (optional)'**
+  String get captureCategoryHeading;
+
+  /// No description provided for @captureNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get captureNoteLabel;
+
+  /// No description provided for @captureConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm and post'**
+  String get captureConfirmAction;
+
+  /// No description provided for @captureSaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save without posting'**
+  String get captureSaveAction;
+
+  /// No description provided for @captureSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Nothing was posted.'**
+  String get captureSaved;
+
+  /// No description provided for @captureEditRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'A value couldn\'t be saved. Check it and try again.'**
+  String get captureEditRejected;
+
+  /// No description provided for @captureDismissAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get captureDismissAction;
+
+  /// No description provided for @captureDismissTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss this slip?'**
+  String get captureDismissTitle;
+
+  /// No description provided for @captureDismissBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The slip stays in the inbox as dismissed, with its image, so the same image is recognised if you add it again. Nothing in your records changes.'**
+  String get captureDismissBody;
+
+  /// No description provided for @captureDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete slip'**
+  String get captureDeleteAction;
+
+  /// No description provided for @captureDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this slip?'**
+  String get captureDeleteTitle;
+
+  /// No description provided for @captureDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the slip, its image, the text read from it and its fingerprint from iZakat. Nothing in your records changes. The original photo elsewhere on your phone is not deleted.'**
+  String get captureDeleteBody;
+
+  /// No description provided for @captureDeletePostedRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'This slip is linked to an entry. Void the entry in history first.'**
+  String get captureDeletePostedRefused;
+
+  /// No description provided for @captureDeleteConfirmingRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'This slip is still being posted. It can be deleted after that finishes.'**
+  String get captureDeleteConfirmingRefused;
+
+  /// No description provided for @capturePostedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted to your records'**
+  String get capturePostedTitle;
+
+  /// No description provided for @capturePostedCorrections.
+  ///
+  /// In en, this message translates to:
+  /// **'To change it, correct or void the entry in history.'**
+  String get capturePostedCorrections;
+
+  /// No description provided for @captureOpenEntryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the entry'**
+  String get captureOpenEntryAction;
+
+  /// No description provided for @captureDuplicateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible duplicate'**
+  String get captureDuplicateTitle;
+
+  /// No description provided for @captureDuplicateIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'This slip looks like a payment already in iZakat. Nothing was merged or removed.'**
+  String get captureDuplicateIntro;
+
+  /// No description provided for @captureDuplicateAmountDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Same amount and currency, dated within one day'**
+  String get captureDuplicateAmountDate;
+
+  /// No description provided for @captureDuplicateReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Same reference number'**
+  String get captureDuplicateReference;
+
+  /// No description provided for @captureDuplicateOtherSlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Another slip in the inbox'**
+  String get captureDuplicateOtherSlip;
+
+  /// No description provided for @captureDuplicateOtherEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'An entry in your records'**
+  String get captureDuplicateOtherEntry;
+
+  /// No description provided for @captureOpenOtherSlipAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the other slip'**
+  String get captureOpenOtherSlipAction;
+
+  /// No description provided for @captureSeparateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a separate payment'**
+  String get captureSeparateAction;
+
+  /// No description provided for @captureSameAction.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s the same payment'**
+  String get captureSameAction;
+
+  /// No description provided for @captureDuplicateSeparateRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded as a separate payment.'**
+  String get captureDuplicateSeparateRecorded;
+
+  /// No description provided for @captureDuplicateSameRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded as the same payment. You can dismiss this slip.'**
+  String get captureDuplicateSameRecorded;
+
+  /// No description provided for @captureDuplicateDecide.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide on each possible duplicate before posting.'**
+  String get captureDuplicateDecide;
+
+  /// No description provided for @captureIssueNotAwaitingReview.
+  ///
+  /// In en, this message translates to:
+  /// **'This slip can no longer be changed.'**
+  String get captureIssueNotAwaitingReview;
+
+  /// No description provided for @captureIssueDirectionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what the slip records.'**
+  String get captureIssueDirectionRequired;
+
+  /// No description provided for @captureIssueAccountRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the account.'**
+  String get captureIssueAccountRequired;
+
+  /// No description provided for @captureIssueTransferAccountsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose both accounts of the transfer.'**
+  String get captureIssueTransferAccountsRequired;
+
+  /// No description provided for @captureIssueTransferAccountsSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different accounts.'**
+  String get captureIssueTransferAccountsSame;
+
+  /// No description provided for @captureIssueAmountRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the amount.'**
+  String get captureIssueAmountRequired;
+
+  /// No description provided for @captureIssueAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero, with no more decimals than the currency uses.'**
+  String get captureIssueAmountInvalid;
+
+  /// No description provided for @captureIssueCurrencyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the currency.'**
+  String get captureIssueCurrencyRequired;
+
+  /// No description provided for @captureIssueCurrencyUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This currency isn\'t supported.'**
+  String get captureIssueCurrencyUnsupported;
+
+  /// No description provided for @captureIssueDateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose or type the date.'**
+  String get captureIssueDateRequired;
+
+  /// No description provided for @captureIssueDateMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The date doesn\'t match the slip. Choose or type it again.'**
+  String get captureIssueDateMismatch;
+
+  /// No description provided for @capturePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your confirmation is saved and will finish when your data is available again. It will not be posted twice.'**
+  String get capturePending;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted backup'**
+  String get backupTitle;
+
+  /// No description provided for @backupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A backup is a copy of all your records, locked with a backup passphrase you choose.'**
+  String get backupIntro;
+
+  /// No description provided for @backupForgottenWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody, including iZakat, can recover a forgotten backup passphrase. Without it the backup can\'t be opened.'**
+  String get backupForgottenWarning;
+
+  /// No description provided for @backupSeparateFromDeviceLock.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup passphrase is separate from your fingerprint, face unlock and screen lock.'**
+  String get backupSeparateFromDeviceLock;
+
+  /// No description provided for @backupSameInstallLimitation.
+  ///
+  /// In en, this message translates to:
+  /// **'This build keeps backups only inside iZakat on this phone. They don\'t protect you if the phone is lost or reset, or if iZakat is removed, until a save or share option is available.'**
+  String get backupSameInstallLimitation;
+
+  /// No description provided for @backupPolicyRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 12 to 128 characters: letters, digits, spaces, punctuation or Thai. Don\'t start with \"raw:\" or \"x\'\".'**
+  String get backupPolicyRules;
+
+  /// No description provided for @backupPassphraseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup passphrase'**
+  String get backupPassphraseLabel;
+
+  /// No description provided for @backupPassphraseConfirmLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup passphrase again'**
+  String get backupPassphraseConfirmLabel;
+
+  /// No description provided for @backupUnderstand.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand a forgotten backup passphrase can\'t be recovered'**
+  String get backupUnderstand;
+
+  /// No description provided for @backupKeptCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} backups kept on this phone.'**
+  String backupKeptCount(String count, String max);
+
+  /// No description provided for @backupReplaceOldestNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {max} backups are kept. A new backup replaces the oldest one after it is verified.'**
+  String backupReplaceOldestNotice(String max);
+
+  /// No description provided for @backupReplaceOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the oldest backup'**
+  String get backupReplaceOldest;
+
+  /// No description provided for @backupCreateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create encrypted backup'**
+  String get backupCreateAction;
+
+  /// No description provided for @backupStageSnapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Copying your records…'**
+  String get backupStageSnapshot;
+
+  /// No description provided for @backupStageContainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypting…'**
+  String get backupStageContainer;
+
+  /// No description provided for @backupStageVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the backup…'**
+  String get backupStageVerifying;
+
+  /// No description provided for @backupStageDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Finishing…'**
+  String get backupStageDone;
+
+  /// No description provided for @backupCreatedVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup created and verified'**
+  String get backupCreatedVerified;
+
+  /// No description provided for @backupCreatedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {date}'**
+  String backupCreatedAt(String date);
+
+  /// No description provided for @backupCountAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts: {count}'**
+  String backupCountAccounts(String count);
+
+  /// No description provided for @backupCountOperations.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries: {count}'**
+  String backupCountOperations(String count);
+
+  /// No description provided for @backupCountRevisions.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry versions: {count}'**
+  String backupCountRevisions(String count);
+
+  /// No description provided for @backupCountAttachments.
+  ///
+  /// In en, this message translates to:
+  /// **'Slip images: {count}'**
+  String backupCountAttachments(String count);
+
+  /// No description provided for @backupCountCaptureItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox slips: {count}'**
+  String backupCountCaptureItems(String count);
+
+  /// No description provided for @backupCountTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates: {count}'**
+  String backupCountTemplates(String count);
+
+  /// No description provided for @backupCountAssessments.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved estimates: {count}'**
+  String backupCountAssessments(String count);
+
+  /// No description provided for @backupCountPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded payments: {count}'**
+  String backupCountPayments(String count);
+
+  /// No description provided for @backupShareAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save or share'**
+  String get backupShareAction;
+
+  /// No description provided for @deliveryNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Save or share is not available in this build. The backup stays inside iZakat on this phone.'**
+  String get deliveryNotAvailable;
+
+  /// No description provided for @deliveryDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup was handed over.'**
+  String get deliveryDelivered;
+
+  /// No description provided for @deliveryCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved or shared.'**
+  String get deliveryCancelled;
+
+  /// No description provided for @deliveryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving or sharing failed. The backup is still kept in iZakat.'**
+  String get deliveryFailed;
+
+  /// No description provided for @backupIssueTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 12 characters.'**
+  String get backupIssueTooShort;
+
+  /// No description provided for @backupIssueTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at most 128 characters.'**
+  String get backupIssueTooLong;
+
+  /// No description provided for @backupIssueDisallowedCharacter.
+  ///
+  /// In en, this message translates to:
+  /// **'Use only letters, digits, spaces, punctuation or Thai characters, with no emoji or other scripts.'**
+  String get backupIssueDisallowedCharacter;
+
+  /// No description provided for @backupIssueRawKeySyntax.
+  ///
+  /// In en, this message translates to:
+  /// **'A backup passphrase can\'t start with \"raw:\" or \"x\'\".'**
+  String get backupIssueRawKeySyntax;
+
+  /// No description provided for @backupIssueConfirmationMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The two entries don\'t match.'**
+  String get backupIssueConfirmationMismatch;
+
+  /// No description provided for @backupOutcomeCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup was cancelled. Nothing was kept.'**
+  String get backupOutcomeCancelled;
+
+  /// No description provided for @backupOutcomeRetentionLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'{max} backups are already kept. Choose to replace the oldest one.'**
+  String backupOutcomeRetentionLimit(String max);
+
+  /// No description provided for @backupOutcomeStorageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records aren\'t available right now, so no backup was made.'**
+  String get backupOutcomeStorageUnavailable;
+
+  /// No description provided for @backupOutcomeStorageFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough storage for a backup. Nothing was kept.'**
+  String get backupOutcomeStorageFull;
+
+  /// No description provided for @backupOutcomeIoFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup couldn\'t be written. Nothing was kept.'**
+  String get backupOutcomeIoFailure;
+
+  /// No description provided for @backupOutcomeVerificationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup failed its check and was not kept. Try again.'**
+  String get backupOutcomeVerificationFailed;
+
+  /// No description provided for @restoreBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a backup'**
+  String get restoreBackupTitle;
+
+  /// No description provided for @restoreBackupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring replaces all records on this phone with the backup. Nothing is merged.'**
+  String get restoreBackupIntro;
+
+  /// No description provided for @restoreBackupOutboxOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This build can restore only backups kept inside iZakat on this phone.'**
+  String get restoreBackupOutboxOnly;
+
+  /// No description provided for @restoreBackupNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No backups are kept on this phone.'**
+  String get restoreBackupNone;
+
+  /// No description provided for @restoreBackupPassphraseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup passphrase'**
+  String get restoreBackupPassphraseLabel;
+
+  /// No description provided for @restoreBackupCheckAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open backup'**
+  String get restoreBackupCheckAction;
+
+  /// No description provided for @restoreBackupChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the backup…'**
+  String get restoreBackupChecking;
+
+  /// No description provided for @restoreBackupSummaryHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup'**
+  String get restoreBackupSummaryHeading;
+
+  /// No description provided for @restoreBackupAppVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with app version {version}'**
+  String restoreBackupAppVersion(String version);
+
+  /// No description provided for @restoreBackupSchemaVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Data format {version}'**
+  String restoreBackupSchemaVersion(String version);
+
+  /// No description provided for @restoreBackupUnknownRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved estimates made under rules this version doesn\'t know ({ids}) are restored for viewing only.'**
+  String restoreBackupUnknownRules(String ids);
+
+  /// No description provided for @restoreBackupReplaceWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current records on this phone will be replaced by this backup. Nothing is merged.'**
+  String get restoreBackupReplaceWarning;
+
+  /// No description provided for @restoreBackupReplaceUnderstand.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand my current records will be replaced'**
+  String get restoreBackupReplaceUnderstand;
+
+  /// No description provided for @restoreBackupResetWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current records can\'t be read. Restoring removes them and their key, as a reset does.'**
+  String get restoreBackupResetWarning;
+
+  /// No description provided for @restoreBackupResetUnderstand.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand the unreadable records will be removed'**
+  String get restoreBackupResetUnderstand;
+
+  /// No description provided for @restoreBackupFirstAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up current records first'**
+  String get restoreBackupFirstAction;
+
+  /// No description provided for @restoreBackupReplaceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace my current records'**
+  String get restoreBackupReplaceAction;
+
+  /// No description provided for @restoreBackupReplacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring… Keep iZakat open.'**
+  String get restoreBackupReplacing;
+
+  /// No description provided for @restoreBackupCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Records restored from the backup.'**
+  String get restoreBackupCompleted;
+
+  /// No description provided for @restoreBackupChooseOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another backup'**
+  String get restoreBackupChooseOther;
+
+  /// No description provided for @restoreOutcomeDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is damaged or is not an iZakat backup. Nothing changed.'**
+  String get restoreOutcomeDamaged;
+
+  /// No description provided for @restoreOutcomeWrongPassphrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Passphrase incorrect. Nothing changed. You can try again.'**
+  String get restoreOutcomeWrongPassphrase;
+
+  /// No description provided for @restoreOutcomeIncompatibleNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the app to restore this backup. Nothing changed.'**
+  String get restoreOutcomeIncompatibleNewer;
+
+  /// No description provided for @restoreOutcomeIncompatibleOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup is too old for this version of the app. Nothing changed.'**
+  String get restoreOutcomeIncompatibleOlder;
+
+  /// No description provided for @restoreOutcomeIncompatibleFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup uses a format this version can\'t read. Nothing changed.'**
+  String get restoreOutcomeIncompatibleFormat;
+
+  /// No description provided for @restoreOutcomeStorageFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough storage to restore. Nothing changed.'**
+  String get restoreOutcomeStorageFull;
+
+  /// No description provided for @restoreOutcomeIoFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup couldn\'t be read or written. Nothing changed.'**
+  String get restoreOutcomeIoFailure;
+
+  /// No description provided for @restoreRefusalNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the replacement first.'**
+  String get restoreRefusalNotConfirmed;
+
+  /// No description provided for @restoreRefusalResetRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm that the unreadable records will be removed.'**
+  String get restoreRefusalResetRequired;
+
+  /// No description provided for @restoreRefusalIdentityConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'The records on this phone changed. Open the backup again.'**
+  String get restoreRefusalIdentityConflict;
+
+  /// No description provided for @restoreRefusalNotReplaceable.
+  ///
+  /// In en, this message translates to:
+  /// **'The records on this phone can\'t be replaced right now. Use the reset on the start screen instead.'**
+  String get restoreRefusalNotReplaceable;
+
+  /// No description provided for @restoreRefusalCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The restore stopped because iZakat was closed or locked. Nothing changed.'**
+  String get restoreRefusalCancelled;
+
+  /// No description provided for @settingsBackupHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Backups'**
+  String get settingsBackupHeading;
 }
 
 class _AppLocalizationsDelegate

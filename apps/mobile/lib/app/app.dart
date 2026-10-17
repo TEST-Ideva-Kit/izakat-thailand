@@ -43,6 +43,12 @@ class _IzakatAppState extends State<IzakatApp> {
     clock: widget.dependencies.clock,
     editors: widget.dependencies.editors,
     planning: widget.dependencies.planning,
+    capture: widget.dependencies.capture,
+    imageSource: widget.dependencies.imageSource,
+    backup: widget.dependencies.backup,
+    restore: widget.dependencies.restore,
+    outbox: widget.dependencies.outbox,
+    delivery: widget.dependencies.delivery,
   );
   bool _sessionOpen = false;
 

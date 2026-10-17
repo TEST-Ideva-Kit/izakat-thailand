@@ -26,6 +26,7 @@ class PrivateTextField extends StatelessWidget {
     this.enabled,
     this.textInputAction,
     this.maxLength,
+    this.obscureText = false,
   }) : assert(controller == null || initialValue == null);
 
   final TextEditingController? controller;
@@ -43,6 +44,10 @@ class PrivateTextField extends StatelessWidget {
   /// [maxFreeTextLength].
   final int? maxLength;
 
+  /// Hides the text (backup passphrases, 005). An obscured field shows no
+  /// counter, which would reveal its length.
+  final bool obscureText;
+
   int get _limit =>
       maxLength ??
       (keyboardType?.index == TextInputType.number.index
@@ -57,6 +62,7 @@ class PrivateTextField extends StatelessWidget {
     required int? maxLength,
   }) {
     final limit = maxLength;
+    if (obscureText) return null;
     if (limit == null || currentLength < limit * 4 ~/ 5) return null;
     return Text(
       AppLocalizations.of(context)
@@ -77,6 +83,7 @@ class PrivateTextField extends StatelessWidget {
         textInputAction: textInputAction,
         maxLength: _limit,
         buildCounter: _counter,
+        obscureText: obscureText,
         enableIMEPersonalizedLearning: false,
         enableSuggestions: false,
         autocorrect: false,
@@ -92,6 +99,7 @@ class PrivateTextField extends StatelessWidget {
       textInputAction: textInputAction,
       maxLength: _limit,
       buildCounter: _counter,
+      obscureText: obscureText,
       enableIMEPersonalizedLearning: false,
       enableSuggestions: false,
       autocorrect: false,

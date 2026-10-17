@@ -1836,7 +1836,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteDataExplanation =>
-      'This permanently removes every account, entry, draft and setting this app stored on this device, and its encryption key. It can\'t be undone, and there is no backup to restore from.';
+      'This permanently removes every account, entry, draft, setting, inbox slip and backup this app stored on this device, and its encryption key. It can\'t be undone.';
 
   @override
   String get deleteDataDistinct =>
@@ -1844,7 +1844,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deletionSeparateCopies =>
-      'Original photos and files you exported are stored separately and are not removed.';
+      'Backups or files you exported, copies you shared with other apps or people, and original photos are stored separately and are not deleted.';
 
   @override
   String get deleteDataAction => 'Delete all data';
@@ -2977,4 +2977,624 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zakatPlanningAllocationAdvance => 'Advance payment: needs review';
+
+  @override
+  String get captureInboxTitle => 'Slip inbox';
+
+  @override
+  String get captureInboxIntro =>
+      'Slips wait here until you check them. Nothing is added to your records until you confirm.';
+
+  @override
+  String get captureInboxEmpty => 'No slips in the inbox.';
+
+  @override
+  String get captureAddPhotoAction => 'Add slip from photo';
+
+  @override
+  String get captureEnterManuallyAction => 'Enter manually';
+
+  @override
+  String get captureImageUnavailable =>
+      'Adding a slip from a photo is not available in this build. You can enter it manually.';
+
+  @override
+  String get captureImageCancelled => 'No photo was chosen. Nothing was added.';
+
+  @override
+  String get captureImagePermissionDenied =>
+      'iZakat can\'t open your photos because access was not allowed. You can enter the slip manually.';
+
+  @override
+  String get captureImagePermissionLimited =>
+      'iZakat can see only some of your photos, and no slip was chosen. You can enter it manually.';
+
+  @override
+  String get captureImagePermissionRevoked =>
+      'Photo access was turned off. Slips already in the inbox are kept. You can enter the slip manually.';
+
+  @override
+  String get captureImageTooLarge =>
+      'This image is larger than 15 MB and was not added.';
+
+  @override
+  String get captureImageFailed =>
+      'The photo couldn\'t be read. Nothing was added.';
+
+  @override
+  String get captureImportEmpty => 'This image is empty and was not added.';
+
+  @override
+  String get captureImportUnsupportedType =>
+      'Only JPEG, PNG, HEIC or WebP images can be added.';
+
+  @override
+  String get captureImportExisting =>
+      'This image is already in the inbox, so that slip was opened.';
+
+  @override
+  String get captureStateAwaitingReview => 'To review';
+
+  @override
+  String get captureStateConfirming =>
+      'Finishing — completes when your data is available again';
+
+  @override
+  String get captureStatePosted => 'Posted';
+
+  @override
+  String get captureStateDismissed => 'Dismissed';
+
+  @override
+  String captureItemLine(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get captureItemPossibleDuplicate => 'Possible duplicate';
+
+  @override
+  String get captureReviewTitle => 'Check slip';
+
+  @override
+  String get captureReviewIntro =>
+      'Check each value against the slip. Nothing is posted until you choose what it records, the account and the date, and confirm.';
+
+  @override
+  String get captureSourceManual => 'Entered manually, without an image.';
+
+  @override
+  String get captureOcrNotRun =>
+      'Text has not been read from this image yet. Enter the values from the slip.';
+
+  @override
+  String get captureOcrRecognized =>
+      'Text was read on this phone. Check every value.';
+
+  @override
+  String get captureOcrUnavailable =>
+      'Reading text from images is not available in this build. Enter the values from the slip.';
+
+  @override
+  String get captureOcrUnsupportedImage =>
+      'This image can\'t be read. Enter the values from the slip.';
+
+  @override
+  String get captureOcrFailed =>
+      'Reading the text failed. Enter the values from the slip.';
+
+  @override
+  String get captureFieldsHeading => 'Slip values';
+
+  @override
+  String get captureFieldAmount => 'Amount';
+
+  @override
+  String get captureFieldCurrency => 'Currency';
+
+  @override
+  String get captureFieldCurrencyHelper => 'Three-letter code, for example THB';
+
+  @override
+  String get captureFieldDate => 'Date';
+
+  @override
+  String get captureFieldTime => 'Time';
+
+  @override
+  String get captureFieldReference => 'Reference number';
+
+  @override
+  String get captureFieldCounterparty => 'Other party';
+
+  @override
+  String get captureFieldFee => 'Fee';
+
+  @override
+  String get captureFieldRead => 'Read from the slip';
+
+  @override
+  String get captureFieldNotRead => 'Not read';
+
+  @override
+  String get captureFieldAmbiguous => 'Several readings — choose one';
+
+  @override
+  String get captureFieldUserEntered => 'Entered by you';
+
+  @override
+  String get captureFieldUserCorrected => 'Corrected by you';
+
+  @override
+  String captureFieldOriginal(String value) {
+    return 'Read from the slip as $value';
+  }
+
+  @override
+  String get captureFieldNotReadHint => 'Type it from the slip';
+
+  @override
+  String get captureDateHeading => 'Date of the payment';
+
+  @override
+  String get captureDateSlipReadings => 'Readings of the slip date';
+
+  @override
+  String get captureDateOtherHint =>
+      'Or type the date. A Buddhist Era year such as 2569 is accepted. A typed date replaces the slip date.';
+
+  @override
+  String get captureDirectionHeading => 'What does this slip record?';
+
+  @override
+  String get captureDirectionIncome => 'Money received (income)';
+
+  @override
+  String get captureDirectionSpending => 'Money paid (spending)';
+
+  @override
+  String get captureDirectionTransfer => 'Transfer between my own accounts';
+
+  @override
+  String get captureAccountHeading => 'Account';
+
+  @override
+  String get captureFromAccountHeading => 'From account';
+
+  @override
+  String get captureToAccountHeading => 'To account';
+
+  @override
+  String get captureNoAccounts => 'Add an account first.';
+
+  @override
+  String get captureCategoryHeading => 'Category (optional)';
+
+  @override
+  String get captureNoteLabel => 'Note (optional)';
+
+  @override
+  String get captureConfirmAction => 'Confirm and post';
+
+  @override
+  String get captureSaveAction => 'Save without posting';
+
+  @override
+  String get captureSaved => 'Saved. Nothing was posted.';
+
+  @override
+  String get captureEditRejected =>
+      'A value couldn\'t be saved. Check it and try again.';
+
+  @override
+  String get captureDismissAction => 'Dismiss';
+
+  @override
+  String get captureDismissTitle => 'Dismiss this slip?';
+
+  @override
+  String get captureDismissBody =>
+      'The slip stays in the inbox as dismissed, with its image, so the same image is recognised if you add it again. Nothing in your records changes.';
+
+  @override
+  String get captureDeleteAction => 'Delete slip';
+
+  @override
+  String get captureDeleteTitle => 'Delete this slip?';
+
+  @override
+  String get captureDeleteBody =>
+      'This removes the slip, its image, the text read from it and its fingerprint from iZakat. Nothing in your records changes. The original photo elsewhere on your phone is not deleted.';
+
+  @override
+  String get captureDeletePostedRefused =>
+      'This slip is linked to an entry. Void the entry in history first.';
+
+  @override
+  String get captureDeleteConfirmingRefused =>
+      'This slip is still being posted. It can be deleted after that finishes.';
+
+  @override
+  String get capturePostedTitle => 'Posted to your records';
+
+  @override
+  String get capturePostedCorrections =>
+      'To change it, correct or void the entry in history.';
+
+  @override
+  String get captureOpenEntryAction => 'Open the entry';
+
+  @override
+  String get captureDuplicateTitle => 'Possible duplicate';
+
+  @override
+  String get captureDuplicateIntro =>
+      'This slip looks like a payment already in iZakat. Nothing was merged or removed.';
+
+  @override
+  String get captureDuplicateAmountDate =>
+      'Same amount and currency, dated within one day';
+
+  @override
+  String get captureDuplicateReference => 'Same reference number';
+
+  @override
+  String get captureDuplicateOtherSlip => 'Another slip in the inbox';
+
+  @override
+  String get captureDuplicateOtherEntry => 'An entry in your records';
+
+  @override
+  String get captureOpenOtherSlipAction => 'Open the other slip';
+
+  @override
+  String get captureSeparateAction => 'This is a separate payment';
+
+  @override
+  String get captureSameAction => 'It\'s the same payment';
+
+  @override
+  String get captureDuplicateSeparateRecorded =>
+      'Recorded as a separate payment.';
+
+  @override
+  String get captureDuplicateSameRecorded =>
+      'Recorded as the same payment. You can dismiss this slip.';
+
+  @override
+  String get captureDuplicateDecide =>
+      'Decide on each possible duplicate before posting.';
+
+  @override
+  String get captureIssueNotAwaitingReview =>
+      'This slip can no longer be changed.';
+
+  @override
+  String get captureIssueDirectionRequired => 'Choose what the slip records.';
+
+  @override
+  String get captureIssueAccountRequired => 'Choose the account.';
+
+  @override
+  String get captureIssueTransferAccountsRequired =>
+      'Choose both accounts of the transfer.';
+
+  @override
+  String get captureIssueTransferAccountsSame =>
+      'Choose two different accounts.';
+
+  @override
+  String get captureIssueAmountRequired => 'Enter the amount.';
+
+  @override
+  String get captureIssueAmountInvalid =>
+      'Enter an amount above zero, with no more decimals than the currency uses.';
+
+  @override
+  String get captureIssueCurrencyRequired => 'Enter the currency.';
+
+  @override
+  String get captureIssueCurrencyUnsupported =>
+      'This currency isn\'t supported.';
+
+  @override
+  String get captureIssueDateRequired => 'Choose or type the date.';
+
+  @override
+  String get captureIssueDateMismatch =>
+      'The date doesn\'t match the slip. Choose or type it again.';
+
+  @override
+  String get capturePending =>
+      'Your confirmation is saved and will finish when your data is available again. It will not be posted twice.';
+
+  @override
+  String get backupTitle => 'Encrypted backup';
+
+  @override
+  String get backupIntro =>
+      'A backup is a copy of all your records, locked with a backup passphrase you choose.';
+
+  @override
+  String get backupForgottenWarning =>
+      'Nobody, including iZakat, can recover a forgotten backup passphrase. Without it the backup can\'t be opened.';
+
+  @override
+  String get backupSeparateFromDeviceLock =>
+      'The backup passphrase is separate from your fingerprint, face unlock and screen lock.';
+
+  @override
+  String get backupSameInstallLimitation =>
+      'This build keeps backups only inside iZakat on this phone. They don\'t protect you if the phone is lost or reset, or if iZakat is removed, until a save or share option is available.';
+
+  @override
+  String get backupPolicyRules =>
+      'Use 12 to 128 characters: letters, digits, spaces, punctuation or Thai. Don\'t start with \"raw:\" or \"x\'\".';
+
+  @override
+  String get backupPassphraseLabel => 'Backup passphrase';
+
+  @override
+  String get backupPassphraseConfirmLabel => 'Backup passphrase again';
+
+  @override
+  String get backupUnderstand =>
+      'I understand a forgotten backup passphrase can\'t be recovered';
+
+  @override
+  String backupKeptCount(String count, String max) {
+    return '$count of $max backups kept on this phone.';
+  }
+
+  @override
+  String backupReplaceOldestNotice(String max) {
+    return 'Only $max backups are kept. A new backup replaces the oldest one after it is verified.';
+  }
+
+  @override
+  String get backupReplaceOldest => 'Replace the oldest backup';
+
+  @override
+  String get backupCreateAction => 'Create encrypted backup';
+
+  @override
+  String get backupStageSnapshot => 'Copying your records…';
+
+  @override
+  String get backupStageContainer => 'Encrypting…';
+
+  @override
+  String get backupStageVerifying => 'Checking the backup…';
+
+  @override
+  String get backupStageDone => 'Finishing…';
+
+  @override
+  String get backupCreatedVerified => 'Backup created and verified';
+
+  @override
+  String backupCreatedAt(String date) {
+    return 'Created $date';
+  }
+
+  @override
+  String backupCountAccounts(String count) {
+    return 'Accounts: $count';
+  }
+
+  @override
+  String backupCountOperations(String count) {
+    return 'Entries: $count';
+  }
+
+  @override
+  String backupCountRevisions(String count) {
+    return 'Entry versions: $count';
+  }
+
+  @override
+  String backupCountAttachments(String count) {
+    return 'Slip images: $count';
+  }
+
+  @override
+  String backupCountCaptureItems(String count) {
+    return 'Inbox slips: $count';
+  }
+
+  @override
+  String backupCountTemplates(String count) {
+    return 'Templates: $count';
+  }
+
+  @override
+  String backupCountAssessments(String count) {
+    return 'Saved estimates: $count';
+  }
+
+  @override
+  String backupCountPayments(String count) {
+    return 'Recorded payments: $count';
+  }
+
+  @override
+  String get backupShareAction => 'Save or share';
+
+  @override
+  String get deliveryNotAvailable =>
+      'Save or share is not available in this build. The backup stays inside iZakat on this phone.';
+
+  @override
+  String get deliveryDelivered => 'The backup was handed over.';
+
+  @override
+  String get deliveryCancelled => 'Nothing was saved or shared.';
+
+  @override
+  String get deliveryFailed =>
+      'Saving or sharing failed. The backup is still kept in iZakat.';
+
+  @override
+  String get backupIssueTooShort => 'Use at least 12 characters.';
+
+  @override
+  String get backupIssueTooLong => 'Use at most 128 characters.';
+
+  @override
+  String get backupIssueDisallowedCharacter =>
+      'Use only letters, digits, spaces, punctuation or Thai characters, with no emoji or other scripts.';
+
+  @override
+  String get backupIssueRawKeySyntax =>
+      'A backup passphrase can\'t start with \"raw:\" or \"x\'\".';
+
+  @override
+  String get backupIssueConfirmationMismatch => 'The two entries don\'t match.';
+
+  @override
+  String get backupOutcomeCancelled =>
+      'The backup was cancelled. Nothing was kept.';
+
+  @override
+  String backupOutcomeRetentionLimit(String max) {
+    return '$max backups are already kept. Choose to replace the oldest one.';
+  }
+
+  @override
+  String get backupOutcomeStorageUnavailable =>
+      'Your records aren\'t available right now, so no backup was made.';
+
+  @override
+  String get backupOutcomeStorageFull =>
+      'Not enough storage for a backup. Nothing was kept.';
+
+  @override
+  String get backupOutcomeIoFailure =>
+      'The backup couldn\'t be written. Nothing was kept.';
+
+  @override
+  String get backupOutcomeVerificationFailed =>
+      'The backup failed its check and was not kept. Try again.';
+
+  @override
+  String get restoreBackupTitle => 'Restore from a backup';
+
+  @override
+  String get restoreBackupIntro =>
+      'Restoring replaces all records on this phone with the backup. Nothing is merged.';
+
+  @override
+  String get restoreBackupOutboxOnly =>
+      'This build can restore only backups kept inside iZakat on this phone.';
+
+  @override
+  String get restoreBackupNone => 'No backups are kept on this phone.';
+
+  @override
+  String get restoreBackupPassphraseLabel => 'Backup passphrase';
+
+  @override
+  String get restoreBackupCheckAction => 'Open backup';
+
+  @override
+  String get restoreBackupChecking => 'Checking the backup…';
+
+  @override
+  String get restoreBackupSummaryHeading => 'This backup';
+
+  @override
+  String restoreBackupAppVersion(String version) {
+    return 'Made with app version $version';
+  }
+
+  @override
+  String restoreBackupSchemaVersion(String version) {
+    return 'Data format $version';
+  }
+
+  @override
+  String restoreBackupUnknownRules(String ids) {
+    return 'Saved estimates made under rules this version doesn\'t know ($ids) are restored for viewing only.';
+  }
+
+  @override
+  String get restoreBackupReplaceWarning =>
+      'Your current records on this phone will be replaced by this backup. Nothing is merged.';
+
+  @override
+  String get restoreBackupReplaceUnderstand =>
+      'I understand my current records will be replaced';
+
+  @override
+  String get restoreBackupResetWarning =>
+      'Your current records can\'t be read. Restoring removes them and their key, as a reset does.';
+
+  @override
+  String get restoreBackupResetUnderstand =>
+      'I understand the unreadable records will be removed';
+
+  @override
+  String get restoreBackupFirstAction => 'Back up current records first';
+
+  @override
+  String get restoreBackupReplaceAction => 'Replace my current records';
+
+  @override
+  String get restoreBackupReplacing => 'Restoring… Keep iZakat open.';
+
+  @override
+  String get restoreBackupCompleted => 'Records restored from the backup.';
+
+  @override
+  String get restoreBackupChooseOther => 'Choose another backup';
+
+  @override
+  String get restoreOutcomeDamaged =>
+      'This file is damaged or is not an iZakat backup. Nothing changed.';
+
+  @override
+  String get restoreOutcomeWrongPassphrase =>
+      'Passphrase incorrect. Nothing changed. You can try again.';
+
+  @override
+  String get restoreOutcomeIncompatibleNewer =>
+      'Update the app to restore this backup. Nothing changed.';
+
+  @override
+  String get restoreOutcomeIncompatibleOlder =>
+      'This backup is too old for this version of the app. Nothing changed.';
+
+  @override
+  String get restoreOutcomeIncompatibleFormat =>
+      'This backup uses a format this version can\'t read. Nothing changed.';
+
+  @override
+  String get restoreOutcomeStorageFull =>
+      'Not enough storage to restore. Nothing changed.';
+
+  @override
+  String get restoreOutcomeIoFailure =>
+      'The backup couldn\'t be read or written. Nothing changed.';
+
+  @override
+  String get restoreRefusalNotConfirmed => 'Confirm the replacement first.';
+
+  @override
+  String get restoreRefusalResetRequired =>
+      'Confirm that the unreadable records will be removed.';
+
+  @override
+  String get restoreRefusalIdentityConflict =>
+      'The records on this phone changed. Open the backup again.';
+
+  @override
+  String get restoreRefusalNotReplaceable =>
+      'The records on this phone can\'t be replaced right now. Use the reset on the start screen instead.';
+
+  @override
+  String get restoreRefusalCancelled =>
+      'The restore stopped because iZakat was closed or locked. Nothing changed.';
+
+  @override
+  String get settingsBackupHeading => 'Backups';
 }

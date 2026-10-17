@@ -1,9 +1,10 @@
-/// Settings for the local dataset: where the data lives and the explicit,
-/// confirmed deletion of everything this app stored on the device. Deleting
+/// Settings for the local dataset: where the data lives, encrypted backup
+/// and restore (005, offered when wired), and the explicit, confirmed
+/// deletion of everything this app stored on the device. Deleting
 /// is distinct from voiding a record or archiving an account (both keep
 /// history) and from the recovery reset, which is offered without opening
-/// the database on the unavailable screen. Original photos and exported
-/// files are separate and are not removed.
+/// the database on the unavailable screen. Backups or exports saved or
+/// shared elsewhere, and original photos, are separate and are not removed.
 library;
 
 import 'package:flutter/material.dart';
@@ -18,12 +19,25 @@ abstract final class DatasetSettingsKeys {
   static const delete = ValueKey<String>('settings-delete');
   static const understand = ValueKey<String>('settings-delete-understand');
   static const confirm = ValueKey<String>('settings-delete-confirm');
+  static const backup = ValueKey<String>('settings-backup');
+  static const restore = ValueKey<String>('settings-restore');
 }
 
 class DatasetSettingsScreen extends StatelessWidget {
-  const DatasetSettingsScreen({super.key, required this.storage});
+  const DatasetSettingsScreen({
+    super.key,
+    required this.storage,
+    this.onBackup,
+    this.onRestore,
+  });
 
   final StorageViewModel storage;
+
+  /// Opens the encrypted backup screen (005); hidden when not wired.
+  final VoidCallback? onBackup;
+
+  /// Opens the restore screen (005); hidden when not wired.
+  final VoidCallback? onRestore;
 
   Future<void> _delete(BuildContext context) async {
     if (!PrivacyCover.allowsSubmission(context)) return;
@@ -54,6 +68,29 @@ class DatasetSettingsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(l10n.settingsStorage),
+                    if (onBackup != null || onRestore != null) ...[
+                      const SizedBox(height: 24),
+                      SectionHeading(l10n.settingsBackupHeading),
+                      Text(l10n.backupSameInstallLimitation),
+                      if (onBackup case final open?) ...[
+                        const SizedBox(height: 8),
+                        OutlinedButton.icon(
+                          key: DatasetSettingsKeys.backup,
+                          onPressed: storage.busy ? null : open,
+                          icon: const Icon(Icons.lock_outline),
+                          label: Text(l10n.backupCreateAction),
+                        ),
+                      ],
+                      if (onRestore case final open?) ...[
+                        const SizedBox(height: 8),
+                        OutlinedButton.icon(
+                          key: DatasetSettingsKeys.restore,
+                          onPressed: storage.busy ? null : open,
+                          icon: const Icon(Icons.settings_backup_restore),
+                          label: Text(l10n.restoreBackupTitle),
+                        ),
+                      ],
+                    ],
                     const SizedBox(height: 24),
                     SectionHeading(l10n.deleteDataHeading),
                     Text(l10n.deleteDataExplanation),

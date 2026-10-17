@@ -1813,7 +1813,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get deleteDataExplanation =>
-      'การดำเนินการนี้จะลบบัญชี รายการ ฉบับร่าง และการตั้งค่าทั้งหมดที่แอปนี้เก็บไว้ในอุปกรณ์นี้ รวมถึงกุญแจเข้ารหัสอย่างถาวร ย้อนกลับไม่ได้ และไม่มีข้อมูลสำรองให้กู้คืน';
+      'การดำเนินการนี้จะลบบัญชี รายการ ฉบับร่าง การตั้งค่า สลิปในกล่อง และข้อมูลสำรองทั้งหมดที่แอปนี้เก็บไว้ในอุปกรณ์นี้ รวมถึงกุญแจเข้ารหัสอย่างถาวร ย้อนกลับไม่ได้';
 
   @override
   String get deleteDataDistinct =>
@@ -1821,7 +1821,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get deletionSeparateCopies =>
-      'รูปภาพต้นฉบับและไฟล์ที่คุณส่งออกไว้เก็บแยกต่างหากและจะไม่ถูกลบ';
+      'ข้อมูลสำรองหรือไฟล์ที่คุณส่งออก สำเนาที่คุณแชร์ให้แอปหรือบุคคลอื่น และรูปภาพต้นฉบับ เก็บแยกต่างหากและจะไม่ถูกลบ';
 
   @override
   String get deleteDataAction => 'ลบข้อมูลทั้งหมด';
@@ -2946,4 +2946,620 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get zakatPlanningAllocationAdvance => 'จ่ายล่วงหน้า: ต้องตรวจทาน';
+
+  @override
+  String get captureInboxTitle => 'กล่องสลิป';
+
+  @override
+  String get captureInboxIntro =>
+      'สลิปจะรออยู่ที่นี่จนกว่าคุณจะตรวจสอบ ไม่มีสิ่งใดถูกบันทึกลงในรายการของคุณจนกว่าคุณจะยืนยัน';
+
+  @override
+  String get captureInboxEmpty => 'ยังไม่มีสลิปในกล่อง';
+
+  @override
+  String get captureAddPhotoAction => 'เพิ่มสลิปจากรูปภาพ';
+
+  @override
+  String get captureEnterManuallyAction => 'กรอกเอง';
+
+  @override
+  String get captureImageUnavailable =>
+      'การเพิ่มสลิปจากรูปภาพยังไม่มีในรุ่นนี้ คุณกรอกสลิปเองได้';
+
+  @override
+  String get captureImageCancelled =>
+      'ไม่ได้เลือกรูปภาพ จึงไม่มีสิ่งใดถูกเพิ่ม';
+
+  @override
+  String get captureImagePermissionDenied =>
+      'iZakat เปิดรูปภาพไม่ได้เพราะไม่ได้รับอนุญาตให้เข้าถึง คุณกรอกสลิปเองได้';
+
+  @override
+  String get captureImagePermissionLimited =>
+      'iZakat เห็นรูปภาพได้เพียงบางส่วน และไม่ได้เลือกสลิป คุณกรอกสลิปเองได้';
+
+  @override
+  String get captureImagePermissionRevoked =>
+      'การเข้าถึงรูปภาพถูกปิด สลิปที่อยู่ในกล่องแล้วยังเก็บไว้ครบ คุณกรอกสลิปเองได้';
+
+  @override
+  String get captureImageTooLarge => 'รูปภาพนี้ใหญ่เกิน 15 MB จึงไม่ได้เพิ่ม';
+
+  @override
+  String get captureImageFailed => 'อ่านรูปภาพไม่ได้ จึงไม่มีสิ่งใดถูกเพิ่ม';
+
+  @override
+  String get captureImportEmpty => 'รูปภาพนี้ว่างเปล่า จึงไม่ได้เพิ่ม';
+
+  @override
+  String get captureImportUnsupportedType =>
+      'เพิ่มได้เฉพาะรูปภาพ JPEG, PNG, HEIC หรือ WebP';
+
+  @override
+  String get captureImportExisting =>
+      'รูปภาพนี้อยู่ในกล่องแล้ว จึงเปิดสลิปเดิมให้';
+
+  @override
+  String get captureStateAwaitingReview => 'รอตรวจสอบ';
+
+  @override
+  String get captureStateConfirming =>
+      'กำลังบันทึก — จะเสร็จเมื่อข้อมูลของคุณพร้อมใช้งานอีกครั้ง';
+
+  @override
+  String get captureStatePosted => 'บันทึกแล้ว';
+
+  @override
+  String get captureStateDismissed => 'ปัดตกแล้ว';
+
+  @override
+  String captureItemLine(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get captureItemPossibleDuplicate => 'อาจซ้ำกัน';
+
+  @override
+  String get captureReviewTitle => 'ตรวจสอบสลิป';
+
+  @override
+  String get captureReviewIntro =>
+      'ตรวจสอบทุกค่ากับสลิป จะไม่มีการบันทึกจนกว่าคุณจะเลือกประเภท บัญชี และวันที่ แล้วกดยืนยัน';
+
+  @override
+  String get captureSourceManual => 'กรอกเอง ไม่มีรูปภาพ';
+
+  @override
+  String get captureOcrNotRun =>
+      'ยังไม่ได้อ่านข้อความจากรูปภาพนี้ กรอกค่าจากสลิปได้เลย';
+
+  @override
+  String get captureOcrRecognized =>
+      'อ่านข้อความบนโทรศัพท์เครื่องนี้แล้ว โปรดตรวจสอบทุกค่า';
+
+  @override
+  String get captureOcrUnavailable =>
+      'การอ่านข้อความจากรูปภาพยังไม่มีในรุ่นนี้ กรอกค่าจากสลิปได้เลย';
+
+  @override
+  String get captureOcrUnsupportedImage =>
+      'รูปภาพนี้อ่านไม่ได้ กรอกค่าจากสลิปได้เลย';
+
+  @override
+  String get captureOcrFailed => 'อ่านข้อความไม่สำเร็จ กรอกค่าจากสลิปได้เลย';
+
+  @override
+  String get captureFieldsHeading => 'ค่าจากสลิป';
+
+  @override
+  String get captureFieldAmount => 'จำนวนเงิน';
+
+  @override
+  String get captureFieldCurrency => 'สกุลเงิน';
+
+  @override
+  String get captureFieldCurrencyHelper => 'รหัสสามตัวอักษร เช่น THB';
+
+  @override
+  String get captureFieldDate => 'วันที่';
+
+  @override
+  String get captureFieldTime => 'เวลา';
+
+  @override
+  String get captureFieldReference => 'เลขที่รายการ';
+
+  @override
+  String get captureFieldCounterparty => 'คู่รายการ';
+
+  @override
+  String get captureFieldFee => 'ค่าธรรมเนียม';
+
+  @override
+  String get captureFieldRead => 'อ่านจากสลิป';
+
+  @override
+  String get captureFieldNotRead => 'อ่านไม่ได้';
+
+  @override
+  String get captureFieldAmbiguous => 'อ่านได้หลายแบบ — โปรดเลือก';
+
+  @override
+  String get captureFieldUserEntered => 'คุณกรอกเอง';
+
+  @override
+  String get captureFieldUserCorrected => 'คุณแก้ไขแล้ว';
+
+  @override
+  String captureFieldOriginal(String value) {
+    return 'อ่านจากสลิปได้ว่า $value';
+  }
+
+  @override
+  String get captureFieldNotReadHint => 'พิมพ์ตามสลิป';
+
+  @override
+  String get captureDateHeading => 'วันที่ของรายการ';
+
+  @override
+  String get captureDateSlipReadings => 'วันที่ในสลิปอ่านได้ว่า';
+
+  @override
+  String get captureDateOtherHint =>
+      'หรือพิมพ์วันที่เอง ใช้ปีพุทธศักราช เช่น 2569 ได้ วันที่ที่พิมพ์จะใช้แทนวันที่ในสลิป';
+
+  @override
+  String get captureDirectionHeading => 'สลิปนี้เป็นรายการแบบใด';
+
+  @override
+  String get captureDirectionIncome => 'เงินเข้า (รายรับ)';
+
+  @override
+  String get captureDirectionSpending => 'เงินออก (รายจ่าย)';
+
+  @override
+  String get captureDirectionTransfer => 'โอนระหว่างบัญชีของฉันเอง';
+
+  @override
+  String get captureAccountHeading => 'บัญชี';
+
+  @override
+  String get captureFromAccountHeading => 'จากบัญชี';
+
+  @override
+  String get captureToAccountHeading => 'ไปยังบัญชี';
+
+  @override
+  String get captureNoAccounts => 'เพิ่มบัญชีก่อน';
+
+  @override
+  String get captureCategoryHeading => 'หมวดหมู่ (ไม่บังคับ)';
+
+  @override
+  String get captureNoteLabel => 'บันทึกช่วยจำ (ไม่บังคับ)';
+
+  @override
+  String get captureConfirmAction => 'ยืนยันและบันทึก';
+
+  @override
+  String get captureSaveAction => 'บันทึกค่าไว้โดยยังไม่ลงรายการ';
+
+  @override
+  String get captureSaved => 'บันทึกค่าแล้ว ยังไม่มีการลงรายการ';
+
+  @override
+  String get captureEditRejected =>
+      'บันทึกค่าบางค่าไม่ได้ โปรดตรวจสอบแล้วลองอีกครั้ง';
+
+  @override
+  String get captureDismissAction => 'ปัดตก';
+
+  @override
+  String get captureDismissTitle => 'ปัดตกสลิปนี้ไหม';
+
+  @override
+  String get captureDismissBody =>
+      'สลิปจะยังอยู่ในกล่องในสถานะปัดตกพร้อมรูปภาพ เพื่อให้จำรูปเดิมได้หากเพิ่มอีกครั้ง รายการของคุณไม่เปลี่ยนแปลง';
+
+  @override
+  String get captureDeleteAction => 'ลบสลิป';
+
+  @override
+  String get captureDeleteTitle => 'ลบสลิปนี้ไหม';
+
+  @override
+  String get captureDeleteBody =>
+      'การลบจะนำสลิป รูปภาพ ข้อความที่อ่านได้ และลายนิ้วมือของรูปภาพออกจาก iZakat รายการของคุณไม่เปลี่ยนแปลง และรูปภาพต้นฉบับในโทรศัพท์จะไม่ถูกลบ';
+
+  @override
+  String get captureDeletePostedRefused =>
+      'สลิปนี้ผูกกับรายการแล้ว โปรดยกเลิกรายการในประวัติก่อน';
+
+  @override
+  String get captureDeleteConfirmingRefused =>
+      'สลิปนี้ยังบันทึกไม่เสร็จ ลบได้หลังจากบันทึกเสร็จแล้ว';
+
+  @override
+  String get capturePostedTitle => 'บันทึกลงในรายการของคุณแล้ว';
+
+  @override
+  String get capturePostedCorrections =>
+      'หากต้องการเปลี่ยน ให้แก้ไขหรือยกเลิกรายการในประวัติ';
+
+  @override
+  String get captureOpenEntryAction => 'เปิดรายการ';
+
+  @override
+  String get captureDuplicateTitle => 'อาจเป็นรายการซ้ำ';
+
+  @override
+  String get captureDuplicateIntro =>
+      'สลิปนี้คล้ายกับรายการที่มีอยู่แล้วใน iZakat ไม่มีการรวมหรือลบสิ่งใด';
+
+  @override
+  String get captureDuplicateAmountDate =>
+      'จำนวนเงินและสกุลเงินเท่ากัน วันที่ห่างกันไม่เกินหนึ่งวัน';
+
+  @override
+  String get captureDuplicateReference => 'เลขที่รายการเดียวกัน';
+
+  @override
+  String get captureDuplicateOtherSlip => 'สลิปอื่นในกล่อง';
+
+  @override
+  String get captureDuplicateOtherEntry => 'รายการในบันทึกของคุณ';
+
+  @override
+  String get captureOpenOtherSlipAction => 'เปิดสลิปอีกใบ';
+
+  @override
+  String get captureSeparateAction => 'นี่เป็นรายการแยกกัน';
+
+  @override
+  String get captureSameAction => 'เป็นรายการเดียวกัน';
+
+  @override
+  String get captureDuplicateSeparateRecorded =>
+      'บันทึกว่าเป็นรายการแยกกันแล้ว';
+
+  @override
+  String get captureDuplicateSameRecorded =>
+      'บันทึกว่าเป็นรายการเดียวกันแล้ว คุณปัดตกสลิปนี้ได้';
+
+  @override
+  String get captureDuplicateDecide =>
+      'โปรดตัดสินใจเรื่องรายการที่อาจซ้ำทุกรายการก่อนบันทึก';
+
+  @override
+  String get captureIssueNotAwaitingReview => 'สลิปนี้แก้ไขไม่ได้แล้ว';
+
+  @override
+  String get captureIssueDirectionRequired => 'โปรดเลือกประเภทของสลิป';
+
+  @override
+  String get captureIssueAccountRequired => 'โปรดเลือกบัญชี';
+
+  @override
+  String get captureIssueTransferAccountsRequired =>
+      'โปรดเลือกทั้งสองบัญชีของการโอน';
+
+  @override
+  String get captureIssueTransferAccountsSame => 'โปรดเลือกบัญชีที่ต่างกัน';
+
+  @override
+  String get captureIssueAmountRequired => 'โปรดกรอกจำนวนเงิน';
+
+  @override
+  String get captureIssueAmountInvalid =>
+      'โปรดกรอกจำนวนเงินที่มากกว่าศูนย์ และมีทศนิยมไม่เกินที่สกุลเงินใช้';
+
+  @override
+  String get captureIssueCurrencyRequired => 'โปรดกรอกสกุลเงิน';
+
+  @override
+  String get captureIssueCurrencyUnsupported => 'ยังไม่รองรับสกุลเงินนี้';
+
+  @override
+  String get captureIssueDateRequired => 'โปรดเลือกหรือพิมพ์วันที่';
+
+  @override
+  String get captureIssueDateMismatch =>
+      'วันที่ไม่ตรงกับสลิป โปรดเลือกหรือพิมพ์อีกครั้ง';
+
+  @override
+  String get capturePending =>
+      'บันทึกการยืนยันไว้แล้ว และจะทำต่อให้เสร็จเมื่อข้อมูลพร้อมใช้งาน จะไม่มีการบันทึกซ้ำ';
+
+  @override
+  String get backupTitle => 'สำรองข้อมูลแบบเข้ารหัส';
+
+  @override
+  String get backupIntro =>
+      'ข้อมูลสำรองคือสำเนาของรายการทั้งหมดของคุณ ล็อกด้วยวลีรหัสสำรองข้อมูลที่คุณตั้งเอง';
+
+  @override
+  String get backupForgottenWarning =>
+      'ไม่มีใคร รวมถึง iZakat กู้วลีรหัสสำรองข้อมูลที่ลืมได้ หากไม่มีวลีรหัสจะเปิดข้อมูลสำรองไม่ได้';
+
+  @override
+  String get backupSeparateFromDeviceLock =>
+      'วลีรหัสสำรองข้อมูลแยกจากลายนิ้วมือ การปลดล็อกด้วยใบหน้า และการล็อกหน้าจอ';
+
+  @override
+  String get backupSameInstallLimitation =>
+      'รุ่นนี้เก็บข้อมูลสำรองไว้ใน iZakat บนโทรศัพท์เครื่องนี้เท่านั้น จึงยังไม่ช่วยหากโทรศัพท์สูญหาย ถูกรีเซ็ต หรือ iZakat ถูกลบ จนกว่าจะมีตัวเลือกบันทึกหรือแชร์';
+
+  @override
+  String get backupPolicyRules =>
+      'ใช้ 12 ถึง 128 ตัวอักษร: ตัวอักษร ตัวเลข ช่องว่าง เครื่องหมายวรรคตอน หรืออักษรไทย และห้ามขึ้นต้นด้วย \"raw:\" หรือ \"x\'\"';
+
+  @override
+  String get backupPassphraseLabel => 'วลีรหัสสำรองข้อมูล';
+
+  @override
+  String get backupPassphraseConfirmLabel => 'วลีรหัสสำรองข้อมูลอีกครั้ง';
+
+  @override
+  String get backupUnderstand =>
+      'ฉันเข้าใจว่าวลีรหัสสำรองข้อมูลที่ลืมจะกู้คืนไม่ได้';
+
+  @override
+  String backupKeptCount(String count, String max) {
+    return 'เก็บข้อมูลสำรองไว้บนโทรศัพท์เครื่องนี้ $count จาก $max ชุด';
+  }
+
+  @override
+  String backupReplaceOldestNotice(String max) {
+    return 'เก็บข้อมูลสำรองได้เพียง $max ชุด ข้อมูลสำรองใหม่จะแทนชุดที่เก่าที่สุดหลังจากตรวจสอบแล้ว';
+  }
+
+  @override
+  String get backupReplaceOldest => 'แทนที่ข้อมูลสำรองที่เก่าที่สุด';
+
+  @override
+  String get backupCreateAction => 'สร้างข้อมูลสำรองแบบเข้ารหัส';
+
+  @override
+  String get backupStageSnapshot => 'กำลังคัดลอกรายการ…';
+
+  @override
+  String get backupStageContainer => 'กำลังเข้ารหัส…';
+
+  @override
+  String get backupStageVerifying => 'กำลังตรวจสอบข้อมูลสำรอง…';
+
+  @override
+  String get backupStageDone => 'กำลังเสร็จสิ้น…';
+
+  @override
+  String get backupCreatedVerified => 'สร้างและตรวจสอบข้อมูลสำรองแล้ว';
+
+  @override
+  String backupCreatedAt(String date) {
+    return 'สร้างเมื่อ $date';
+  }
+
+  @override
+  String backupCountAccounts(String count) {
+    return 'บัญชี: $count';
+  }
+
+  @override
+  String backupCountOperations(String count) {
+    return 'รายการ: $count';
+  }
+
+  @override
+  String backupCountRevisions(String count) {
+    return 'ฉบับของรายการ: $count';
+  }
+
+  @override
+  String backupCountAttachments(String count) {
+    return 'รูปสลิป: $count';
+  }
+
+  @override
+  String backupCountCaptureItems(String count) {
+    return 'สลิปในกล่อง: $count';
+  }
+
+  @override
+  String backupCountTemplates(String count) {
+    return 'แม่แบบ: $count';
+  }
+
+  @override
+  String backupCountAssessments(String count) {
+    return 'ประมาณการที่บันทึกไว้: $count';
+  }
+
+  @override
+  String backupCountPayments(String count) {
+    return 'การจ่ายที่บันทึกไว้: $count';
+  }
+
+  @override
+  String get backupShareAction => 'บันทึกหรือแชร์';
+
+  @override
+  String get deliveryNotAvailable =>
+      'การบันทึกหรือแชร์ยังไม่มีในรุ่นนี้ ข้อมูลสำรองยังอยู่ใน iZakat บนโทรศัพท์เครื่องนี้';
+
+  @override
+  String get deliveryDelivered => 'ส่งต่อข้อมูลสำรองแล้ว';
+
+  @override
+  String get deliveryCancelled => 'ไม่มีการบันทึกหรือแชร์';
+
+  @override
+  String get deliveryFailed =>
+      'บันทึกหรือแชร์ไม่สำเร็จ ข้อมูลสำรองยังอยู่ใน iZakat';
+
+  @override
+  String get backupIssueTooShort => 'ใช้อย่างน้อย 12 ตัวอักษร';
+
+  @override
+  String get backupIssueTooLong => 'ใช้ไม่เกิน 128 ตัวอักษร';
+
+  @override
+  String get backupIssueDisallowedCharacter =>
+      'ใช้ได้เฉพาะตัวอักษร ตัวเลข ช่องว่าง เครื่องหมายวรรคตอน หรืออักษรไทย ห้ามใช้อีโมจิหรืออักษรภาษาอื่น';
+
+  @override
+  String get backupIssueRawKeySyntax =>
+      'วลีรหัสสำรองข้อมูลห้ามขึ้นต้นด้วย \"raw:\" หรือ \"x\'\"';
+
+  @override
+  String get backupIssueConfirmationMismatch =>
+      'วลีรหัสที่กรอกสองครั้งไม่ตรงกัน';
+
+  @override
+  String get backupOutcomeCancelled =>
+      'ยกเลิกการสำรองข้อมูลแล้ว ไม่มีการเก็บสิ่งใดไว้';
+
+  @override
+  String backupOutcomeRetentionLimit(String max) {
+    return 'มีข้อมูลสำรองครบ $max ชุดแล้ว โปรดเลือกแทนที่ชุดที่เก่าที่สุด';
+  }
+
+  @override
+  String get backupOutcomeStorageUnavailable =>
+      'ขณะนี้ข้อมูลของคุณไม่พร้อมใช้งาน จึงไม่ได้สร้างข้อมูลสำรอง';
+
+  @override
+  String get backupOutcomeStorageFull =>
+      'พื้นที่ไม่พอสำหรับข้อมูลสำรอง ไม่มีการเก็บสิ่งใดไว้';
+
+  @override
+  String get backupOutcomeIoFailure =>
+      'เขียนข้อมูลสำรองไม่ได้ ไม่มีการเก็บสิ่งใดไว้';
+
+  @override
+  String get backupOutcomeVerificationFailed =>
+      'ข้อมูลสำรองไม่ผ่านการตรวจสอบจึงไม่ได้เก็บไว้ โปรดลองอีกครั้ง';
+
+  @override
+  String get restoreBackupTitle => 'กู้คืนจากข้อมูลสำรอง';
+
+  @override
+  String get restoreBackupIntro =>
+      'การกู้คืนจะแทนที่รายการทั้งหมดบนโทรศัพท์เครื่องนี้ด้วยข้อมูลสำรอง ไม่มีการรวมข้อมูล';
+
+  @override
+  String get restoreBackupOutboxOnly =>
+      'รุ่นนี้กู้คืนได้เฉพาะข้อมูลสำรองที่เก็บไว้ใน iZakat บนโทรศัพท์เครื่องนี้';
+
+  @override
+  String get restoreBackupNone => 'ไม่มีข้อมูลสำรองบนโทรศัพท์เครื่องนี้';
+
+  @override
+  String get restoreBackupPassphraseLabel => 'วลีรหัสสำรองข้อมูล';
+
+  @override
+  String get restoreBackupCheckAction => 'เปิดข้อมูลสำรอง';
+
+  @override
+  String get restoreBackupChecking => 'กำลังตรวจสอบข้อมูลสำรอง…';
+
+  @override
+  String get restoreBackupSummaryHeading => 'ข้อมูลสำรองนี้';
+
+  @override
+  String restoreBackupAppVersion(String version) {
+    return 'สร้างด้วยแอปรุ่น $version';
+  }
+
+  @override
+  String restoreBackupSchemaVersion(String version) {
+    return 'รูปแบบข้อมูล $version';
+  }
+
+  @override
+  String restoreBackupUnknownRules(String ids) {
+    return 'ประมาณการที่บันทึกภายใต้กฎที่รุ่นนี้ไม่รู้จัก ($ids) จะกู้คืนไว้ให้ดูได้อย่างเดียว';
+  }
+
+  @override
+  String get restoreBackupReplaceWarning =>
+      'รายการปัจจุบันบนโทรศัพท์เครื่องนี้จะถูกแทนที่ด้วยข้อมูลสำรองนี้ ไม่มีการรวมข้อมูล';
+
+  @override
+  String get restoreBackupReplaceUnderstand =>
+      'ฉันเข้าใจว่ารายการปัจจุบันจะถูกแทนที่';
+
+  @override
+  String get restoreBackupResetWarning =>
+      'รายการปัจจุบันของคุณอ่านไม่ได้ การกู้คืนจะลบรายการเหล่านั้นและกุญแจของมัน เหมือนการรีเซ็ต';
+
+  @override
+  String get restoreBackupResetUnderstand =>
+      'ฉันเข้าใจว่ารายการที่อ่านไม่ได้จะถูกลบ';
+
+  @override
+  String get restoreBackupFirstAction => 'สำรองรายการปัจจุบันก่อน';
+
+  @override
+  String get restoreBackupReplaceAction => 'แทนที่รายการปัจจุบันของฉัน';
+
+  @override
+  String get restoreBackupReplacing => 'กำลังกู้คืน… โปรดเปิด iZakat ไว้';
+
+  @override
+  String get restoreBackupCompleted => 'กู้คืนรายการจากข้อมูลสำรองแล้ว';
+
+  @override
+  String get restoreBackupChooseOther => 'เลือกข้อมูลสำรองอื่น';
+
+  @override
+  String get restoreOutcomeDamaged =>
+      'ไฟล์นี้เสียหายหรือไม่ใช่ข้อมูลสำรองของ iZakat ไม่มีสิ่งใดเปลี่ยนแปลง';
+
+  @override
+  String get restoreOutcomeWrongPassphrase =>
+      'วลีรหัสไม่ถูกต้อง ไม่มีสิ่งใดเปลี่ยนแปลง ลองอีกครั้งได้';
+
+  @override
+  String get restoreOutcomeIncompatibleNewer =>
+      'โปรดอัปเดตแอปเพื่อกู้คืนข้อมูลสำรองนี้ ไม่มีสิ่งใดเปลี่ยนแปลง';
+
+  @override
+  String get restoreOutcomeIncompatibleOlder =>
+      'ข้อมูลสำรองนี้เก่าเกินกว่าที่แอปรุ่นนี้รองรับ ไม่มีสิ่งใดเปลี่ยนแปลง';
+
+  @override
+  String get restoreOutcomeIncompatibleFormat =>
+      'ข้อมูลสำรองนี้ใช้รูปแบบที่แอปรุ่นนี้อ่านไม่ได้ ไม่มีสิ่งใดเปลี่ยนแปลง';
+
+  @override
+  String get restoreOutcomeStorageFull =>
+      'พื้นที่ไม่พอสำหรับการกู้คืน ไม่มีสิ่งใดเปลี่ยนแปลง';
+
+  @override
+  String get restoreOutcomeIoFailure =>
+      'อ่านหรือเขียนข้อมูลสำรองไม่ได้ ไม่มีสิ่งใดเปลี่ยนแปลง';
+
+  @override
+  String get restoreRefusalNotConfirmed => 'โปรดยืนยันการแทนที่ก่อน';
+
+  @override
+  String get restoreRefusalResetRequired =>
+      'โปรดยืนยันว่ารายการที่อ่านไม่ได้จะถูกลบ';
+
+  @override
+  String get restoreRefusalIdentityConflict =>
+      'รายการบนโทรศัพท์เครื่องนี้เปลี่ยนไปแล้ว โปรดเปิดข้อมูลสำรองอีกครั้ง';
+
+  @override
+  String get restoreRefusalNotReplaceable =>
+      'ขณะนี้แทนที่รายการบนโทรศัพท์เครื่องนี้ไม่ได้ โปรดใช้การรีเซ็ตที่หน้าเริ่มต้นแทน';
+
+  @override
+  String get restoreRefusalCancelled =>
+      'การกู้คืนหยุดลงเพราะ iZakat ถูกปิดหรือล็อก ไม่มีสิ่งใดเปลี่ยนแปลง';
+
+  @override
+  String get settingsBackupHeading => 'ข้อมูลสำรอง';
 }

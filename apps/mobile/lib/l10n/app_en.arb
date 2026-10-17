@@ -1133,9 +1133,9 @@
   "settingsTitle": "Settings and data",
   "settingsStorage": "Your data is stored only on this device, encrypted, and excluded from device backups.",
   "deleteDataHeading": "Delete all data on this device",
-  "deleteDataExplanation": "This permanently removes every account, entry, draft and setting this app stored on this device, and its encryption key. It can't be undone, and there is no backup to restore from.",
+  "deleteDataExplanation": "This permanently removes every account, entry, draft, setting, inbox slip and backup this app stored on this device, and its encryption key. It can't be undone.",
   "deleteDataDistinct": "This is not the same as voiding a record or archiving an account, which keep your history.",
-  "deletionSeparateCopies": "Original photos and files you exported are stored separately and are not removed.",
+  "deletionSeparateCopies": "Backups or files you exported, copies you shared with other apps or people, and original photos are stored separately and are not deleted.",
   "deleteDataAction": "Delete all data",
   "deleteDataConfirmTitle": "Delete all data?",
   "deleteDataUnderstand": "I understand this can't be undone",
@@ -1968,5 +1968,303 @@
       }
     }
   },
-  "zakatPlanningAllocationAdvance": "Advance payment: needs review"
+  "zakatPlanningAllocationAdvance": "Advance payment: needs review",
+  "captureInboxTitle": "Slip inbox",
+  "captureInboxIntro": "Slips wait here until you check them. Nothing is added to your records until you confirm.",
+  "captureInboxEmpty": "No slips in the inbox.",
+  "captureAddPhotoAction": "Add slip from photo",
+  "captureEnterManuallyAction": "Enter manually",
+  "captureImageUnavailable": "Adding a slip from a photo is not available in this build. You can enter it manually.",
+  "captureImageCancelled": "No photo was chosen. Nothing was added.",
+  "captureImagePermissionDenied": "iZakat can't open your photos because access was not allowed. You can enter the slip manually.",
+  "captureImagePermissionLimited": "iZakat can see only some of your photos, and no slip was chosen. You can enter it manually.",
+  "captureImagePermissionRevoked": "Photo access was turned off. Slips already in the inbox are kept. You can enter the slip manually.",
+  "captureImageTooLarge": "This image is larger than 15 MB and was not added.",
+  "captureImageFailed": "The photo couldn't be read. Nothing was added.",
+  "captureImportEmpty": "This image is empty and was not added.",
+  "captureImportUnsupportedType": "Only JPEG, PNG, HEIC or WebP images can be added.",
+  "captureImportExisting": "This image is already in the inbox, so that slip was opened.",
+  "captureStateAwaitingReview": "To review",
+  "captureStateConfirming": "Finishing — completes when your data is available again",
+  "captureStatePosted": "Posted",
+  "captureStateDismissed": "Dismissed",
+  "captureItemLine": "{label}: {value}",
+  "@captureItemLine": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "captureItemPossibleDuplicate": "Possible duplicate",
+  "captureReviewTitle": "Check slip",
+  "captureReviewIntro": "Check each value against the slip. Nothing is posted until you choose what it records, the account and the date, and confirm.",
+  "captureSourceManual": "Entered manually, without an image.",
+  "captureOcrNotRun": "Text has not been read from this image yet. Enter the values from the slip.",
+  "captureOcrRecognized": "Text was read on this phone. Check every value.",
+  "captureOcrUnavailable": "Reading text from images is not available in this build. Enter the values from the slip.",
+  "captureOcrUnsupportedImage": "This image can't be read. Enter the values from the slip.",
+  "captureOcrFailed": "Reading the text failed. Enter the values from the slip.",
+  "captureFieldsHeading": "Slip values",
+  "captureFieldAmount": "Amount",
+  "captureFieldCurrency": "Currency",
+  "captureFieldCurrencyHelper": "Three-letter code, for example THB",
+  "captureFieldDate": "Date",
+  "captureFieldTime": "Time",
+  "captureFieldReference": "Reference number",
+  "captureFieldCounterparty": "Other party",
+  "captureFieldFee": "Fee",
+  "captureFieldRead": "Read from the slip",
+  "captureFieldNotRead": "Not read",
+  "captureFieldAmbiguous": "Several readings — choose one",
+  "captureFieldUserEntered": "Entered by you",
+  "captureFieldUserCorrected": "Corrected by you",
+  "captureFieldOriginal": "Read from the slip as {value}",
+  "@captureFieldOriginal": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "captureFieldNotReadHint": "Type it from the slip",
+  "captureDateHeading": "Date of the payment",
+  "captureDateSlipReadings": "Readings of the slip date",
+  "captureDateOtherHint": "Or type the date. A Buddhist Era year such as 2569 is accepted. A typed date replaces the slip date.",
+  "captureDirectionHeading": "What does this slip record?",
+  "captureDirectionIncome": "Money received (income)",
+  "captureDirectionSpending": "Money paid (spending)",
+  "captureDirectionTransfer": "Transfer between my own accounts",
+  "captureAccountHeading": "Account",
+  "captureFromAccountHeading": "From account",
+  "captureToAccountHeading": "To account",
+  "captureNoAccounts": "Add an account first.",
+  "captureCategoryHeading": "Category (optional)",
+  "captureNoteLabel": "Note (optional)",
+  "captureConfirmAction": "Confirm and post",
+  "captureSaveAction": "Save without posting",
+  "captureSaved": "Saved. Nothing was posted.",
+  "captureEditRejected": "A value couldn't be saved. Check it and try again.",
+  "captureDismissAction": "Dismiss",
+  "captureDismissTitle": "Dismiss this slip?",
+  "captureDismissBody": "The slip stays in the inbox as dismissed, with its image, so the same image is recognised if you add it again. Nothing in your records changes.",
+  "captureDeleteAction": "Delete slip",
+  "captureDeleteTitle": "Delete this slip?",
+  "captureDeleteBody": "This removes the slip, its image, the text read from it and its fingerprint from iZakat. Nothing in your records changes. The original photo elsewhere on your phone is not deleted.",
+  "captureDeletePostedRefused": "This slip is linked to an entry. Void the entry in history first.",
+  "captureDeleteConfirmingRefused": "This slip is still being posted. It can be deleted after that finishes.",
+  "capturePostedTitle": "Posted to your records",
+  "capturePostedCorrections": "To change it, correct or void the entry in history.",
+  "captureOpenEntryAction": "Open the entry",
+  "captureDuplicateTitle": "Possible duplicate",
+  "captureDuplicateIntro": "This slip looks like a payment already in iZakat. Nothing was merged or removed.",
+  "captureDuplicateAmountDate": "Same amount and currency, dated within one day",
+  "captureDuplicateReference": "Same reference number",
+  "captureDuplicateOtherSlip": "Another slip in the inbox",
+  "captureDuplicateOtherEntry": "An entry in your records",
+  "captureOpenOtherSlipAction": "Open the other slip",
+  "captureSeparateAction": "This is a separate payment",
+  "captureSameAction": "It's the same payment",
+  "captureDuplicateSeparateRecorded": "Recorded as a separate payment.",
+  "captureDuplicateSameRecorded": "Recorded as the same payment. You can dismiss this slip.",
+  "captureDuplicateDecide": "Decide on each possible duplicate before posting.",
+  "captureIssueNotAwaitingReview": "This slip can no longer be changed.",
+  "captureIssueDirectionRequired": "Choose what the slip records.",
+  "captureIssueAccountRequired": "Choose the account.",
+  "captureIssueTransferAccountsRequired": "Choose both accounts of the transfer.",
+  "captureIssueTransferAccountsSame": "Choose two different accounts.",
+  "captureIssueAmountRequired": "Enter the amount.",
+  "captureIssueAmountInvalid": "Enter an amount above zero, with no more decimals than the currency uses.",
+  "captureIssueCurrencyRequired": "Enter the currency.",
+  "captureIssueCurrencyUnsupported": "This currency isn't supported.",
+  "captureIssueDateRequired": "Choose or type the date.",
+  "captureIssueDateMismatch": "The date doesn't match the slip. Choose or type it again.",
+  "capturePending": "Your confirmation is saved and will finish when your data is available again. It will not be posted twice.",
+  "backupTitle": "Encrypted backup",
+  "backupIntro": "A backup is a copy of all your records, locked with a backup passphrase you choose.",
+  "backupForgottenWarning": "Nobody, including iZakat, can recover a forgotten backup passphrase. Without it the backup can't be opened.",
+  "backupSeparateFromDeviceLock": "The backup passphrase is separate from your fingerprint, face unlock and screen lock.",
+  "backupSameInstallLimitation": "This build keeps backups only inside iZakat on this phone. They don't protect you if the phone is lost or reset, or if iZakat is removed, until a save or share option is available.",
+  "backupPolicyRules": "Use 12 to 128 characters: letters, digits, spaces, punctuation or Thai. Don't start with \"raw:\" or \"x'\".",
+  "backupPassphraseLabel": "Backup passphrase",
+  "backupPassphraseConfirmLabel": "Backup passphrase again",
+  "backupUnderstand": "I understand a forgotten backup passphrase can't be recovered",
+  "backupKeptCount": "{count} of {max} backups kept on this phone.",
+  "@backupKeptCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "backupReplaceOldestNotice": "Only {max} backups are kept. A new backup replaces the oldest one after it is verified.",
+  "@backupReplaceOldestNotice": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "backupReplaceOldest": "Replace the oldest backup",
+  "backupCreateAction": "Create encrypted backup",
+  "backupStageSnapshot": "Copying your records…",
+  "backupStageContainer": "Encrypting…",
+  "backupStageVerifying": "Checking the backup…",
+  "backupStageDone": "Finishing…",
+  "backupCreatedVerified": "Backup created and verified",
+  "backupCreatedAt": "Created {date}",
+  "@backupCreatedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCountAccounts": "Accounts: {count}",
+  "@backupCountAccounts": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCountOperations": "Entries: {count}",
+  "@backupCountOperations": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCountRevisions": "Entry versions: {count}",
+  "@backupCountRevisions": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCountAttachments": "Slip images: {count}",
+  "@backupCountAttachments": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCountCaptureItems": "Inbox slips: {count}",
+  "@backupCountCaptureItems": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCountTemplates": "Templates: {count}",
+  "@backupCountTemplates": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCountAssessments": "Saved estimates: {count}",
+  "@backupCountAssessments": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCountPayments": "Recorded payments: {count}",
+  "@backupCountPayments": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "backupShareAction": "Save or share",
+  "deliveryNotAvailable": "Save or share is not available in this build. The backup stays inside iZakat on this phone.",
+  "deliveryDelivered": "The backup was handed over.",
+  "deliveryCancelled": "Nothing was saved or shared.",
+  "deliveryFailed": "Saving or sharing failed. The backup is still kept in iZakat.",
+  "backupIssueTooShort": "Use at least 12 characters.",
+  "backupIssueTooLong": "Use at most 128 characters.",
+  "backupIssueDisallowedCharacter": "Use only letters, digits, spaces, punctuation or Thai characters, with no emoji or other scripts.",
+  "backupIssueRawKeySyntax": "A backup passphrase can't start with \"raw:\" or \"x'\".",
+  "backupIssueConfirmationMismatch": "The two entries don't match.",
+  "backupOutcomeCancelled": "The backup was cancelled. Nothing was kept.",
+  "backupOutcomeRetentionLimit": "{max} backups are already kept. Choose to replace the oldest one.",
+  "@backupOutcomeRetentionLimit": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "backupOutcomeStorageUnavailable": "Your records aren't available right now, so no backup was made.",
+  "backupOutcomeStorageFull": "Not enough storage for a backup. Nothing was kept.",
+  "backupOutcomeIoFailure": "The backup couldn't be written. Nothing was kept.",
+  "backupOutcomeVerificationFailed": "The backup failed its check and was not kept. Try again.",
+  "restoreBackupTitle": "Restore from a backup",
+  "restoreBackupIntro": "Restoring replaces all records on this phone with the backup. Nothing is merged.",
+  "restoreBackupOutboxOnly": "This build can restore only backups kept inside iZakat on this phone.",
+  "restoreBackupNone": "No backups are kept on this phone.",
+  "restoreBackupPassphraseLabel": "Backup passphrase",
+  "restoreBackupCheckAction": "Open backup",
+  "restoreBackupChecking": "Checking the backup…",
+  "restoreBackupSummaryHeading": "This backup",
+  "restoreBackupAppVersion": "Made with app version {version}",
+  "@restoreBackupAppVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreBackupSchemaVersion": "Data format {version}",
+  "@restoreBackupSchemaVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreBackupUnknownRules": "Saved estimates made under rules this version doesn't know ({ids}) are restored for viewing only.",
+  "@restoreBackupUnknownRules": {
+    "placeholders": {
+      "ids": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreBackupReplaceWarning": "Your current records on this phone will be replaced by this backup. Nothing is merged.",
+  "restoreBackupReplaceUnderstand": "I understand my current records will be replaced",
+  "restoreBackupResetWarning": "Your current records can't be read. Restoring removes them and their key, as a reset does.",
+  "restoreBackupResetUnderstand": "I understand the unreadable records will be removed",
+  "restoreBackupFirstAction": "Back up current records first",
+  "restoreBackupReplaceAction": "Replace my current records",
+  "restoreBackupReplacing": "Restoring… Keep iZakat open.",
+  "restoreBackupCompleted": "Records restored from the backup.",
+  "restoreBackupChooseOther": "Choose another backup",
+  "restoreOutcomeDamaged": "This file is damaged or is not an iZakat backup. Nothing changed.",
+  "restoreOutcomeWrongPassphrase": "Passphrase incorrect. Nothing changed. You can try again.",
+  "restoreOutcomeIncompatibleNewer": "Update the app to restore this backup. Nothing changed.",
+  "restoreOutcomeIncompatibleOlder": "This backup is too old for this version of the app. Nothing changed.",
+  "restoreOutcomeIncompatibleFormat": "This backup uses a format this version can't read. Nothing changed.",
+  "restoreOutcomeStorageFull": "Not enough storage to restore. Nothing changed.",
+  "restoreOutcomeIoFailure": "The backup couldn't be read or written. Nothing changed.",
+  "restoreRefusalNotConfirmed": "Confirm the replacement first.",
+  "restoreRefusalResetRequired": "Confirm that the unreadable records will be removed.",
+  "restoreRefusalIdentityConflict": "The records on this phone changed. Open the backup again.",
+  "restoreRefusalNotReplaceable": "The records on this phone can't be replaced right now. Use the reset on the start screen instead.",
+  "restoreRefusalCancelled": "The restore stopped because iZakat was closed or locked. Nothing changed.",
+  "settingsBackupHeading": "Backups"
 }

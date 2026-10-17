@@ -3,17 +3,36 @@
 /// once and passes it down.
 library;
 
+import '../features/capture/adapters/manual_entry_ocr.dart';
+import '../features/capture/adapters/unavailable_image_source.dart';
+import '../features/capture/application/capture_service.dart';
+import '../features/capture/application/ports.dart';
+import '../features/capture/domain/slip_templates.dart';
 import '../features/ledger/application/ledger_service.dart';
 import '../features/ledger/application/ports.dart';
 import '../features/ledger/presentation/language_controller.dart';
 import '../features/ledger/presentation/open_editors.dart';
+import '../features/recovery/adapters/app_private_delivery.dart';
+import '../features/recovery/adapters/unavailable_document_import.dart';
+import '../features/recovery/application/backup_service.dart';
+import '../features/recovery/application/ports.dart';
+import '../features/recovery/application/restore_service.dart';
+import '../features/recovery/data/backup_history_store.dart';
+import '../features/recovery/data/outbox_store.dart';
+import '../features/recovery/data/restore_stager.dart';
 import '../features/recovery/data/restore_swap.dart';
+import '../features/ledger/data/migrations.dart';
+import '../features/zakat/application/policy_evaluator.dart' show knownPolicies;
 import '../features/zakat/application/planning_availability.dart';
 import '../features/zakat/application/planning_service.dart';
 import '../platform/dataset_bootstrap.dart';
 import '../platform/dataset_deletion.dart';
 import '../platform/key_store.dart';
 import 'storage_lifecycle.dart';
+
+/// The build name and number written into backup manifests. Keep equal to
+/// `version:` in pubspec.yaml (a host test checks it).
+const String appBuildVersion = '1.0.0+1';
 
 final class AppDependencies {
   AppDependencies({
@@ -23,15 +42,29 @@ final class AppDependencies {
     required this.clock,
     required this.editors,
     required this.planning,
+    required this.capture,
+    this.imageSource = const UnavailableImageSource(),
+    this.delivery = const AppPrivateDelivery(),
+    this.documentImport = const UnavailableDocumentImport(),
+    this.backup,
+    this.restore,
+    this.outbox,
   });
 
   /// Everything above the storage lifecycle, built from explicit ports.
+  /// Backup and restore need the dataset directory and key store ([files],
+  /// [keyStore]) and the bootstrap's [swap]; without them they stay
+  /// unwired and their entry points are hidden.
   factory AppDependencies.compose({
     required StorageLifecycle lifecycle,
     required Clock clock,
     required IdGenerator ids,
+    DatasetFileSystem? files,
+    KeyStore? keyStore,
+    RestoreSwap? swap,
   }) {
     final service = LedgerService(store: lifecycle, clock: clock, ids: ids);
+    final recovery = files != null && keyStore != null && swap != null;
     return AppDependencies(
       lifecycle: lifecycle,
       service: service,
@@ -47,6 +80,41 @@ final class AppDependencies {
         ids: ids,
         build: PlanningBuild.syntheticPrototype,
       ),
+      // No OCR engine or image source is approved (005 D-02 to D-04): every
+      // field starts "not read" and the photo button says so.
+      capture: CaptureService(
+        store: lifecycle,
+        ledger: service,
+        ocr: const ManualEntryOcr(),
+        templates: SlipTemplateRegistry.production,
+        clock: clock,
+        ids: ids,
+      ),
+      backup: recovery
+          ? BackupService(
+              store: lifecycle,
+              files: files,
+              keyStore: keyStore,
+              clock: clock,
+              appVersion: appBuildVersion,
+              history: LedgerBackupHistoryLog(lifecycle),
+            )
+          : null,
+      restore: recovery
+          ? RestoreService(
+              host: lifecycle,
+              stager: RestoreStager(
+                datasetDirectory: files.directoryPath,
+                currentSchemaVersion: LedgerMigrationPlan.current.targetVersion,
+                // Saved estimates under these policies stay re-evaluable;
+                // any other ID is reported read-only (004 D-09).
+                knownPolicyIds: knownPolicies.keys.toSet(),
+              ),
+              swap: swap,
+              outbox: OutboxStore(files.directoryPath),
+            )
+          : null,
+      outbox: recovery ? OutboxStore(files.directoryPath) : null,
     );
   }
 
@@ -57,13 +125,14 @@ final class AppDependencies {
     final files = await IoDatasetFileSystem.appPrivate();
     final keyStore = SecureKeyStore();
     final clock = SystemClock(timeZoneId: deviceTimeZoneId(DateTime.now()));
+    final swap = RestoreSwap(files: files, keyStore: keyStore);
     final lifecycle = StorageLifecycle(
       bootstrap: DatasetBootstrap(
         files: files,
         keyStore: keyStore,
         // Resumes an interrupted restore and sweeps transient files before
         // the first normal open (005 T015/T016).
-        maintenance: RestoreSwap(files: files, keyStore: keyStore),
+        maintenance: swap,
       ),
       deletion: DatasetDeletion(files: files, keyStore: keyStore),
       clock: clock,
@@ -72,6 +141,9 @@ final class AppDependencies {
       lifecycle: lifecycle,
       clock: clock,
       ids: SecureIdGenerator(),
+      files: files,
+      keyStore: keyStore,
+      swap: swap,
     );
   }
 
@@ -87,6 +159,26 @@ final class AppDependencies {
 
   /// The Zakat planning service on the same dataset (004).
   final ZakatPlanningService planning;
+
+  /// The slip inbox (005) with the manual-entry OCR placeholder.
+  final CaptureService capture;
+
+  /// The photo picker port; unavailable until an adapter is approved.
+  final ImageSourcePort imageSource;
+
+  /// Hands backups out of the app; not available in this build.
+  final ExportDeliveryPort delivery;
+
+  /// Imports a backup file; not available in this build, so restore offers
+  /// only backups kept in the app (same-install limitation).
+  final DocumentImportPort documentImport;
+
+  /// Encrypted backup and restore (005); null when not wired.
+  final BackupService? backup;
+  final RestoreService? restore;
+
+  /// The app-private backup outbox; null when recovery is not wired.
+  final OutboxStore? outbox;
 }
 
 /// The device-reported time-zone name. Dart exposes no IANA identifier

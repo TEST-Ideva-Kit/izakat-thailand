@@ -41,6 +41,31 @@ void main() {
     expect(offenders, isEmpty);
   });
 
+  testWidgets('an obscured PrivateTextField hides its text and shows no '
+      'length counter (005 backup passphrases)', (tester) async {
+    final controller = TextEditingController(text: 'x' * 127);
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Material(
+          child: PrivateTextField(
+            controller: controller,
+            obscureText: true,
+            maxLength: 128,
+          ),
+        ),
+      ),
+    );
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.obscureText, isTrue);
+    expect(field.enableSuggestions, isFalse);
+    expect(field.autocorrect, isFalse);
+    expect(field.enableIMEPersonalizedLearning, isFalse);
+    expect(find.textContaining('127'), findsNothing);
+  });
+
   for (final initial in [null, 'Synthetic']) {
     testWidgets('PrivateTextField turns off learning, suggestions and '
         'autocorrect (${initial == null ? 'controller' : 'initial'})', (

@@ -180,5 +180,5 @@ Test support: `RecoveryHarness.stager` passes the build's `knownPolicies` as kno
 - Device and emulator force-stop at each backup and swap step, and emulator KDF timing (T018, deferred).
 - ~~Capture items and attachments in the fixture, persistent `backup_history`, and the `restore_provenance` row.~~ Covered on 2026-10-18 by the schema v3 step: `test/data/restore_capture_test.dart`, 4/4. See [capture-persistence.md](capture-persistence.md#t013t015-carry-overs).
 - The 004 payment and assessment report adapters (T022). Their backup half is done above: 004 tables are in the round trip and their policy IDs in the manifest.
-- Production restore wiring (T017) must pass the build's known policy IDs to `RestoreStager` (`knownPolicies` keys). Otherwise every saved policy is reported as unknown.
-- The deletion wording (T017).
+- ~~Production restore wiring (T017) must pass the build's known policy IDs to `RestoreStager` (`knownPolicies` keys).~~ Done on 2026-10-18 in `AppDependencies.compose`, with a host test. See [presentation.md](presentation.md).
+- ~~The deletion wording (T017).~~ Done on 2026-10-18. See [presentation.md](presentation.md).

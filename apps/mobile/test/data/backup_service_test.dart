@@ -269,6 +269,31 @@ void main() {
     expect((await h.lifecycle.foreground()).phase, StoragePhase.open);
   });
 
+  for (final step in ['snapshot', 'payload', 'container', 'verify']) {
+    test('a user cancel seen after $step (T017) gives cancelled, lists '
+        'nothing and keeps the session open', () async {
+      final h = await open();
+      addTearDown(h.dispose);
+      final dumpBefore = await h.dumpLive();
+      var cancelled = false;
+      final key = newPassphraseKey();
+      final result = await h
+          .backupService(
+            onStep: (s) async {
+              if (s == step) cancelled = true;
+            },
+          )
+          .createBackup(key, isCancelled: () => cancelled);
+      key.dispose();
+      expect(result.outcome, BackupOutcome.cancelled);
+      expect(await h.outbox.list(), isEmpty);
+      expect(h.listUnder('outbox'), isEmpty);
+      expect(h.listUnder('staging'), isEmpty);
+      expect(h.lifecycle.status.phase, StoragePhase.open);
+      expect(await h.dumpLive(), dumpBefore);
+    });
+  }
+
   group('termination after each step', () {
     for (final step in backupSteps) {
       test('killed after $step: live unchanged, no .part listed, the launch '

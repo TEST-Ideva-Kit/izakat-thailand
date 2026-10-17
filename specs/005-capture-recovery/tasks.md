@@ -2,7 +2,7 @@
 
 **Feature:** 005-capture-recovery  
 **Generated:** 2026-10-17  
-**Status:** In progress. T001–T009, T012–T016 and T020 are complete (host only); 16 tasks are unchecked. No dependency is installed or approved by this document.
+**Status:** In progress. T001–T010, T012–T017 and T020 are complete (host only); 14 tasks are unchecked. No dependency is installed or approved by this document.
 
 **Inputs:**
 
@@ -232,7 +232,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 
     Own-account transfer slips post with `TransferPayload.entrySource = slip`; existing transfer digests are unchanged. Details: `validation/capture-persistence.md`.
 
-- [ ] T010 [US1] Build the inbox and review screens.
+- [x] T010 [US1] Build the inbox and review screens.
   - Files: `apps/mobile/lib/features/capture/presentation/inbox_screen.dart`, `apps/mobile/lib/features/capture/presentation/capture_review_screen.dart`, `apps/mobile/lib/l10n/app_en.arb`, `apps/mobile/lib/l10n/app_th.arb`, `apps/mobile/test/presentation/capture_test.dart`.
   - Depends: T009. Trace: FR-001, FR-003, FR-004, FR-006, FR-007, FR-008, FR-026; ACC-01, ACC-02, ACC-03, ACC-04.
   - Verify / done: write widget tests first. They cover:
@@ -247,6 +247,17 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - semantics labels and large-text layout in both languages.
 
     Done with no hardcoded strings and no auto-posting.
+  - Evidence (2026-10-18): **host only**; emulator runs (T011) and screen-reader/native Thai review (T025) are deferred. Test-first: `test/presentation/capture_test.dart` first failed to load (no screens), then passed 15/15 over the real `CaptureService` and `LedgerService` (in-memory ledger, `FakeOcr`, `FakeImageSource`), each case in English and Thai:
+    - every field of a manual candidate reads "Not read" with an icon, never `0`;
+    - no direction or account is preselected, and confirming without them names each missing choice and posts nothing;
+    - a slip's `17 ต.ค. 69` offers its BE and CE readings for an explicit choice, and a typed `17/10/2569` goes through the 002 date-confirmation flow;
+    - a second image of the same payment shows the duplicate banner with a link to the other slip and blocks posting until "This is a separate payment";
+    - dismiss and delete have distinct wording and effects, with the ledger unchanged;
+    - a posted item links to its ledger entry;
+    - all seven image-source outcomes have their own message and keep "Enter manually"; with `UnavailableImageSource`, "Add slip from photo" says it is not available in this build;
+    - text scale 2.0, semantics labels and the tap-target guidelines pass.
+
+    Manual entry posts one `slip` operation end to end, and a corrected amount posts the corrected value labelled "Corrected by you". `release_scope_test` passes on the new keys. Full host suite: 1582/1582. `flutter analyze` is clean. Details: `validation/presentation.md`; Thai sheet: `validation/thai-string-review.md`.
 
 - [ ] T011 [US1] **Deferred** — Verify the capture stories on emulators.
   - Files: `apps/mobile/integration_test/capture_inbox_test.dart`, `specs/005-capture-recovery/validation/capture.md`.
@@ -396,7 +407,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 
     **The deletion wording is carried to T017** (ARB/UI out of scope here). Full host suite: 1275/1275. `flutter analyze` is clean, and `dart format` changed 0 files. Details: `validation/backup-restore.md`.
 
-- [ ] T017 [US3] Build the backup and restore screens.
+- [x] T017 [US3] Build the backup and restore screens.
   - Files: `apps/mobile/lib/features/recovery/presentation/backup_screen.dart`, `apps/mobile/lib/features/recovery/presentation/restore_screen.dart`, `apps/mobile/lib/features/ledger/presentation/dataset_settings_screen.dart`, `apps/mobile/lib/l10n/app_en.arb`, `apps/mobile/lib/l10n/app_th.arb`, `apps/mobile/test/presentation/recovery_test.dart`.
   - Depends: T016. Trace: FR-012, FR-014, FR-015, FR-016, FR-017, FR-019, FR-026; ACC-05, ACC-06, ACC-07, ACC-08.
   - Verify / done: write widget tests first. They cover:
@@ -410,6 +421,19 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - the unavailable-dataset path, which requires reset confirmation;
     - Thai/English, semantics and large text;
     - carried from T016: deletion text mentions exported files, shared copies and original photos.
+  - Evidence (2026-10-18): **host only**; emulator force-stop runs (T018), screen-reader/native Thai review (T025) and the `FLAG_SECURE` check (T024) are deferred. Test-first: `test/presentation/recovery_test.dart` first failed to load (no screens), then passed 24/24 over real SQLite3MultipleCiphers files, each case in English and Thai:
+    - the passphrase is entered twice; too short, mismatch, raw-key prefix and emoji each have a message; "cannot be recovered" and "separate from biometrics" are shown first;
+    - both fields are obscured `PrivateTextField`s with no suggestions, autocorrect, learning or counter, and are cleared after every attempt;
+    - progress is shown, and cancel gives "cancelled" with nothing listed (new `createBackup(isCancelled:)`, +4 cases in `backup_service_test`, 17/17);
+    - "Created and verified" shows the date and counts only, and history records `verified`;
+    - the same-install limitation is stated, and "Save or share" reports not available in this build;
+    - with three backups kept, a new one needs "Replace the oldest backup";
+    - restore from an outbox entry: wrong passphrase, raw-key prefix and a foreign file each give their message with the live dump unchanged; a valid backup shows its summary, offers "Back up current records first" and replaces only after the explicit confirmation;
+    - over an unavailable dataset the reset confirmation is required too;
+    - text scale 2.0, semantics labels and the tap-target guidelines pass;
+    - the T016 deletion wording names exported files, shared copies and original photos.
+
+    Production wiring passes `knownPolicies` keys to `RestoreStager`: a saved estimate under `provisional-2026.1` stages through the composed service with no unknown IDs. Full host suite: 1582/1582. `flutter analyze` is clean. Details: `validation/presentation.md`.
 
 - [ ] T018 [US4] **Deferred** — Verify backup and restore on emulators with force-stop at each step.
   - Files: `apps/mobile/integration_test/backup_restore_test.dart`, `specs/005-capture-recovery/validation/recovery.md`.

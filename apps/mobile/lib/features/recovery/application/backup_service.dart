@@ -177,10 +177,14 @@ class BackupService {
   /// Creates a verified backup under [key], which stays owned by the
   /// caller. [replaceOldest] is the user's confirmation to remove the
   /// oldest of [maxVerifiedBackups] containers once the new one is verified.
+  /// [isCancelled] is the user's cancel: checked at every step boundary
+  /// before the rename, like backgrounding, it gives
+  /// [BackupOutcome.cancelled] and removes the work files.
   Future<BackupResult> createBackup(
     PassphraseKey key, {
     bool replaceOldest = false,
     void Function(BackupStage stage)? onProgress,
+    bool Function()? isCancelled,
   }) async {
     final createdAt = _clock.nowUtc().toUtc();
     final session = _store.session;
@@ -240,7 +244,7 @@ class BackupService {
         throw _Stop(_fromRecovery(written.failure!));
       }
       await _step('payload');
-      _continueWhileOpen(session);
+      _continueWhileOpen(session, isCancelled);
 
       onProgress?.call(BackupStage.container);
       await writeContainer(
@@ -251,12 +255,12 @@ class BackupService {
       );
       await OutboxStore.deleteWorkFile(payloadPath);
       await _step('container');
-      _continueWhileOpen(session);
+      _continueWhileOpen(session, isCancelled);
 
       onProgress?.call(BackupStage.verifying);
       await _verify(containerPath, key, manifest);
       await _step('verify');
-      _continueWhileOpen(session);
+      _continueWhileOpen(session, isCancelled);
 
       final name = await _outbox.finalize(containerPath, createdAt);
       await _step('rename');
@@ -331,8 +335,10 @@ class BackupService {
     }
   }
 
-  void _continueWhileOpen(LedgerSession session) {
-    if (!session.isOpen || !identical(_store.session, session)) {
+  void _continueWhileOpen(LedgerSession session, bool Function()? cancelled) {
+    if (!session.isOpen ||
+        !identical(_store.session, session) ||
+        (cancelled?.call() ?? false)) {
       throw const _Stop(BackupOutcome.cancelled);
     }
   }
