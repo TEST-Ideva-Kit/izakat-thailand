@@ -21,7 +21,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get noCalculationNotice =>
-      'ต้นแบบนี้บันทึกเฉพาะจำนวนเงินที่คุณกรอก ไม่ได้คำนวณซะกาต และไม่ได้ตัดสินว่าทรัพย์สินใดต้องจ่ายซะกาต';
+      'หน้าบัญชีเงินบันทึกเฉพาะสิ่งที่คุณกรอก การวางแผนซะกาตเป็นเพียงการประมาณการชั่วคราว และไม่ได้ตัดสินว่าทรัพย์สินใดต้องจ่ายซะกาต';
 
   @override
   String get localStorageNotice =>
@@ -1889,4 +1889,1061 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get correctionMaybeSaved =>
       'ยืนยันการบันทึกไม่ได้ จึงอาจบันทึกไปแล้ว โปรดตรวจสอบประวัติของรายการ หรือลองอีกครั้ง ระบบจะไม่บันทึกซ้ำ';
+
+  @override
+  String get zakatPlanningEntryTitle => 'วางแผนซะกาต';
+
+  @override
+  String get zakatPlanningEntrySubtitle =>
+      'ประมาณการชั่วคราวจากจำนวนเงินที่คุณเลือก';
+
+  @override
+  String get zakatPlanningTitle => 'วางแผนซะกาต';
+
+  @override
+  String get zakatPlanningBannerTitle => 'ชั่วคราว · นโยบายที่ยังไม่อนุมัติ';
+
+  @override
+  String get zakatPlanningSelectedScopeLabel =>
+      'อิงจากทรัพย์สินและจำนวนเงินที่คุณเลือก';
+
+  @override
+  String get zakatPlanningProvisionalLabel =>
+      'ประมาณการเพื่อการวางแผนแบบชั่วคราว — ไม่ใช่คำวินิจฉัยทางศาสนา และไม่ใช่ภาระที่ได้รับการรับรอง';
+
+  @override
+  String zakatPlanningUnapprovedPolicyLabel(String policyId) {
+    return 'นโยบาย $policyId: ยังไม่ได้รับการอนุมัติจากผู้ทรงคุณวุฒิในมัซฮับชาฟิอี';
+  }
+
+  @override
+  String get zakatPlanningDisabledExplanation =>
+      'การวางแผนซะกาตปิดอยู่ในรุ่นนี้ เพราะนโยบายยังไม่ได้รับการอนุมัติจากผู้ทรงคุณวุฒิในมัซฮับชาฟิอี บัญชีเงินของคุณยังใช้งานได้ตามปกติ';
+
+  @override
+  String zakatPlanningUnavailable(String code) {
+    return 'ขณะนี้ใช้การวางแผนซะกาตไม่ได้ (รหัส: $code) บัญชีเงินของคุณยังใช้งานได้ตามปกติ';
+  }
+
+  @override
+  String get zakatPlanningUpdating => 'กำลังปรับปรุงตามบันทึกล่าสุดของคุณ…';
+
+  @override
+  String zakatPlanningAsOf(String date) {
+    return 'ณ วันที่ $date';
+  }
+
+  @override
+  String get zakatPlanningHomeIntro =>
+      'วางแผนจากประวัติที่คุณบันทึกไว้ ตัวเลขทุกตัวในส่วนนี้เป็นประมาณการเพื่อการวางแผนแบบชั่วคราว';
+
+  @override
+  String get zakatPlanningTasksHeading => 'สิ่งที่ต้องทำ';
+
+  @override
+  String get zakatPlanningTaskAnniversaryReached =>
+      'ครบรอบปีแล้ว—ตรวจทานมูลค่า';
+
+  @override
+  String zakatPlanningTrackingIndicator(String status) {
+    return 'การติดตาม: $status';
+  }
+
+  @override
+  String zakatPlanningEvidenceIndicator(String evidence) {
+    return 'หลักฐาน: $evidence';
+  }
+
+  @override
+  String zakatPlanningResultIndicator(String result) {
+    return 'ผลการประเมิน: $result';
+  }
+
+  @override
+  String get zakatPlanningStatusBelowNisab => 'ต่ำกว่านิศอบ';
+
+  @override
+  String get zakatPlanningStatusHawlRunning => 'อยู่ระหว่างนับฮาวล์';
+
+  @override
+  String get zakatPlanningStatusAnniversaryReached => 'ครบรอบปีแล้ว';
+
+  @override
+  String get zakatPlanningStatusNeedsReview => 'ต้องตรวจทาน';
+
+  @override
+  String get zakatPlanningResultProvisional => 'ประมาณการชั่วคราว';
+
+  @override
+  String get zakatPlanningResultNone => 'ยังไม่มีประมาณการ';
+
+  @override
+  String get zakatPlanningAmountIllustrative => 'ตัวอย่างประกอบ — ต้องตรวจทาน';
+
+  @override
+  String get zakatPlanningAmountNone => 'ไม่มีจำนวนเงิน';
+
+  @override
+  String get zakatPlanningEvidenceSupportedByRecords => 'มีบันทึกรองรับ';
+
+  @override
+  String get zakatPlanningEvidenceUserAttested => 'ผู้ใช้ยืนยันเอง';
+
+  @override
+  String get zakatPlanningEvidenceEstimated => 'ประมาณเอา';
+
+  @override
+  String get zakatPlanningEvidenceIncomplete => 'ข้อมูลไม่ครบ';
+
+  @override
+  String get zakatPlanningEvidenceNone => 'ไม่มีข้อมูล';
+
+  @override
+  String get zakatPlanningReasonsHeading => 'สิ่งที่ต้องตรวจทาน';
+
+  @override
+  String zakatPlanningWhatHelps(String help) {
+    return 'สิ่งที่ช่วยได้: $help';
+  }
+
+  @override
+  String get zakatPlanningReasonStartUnknown => 'ไม่ทราบวันเริ่มต้น';
+
+  @override
+  String get zakatPlanningHelpStartUnknown =>
+      'บันทึกแรกของคุณถึงนิศอบอยู่แล้ว บันทึกจึงไม่แสดงว่าเริ่มเมื่อใด โปรดระบุว่าจำนวนเงินที่คุณเลือกถึงนิศอบครั้งแรกเมื่อใด หรือบันทึกประวัติก่อนหน้า';
+
+  @override
+  String get zakatPlanningReasonMissingBenchmark => 'ไม่มีราคาทองภายใน 30 วัน';
+
+  @override
+  String get zakatPlanningHelpMissingBenchmark =>
+      'โปรดกรอกราคาทองที่ระบุวันที่ ภายใน 30 วันก่อนวันที่นี้';
+
+  @override
+  String get zakatPlanningReasonMissingFxRate => 'ไม่มีอัตราแลกเปลี่ยน';
+
+  @override
+  String get zakatPlanningHelpMissingFxRate =>
+      'โปรดกรอกอัตราแลกเปลี่ยนของวันเดียวกันสำหรับจำนวนเงินสกุลต่างประเทศ';
+
+  @override
+  String get zakatPlanningReasonUndecidedSelection => 'ยังไม่ได้เลือก';
+
+  @override
+  String get zakatPlanningHelpUndecidedSelection =>
+      'โปรดเลือกว่าจะนับบัญชีนี้หรือไม่ จากหน้าประวัติขอบเขต';
+
+  @override
+  String get zakatPlanningReasonStaleSelection =>
+      'จำนวนที่ระบุอาจไม่เป็นปัจจุบัน';
+
+  @override
+  String get zakatPlanningHelpStaleSelection =>
+      'ยอดคงเหลือเปลี่ยนหลังจากที่คุณระบุจำนวน โปรดยืนยันจำนวนอีกครั้ง';
+
+  @override
+  String get zakatPlanningReasonScopeChangeOnly =>
+      'เปลี่ยนเพราะการเลือกของคุณเท่านั้น';
+
+  @override
+  String get zakatPlanningHelpScopeChangeOnly =>
+      'ผลเปรียบเทียบเปลี่ยนเพียงเพราะคุณเปลี่ยนสิ่งที่นับรวม โปรดตรวจว่าตรงกับเงินของคุณจริง';
+
+  @override
+  String get zakatPlanningReasonIncompleteTransfer => 'การโอนยังไม่ครบ';
+
+  @override
+  String get zakatPlanningHelpIncompleteTransfer =>
+      'การโอนมีฝั่งที่ไม่ได้ติดตาม โปรดเชื่อมโยง หรือระบุว่าเงินไปที่ใด';
+
+  @override
+  String get zakatPlanningReasonDeclaredInvestment => 'รวมการลงทุนที่แจ้งไว้';
+
+  @override
+  String get zakatPlanningHelpDeclaredInvestment =>
+      'มูลค่าการลงทุนเป็นค่าที่คุณประเมินเอง โปรดบันทึกมูลค่าที่ระบุวันที่เพื่อตรวจสอบ';
+
+  @override
+  String get zakatPlanningReasonBenchmarkOnlyCrossing =>
+      'เปลี่ยนเพราะราคาทองเท่านั้น';
+
+  @override
+  String get zakatPlanningHelpBenchmarkOnlyCrossing =>
+      'มีเพียงราคาทองที่ทำให้ผลเปรียบเทียบเปลี่ยน โปรดตรวจราคาที่กรอกไว้ในช่วงวันที่นี้';
+
+  @override
+  String get zakatPlanningReasonFxOnlyCrossing =>
+      'เปลี่ยนเพราะอัตราแลกเปลี่ยนเท่านั้น';
+
+  @override
+  String get zakatPlanningHelpFxOnlyCrossing =>
+      'มีเพียงอัตราแลกเปลี่ยนที่ทำให้ผลเปรียบเทียบเปลี่ยน โปรดตรวจอัตราที่กรอกไว้ในช่วงวันที่นี้';
+
+  @override
+  String get zakatPlanningReasonAdjustmentTiming =>
+      'จังหวะเวลาของการประเมินมูลค่า';
+
+  @override
+  String get zakatPlanningHelpAdjustmentTiming =>
+      'การประเมินมูลค่าทำให้ฐานเปลี่ยน โปรดบันทึกว่ามูลค่าเปลี่ยนจริงเมื่อใด';
+
+  @override
+  String get zakatPlanningReasonRestrictedOrDisputed =>
+      'เงินที่ถูกจำกัดหรือมีข้อพิพาท';
+
+  @override
+  String get zakatPlanningHelpRestrictedOrDisputed =>
+      'เงินบางส่วนถูกจำกัดหรือมีข้อพิพาท ต้องให้ผู้ตรวจทานพิจารณาว่าควรนับอย่างไร';
+
+  @override
+  String get zakatPlanningReasonChronologyUnknown => 'ไม่ทราบลำดับภายในวัน';
+
+  @override
+  String get zakatPlanningHelpChronologyUnknown =>
+      'มีหลายรายการในวันเดียวกันและลำดับอาจเปลี่ยนผล โปรดเพิ่มเวลาของแต่ละรายการ';
+
+  @override
+  String get zakatPlanningReasonAssertionConflict =>
+      'วันเริ่มต้นที่คุณระบุขัดกับบันทึกของคุณ';
+
+  @override
+  String get zakatPlanningHelpAssertionConflict =>
+      'บันทึกแสดงจุดที่ต่ำกว่านิศอบหลังวันที่คุณระบุ โปรดตรวจทั้งสองอย่าง แล้วแก้ไขหรือถอนวันเริ่มต้น';
+
+  @override
+  String get zakatPlanningReasonUnsupportedTransition =>
+      'มีรายการที่ใช้ในที่นี้ไม่ได้';
+
+  @override
+  String get zakatPlanningHelpUnsupportedTransition =>
+      'รายการประเภทนี้ยังไม่มีกฎการวางแผนที่ผ่านการตรวจ โปรดตรวจประวัติของรายการ';
+
+  @override
+  String get zakatPlanningReasonNegativeBalance => 'ยอดคงเหลือติดลบ';
+
+  @override
+  String get zakatPlanningHelpNegativeBalance =>
+      'ยอดที่เลือกต่ำกว่าศูนย์และจะไม่ถูกนำมาหัก โปรดตรวจบันทึกของบัญชี';
+
+  @override
+  String get zakatPlanningReasonAnniversaryBeforeRecords =>
+      'ครบรอบปีก่อนบันทึกแรก';
+
+  @override
+  String get zakatPlanningHelpAnniversaryBeforeRecords =>
+      'วันครบรอบปีของวันเริ่มต้นอยู่ก่อนบันทึกแรกของคุณ จึงตรวจสอบไม่ได้ โปรดบันทึกประวัติก่อนหน้า';
+
+  @override
+  String get zakatPlanningReasonConflictingFxRates => 'อัตราแลกเปลี่ยนขัดกัน';
+
+  @override
+  String get zakatPlanningHelpConflictingFxRates =>
+      'มีอัตราแลกเปลี่ยนมากกว่าหนึ่งอัตราในวันนี้ โปรดเก็บไว้เพียงอัตราเดียว';
+
+  @override
+  String get zakatPlanningIssueRepresentationUnresolved =>
+      'ยังไม่ได้เลือกมุมมองพอร์ต';
+
+  @override
+  String get zakatPlanningHelpRepresentationUnresolved =>
+      'โปรดเลือกว่าพอร์ตนับเป็นยอดรวมหรือรายการถือครอง และกระทบยอดเมื่อสลับ';
+
+  @override
+  String get zakatPlanningIssueLedgerReviewOpen =>
+      'มีรายการในบัญชีเงินที่ต้องตรวจทาน';
+
+  @override
+  String get zakatPlanningHelpLedgerReviewOpen =>
+      'บัญชีที่นับรวมมีรายการที่ต้องตรวจทาน เช่น ไม่ทราบยอดคงเหลือ โปรดแก้ไขในบัญชีเงิน';
+
+  @override
+  String get zakatPlanningIssueDateOutOfRange =>
+      'วันที่อยู่นอกช่วงปฏิทินที่รองรับ';
+
+  @override
+  String get zakatPlanningHelpDateOutOfRange =>
+      'โปรดใช้วันที่ระหว่างปี 1900 ถึง 2199';
+
+  @override
+  String get zakatPlanningIssueUnmappedOperation =>
+      'มีรายการที่ยังไม่มีกฎการวางแผน';
+
+  @override
+  String get zakatPlanningHelpUnmappedOperation =>
+      'รายการประเภทนี้แสดงในข้อมูลสำหรับวางแผนไม่ได้ โปรดตรวจประวัติของรายการ';
+
+  @override
+  String get zakatPlanningIssueAnniversaryValueUnconfirmed =>
+      'ยังไม่ได้ยืนยันมูลค่าการลงทุนของวันที่นี้';
+
+  @override
+  String get zakatPlanningHelpAnniversaryValueUnconfirmed =>
+      'โปรดบันทึกมูลค่าของวันที่นี้ หรือยืนยันว่ามูลค่าที่บันทึกไว้ยังใช้ได้';
+
+  @override
+  String get zakatPlanningIssuePolicyUnknownToBuild =>
+      'แอปรุ่นนี้ไม่รู้จักนโยบายฉบับนี้';
+
+  @override
+  String get zakatPlanningHelpPolicyUnknownToBuild =>
+      'ประมาณการนี้แสดงตามที่บันทึกไว้และจะไม่ถูกประเมินใหม่';
+
+  @override
+  String zakatPlanningClassification(String classification) {
+    return 'ผลเปรียบเทียบ: $classification';
+  }
+
+  @override
+  String get zakatPlanningClassificationBelow => 'ต่ำกว่าเกณฑ์';
+
+  @override
+  String get zakatPlanningClassificationMeets => 'ถึงเกณฑ์';
+
+  @override
+  String get zakatPlanningClassificationUnknown => 'เปรียบเทียบไม่ได้';
+
+  @override
+  String get zakatPlanningClassificationAmbiguous => 'ไม่ชัดเจนภายในวัน';
+
+  @override
+  String get zakatPlanningEventInterruption => 'ฮาวล์ขาดช่วง';
+
+  @override
+  String get zakatPlanningEventReachedAnniversary => 'ถึงวันครบรอบปีแล้ว';
+
+  @override
+  String get zakatPlanningEventStart => 'เริ่มนับฮาวล์';
+
+  @override
+  String get zakatPlanningEventReview => 'จุดที่ต้องตรวจทาน';
+
+  @override
+  String get zakatPlanningEventProjectedAnniversary =>
+      'วันครบรอบปีที่คาดไว้ (ชั่วคราว)';
+
+  @override
+  String get zakatPlanningHijriMonth1 => 'มุฮัรรอม';
+
+  @override
+  String get zakatPlanningHijriMonth2 => 'ซอฟัร';
+
+  @override
+  String get zakatPlanningHijriMonth3 => 'รอบีอุลเอาวัล';
+
+  @override
+  String get zakatPlanningHijriMonth4 => 'รอบีอุษษานี';
+
+  @override
+  String get zakatPlanningHijriMonth5 => 'ญุมาดัลอูลา';
+
+  @override
+  String get zakatPlanningHijriMonth6 => 'ญุมาดัษษานี';
+
+  @override
+  String get zakatPlanningHijriMonth7 => 'รอญับ';
+
+  @override
+  String get zakatPlanningHijriMonth8 => 'ชะอ์บาน';
+
+  @override
+  String get zakatPlanningHijriMonth9 => 'รอมฎอน';
+
+  @override
+  String get zakatPlanningHijriMonth10 => 'เชาวาล';
+
+  @override
+  String get zakatPlanningHijriMonth11 => 'ซุลเกาะอ์ดะฮ์';
+
+  @override
+  String get zakatPlanningHijriMonth12 => 'ซุลฮิจญะฮ์';
+
+  @override
+  String zakatPlanningHijriDate(String day, String month, String year) {
+    return '$day $month $year ฮ.ศ.';
+  }
+
+  @override
+  String zakatPlanningDualDate(String gregorian, String hijri) {
+    return '$gregorian · $hijri';
+  }
+
+  @override
+  String zakatPlanningConvention(String conventionId) {
+    return 'ปฏิทินฮิจเราะห์: $conventionId';
+  }
+
+  @override
+  String get zakatPlanningTimelineTitle => 'ไทม์ไลน์และการเปรียบเทียบ';
+
+  @override
+  String get zakatPlanningEventsHeading => 'ไทม์ไลน์ฮาวล์';
+
+  @override
+  String get zakatPlanningNoEvents => 'ยังไม่มีการเริ่มนับฮาวล์ในบันทึกของคุณ';
+
+  @override
+  String get zakatPlanningPointsHeading => 'การเปรียบเทียบกับนิศอบ';
+
+  @override
+  String get zakatPlanningNoPoints => 'ยังไม่มีจุดเปรียบเทียบ';
+
+  @override
+  String zakatPlanningSelectedBase(String amount) {
+    return 'ฐานที่เลือก: $amount';
+  }
+
+  @override
+  String zakatPlanningKnownSubtotal(String amount) {
+    return 'ทราบเพียงยอดย่อย: $amount';
+  }
+
+  @override
+  String zakatPlanningUnconverted(String amounts) {
+    return 'ยังไม่ได้แปลงสกุลเงิน: $amounts';
+  }
+
+  @override
+  String get zakatPlanningBaseUnknown => 'ไม่ทราบฐานที่เลือก';
+
+  @override
+  String zakatPlanningThreshold(String amount) {
+    return 'เกณฑ์นิศอบ: $amount';
+  }
+
+  @override
+  String get zakatPlanningThresholdMissing =>
+      'ไม่มีเกณฑ์นิศอบ: โปรดกรอกราคาทองที่ระบุวันที่';
+
+  @override
+  String zakatPlanningBenchmarkUsed(String date, String days) {
+    return 'ราคาทองวันที่ $date อายุ $days วัน';
+  }
+
+  @override
+  String get zakatPlanningUnobservedPrices =>
+      'ไม่ได้ประเมินความเคลื่อนไหวของราคาระหว่างราคาทองที่คุณกรอก';
+
+  @override
+  String get zakatPlanningEnterFxAction => 'กรอกอัตราแลกเปลี่ยน';
+
+  @override
+  String get zakatPlanningAccountsHeading => 'บัญชีที่ไม่ได้นับเต็มจำนวน';
+
+  @override
+  String zakatPlanningAccountExcluded(String name) {
+    return '$name: ไม่นับรวม';
+  }
+
+  @override
+  String zakatPlanningAccountUndecided(String name) {
+    return '$name: ยังไม่ได้เลือก';
+  }
+
+  @override
+  String zakatPlanningAccountStale(String name) {
+    return '$name: จำนวนที่ระบุอาจไม่เป็นปัจจุบัน';
+  }
+
+  @override
+  String get zakatPlanningAccountsAllCounted => 'ทุกบัญชีนับตามที่คุณเลือก';
+
+  @override
+  String zakatPlanningSavedOn(String date, String amount) {
+    return 'บันทึกไว้สำหรับวันที่ $date: $amount';
+  }
+
+  @override
+  String get zakatPlanningPricesTitle => 'ราคาทอง';
+
+  @override
+  String get zakatPlanningScopeTitle => 'ประวัติขอบเขต';
+
+  @override
+  String get zakatPlanningStartDateTitle => 'วันเริ่มต้น';
+
+  @override
+  String get zakatPlanningEstimatesTitle => 'ประมาณการที่บันทึกไว้';
+
+  @override
+  String get zakatPlanningPaymentsTitle => 'การจ่าย';
+
+  @override
+  String get zakatPlanningReviewTitle => 'ตรวจทานวันครบรอบปี';
+
+  @override
+  String get zakatPlanningPricesIntro =>
+      'กรอกราคาทองที่คุณตรวจดู พร้อมวันที่และแหล่งที่มา แอปไม่ดึงหรือเติมราคาให้';
+
+  @override
+  String get zakatPlanningPriceNewHeading => 'ราคาทองใหม่';
+
+  @override
+  String zakatPlanningPriceReplaceHeading(String date) {
+    return 'แทนที่ราคาของวันที่ $date';
+  }
+
+  @override
+  String get zakatPlanningPriceUnitHeading => 'ราคาต่อหน่วย';
+
+  @override
+  String get zakatPlanningUnitFineGram => 'กรัมของทองคำบริสุทธิ์ (99.99%)';
+
+  @override
+  String get zakatPlanningUnitThaiBar => 'บาททองคำแท่ง 96.5% (15.244 กรัม)';
+
+  @override
+  String get zakatPlanningUnitShortFineGram => 'กรัมทองคำบริสุทธิ์';
+
+  @override
+  String get zakatPlanningUnitShortThaiBar => 'บาททองคำแท่ง 96.5%';
+
+  @override
+  String get zakatPlanningOrnamentWarning =>
+      'โปรดใช้ราคาทองคำแท่ง อย่ากรอกราคาทองรูปพรรณเป็นราคาทองคำแท่ง';
+
+  @override
+  String get zakatPlanningPriceLabel => 'ราคา';
+
+  @override
+  String get zakatPlanningPriceSourceLabel =>
+      'แหล่งที่มา (ที่ที่คุณเห็นราคานี้)';
+
+  @override
+  String get zakatPlanningReasonLabel => 'เหตุผล';
+
+  @override
+  String get zakatPlanningReasonRequired => 'โปรดระบุเหตุผล';
+
+  @override
+  String zakatPlanningThresholdPreview(String date, String amount) {
+    return 'เกณฑ์นิศอบวันที่ $date: $amount (ทองคำบริสุทธิ์ 85 กรัม)';
+  }
+
+  @override
+  String get zakatPlanningPriceFutureDate => 'วันที่ของราคาต้องไม่อยู่ในอนาคต';
+
+  @override
+  String get zakatPlanningPriceDateInvalid =>
+      'โปรดใช้วันที่ที่ยังไม่มีราคาอื่นใช้อยู่';
+
+  @override
+  String get zakatPlanningUnitRequired => 'โปรดเลือกหน่วยของราคา';
+
+  @override
+  String get zakatPlanningSavePriceAction => 'บันทึกราคา';
+
+  @override
+  String get zakatPlanningReplaceAction => 'แทนที่';
+
+  @override
+  String get zakatPlanningRetireAction => 'เลิกใช้';
+
+  @override
+  String get zakatPlanningRetireTitle => 'เลิกใช้ราคานี้หรือไม่';
+
+  @override
+  String get zakatPlanningRetireBody =>
+      'ราคานี้ยังอยู่ในประวัติ แต่จะไม่ถูกนำมาใช้อีก';
+
+  @override
+  String get zakatPlanningCancelAction => 'ยกเลิก';
+
+  @override
+  String get zakatPlanningPriceHistoryHeading => 'ประวัติราคา';
+
+  @override
+  String zakatPlanningPriceLine(String date, String price, String unit) {
+    return '$date: $price ต่อ$unit';
+  }
+
+  @override
+  String zakatPlanningPriceSource(String source) {
+    return 'แหล่งที่มา: $source';
+  }
+
+  @override
+  String get zakatPlanningInUse => 'ใช้อยู่';
+
+  @override
+  String zakatPlanningReplaced(String reason) {
+    return 'ถูกแทนที่: $reason';
+  }
+
+  @override
+  String zakatPlanningRetired(String reason) {
+    return 'เลิกใช้: $reason';
+  }
+
+  @override
+  String get zakatPlanningNoPrices => 'ยังไม่ได้กรอกราคาทอง';
+
+  @override
+  String get zakatPlanningSaved => 'บันทึกแล้ว';
+
+  @override
+  String get zakatPlanningScopeIntro =>
+      'ตัวเลือกที่ระบุวันที่ว่านับอะไรบ้าง แก้ไขได้ที่หน้าการเลือกของบัญชีเงิน การวางแผนไม่เก็บสำเนาไว้';
+
+  @override
+  String zakatPlanningScopeLine(String date, String mode) {
+    return 'ตั้งแต่ $date: $mode';
+  }
+
+  @override
+  String zakatPlanningScopeSpecified(String date, String amount) {
+    return 'ตั้งแต่ $date: ระบุ $amount';
+  }
+
+  @override
+  String zakatPlanningScopeRationale(String rationale) {
+    return 'เหตุผล: $rationale';
+  }
+
+  @override
+  String get zakatPlanningScopeCurrent => 'ใช้อยู่วันนี้';
+
+  @override
+  String get zakatPlanningScopeNone => 'ยังไม่มีการเลือก';
+
+  @override
+  String get zakatPlanningFreshnessFresh => 'จำนวนที่ระบุเป็นปัจจุบัน';
+
+  @override
+  String get zakatPlanningFreshnessStale => 'จำนวนที่ระบุอาจไม่เป็นปัจจุบัน';
+
+  @override
+  String get zakatPlanningEditSelectionAction => 'เปลี่ยนการเลือก';
+
+  @override
+  String get zakatPlanningNoAccounts => 'ยังไม่มีบัญชี';
+
+  @override
+  String get zakatPlanningStartQuestion =>
+      'คุณทราบหรือไม่ว่าจำนวนเงินที่คุณเลือกถึงนิศอบครั้งแรกเมื่อใด';
+
+  @override
+  String get zakatPlanningRecordsStartHeading => 'วันเริ่มต้นที่พบในบันทึก';
+
+  @override
+  String get zakatPlanningInferredStart => 'จากบันทึกของคุณ';
+
+  @override
+  String get zakatPlanningInferredNone => 'บันทึกของคุณไม่แสดงวันเริ่มต้น';
+
+  @override
+  String get zakatPlanningYourStartHeading => 'วันเริ่มต้นที่คุณระบุ';
+
+  @override
+  String get zakatPlanningAssertionNone => 'คุณยังไม่ได้ระบุวันเริ่มต้น';
+
+  @override
+  String zakatPlanningAssertionExact(String date) {
+    return 'วันที่ทราบ: $date';
+  }
+
+  @override
+  String zakatPlanningAssertionRange(String from, String to) {
+    return 'ระหว่าง $from ถึง $to';
+  }
+
+  @override
+  String zakatPlanningAssertionSource(String source) {
+    return 'ที่มา: $source';
+  }
+
+  @override
+  String zakatPlanningAssertionReason(String reason) {
+    return 'เหตุผล: $reason';
+  }
+
+  @override
+  String get zakatPlanningAssertionSuperseded => 'แก้ไขภายหลัง';
+
+  @override
+  String get zakatPlanningSourceRecorded => 'บันทึกที่ฉันมี';
+
+  @override
+  String get zakatPlanningSourceRecollection => 'ความทรงจำของฉัน';
+
+  @override
+  String get zakatPlanningSourceEstimate => 'การประมาณ';
+
+  @override
+  String zakatPlanningWindow(String from, String to) {
+    return 'ช่วงวันครบรอบปีที่คาดไว้ (ชั่วคราว): $from ถึง $to';
+  }
+
+  @override
+  String get zakatPlanningConflictRecord =>
+      'บันทึกที่ขัดกัน: ต่ำกว่านิศอบในวันที่';
+
+  @override
+  String get zakatPlanningKindHeading => 'คุณทราบอะไร';
+
+  @override
+  String get zakatPlanningKindExact => 'วันที่แน่นอน';
+
+  @override
+  String get zakatPlanningKindRange => 'ช่วงวันที่';
+
+  @override
+  String get zakatPlanningSourceHeading => 'คุณทราบได้อย่างไร';
+
+  @override
+  String get zakatPlanningCalendarHeading => 'ปฏิทิน';
+
+  @override
+  String get zakatPlanningCalendarGregorian => 'สากล';
+
+  @override
+  String get zakatPlanningCalendarHijri => 'ฮิจเราะห์';
+
+  @override
+  String get zakatPlanningRangeFromLabel => 'วันที่เร็วที่สุด';
+
+  @override
+  String get zakatPlanningRangeToLabel => 'วันที่ช้าที่สุด';
+
+  @override
+  String get zakatPlanningHijriLabel => 'วันที่ฮิจเราะห์ (ปี-เดือน-วัน)';
+
+  @override
+  String get zakatPlanningHijriHelper => 'ตัวอย่าง 1447-05-29';
+
+  @override
+  String get zakatPlanningHijriInvalid =>
+      'ไม่ใช่วันที่ฮิจเราะห์ในช่วงที่รองรับ';
+
+  @override
+  String zakatPlanningHijriReadsAs(String hijri, String gregorian) {
+    return 'อ่านว่า $hijri = $gregorian';
+  }
+
+  @override
+  String get zakatPlanningSaveStartAction => 'บันทึกวันเริ่มต้น';
+
+  @override
+  String get zakatPlanningReviseStartAction => 'บันทึกเป็นฉบับแก้ไข';
+
+  @override
+  String get zakatPlanningWithdrawStartAction => 'ถอนวันเริ่มต้น';
+
+  @override
+  String get zakatPlanningWithdrawStartTitle => 'ถอนวันเริ่มต้นของคุณหรือไม่';
+
+  @override
+  String get zakatPlanningWithdrawKeeps =>
+      'ฉบับก่อนหน้ายังอยู่ในประวัติ และการขาดช่วงที่พบในบันทึกจะไม่ถูกลบ';
+
+  @override
+  String get zakatPlanningHistoryHeading => 'ประวัติ';
+
+  @override
+  String zakatPlanningWithdrawn(String reason) {
+    return 'ถอนแล้ว: $reason';
+  }
+
+  @override
+  String get zakatPlanningReviewIntro =>
+      'มูลค่า ณ วันครบรอบปี ไม่ใช่มูลค่าวันนี้';
+
+  @override
+  String get zakatPlanningAnniversaryOf => 'วันครบรอบปี';
+
+  @override
+  String zakatPlanningItemOwned(String date, String balance) {
+    return 'ที่มีอยู่ ณ วันที่ $date: $balance';
+  }
+
+  @override
+  String zakatPlanningItemSelection(String mode) {
+    return 'การเลือก: $mode';
+  }
+
+  @override
+  String zakatPlanningItemContribution(String amount) {
+    return 'นับเป็น: $amount';
+  }
+
+  @override
+  String zakatPlanningItemNotCounted(String status) {
+    return 'ไม่นับ: $status';
+  }
+
+  @override
+  String get zakatPlanningContributionIncluded => 'นับรวม';
+
+  @override
+  String get zakatPlanningContributionExcluded => 'ไม่นับรวม';
+
+  @override
+  String get zakatPlanningContributionUndecided => 'ยังไม่ได้เลือก';
+
+  @override
+  String get zakatPlanningContributionStale => 'จำนวนที่ระบุอาจไม่เป็นปัจจุบัน';
+
+  @override
+  String get zakatPlanningContributionUnknown => 'ไม่ทราบยอดคงเหลือ';
+
+  @override
+  String get zakatPlanningContributionMissingFx => 'ไม่มีอัตราแลกเปลี่ยน';
+
+  @override
+  String zakatPlanningItemRate(String rate) {
+    return 'แปลงที่อัตรา $rate';
+  }
+
+  @override
+  String zakatPlanningItemLastValuation(String date) {
+    return 'ประเมินมูลค่าล่าสุด: $date';
+  }
+
+  @override
+  String get zakatPlanningItemNoValuation => 'ยังไม่มีการประเมินมูลค่า';
+
+  @override
+  String get zakatPlanningItemObserved =>
+      'มีการประเมินมูลค่าในวันที่นี้ในบันทึกของคุณ';
+
+  @override
+  String get zakatPlanningItemConfirmed =>
+      'คุณยืนยันว่ามูลค่าที่บันทึกไว้ใช้กับวันที่นี้ (ผู้ใช้ยืนยันเอง)';
+
+  @override
+  String get zakatPlanningRecordValueAction => 'บันทึกมูลค่าของวันที่นี้';
+
+  @override
+  String get zakatPlanningUseRecordedAction => 'ใช้มูลค่าที่บันทึกไว้';
+
+  @override
+  String zakatPlanningFormulaBaseTimesRate(
+    String base,
+    String rate,
+    String amount,
+  ) {
+    return '$base × $rate = $amount';
+  }
+
+  @override
+  String get zakatPlanningRounded => 'ปัดเศษเป็นหน่วยย่อยที่สุดของสกุลเงิน';
+
+  @override
+  String zakatPlanningPolicyLine(String policyId) {
+    return 'นโยบาย $policyId (ยังไม่อนุมัติ)';
+  }
+
+  @override
+  String get zakatPlanningPreviewAction => 'ดูประมาณการก่อนบันทึก';
+
+  @override
+  String get zakatPlanningPreviewHeading => 'ประมาณการที่จะบันทึก';
+
+  @override
+  String get zakatPlanningPreviewBody =>
+      'จะบันทึกตามที่แสดงทุกประการ บันทึกที่เพิ่มภายหลังจะไม่เปลี่ยนประมาณการนี้';
+
+  @override
+  String zakatPlanningDigest(String digest) {
+    return 'ลายนิ้วมือของข้อมูลนำเข้า: $digest';
+  }
+
+  @override
+  String get zakatPlanningSaveEstimateAction => 'บันทึกประมาณการนี้';
+
+  @override
+  String get zakatPlanningStaleReload =>
+      'บันทึกของคุณเปลี่ยนหลังการตรวจทานนี้ จึงยังไม่ได้บันทึกสิ่งใด โปรดโหลดการตรวจทานใหม่และตรวจอีกครั้ง';
+
+  @override
+  String get zakatPlanningReloadAction => 'โหลดใหม่';
+
+  @override
+  String get zakatPlanningEstimateSaved => 'บันทึกประมาณการแล้ว';
+
+  @override
+  String zakatPlanningEstimateFor(String date) {
+    return 'ประมาณการของวันที่ $date';
+  }
+
+  @override
+  String zakatPlanningEstimateAmount(String kind, String amount) {
+    return '$kind: $amount';
+  }
+
+  @override
+  String zakatPlanningAllocated(String amount) {
+    return 'การจ่ายที่คุณจัดสรร: $amount';
+  }
+
+  @override
+  String zakatPlanningRemaining(String amount) {
+    return 'คงเหลือหลังการจัดสรรของคุณ: $amount (ชั่วคราว)';
+  }
+
+  @override
+  String zakatPlanningAllocatedMore(String amount) {
+    return 'คุณจัดสรรมากกว่าประมาณการ $amount (ชั่วคราว)';
+  }
+
+  @override
+  String get zakatPlanningRevisedAvailable => 'มีประมาณการฉบับปรับปรุง';
+
+  @override
+  String get zakatPlanningCauseLedgerCorrection => 'รายการในบัญชีเงินเปลี่ยน';
+
+  @override
+  String get zakatPlanningCauseSelectionChange => 'การเลือกของคุณเปลี่ยน';
+
+  @override
+  String get zakatPlanningCauseBenchmarkChange => 'ราคาทองเปลี่ยน';
+
+  @override
+  String get zakatPlanningCauseFxChange => 'อัตราแลกเปลี่ยนเปลี่ยน';
+
+  @override
+  String get zakatPlanningCauseAssertionChange => 'วันเริ่มต้นของคุณเปลี่ยน';
+
+  @override
+  String get zakatPlanningCausePolicyVersion => 'ฉบับนโยบายเปลี่ยน';
+
+  @override
+  String zakatPlanningRevisedAmount(String amount) {
+    return 'ฉบับปรับปรุง: $amount';
+  }
+
+  @override
+  String get zakatPlanningSaveRevisionAction => 'บันทึกฉบับปรับปรุง';
+
+  @override
+  String get zakatPlanningRevises => 'ปรับปรุงจากประมาณการก่อนหน้า';
+
+  @override
+  String get zakatPlanningRevisedLater =>
+      'มีฉบับปรับปรุงภายหลัง ฉบับเดิมยังแสดงอยู่';
+
+  @override
+  String get zakatPlanningWithdrawEstimateAction => 'ถอน';
+
+  @override
+  String get zakatPlanningWithdrawEstimateTitle => 'ถอนประมาณการนี้หรือไม่';
+
+  @override
+  String get zakatPlanningWithdrawEstimateBody =>
+      'ประมาณการนี้ยังแสดงอยู่พร้อมเหตุผลของคุณ';
+
+  @override
+  String get zakatPlanningNoEstimates => 'ยังไม่มีประมาณการที่บันทึกไว้';
+
+  @override
+  String get zakatPlanningPaymentsIntro =>
+      'บันทึกสิ่งที่คุณจ่าย การจ่ายเป็นบันทึกของคุณเอง ไม่ใช่หลักฐานว่ามีการแจกจ่ายหรือมีผู้รับซะกาตแล้ว';
+
+  @override
+  String get zakatPlanningPaymentNewHeading => 'การจ่ายใหม่';
+
+  @override
+  String get zakatPlanningPaymentAmountLabel => 'จำนวนเงิน';
+
+  @override
+  String get zakatPlanningPaymentCurrencyLabel => 'สกุลเงิน';
+
+  @override
+  String get zakatPlanningPaymentDateLabel => 'วันที่จ่าย';
+
+  @override
+  String get zakatPlanningPaymentNoteLabel => 'หมายเหตุ (ไม่บังคับ)';
+
+  @override
+  String get zakatPlanningLinkHeading => 'รายจ่ายในบัญชีเงิน';
+
+  @override
+  String get zakatPlanningLinkNone => 'ไม่เชื่อมกับรายจ่าย';
+
+  @override
+  String get zakatPlanningLinkExisting => 'เชื่อมกับรายจ่ายที่บันทึกไว้แล้ว';
+
+  @override
+  String get zakatPlanningLinkCreate => 'บันทึกเป็นรายจ่ายด้วย';
+
+  @override
+  String get zakatPlanningLinkExpenseLabel => 'รายจ่ายที่บันทึกไว้';
+
+  @override
+  String get zakatPlanningLinkAccountLabel => 'จ่ายจากบัญชี';
+
+  @override
+  String get zakatPlanningNoExpenses => 'ไม่มีรายจ่ายที่บันทึกไว้ในสกุลเงินนี้';
+
+  @override
+  String zakatPlanningDatedAmount(String date, String amount) {
+    return '$date: $amount';
+  }
+
+  @override
+  String get zakatPlanningSavePaymentAction => 'บันทึกการจ่าย';
+
+  @override
+  String get zakatPlanningNotReflected => 'ไม่ได้สะท้อนในยอดคงเหลือของคุณ';
+
+  @override
+  String get zakatPlanningReflected => 'บันทึกเป็นรายจ่ายในบัญชีเงินแล้ว';
+
+  @override
+  String get zakatPlanningLinkedVoided => 'รายจ่ายที่เชื่อมไว้ถูกยกเลิกแล้ว';
+
+  @override
+  String zakatPlanningVoided(String reason) {
+    return 'ยกเลิกแล้ว: $reason';
+  }
+
+  @override
+  String zakatPlanningPaymentLine(String amount, String date) {
+    return 'จ่าย $amount วันที่ $date';
+  }
+
+  @override
+  String get zakatPlanningNoPayments => 'ยังไม่มีการจ่ายที่บันทึกไว้';
+
+  @override
+  String get zakatPlanningAllocateAction => 'จัดสรรให้ประมาณการที่บันทึกไว้';
+
+  @override
+  String zakatPlanningAllocateHeading(String amount) {
+    return 'จัดสรร $amount';
+  }
+
+  @override
+  String get zakatPlanningAllocationAmountLabel => 'จำนวนที่จัดสรร';
+
+  @override
+  String get zakatPlanningAdvanceNote =>
+      'การจ่ายนี้ลงวันที่ก่อนวันครบรอบปี จะไม่ถูกจัดสรรจนกว่าคุณจะยืนยัน และการจัดสรรนั้นต้องตรวจทาน';
+
+  @override
+  String get zakatPlanningAdvanceConfirm => 'จัดสรรอยู่ดี (ต้องตรวจทาน)';
+
+  @override
+  String get zakatPlanningAdvanceRequired =>
+      'โปรดยืนยันการจัดสรรการจ่ายที่ลงวันที่ก่อนวันครบรอบปี';
+
+  @override
+  String zakatPlanningForeignCurrency(String currency) {
+    return 'ไม่มีประมาณการที่บันทึกไว้ในสกุล $currency และยังไม่มีกฎการแปลงสกุลเงินที่อนุมัติ จึงจัดสรรการจ่ายนี้ไม่ได้';
+  }
+
+  @override
+  String get zakatPlanningNoEstimateToAllocate =>
+      'ไม่มีประมาณการที่บันทึกไว้ซึ่งมีจำนวนเงินให้จัดสรร';
+
+  @override
+  String get zakatPlanningSaveAllocationAction => 'บันทึกการจัดสรร';
+
+  @override
+  String zakatPlanningAllocationLine(String amount, String date) {
+    return 'จัดสรร $amount ให้ประมาณการของวันที่ $date';
+  }
+
+  @override
+  String get zakatPlanningAllocationAdvance => 'จ่ายล่วงหน้า: ต้องตรวจทาน';
 }

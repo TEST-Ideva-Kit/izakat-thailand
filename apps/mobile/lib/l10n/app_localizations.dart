@@ -116,10 +116,10 @@ abstract class AppLocalizations {
   /// **'Prototype for synthetic test data only. Do not enter real financial information.'**
   String get prototypeNotice;
 
-  /// Scope disclaimer. Must not mention or imply any obligation status.
+  /// Scope disclaimer (revised by 004 T015). Must not mention or imply any obligation status; planning terms stay inside the zakatPlanning namespace.
   ///
   /// In en, this message translates to:
-  /// **'This prototype only records money you enter. It does not calculate zakat and does not decide what is zakatable.'**
+  /// **'Ledger screens only record what you enter. Zakat planning is provisional and does not decide what is zakatable.'**
   String get noCalculationNotice;
 
   /// No description provided for @localStorageNotice.
@@ -3318,6 +3318,1750 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saving couldn\'t be confirmed, so it may already be saved. Check the record\'s history, or try again: it is never saved twice.'**
   String get correctionMaybeSaved;
+
+  /// Overview entry tile. Must not use any planning term (release-scope rule 5).
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat planning'**
+  String get zakatPlanningEntryTitle;
+
+  /// Overview entry tile. Must not use any planning term (release-scope rule 5).
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional estimates from the amounts you select'**
+  String get zakatPlanningEntrySubtitle;
+
+  /// No description provided for @zakatPlanningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat planning'**
+  String get zakatPlanningTitle;
+
+  /// No description provided for @zakatPlanningBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional · Unapproved policy'**
+  String get zakatPlanningBannerTitle;
+
+  /// RES-02 label, exact text checked by test/release_scope_test.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on the assets and amounts you selected.'**
+  String get zakatPlanningSelectedScopeLabel;
+
+  /// RES-02 label, exact text checked by test/release_scope_test.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional planning estimate — not a ruling and not a certified obligation.'**
+  String get zakatPlanningProvisionalLabel;
+
+  /// RES-02 label with the policy ID, exact text checked by test/release_scope_test.dart.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy {policyId}: not approved by a qualified Shafi\'i reviewer.'**
+  String zakatPlanningUnapprovedPolicyLabel(String policyId);
+
+  /// No description provided for @zakatPlanningDisabledExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat planning is turned off in this build because its policy has not been approved by a qualified Shafi\'i reviewer. Your ledger works as usual.'**
+  String get zakatPlanningDisabledExplanation;
+
+  /// No description provided for @zakatPlanningUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat planning is unavailable right now (code: {code}). Your ledger keeps working.'**
+  String zakatPlanningUnavailable(String code);
+
+  /// No description provided for @zakatPlanningUpdating.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating with your latest records…'**
+  String get zakatPlanningUpdating;
+
+  /// No description provided for @zakatPlanningAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'As of {date}'**
+  String zakatPlanningAsOf(String date);
+
+  /// No description provided for @zakatPlanningHomeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan with the history you recorded. Every figure here is a provisional planning estimate.'**
+  String get zakatPlanningHomeIntro;
+
+  /// No description provided for @zakatPlanningTasksHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get zakatPlanningTasksHeading;
+
+  /// No description provided for @zakatPlanningTaskAnniversaryReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversary reached—review values'**
+  String get zakatPlanningTaskAnniversaryReached;
+
+  /// No description provided for @zakatPlanningTrackingIndicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking: {status}'**
+  String zakatPlanningTrackingIndicator(String status);
+
+  /// No description provided for @zakatPlanningEvidenceIndicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence: {evidence}'**
+  String zakatPlanningEvidenceIndicator(String evidence);
+
+  /// No description provided for @zakatPlanningResultIndicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Result: {result}'**
+  String zakatPlanningResultIndicator(String result);
+
+  /// No description provided for @zakatPlanningStatusBelowNisab.
+  ///
+  /// In en, this message translates to:
+  /// **'Below nisab'**
+  String get zakatPlanningStatusBelowNisab;
+
+  /// No description provided for @zakatPlanningStatusHawlRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Hawl running'**
+  String get zakatPlanningStatusHawlRunning;
+
+  /// No description provided for @zakatPlanningStatusAnniversaryReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversary reached'**
+  String get zakatPlanningStatusAnniversaryReached;
+
+  /// No description provided for @zakatPlanningStatusNeedsReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review'**
+  String get zakatPlanningStatusNeedsReview;
+
+  /// No description provided for @zakatPlanningResultProvisional.
+  ///
+  /// In en, this message translates to:
+  /// **'Provisional estimate'**
+  String get zakatPlanningResultProvisional;
+
+  /// No description provided for @zakatPlanningResultNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No estimate yet'**
+  String get zakatPlanningResultNone;
+
+  /// No description provided for @zakatPlanningAmountIllustrative.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrative — needs review'**
+  String get zakatPlanningAmountIllustrative;
+
+  /// No description provided for @zakatPlanningAmountNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No amount'**
+  String get zakatPlanningAmountNone;
+
+  /// No description provided for @zakatPlanningEvidenceSupportedByRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported by records'**
+  String get zakatPlanningEvidenceSupportedByRecords;
+
+  /// No description provided for @zakatPlanningEvidenceUserAttested.
+  ///
+  /// In en, this message translates to:
+  /// **'User-attested'**
+  String get zakatPlanningEvidenceUserAttested;
+
+  /// No description provided for @zakatPlanningEvidenceEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated'**
+  String get zakatPlanningEvidenceEstimated;
+
+  /// No description provided for @zakatPlanningEvidenceIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete'**
+  String get zakatPlanningEvidenceIncomplete;
+
+  /// No description provided for @zakatPlanningEvidenceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available'**
+  String get zakatPlanningEvidenceNone;
+
+  /// No description provided for @zakatPlanningReasonsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs review'**
+  String get zakatPlanningReasonsHeading;
+
+  /// No description provided for @zakatPlanningWhatHelps.
+  ///
+  /// In en, this message translates to:
+  /// **'What would help: {help}'**
+  String zakatPlanningWhatHelps(String help);
+
+  /// No description provided for @zakatPlanningReasonStartUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Start unknown'**
+  String get zakatPlanningReasonStartUnknown;
+
+  /// No description provided for @zakatPlanningHelpStartUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first record already meets nisab, so your records don\'t show when it started. Tell us when the amount you selected first reached nisab, or record earlier history.'**
+  String get zakatPlanningHelpStartUnknown;
+
+  /// No description provided for @zakatPlanningReasonMissingBenchmark.
+  ///
+  /// In en, this message translates to:
+  /// **'No gold price within 30 days'**
+  String get zakatPlanningReasonMissingBenchmark;
+
+  /// No description provided for @zakatPlanningHelpMissingBenchmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a dated gold price from the 30 days before this date.'**
+  String get zakatPlanningHelpMissingBenchmark;
+
+  /// No description provided for @zakatPlanningReasonMissingFxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange rate missing'**
+  String get zakatPlanningReasonMissingFxRate;
+
+  /// No description provided for @zakatPlanningHelpMissingFxRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an exchange rate dated the same day for the foreign-currency amount.'**
+  String get zakatPlanningHelpMissingFxRate;
+
+  /// No description provided for @zakatPlanningReasonUndecidedSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Selection not decided'**
+  String get zakatPlanningReasonUndecidedSelection;
+
+  /// No description provided for @zakatPlanningHelpUndecidedSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide whether this account counts, from the scope history.'**
+  String get zakatPlanningHelpUndecidedSelection;
+
+  /// No description provided for @zakatPlanningReasonStaleSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Specified amount may be out of date'**
+  String get zakatPlanningReasonStaleSelection;
+
+  /// No description provided for @zakatPlanningHelpStaleSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'The balance changed after you specified an amount. Confirm the amount again.'**
+  String get zakatPlanningHelpStaleSelection;
+
+  /// No description provided for @zakatPlanningReasonScopeChangeOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed only by your selection'**
+  String get zakatPlanningReasonScopeChangeOnly;
+
+  /// No description provided for @zakatPlanningHelpScopeChangeOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'The comparison changed only because you changed what counts. Check that this matches your money.'**
+  String get zakatPlanningHelpScopeChangeOnly;
+
+  /// No description provided for @zakatPlanningReasonIncompleteTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer not completed'**
+  String get zakatPlanningReasonIncompleteTransfer;
+
+  /// No description provided for @zakatPlanningHelpIncompleteTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'A transfer has an untracked side. Link it, or say where the money went.'**
+  String get zakatPlanningHelpIncompleteTransfer;
+
+  /// No description provided for @zakatPlanningReasonDeclaredInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes declared investments'**
+  String get zakatPlanningReasonDeclaredInvestment;
+
+  /// No description provided for @zakatPlanningHelpDeclaredInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment values are your own estimates. Record a dated valuation to check them.'**
+  String get zakatPlanningHelpDeclaredInvestment;
+
+  /// No description provided for @zakatPlanningReasonBenchmarkOnlyCrossing.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed only by the gold price'**
+  String get zakatPlanningReasonBenchmarkOnlyCrossing;
+
+  /// No description provided for @zakatPlanningHelpBenchmarkOnlyCrossing.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the gold price moved the comparison. Check the prices entered around this date.'**
+  String get zakatPlanningHelpBenchmarkOnlyCrossing;
+
+  /// No description provided for @zakatPlanningReasonFxOnlyCrossing.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed only by the exchange rate'**
+  String get zakatPlanningReasonFxOnlyCrossing;
+
+  /// No description provided for @zakatPlanningHelpFxOnlyCrossing.
+  ///
+  /// In en, this message translates to:
+  /// **'Only an exchange rate moved the comparison. Check the rates entered around this date.'**
+  String get zakatPlanningHelpFxOnlyCrossing;
+
+  /// No description provided for @zakatPlanningReasonAdjustmentTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Valuation timing'**
+  String get zakatPlanningReasonAdjustmentTiming;
+
+  /// No description provided for @zakatPlanningHelpAdjustmentTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'A valuation changed the base. Record when the value actually changed.'**
+  String get zakatPlanningHelpAdjustmentTiming;
+
+  /// No description provided for @zakatPlanningReasonRestrictedOrDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted or disputed money'**
+  String get zakatPlanningReasonRestrictedOrDisputed;
+
+  /// No description provided for @zakatPlanningHelpRestrictedOrDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Some money is restricted or disputed. A reviewer needs to decide how it counts.'**
+  String get zakatPlanningHelpRestrictedOrDisputed;
+
+  /// No description provided for @zakatPlanningReasonChronologyUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Order within the day unknown'**
+  String get zakatPlanningReasonChronologyUnknown;
+
+  /// No description provided for @zakatPlanningHelpChronologyUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Several entries share a date and their order could change the result. Add the time of each entry.'**
+  String get zakatPlanningHelpChronologyUnknown;
+
+  /// No description provided for @zakatPlanningReasonAssertionConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Your start date conflicts with your records'**
+  String get zakatPlanningReasonAssertionConflict;
+
+  /// No description provided for @zakatPlanningHelpAssertionConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records show a point below nisab after the date you gave. Check both, then revise or withdraw your start date.'**
+  String get zakatPlanningHelpAssertionConflict;
+
+  /// No description provided for @zakatPlanningReasonUnsupportedTransition.
+  ///
+  /// In en, this message translates to:
+  /// **'A record can\'t be used here'**
+  String get zakatPlanningReasonUnsupportedTransition;
+
+  /// No description provided for @zakatPlanningHelpUnsupportedTransition.
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of record has no reviewed planning rule yet. Check the record\'s history.'**
+  String get zakatPlanningHelpUnsupportedTransition;
+
+  /// No description provided for @zakatPlanningReasonNegativeBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative balance'**
+  String get zakatPlanningReasonNegativeBalance;
+
+  /// No description provided for @zakatPlanningHelpNegativeBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'A selected balance is below zero and is not deducted. Check the account\'s records.'**
+  String get zakatPlanningHelpNegativeBalance;
+
+  /// No description provided for @zakatPlanningReasonAnniversaryBeforeRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversary before your first record'**
+  String get zakatPlanningReasonAnniversaryBeforeRecords;
+
+  /// No description provided for @zakatPlanningHelpAnniversaryBeforeRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'The anniversary of your start date falls before your records begin, so it can\'t be checked. Record earlier history.'**
+  String get zakatPlanningHelpAnniversaryBeforeRecords;
+
+  /// No description provided for @zakatPlanningReasonConflictingFxRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicting exchange rates'**
+  String get zakatPlanningReasonConflictingFxRates;
+
+  /// No description provided for @zakatPlanningHelpConflictingFxRates.
+  ///
+  /// In en, this message translates to:
+  /// **'More than one rate is recorded for this day. Keep one.'**
+  String get zakatPlanningHelpConflictingFxRates;
+
+  /// No description provided for @zakatPlanningIssueRepresentationUnresolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfolio view not chosen'**
+  String get zakatPlanningIssueRepresentationUnresolved;
+
+  /// No description provided for @zakatPlanningHelpRepresentationUnresolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose whether a portfolio counts as its total or its holdings, and reconcile a switch.'**
+  String get zakatPlanningHelpRepresentationUnresolved;
+
+  /// No description provided for @zakatPlanningIssueLedgerReviewOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger item to review'**
+  String get zakatPlanningIssueLedgerReviewOpen;
+
+  /// No description provided for @zakatPlanningHelpLedgerReviewOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'A counted account has an open review item, such as an unknown balance. Resolve it in the ledger.'**
+  String get zakatPlanningHelpLedgerReviewOpen;
+
+  /// No description provided for @zakatPlanningIssueDateOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Date outside the supported calendar range'**
+  String get zakatPlanningIssueDateOutOfRange;
+
+  /// No description provided for @zakatPlanningHelpDateOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Use dates from 1900 to 2199.'**
+  String get zakatPlanningHelpDateOutOfRange;
+
+  /// No description provided for @zakatPlanningIssueUnmappedOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'A record has no planning rule'**
+  String get zakatPlanningIssueUnmappedOperation;
+
+  /// No description provided for @zakatPlanningHelpUnmappedOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'This kind of record can\'t be expressed in the planning input. Check the record\'s history.'**
+  String get zakatPlanningHelpUnmappedOperation;
+
+  /// No description provided for @zakatPlanningIssueAnniversaryValueUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment value not confirmed for this date'**
+  String get zakatPlanningIssueAnniversaryValueUnconfirmed;
+
+  /// No description provided for @zakatPlanningHelpAnniversaryValueUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a value for this date, or confirm that the recorded value stands.'**
+  String get zakatPlanningHelpAnniversaryValueUnconfirmed;
+
+  /// No description provided for @zakatPlanningIssuePolicyUnknownToBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy version not known to this build'**
+  String get zakatPlanningIssuePolicyUnknownToBuild;
+
+  /// No description provided for @zakatPlanningHelpPolicyUnknownToBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'This estimate is shown as it was saved and is not evaluated again.'**
+  String get zakatPlanningHelpPolicyUnknownToBuild;
+
+  /// No description provided for @zakatPlanningClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison: {classification}'**
+  String zakatPlanningClassification(String classification);
+
+  /// No description provided for @zakatPlanningClassificationBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Below the threshold'**
+  String get zakatPlanningClassificationBelow;
+
+  /// No description provided for @zakatPlanningClassificationMeets.
+  ///
+  /// In en, this message translates to:
+  /// **'Meets the threshold'**
+  String get zakatPlanningClassificationMeets;
+
+  /// No description provided for @zakatPlanningClassificationUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be compared'**
+  String get zakatPlanningClassificationUnknown;
+
+  /// No description provided for @zakatPlanningClassificationAmbiguous.
+  ///
+  /// In en, this message translates to:
+  /// **'Unclear within the day'**
+  String get zakatPlanningClassificationAmbiguous;
+
+  /// No description provided for @zakatPlanningEventInterruption.
+  ///
+  /// In en, this message translates to:
+  /// **'Hawl interrupted'**
+  String get zakatPlanningEventInterruption;
+
+  /// No description provided for @zakatPlanningEventReachedAnniversary.
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversary reached'**
+  String get zakatPlanningEventReachedAnniversary;
+
+  /// No description provided for @zakatPlanningEventStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Hawl start'**
+  String get zakatPlanningEventStart;
+
+  /// No description provided for @zakatPlanningEventReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Point to review'**
+  String get zakatPlanningEventReview;
+
+  /// No description provided for @zakatPlanningEventProjectedAnniversary.
+  ///
+  /// In en, this message translates to:
+  /// **'Projected anniversary (provisional)'**
+  String get zakatPlanningEventProjectedAnniversary;
+
+  /// No description provided for @zakatPlanningHijriMonth1.
+  ///
+  /// In en, this message translates to:
+  /// **'Muharram'**
+  String get zakatPlanningHijriMonth1;
+
+  /// No description provided for @zakatPlanningHijriMonth2.
+  ///
+  /// In en, this message translates to:
+  /// **'Safar'**
+  String get zakatPlanningHijriMonth2;
+
+  /// No description provided for @zakatPlanningHijriMonth3.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabi al-Awwal'**
+  String get zakatPlanningHijriMonth3;
+
+  /// No description provided for @zakatPlanningHijriMonth4.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabi al-Thani'**
+  String get zakatPlanningHijriMonth4;
+
+  /// No description provided for @zakatPlanningHijriMonth5.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumada al-Awwal'**
+  String get zakatPlanningHijriMonth5;
+
+  /// No description provided for @zakatPlanningHijriMonth6.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumada al-Thani'**
+  String get zakatPlanningHijriMonth6;
+
+  /// No description provided for @zakatPlanningHijriMonth7.
+  ///
+  /// In en, this message translates to:
+  /// **'Rajab'**
+  String get zakatPlanningHijriMonth7;
+
+  /// No description provided for @zakatPlanningHijriMonth8.
+  ///
+  /// In en, this message translates to:
+  /// **'Shaban'**
+  String get zakatPlanningHijriMonth8;
+
+  /// No description provided for @zakatPlanningHijriMonth9.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan'**
+  String get zakatPlanningHijriMonth9;
+
+  /// No description provided for @zakatPlanningHijriMonth10.
+  ///
+  /// In en, this message translates to:
+  /// **'Shawwal'**
+  String get zakatPlanningHijriMonth10;
+
+  /// No description provided for @zakatPlanningHijriMonth11.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhu al-Qadah'**
+  String get zakatPlanningHijriMonth11;
+
+  /// No description provided for @zakatPlanningHijriMonth12.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhu al-Hijjah'**
+  String get zakatPlanningHijriMonth12;
+
+  /// No description provided for @zakatPlanningHijriDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} {month} {year} AH'**
+  String zakatPlanningHijriDate(String day, String month, String year);
+
+  /// No description provided for @zakatPlanningDualDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{gregorian} · {hijri}'**
+  String zakatPlanningDualDate(String gregorian, String hijri);
+
+  /// No description provided for @zakatPlanningConvention.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri calendar: {conventionId}'**
+  String zakatPlanningConvention(String conventionId);
+
+  /// No description provided for @zakatPlanningTimelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline and comparisons'**
+  String get zakatPlanningTimelineTitle;
+
+  /// No description provided for @zakatPlanningEventsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Hawl timeline'**
+  String get zakatPlanningEventsHeading;
+
+  /// No description provided for @zakatPlanningNoEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No hawl start in your records yet.'**
+  String get zakatPlanningNoEvents;
+
+  /// No description provided for @zakatPlanningPointsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparisons with nisab'**
+  String get zakatPlanningPointsHeading;
+
+  /// No description provided for @zakatPlanningNoPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'No comparison points yet.'**
+  String get zakatPlanningNoPoints;
+
+  /// No description provided for @zakatPlanningSelectedBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected base: {amount}'**
+  String zakatPlanningSelectedBase(String amount);
+
+  /// No description provided for @zakatPlanningKnownSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Known subtotal only: {amount}'**
+  String zakatPlanningKnownSubtotal(String amount);
+
+  /// No description provided for @zakatPlanningUnconverted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not converted: {amounts}'**
+  String zakatPlanningUnconverted(String amounts);
+
+  /// No description provided for @zakatPlanningBaseUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected base unknown'**
+  String get zakatPlanningBaseUnknown;
+
+  /// No description provided for @zakatPlanningThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Nisab threshold: {amount}'**
+  String zakatPlanningThreshold(String amount);
+
+  /// No description provided for @zakatPlanningThresholdMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No nisab threshold: enter a dated gold price'**
+  String get zakatPlanningThresholdMissing;
+
+  /// No description provided for @zakatPlanningBenchmarkUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold price of {date}, {days} days old'**
+  String zakatPlanningBenchmarkUsed(String date, String days);
+
+  /// No description provided for @zakatPlanningUnobservedPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Price movements between the gold prices you entered were not assessed.'**
+  String get zakatPlanningUnobservedPrices;
+
+  /// No description provided for @zakatPlanningEnterFxAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an exchange rate'**
+  String get zakatPlanningEnterFxAction;
+
+  /// No description provided for @zakatPlanningAccountsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts not fully counted'**
+  String get zakatPlanningAccountsHeading;
+
+  /// No description provided for @zakatPlanningAccountExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: excluded'**
+  String zakatPlanningAccountExcluded(String name);
+
+  /// No description provided for @zakatPlanningAccountUndecided.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: not decided'**
+  String zakatPlanningAccountUndecided(String name);
+
+  /// No description provided for @zakatPlanningAccountStale.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: specified amount may be out of date'**
+  String zakatPlanningAccountStale(String name);
+
+  /// No description provided for @zakatPlanningAccountsAllCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Every account counts as you selected.'**
+  String get zakatPlanningAccountsAllCounted;
+
+  /// No description provided for @zakatPlanningSavedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved for {date}: {amount}'**
+  String zakatPlanningSavedOn(String date, String amount);
+
+  /// No description provided for @zakatPlanningPricesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold prices'**
+  String get zakatPlanningPricesTitle;
+
+  /// No description provided for @zakatPlanningScopeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scope history'**
+  String get zakatPlanningScopeTitle;
+
+  /// No description provided for @zakatPlanningStartDateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get zakatPlanningStartDateTitle;
+
+  /// No description provided for @zakatPlanningEstimatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved estimates'**
+  String get zakatPlanningEstimatesTitle;
+
+  /// No description provided for @zakatPlanningPaymentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get zakatPlanningPaymentsTitle;
+
+  /// No description provided for @zakatPlanningReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversary review'**
+  String get zakatPlanningReviewTitle;
+
+  /// No description provided for @zakatPlanningPricesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the gold price you looked up, with its date and source. Prices are never fetched or filled in for you.'**
+  String get zakatPlanningPricesIntro;
+
+  /// No description provided for @zakatPlanningPriceNewHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'New gold price'**
+  String get zakatPlanningPriceNewHeading;
+
+  /// No description provided for @zakatPlanningPriceReplaceHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the price of {date}'**
+  String zakatPlanningPriceReplaceHeading(String date);
+
+  /// No description provided for @zakatPlanningPriceUnitHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Price quoted per'**
+  String get zakatPlanningPriceUnitHeading;
+
+  /// No description provided for @zakatPlanningUnitFineGram.
+  ///
+  /// In en, this message translates to:
+  /// **'Gram of fine gold (99.99%)'**
+  String get zakatPlanningUnitFineGram;
+
+  /// No description provided for @zakatPlanningUnitThaiBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Baht-weight of 96.5% gold bar (15.244 g)'**
+  String get zakatPlanningUnitThaiBar;
+
+  /// No description provided for @zakatPlanningUnitShortFineGram.
+  ///
+  /// In en, this message translates to:
+  /// **'gram of fine gold'**
+  String get zakatPlanningUnitShortFineGram;
+
+  /// No description provided for @zakatPlanningUnitShortThaiBar.
+  ///
+  /// In en, this message translates to:
+  /// **'baht-weight of 96.5% bar'**
+  String get zakatPlanningUnitShortThaiBar;
+
+  /// No description provided for @zakatPlanningOrnamentWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a bar price. Don\'t enter an ornament (jewellery) price as a bar price.'**
+  String get zakatPlanningOrnamentWarning;
+
+  /// No description provided for @zakatPlanningPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get zakatPlanningPriceLabel;
+
+  /// No description provided for @zakatPlanningPriceSourceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Source (where you saw this price)'**
+  String get zakatPlanningPriceSourceLabel;
+
+  /// No description provided for @zakatPlanningReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get zakatPlanningReasonLabel;
+
+  /// No description provided for @zakatPlanningReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a reason.'**
+  String get zakatPlanningReasonRequired;
+
+  /// No description provided for @zakatPlanningThresholdPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Nisab threshold on {date}: {amount} (85 g of fine gold)'**
+  String zakatPlanningThresholdPreview(String date, String amount);
+
+  /// No description provided for @zakatPlanningPriceFutureDate.
+  ///
+  /// In en, this message translates to:
+  /// **'The price date can\'t be in the future.'**
+  String get zakatPlanningPriceFutureDate;
+
+  /// No description provided for @zakatPlanningPriceDateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a date that has no other price in use.'**
+  String get zakatPlanningPriceDateInvalid;
+
+  /// No description provided for @zakatPlanningUnitRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the unit of the price.'**
+  String get zakatPlanningUnitRequired;
+
+  /// No description provided for @zakatPlanningSavePriceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save price'**
+  String get zakatPlanningSavePriceAction;
+
+  /// No description provided for @zakatPlanningReplaceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get zakatPlanningReplaceAction;
+
+  /// No description provided for @zakatPlanningRetireAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire'**
+  String get zakatPlanningRetireAction;
+
+  /// No description provided for @zakatPlanningRetireTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire this price?'**
+  String get zakatPlanningRetireTitle;
+
+  /// No description provided for @zakatPlanningRetireBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It stays in the history and no longer counts.'**
+  String get zakatPlanningRetireBody;
+
+  /// No description provided for @zakatPlanningCancelAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get zakatPlanningCancelAction;
+
+  /// No description provided for @zakatPlanningPriceHistoryHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Price history'**
+  String get zakatPlanningPriceHistoryHeading;
+
+  /// No description provided for @zakatPlanningPriceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {price} per {unit}'**
+  String zakatPlanningPriceLine(String date, String price, String unit);
+
+  /// No description provided for @zakatPlanningPriceSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String zakatPlanningPriceSource(String source);
+
+  /// No description provided for @zakatPlanningInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get zakatPlanningInUse;
+
+  /// No description provided for @zakatPlanningReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced: {reason}'**
+  String zakatPlanningReplaced(String reason);
+
+  /// No description provided for @zakatPlanningRetired.
+  ///
+  /// In en, this message translates to:
+  /// **'Retired: {reason}'**
+  String zakatPlanningRetired(String reason);
+
+  /// No description provided for @zakatPlanningNoPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'No gold price entered yet.'**
+  String get zakatPlanningNoPrices;
+
+  /// No description provided for @zakatPlanningSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get zakatPlanningSaved;
+
+  /// No description provided for @zakatPlanningScopeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Dated choices of what counts. Change them in the ledger\'s selection editor; planning keeps no copy.'**
+  String get zakatPlanningScopeIntro;
+
+  /// No description provided for @zakatPlanningScopeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}: {mode}'**
+  String zakatPlanningScopeLine(String date, String mode);
+
+  /// No description provided for @zakatPlanningScopeSpecified.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}: specified {amount}'**
+  String zakatPlanningScopeSpecified(String date, String amount);
+
+  /// No description provided for @zakatPlanningScopeRationale.
+  ///
+  /// In en, this message translates to:
+  /// **'Why: {rationale}'**
+  String zakatPlanningScopeRationale(String rationale);
+
+  /// No description provided for @zakatPlanningScopeCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies today'**
+  String get zakatPlanningScopeCurrent;
+
+  /// No description provided for @zakatPlanningScopeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No selection yet'**
+  String get zakatPlanningScopeNone;
+
+  /// No description provided for @zakatPlanningFreshnessFresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Specified amount is up to date'**
+  String get zakatPlanningFreshnessFresh;
+
+  /// No description provided for @zakatPlanningFreshnessStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Specified amount may be out of date'**
+  String get zakatPlanningFreshnessStale;
+
+  /// No description provided for @zakatPlanningEditSelectionAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Change selection'**
+  String get zakatPlanningEditSelectionAction;
+
+  /// No description provided for @zakatPlanningNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts yet.'**
+  String get zakatPlanningNoAccounts;
+
+  /// No description provided for @zakatPlanningStartQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you know when the amount you selected first reached nisab?'**
+  String get zakatPlanningStartQuestion;
+
+  /// No description provided for @zakatPlanningRecordsStartHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Start found in your records'**
+  String get zakatPlanningRecordsStartHeading;
+
+  /// No description provided for @zakatPlanningInferredStart.
+  ///
+  /// In en, this message translates to:
+  /// **'From your records'**
+  String get zakatPlanningInferredStart;
+
+  /// No description provided for @zakatPlanningInferredNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records don\'t show a start.'**
+  String get zakatPlanningInferredNone;
+
+  /// No description provided for @zakatPlanningYourStartHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your start date'**
+  String get zakatPlanningYourStartHeading;
+
+  /// No description provided for @zakatPlanningAssertionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t given a start date.'**
+  String get zakatPlanningAssertionNone;
+
+  /// No description provided for @zakatPlanningAssertionExact.
+  ///
+  /// In en, this message translates to:
+  /// **'Known date: {date}'**
+  String zakatPlanningAssertionExact(String date);
+
+  /// No description provided for @zakatPlanningAssertionRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Between {from} and {to}'**
+  String zakatPlanningAssertionRange(String from, String to);
+
+  /// No description provided for @zakatPlanningAssertionSource.
+  ///
+  /// In en, this message translates to:
+  /// **'How you know: {source}'**
+  String zakatPlanningAssertionSource(String source);
+
+  /// No description provided for @zakatPlanningAssertionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String zakatPlanningAssertionReason(String reason);
+
+  /// No description provided for @zakatPlanningAssertionSuperseded.
+  ///
+  /// In en, this message translates to:
+  /// **'Revised later'**
+  String get zakatPlanningAssertionSuperseded;
+
+  /// No description provided for @zakatPlanningSourceRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Records I have'**
+  String get zakatPlanningSourceRecorded;
+
+  /// No description provided for @zakatPlanningSourceRecollection.
+  ///
+  /// In en, this message translates to:
+  /// **'My recollection'**
+  String get zakatPlanningSourceRecollection;
+
+  /// No description provided for @zakatPlanningSourceEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate'**
+  String get zakatPlanningSourceEstimate;
+
+  /// No description provided for @zakatPlanningWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Projected anniversary window (provisional): {from} to {to}'**
+  String zakatPlanningWindow(String from, String to);
+
+  /// No description provided for @zakatPlanningConflictRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicting record: below nisab on'**
+  String get zakatPlanningConflictRecord;
+
+  /// No description provided for @zakatPlanningKindHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you know?'**
+  String get zakatPlanningKindHeading;
+
+  /// No description provided for @zakatPlanningKindExact.
+  ///
+  /// In en, this message translates to:
+  /// **'A known date'**
+  String get zakatPlanningKindExact;
+
+  /// No description provided for @zakatPlanningKindRange.
+  ///
+  /// In en, this message translates to:
+  /// **'A date range'**
+  String get zakatPlanningKindRange;
+
+  /// No description provided for @zakatPlanningSourceHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you know it?'**
+  String get zakatPlanningSourceHeading;
+
+  /// No description provided for @zakatPlanningCalendarHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get zakatPlanningCalendarHeading;
+
+  /// No description provided for @zakatPlanningCalendarGregorian.
+  ///
+  /// In en, this message translates to:
+  /// **'Gregorian'**
+  String get zakatPlanningCalendarGregorian;
+
+  /// No description provided for @zakatPlanningCalendarHijri.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri'**
+  String get zakatPlanningCalendarHijri;
+
+  /// No description provided for @zakatPlanningRangeFromLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Earliest date'**
+  String get zakatPlanningRangeFromLabel;
+
+  /// No description provided for @zakatPlanningRangeToLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest date'**
+  String get zakatPlanningRangeToLabel;
+
+  /// No description provided for @zakatPlanningHijriLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri date (year-month-day)'**
+  String get zakatPlanningHijriLabel;
+
+  /// No description provided for @zakatPlanningHijriHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'For example 1447-05-29'**
+  String get zakatPlanningHijriHelper;
+
+  /// No description provided for @zakatPlanningHijriInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a Hijri date in the supported range.'**
+  String get zakatPlanningHijriInvalid;
+
+  /// No description provided for @zakatPlanningHijriReadsAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads as {hijri} = {gregorian}'**
+  String zakatPlanningHijriReadsAs(String hijri, String gregorian);
+
+  /// No description provided for @zakatPlanningSaveStartAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save start date'**
+  String get zakatPlanningSaveStartAction;
+
+  /// No description provided for @zakatPlanningReviseStartAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as a revision'**
+  String get zakatPlanningReviseStartAction;
+
+  /// No description provided for @zakatPlanningWithdrawStartAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw start date'**
+  String get zakatPlanningWithdrawStartAction;
+
+  /// No description provided for @zakatPlanningWithdrawStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw your start date?'**
+  String get zakatPlanningWithdrawStartTitle;
+
+  /// No description provided for @zakatPlanningWithdrawKeeps.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier versions stay in the history. Interruptions found in your records are never removed.'**
+  String get zakatPlanningWithdrawKeeps;
+
+  /// No description provided for @zakatPlanningHistoryHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get zakatPlanningHistoryHeading;
+
+  /// No description provided for @zakatPlanningWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn: {reason}'**
+  String zakatPlanningWithdrawn(String reason);
+
+  /// No description provided for @zakatPlanningReviewIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Values on the anniversary date, not today\'s.'**
+  String get zakatPlanningReviewIntro;
+
+  /// No description provided for @zakatPlanningAnniversaryOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Anniversary'**
+  String get zakatPlanningAnniversaryOf;
+
+  /// No description provided for @zakatPlanningItemOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned on {date}: {balance}'**
+  String zakatPlanningItemOwned(String date, String balance);
+
+  /// No description provided for @zakatPlanningItemSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Selection: {mode}'**
+  String zakatPlanningItemSelection(String mode);
+
+  /// No description provided for @zakatPlanningItemContribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts: {amount}'**
+  String zakatPlanningItemContribution(String amount);
+
+  /// No description provided for @zakatPlanningItemNotCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted: {status}'**
+  String zakatPlanningItemNotCounted(String status);
+
+  /// No description provided for @zakatPlanningContributionIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted'**
+  String get zakatPlanningContributionIncluded;
+
+  /// No description provided for @zakatPlanningContributionExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Excluded'**
+  String get zakatPlanningContributionExcluded;
+
+  /// No description provided for @zakatPlanningContributionUndecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Not decided'**
+  String get zakatPlanningContributionUndecided;
+
+  /// No description provided for @zakatPlanningContributionStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Specified amount may be out of date'**
+  String get zakatPlanningContributionStale;
+
+  /// No description provided for @zakatPlanningContributionUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance unknown'**
+  String get zakatPlanningContributionUnknown;
+
+  /// No description provided for @zakatPlanningContributionMissingFx.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange rate missing'**
+  String get zakatPlanningContributionMissingFx;
+
+  /// No description provided for @zakatPlanningItemRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Converted at {rate}'**
+  String zakatPlanningItemRate(String rate);
+
+  /// No description provided for @zakatPlanningItemLastValuation.
+  ///
+  /// In en, this message translates to:
+  /// **'Last valuation: {date}'**
+  String zakatPlanningItemLastValuation(String date);
+
+  /// No description provided for @zakatPlanningItemNoValuation.
+  ///
+  /// In en, this message translates to:
+  /// **'No valuation recorded'**
+  String get zakatPlanningItemNoValuation;
+
+  /// No description provided for @zakatPlanningItemObserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Valued on this date in your records.'**
+  String get zakatPlanningItemObserved;
+
+  /// No description provided for @zakatPlanningItemConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'You confirmed the recorded value for this date (user-attested).'**
+  String get zakatPlanningItemConfirmed;
+
+  /// No description provided for @zakatPlanningRecordValueAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a value for this date'**
+  String get zakatPlanningRecordValueAction;
+
+  /// No description provided for @zakatPlanningUseRecordedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the recorded value'**
+  String get zakatPlanningUseRecordedAction;
+
+  /// No description provided for @zakatPlanningFormulaBaseTimesRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{base} × {rate} = {amount}'**
+  String zakatPlanningFormulaBaseTimesRate(
+    String base,
+    String rate,
+    String amount,
+  );
+
+  /// No description provided for @zakatPlanningRounded.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounded to the currency\'s smallest unit.'**
+  String get zakatPlanningRounded;
+
+  /// No description provided for @zakatPlanningPolicyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy {policyId} (unapproved)'**
+  String zakatPlanningPolicyLine(String policyId);
+
+  /// No description provided for @zakatPlanningPreviewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the estimate to save'**
+  String get zakatPlanningPreviewAction;
+
+  /// No description provided for @zakatPlanningPreviewHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate to save'**
+  String get zakatPlanningPreviewHeading;
+
+  /// No description provided for @zakatPlanningPreviewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It is saved exactly as shown. Later records never change it.'**
+  String get zakatPlanningPreviewBody;
+
+  /// No description provided for @zakatPlanningDigest.
+  ///
+  /// In en, this message translates to:
+  /// **'Inputs fingerprint: {digest}'**
+  String zakatPlanningDigest(String digest);
+
+  /// No description provided for @zakatPlanningSaveEstimateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this estimate'**
+  String get zakatPlanningSaveEstimateAction;
+
+  /// No description provided for @zakatPlanningStaleReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records changed after this review, so nothing was saved. Reload the review and check it again.'**
+  String get zakatPlanningStaleReload;
+
+  /// No description provided for @zakatPlanningReloadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get zakatPlanningReloadAction;
+
+  /// No description provided for @zakatPlanningEstimateSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate saved.'**
+  String get zakatPlanningEstimateSaved;
+
+  /// No description provided for @zakatPlanningEstimateFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate for {date}'**
+  String zakatPlanningEstimateFor(String date);
+
+  /// No description provided for @zakatPlanningEstimateAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}: {amount}'**
+  String zakatPlanningEstimateAmount(String kind, String amount);
+
+  /// No description provided for @zakatPlanningAllocated.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments you allocated: {amount}'**
+  String zakatPlanningAllocated(String amount);
+
+  /// No description provided for @zakatPlanningRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining after your allocations: {amount} (provisional)'**
+  String zakatPlanningRemaining(String amount);
+
+  /// No description provided for @zakatPlanningAllocatedMore.
+  ///
+  /// In en, this message translates to:
+  /// **'You allocated {amount} more than the estimate (provisional)'**
+  String zakatPlanningAllocatedMore(String amount);
+
+  /// No description provided for @zakatPlanningRevisedAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'A revised estimate is available'**
+  String get zakatPlanningRevisedAvailable;
+
+  /// No description provided for @zakatPlanningCauseLedgerCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'A ledger record changed'**
+  String get zakatPlanningCauseLedgerCorrection;
+
+  /// No description provided for @zakatPlanningCauseSelectionChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Your selection changed'**
+  String get zakatPlanningCauseSelectionChange;
+
+  /// No description provided for @zakatPlanningCauseBenchmarkChange.
+  ///
+  /// In en, this message translates to:
+  /// **'A gold price changed'**
+  String get zakatPlanningCauseBenchmarkChange;
+
+  /// No description provided for @zakatPlanningCauseFxChange.
+  ///
+  /// In en, this message translates to:
+  /// **'An exchange rate changed'**
+  String get zakatPlanningCauseFxChange;
+
+  /// No description provided for @zakatPlanningCauseAssertionChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Your start date changed'**
+  String get zakatPlanningCauseAssertionChange;
+
+  /// No description provided for @zakatPlanningCausePolicyVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'The policy version changed'**
+  String get zakatPlanningCausePolicyVersion;
+
+  /// No description provided for @zakatPlanningRevisedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Revised: {amount}'**
+  String zakatPlanningRevisedAmount(String amount);
+
+  /// No description provided for @zakatPlanningSaveRevisionAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the revision'**
+  String get zakatPlanningSaveRevisionAction;
+
+  /// No description provided for @zakatPlanningRevises.
+  ///
+  /// In en, this message translates to:
+  /// **'Revises an earlier estimate'**
+  String get zakatPlanningRevises;
+
+  /// No description provided for @zakatPlanningRevisedLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Revised later; this original stays visible'**
+  String get zakatPlanningRevisedLater;
+
+  /// No description provided for @zakatPlanningWithdrawEstimateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get zakatPlanningWithdrawEstimateAction;
+
+  /// No description provided for @zakatPlanningWithdrawEstimateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw this estimate?'**
+  String get zakatPlanningWithdrawEstimateTitle;
+
+  /// No description provided for @zakatPlanningWithdrawEstimateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It stays visible with your reason.'**
+  String get zakatPlanningWithdrawEstimateBody;
+
+  /// No description provided for @zakatPlanningNoEstimates.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved estimates yet.'**
+  String get zakatPlanningNoEstimates;
+
+  /// No description provided for @zakatPlanningPaymentsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Record what you paid. A payment is your own note; it is not proof that zakat was distributed or received.'**
+  String get zakatPlanningPaymentsIntro;
+
+  /// No description provided for @zakatPlanningPaymentNewHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'New payment'**
+  String get zakatPlanningPaymentNewHeading;
+
+  /// No description provided for @zakatPlanningPaymentAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get zakatPlanningPaymentAmountLabel;
+
+  /// No description provided for @zakatPlanningPaymentCurrencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get zakatPlanningPaymentCurrencyLabel;
+
+  /// No description provided for @zakatPlanningPaymentDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment date'**
+  String get zakatPlanningPaymentDateLabel;
+
+  /// No description provided for @zakatPlanningPaymentNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get zakatPlanningPaymentNoteLabel;
+
+  /// No description provided for @zakatPlanningLinkHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending in your ledger'**
+  String get zakatPlanningLinkHeading;
+
+  /// No description provided for @zakatPlanningLinkNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t link to spending'**
+  String get zakatPlanningLinkNone;
+
+  /// No description provided for @zakatPlanningLinkExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to spending I already recorded'**
+  String get zakatPlanningLinkExisting;
+
+  /// No description provided for @zakatPlanningLinkCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Also record this as spending'**
+  String get zakatPlanningLinkCreate;
+
+  /// No description provided for @zakatPlanningLinkExpenseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded spending'**
+  String get zakatPlanningLinkExpenseLabel;
+
+  /// No description provided for @zakatPlanningLinkAccountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Spend from account'**
+  String get zakatPlanningLinkAccountLabel;
+
+  /// No description provided for @zakatPlanningNoExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'No recorded spending in this currency.'**
+  String get zakatPlanningNoExpenses;
+
+  /// No description provided for @zakatPlanningDatedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {amount}'**
+  String zakatPlanningDatedAmount(String date, String amount);
+
+  /// No description provided for @zakatPlanningSavePaymentAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save payment'**
+  String get zakatPlanningSavePaymentAction;
+
+  /// No description provided for @zakatPlanningNotReflected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not reflected in your balances'**
+  String get zakatPlanningNotReflected;
+
+  /// No description provided for @zakatPlanningReflected.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded as spending in your ledger'**
+  String get zakatPlanningReflected;
+
+  /// No description provided for @zakatPlanningLinkedVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked spending was voided'**
+  String get zakatPlanningLinkedVoided;
+
+  /// No description provided for @zakatPlanningVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Voided: {reason}'**
+  String zakatPlanningVoided(String reason);
+
+  /// No description provided for @zakatPlanningPaymentLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {amount} on {date}'**
+  String zakatPlanningPaymentLine(String amount, String date);
+
+  /// No description provided for @zakatPlanningNoPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments recorded yet.'**
+  String get zakatPlanningNoPayments;
+
+  /// No description provided for @zakatPlanningAllocateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocate to a saved estimate'**
+  String get zakatPlanningAllocateAction;
+
+  /// No description provided for @zakatPlanningAllocateHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocate {amount}'**
+  String zakatPlanningAllocateHeading(String amount);
+
+  /// No description provided for @zakatPlanningAllocationAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to allocate'**
+  String get zakatPlanningAllocationAmountLabel;
+
+  /// No description provided for @zakatPlanningAdvanceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment is dated before the anniversary. It stays unallocated unless you confirm, and the allocation then needs review.'**
+  String get zakatPlanningAdvanceNote;
+
+  /// No description provided for @zakatPlanningAdvanceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocate it anyway (needs review)'**
+  String get zakatPlanningAdvanceConfirm;
+
+  /// No description provided for @zakatPlanningAdvanceRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the allocation of a payment dated before the anniversary.'**
+  String get zakatPlanningAdvanceRequired;
+
+  /// No description provided for @zakatPlanningForeignCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved estimate is in {currency}, and no conversion rule is approved, so this payment can\'t be allocated.'**
+  String zakatPlanningForeignCurrency(String currency);
+
+  /// No description provided for @zakatPlanningNoEstimateToAllocate.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved estimate with an amount to allocate to.'**
+  String get zakatPlanningNoEstimateToAllocate;
+
+  /// No description provided for @zakatPlanningSaveAllocationAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save allocation'**
+  String get zakatPlanningSaveAllocationAction;
+
+  /// No description provided for @zakatPlanningAllocationLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocated {amount} to the estimate for {date}'**
+  String zakatPlanningAllocationLine(String amount, String date);
+
+  /// No description provided for @zakatPlanningAllocationAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance payment: needs review'**
+  String get zakatPlanningAllocationAdvance;
 }
 
 class _AppLocalizationsDelegate

@@ -200,7 +200,8 @@ class ObservationViewModel extends ChangeNotifier {
     required this._clock,
     this.accountId,
     this.draftId,
-  }) : date = _clock.today();
+    CalendarDate? date,
+  }) : date = date ?? _clock.today();
 
   final LedgerService _service;
   final Clock _clock;
@@ -486,12 +487,17 @@ class ObservationScreen extends StatefulWidget {
     this.draftId,
     this.editors,
     this.editorRoute,
+    this.date,
   });
 
   final LedgerService service;
   final Clock clock;
   final AccountId? accountId;
   final String? draftId;
+
+  /// A prefilled date (for example a Zakat planning anniversary review
+  /// asking for a value on that date); defaults to today.
+  final CalendarDate? date;
 
   /// Where the app saves and reopens this editor around backgrounding.
   final OpenEditors? editors;
@@ -509,6 +515,7 @@ class _ObservationScreenState extends State<ObservationScreen> {
     clock: widget.clock,
     accountId: widget.accountId,
     draftId: widget.draftId,
+    date: widget.date,
   )..load();
   final TextEditingController _target = TextEditingController();
   final TextEditingController _reason = TextEditingController();

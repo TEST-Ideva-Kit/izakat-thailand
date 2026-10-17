@@ -8,6 +8,8 @@ import '../features/ledger/application/ports.dart';
 import '../features/ledger/presentation/language_controller.dart';
 import '../features/ledger/presentation/open_editors.dart';
 import '../features/recovery/data/restore_swap.dart';
+import '../features/zakat/application/planning_availability.dart';
+import '../features/zakat/application/planning_service.dart';
 import '../platform/dataset_bootstrap.dart';
 import '../platform/dataset_deletion.dart';
 import '../platform/key_store.dart';
@@ -20,6 +22,7 @@ final class AppDependencies {
     required this.language,
     required this.clock,
     required this.editors,
+    required this.planning,
   });
 
   /// Everything above the storage lifecycle, built from explicit ports.
@@ -35,6 +38,15 @@ final class AppDependencies {
       language: LanguageController(service: service),
       clock: clock,
       editors: OpenEditors(),
+      // Every build of this increment is the synthetic-data prototype
+      // (004 validation/prerequisites.md); results stay provisional under
+      // the unapproved policy.
+      planning: ZakatPlanningService(
+        store: lifecycle,
+        clock: clock,
+        ids: ids,
+        build: PlanningBuild.syntheticPrototype,
+      ),
     );
   }
 
@@ -72,6 +84,9 @@ final class AppDependencies {
 
   /// Editors to save before the dataset closes and reopen afterwards.
   final OpenEditors editors;
+
+  /// The Zakat planning service on the same dataset (004).
+  final ZakatPlanningService planning;
 }
 
 /// The device-reported time-zone name. Dart exposes no IANA identifier

@@ -214,7 +214,13 @@ void main() {
           .where(
             (f) =>
                 (f.path.endsWith('.dart') || f.path.endsWith('.arb')) &&
-                !f.path.startsWith('lib/features/zakat/'),
+                !f.path.startsWith('lib/features/zakat/') &&
+                // 004 plan: the composition root wires the planning service
+                // and the /zakat-planning routes (004 T016, gap G7).
+                !{
+                  'lib/app/routes.dart',
+                  'lib/app/dependencies.dart',
+                }.contains(f.path),
           );
       for (final file in outside) {
         expect(

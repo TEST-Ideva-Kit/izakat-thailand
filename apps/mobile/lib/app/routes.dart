@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/time/effective_date.dart';
 import '../features/ledger/application/ledger_service.dart';
 import '../features/ledger/application/ports.dart';
 import '../features/ledger/data/draft_repository.dart';
@@ -31,6 +32,15 @@ import '../features/ledger/presentation/storage_view_model.dart';
 import '../features/ledger/presentation/templates_screen.dart';
 import '../features/ledger/presentation/transfer_screen.dart';
 import '../features/ledger/presentation/untracked_transfer_review.dart';
+import '../features/zakat/application/planning_service.dart';
+import '../features/zakat/presentation/anniversary_review_screen.dart';
+import '../features/zakat/presentation/benchmark_screen.dart';
+import '../features/zakat/presentation/payments_screen.dart';
+import '../features/zakat/presentation/planning_home_screen.dart';
+import '../features/zakat/presentation/scope_history_screen.dart';
+import '../features/zakat/presentation/snapshots_screen.dart';
+import '../features/zakat/presentation/start_date_screen.dart';
+import '../features/zakat/presentation/timeline_screen.dart';
 
 /// Named routes of the shell.
 abstract final class AppRoutes {
@@ -57,7 +67,7 @@ abstract final class AppRoutes {
   static const fx = '/fx';
   static const untracked = '/transfers/untracked';
 
-  /// Arguments: the draft ID to resume, or null.
+  /// Arguments: the draft ID to resume, an [ObservationPrefill], or null.
   static const observation = '/observation';
 
   /// Arguments: the draft ID to resume, or null.
@@ -73,6 +83,29 @@ abstract final class AppRoutes {
   /// Arguments: the [AccountId].
   static const accountAudit = '/accounts/details';
   static const settings = '/settings';
+
+  // Zakat planning (004). Every route renders the provisional banner
+  // (release-scope rules 6 and 7); no route name uses planning terms.
+  static const planningHome = '/zakat-planning';
+  static const planningTimeline = '/zakat-planning/timeline';
+  static const planningPrices = '/zakat-planning/prices';
+  static const planningScope = '/zakat-planning/scope';
+  static const planningStartDate = '/zakat-planning/start-date';
+
+  /// Arguments: the reached anniversary's [CalendarDate].
+  static const planningReview = '/zakat-planning/review';
+  static const planningEstimates = '/zakat-planning/estimates';
+  static const planningPayments = '/zakat-planning/payments';
+}
+
+/// Opens the 002 observation screen on one account with a date prefilled
+/// (the Zakat planning anniversary review's "Record a value for this
+/// date").
+final class ObservationPrefill {
+  const ObservationPrefill({required this.accountId, required this.date});
+
+  final AccountId accountId;
+  final CalendarDate date;
 }
 
 /// Builds routes from explicitly injected view-model dependencies. Ledger
@@ -84,6 +117,7 @@ final class AppRouter {
     required this.service,
     required this.clock,
     required this.editors,
+    required this.planning,
   });
 
   final StorageViewModel storage;
@@ -91,6 +125,7 @@ final class AppRouter {
   final LedgerService service;
   final Clock clock;
   final OpenEditors editors;
+  final ZakatPlanningService planning;
 
   /// The screen that edits a draft of this kind.
   Future<String> _draftRoute(String draftId) async {
@@ -244,6 +279,15 @@ final class AppRouter {
           editorRoute: AppRoutes.untracked,
         ),
       ),
+      AppRoutes.observation when settings.arguments is ObservationPrefill =>
+        page(
+          (_) => ObservationScreen(
+            service: service,
+            clock: clock,
+            accountId: (settings.arguments! as ObservationPrefill).accountId,
+            date: (settings.arguments! as ObservationPrefill).date,
+          ),
+        ),
       AppRoutes.observation => page(
         (_) => ObservationScreen(
           service: service,
@@ -314,6 +358,74 @@ final class AppRouter {
               : null,
         ),
       ),
+      AppRoutes.planningHome => page(
+        (context) => PlanningHomeScreen(
+          planning: planning,
+          onTimeline: () =>
+              Navigator.of(context).pushNamed<void>(AppRoutes.planningTimeline),
+          onPrices: () =>
+              Navigator.of(context).pushNamed<void>(AppRoutes.planningPrices),
+          onScope: () =>
+              Navigator.of(context).pushNamed<void>(AppRoutes.planningScope),
+          onStartDate: () =>
+              Navigator.of(context)
+                  .pushNamed<void>(AppRoutes.planningStartDate),
+          onEstimates: () =>
+              Navigator.of(context)
+                  .pushNamed<void>(AppRoutes.planningEstimates),
+          onPayments: () =>
+              Navigator.of(context).pushNamed<void>(AppRoutes.planningPayments),
+          onReview: (date) =>
+              Navigator.of(context)
+                  .pushNamed<void>(AppRoutes.planningReview, arguments: date),
+        ),
+      ),
+      AppRoutes.planningTimeline => page(
+        (context) => TimelineScreen(
+          planning: planning,
+          service: service,
+          onReview: (date) =>
+              Navigator.of(context)
+                  .pushNamed<void>(AppRoutes.planningReview, arguments: date),
+          onFx: () => Navigator.of(context).pushNamed<void>(AppRoutes.fx),
+        ),
+      ),
+      AppRoutes.planningPrices => page(
+        (_) => BenchmarkScreen(planning: planning, clock: clock),
+      ),
+      AppRoutes.planningScope => page(
+        (context) => ScopeHistoryScreen(
+          planning: planning,
+          service: service,
+          clock: clock,
+          onEditSelection: (id) =>
+              Navigator.of(context)
+                  .pushNamed<void>(AppRoutes.selection, arguments: id),
+        ),
+      ),
+      AppRoutes.planningStartDate => page(
+        (_) => StartDateScreen(planning: planning, clock: clock),
+      ),
+      AppRoutes.planningReview when settings.arguments is CalendarDate => page(
+        (context) => AnniversaryReviewScreen(
+          planning: planning,
+          anniversary: settings.arguments! as CalendarDate,
+          onRecordValue: (id, date) => Navigator.of(context).pushNamed<void>(
+            AppRoutes.observation,
+            arguments: ObservationPrefill(accountId: id, date: date),
+          ),
+          onEstimates: () =>
+              Navigator.of(context)
+                  .pushNamed<void>(AppRoutes.planningEstimates),
+        ),
+      ),
+      AppRoutes.planningEstimates => page(
+        (_) => SnapshotsScreen(planning: planning),
+      ),
+      AppRoutes.planningPayments => page(
+        (_) =>
+            PaymentsScreen(planning: planning, service: service, clock: clock),
+      ),
       // Unknown names fall back to the storage-gated home.
       _ => MaterialPageRoute<void>(
         settings: const RouteSettings(name: AppRoutes.home),
@@ -343,6 +455,8 @@ final class AppRouter {
             onReview: () => Navigator.of(context).pushNamed(AppRoutes.review),
             onSettings: () =>
                 Navigator.of(context).pushNamed(AppRoutes.settings),
+            onZakatPlanning: () =>
+                Navigator.of(context).pushNamed(AppRoutes.planningHome),
           ),
         ),
       ),

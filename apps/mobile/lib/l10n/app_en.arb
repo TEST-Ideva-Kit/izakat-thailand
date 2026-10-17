@@ -9,9 +9,9 @@
   "@prototypeNotice": {
     "description": "Always-visible prototype disclaimer."
   },
-  "noCalculationNotice": "This prototype only records money you enter. It does not calculate zakat and does not decide what is zakatable.",
+  "noCalculationNotice": "Ledger screens only record what you enter. Zakat planning is provisional and does not decide what is zakatable.",
   "@noCalculationNotice": {
-    "description": "Scope disclaimer. Must not mention or imply any obligation status."
+    "description": "Scope disclaimer (revised by 004 T015). Must not mention or imply any obligation status; planning terms stay inside the zakatPlanning namespace."
   },
   "localStorageNotice": "Your records stay on this device, encrypted, and work offline. No registration or account is needed.",
   "languageMenuTooltip": "Language",
@@ -1206,5 +1206,767 @@
       }
     }
   },
-  "correctionMaybeSaved": "Saving couldn't be confirmed, so it may already be saved. Check the record's history, or try again: it is never saved twice."
+  "correctionMaybeSaved": "Saving couldn't be confirmed, so it may already be saved. Check the record's history, or try again: it is never saved twice.",
+  "zakatPlanningEntryTitle": "Zakat planning",
+  "@zakatPlanningEntryTitle": {
+    "description": "Overview entry tile. Must not use any planning term (release-scope rule 5)."
+  },
+  "zakatPlanningEntrySubtitle": "Provisional estimates from the amounts you select",
+  "@zakatPlanningEntrySubtitle": {
+    "description": "Overview entry tile. Must not use any planning term (release-scope rule 5)."
+  },
+  "zakatPlanningTitle": "Zakat planning",
+  "zakatPlanningBannerTitle": "Provisional · Unapproved policy",
+  "zakatPlanningSelectedScopeLabel": "Based on the assets and amounts you selected.",
+  "@zakatPlanningSelectedScopeLabel": {
+    "description": "RES-02 label, exact text checked by test/release_scope_test.dart."
+  },
+  "zakatPlanningProvisionalLabel": "Provisional planning estimate — not a ruling and not a certified obligation.",
+  "@zakatPlanningProvisionalLabel": {
+    "description": "RES-02 label, exact text checked by test/release_scope_test.dart."
+  },
+  "zakatPlanningUnapprovedPolicyLabel": "Policy {policyId}: not approved by a qualified Shafi'i reviewer.",
+  "@zakatPlanningUnapprovedPolicyLabel": {
+    "description": "RES-02 label with the policy ID, exact text checked by test/release_scope_test.dart.",
+    "placeholders": {
+      "policyId": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningDisabledExplanation": "Zakat planning is turned off in this build because its policy has not been approved by a qualified Shafi'i reviewer. Your ledger works as usual.",
+  "zakatPlanningUnavailable": "Zakat planning is unavailable right now (code: {code}). Your ledger keeps working.",
+  "@zakatPlanningUnavailable": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningUpdating": "Updating with your latest records…",
+  "zakatPlanningAsOf": "As of {date}",
+  "@zakatPlanningAsOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningHomeIntro": "Plan with the history you recorded. Every figure here is a provisional planning estimate.",
+  "zakatPlanningTasksHeading": "To do",
+  "zakatPlanningTaskAnniversaryReached": "Anniversary reached—review values",
+  "zakatPlanningTrackingIndicator": "Tracking: {status}",
+  "@zakatPlanningTrackingIndicator": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningEvidenceIndicator": "Evidence: {evidence}",
+  "@zakatPlanningEvidenceIndicator": {
+    "placeholders": {
+      "evidence": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningResultIndicator": "Result: {result}",
+  "@zakatPlanningResultIndicator": {
+    "placeholders": {
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningStatusBelowNisab": "Below nisab",
+  "zakatPlanningStatusHawlRunning": "Hawl running",
+  "zakatPlanningStatusAnniversaryReached": "Anniversary reached",
+  "zakatPlanningStatusNeedsReview": "Needs review",
+  "zakatPlanningResultProvisional": "Provisional estimate",
+  "zakatPlanningResultNone": "No estimate yet",
+  "zakatPlanningAmountIllustrative": "Illustrative — needs review",
+  "zakatPlanningAmountNone": "No amount",
+  "zakatPlanningEvidenceSupportedByRecords": "Supported by records",
+  "zakatPlanningEvidenceUserAttested": "User-attested",
+  "zakatPlanningEvidenceEstimated": "Estimated",
+  "zakatPlanningEvidenceIncomplete": "Incomplete",
+  "zakatPlanningEvidenceNone": "Not available",
+  "zakatPlanningReasonsHeading": "What needs review",
+  "zakatPlanningWhatHelps": "What would help: {help}",
+  "@zakatPlanningWhatHelps": {
+    "placeholders": {
+      "help": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningReasonStartUnknown": "Start unknown",
+  "zakatPlanningHelpStartUnknown": "Your first record already meets nisab, so your records don't show when it started. Tell us when the amount you selected first reached nisab, or record earlier history.",
+  "zakatPlanningReasonMissingBenchmark": "No gold price within 30 days",
+  "zakatPlanningHelpMissingBenchmark": "Enter a dated gold price from the 30 days before this date.",
+  "zakatPlanningReasonMissingFxRate": "Exchange rate missing",
+  "zakatPlanningHelpMissingFxRate": "Enter an exchange rate dated the same day for the foreign-currency amount.",
+  "zakatPlanningReasonUndecidedSelection": "Selection not decided",
+  "zakatPlanningHelpUndecidedSelection": "Decide whether this account counts, from the scope history.",
+  "zakatPlanningReasonStaleSelection": "Specified amount may be out of date",
+  "zakatPlanningHelpStaleSelection": "The balance changed after you specified an amount. Confirm the amount again.",
+  "zakatPlanningReasonScopeChangeOnly": "Changed only by your selection",
+  "zakatPlanningHelpScopeChangeOnly": "The comparison changed only because you changed what counts. Check that this matches your money.",
+  "zakatPlanningReasonIncompleteTransfer": "Transfer not completed",
+  "zakatPlanningHelpIncompleteTransfer": "A transfer has an untracked side. Link it, or say where the money went.",
+  "zakatPlanningReasonDeclaredInvestment": "Includes declared investments",
+  "zakatPlanningHelpDeclaredInvestment": "Investment values are your own estimates. Record a dated valuation to check them.",
+  "zakatPlanningReasonBenchmarkOnlyCrossing": "Changed only by the gold price",
+  "zakatPlanningHelpBenchmarkOnlyCrossing": "Only the gold price moved the comparison. Check the prices entered around this date.",
+  "zakatPlanningReasonFxOnlyCrossing": "Changed only by the exchange rate",
+  "zakatPlanningHelpFxOnlyCrossing": "Only an exchange rate moved the comparison. Check the rates entered around this date.",
+  "zakatPlanningReasonAdjustmentTiming": "Valuation timing",
+  "zakatPlanningHelpAdjustmentTiming": "A valuation changed the base. Record when the value actually changed.",
+  "zakatPlanningReasonRestrictedOrDisputed": "Restricted or disputed money",
+  "zakatPlanningHelpRestrictedOrDisputed": "Some money is restricted or disputed. A reviewer needs to decide how it counts.",
+  "zakatPlanningReasonChronologyUnknown": "Order within the day unknown",
+  "zakatPlanningHelpChronologyUnknown": "Several entries share a date and their order could change the result. Add the time of each entry.",
+  "zakatPlanningReasonAssertionConflict": "Your start date conflicts with your records",
+  "zakatPlanningHelpAssertionConflict": "Your records show a point below nisab after the date you gave. Check both, then revise or withdraw your start date.",
+  "zakatPlanningReasonUnsupportedTransition": "A record can't be used here",
+  "zakatPlanningHelpUnsupportedTransition": "This kind of record has no reviewed planning rule yet. Check the record's history.",
+  "zakatPlanningReasonNegativeBalance": "Negative balance",
+  "zakatPlanningHelpNegativeBalance": "A selected balance is below zero and is not deducted. Check the account's records.",
+  "zakatPlanningReasonAnniversaryBeforeRecords": "Anniversary before your first record",
+  "zakatPlanningHelpAnniversaryBeforeRecords": "The anniversary of your start date falls before your records begin, so it can't be checked. Record earlier history.",
+  "zakatPlanningReasonConflictingFxRates": "Conflicting exchange rates",
+  "zakatPlanningHelpConflictingFxRates": "More than one rate is recorded for this day. Keep one.",
+  "zakatPlanningIssueRepresentationUnresolved": "Portfolio view not chosen",
+  "zakatPlanningHelpRepresentationUnresolved": "Choose whether a portfolio counts as its total or its holdings, and reconcile a switch.",
+  "zakatPlanningIssueLedgerReviewOpen": "Ledger item to review",
+  "zakatPlanningHelpLedgerReviewOpen": "A counted account has an open review item, such as an unknown balance. Resolve it in the ledger.",
+  "zakatPlanningIssueDateOutOfRange": "Date outside the supported calendar range",
+  "zakatPlanningHelpDateOutOfRange": "Use dates from 1900 to 2199.",
+  "zakatPlanningIssueUnmappedOperation": "A record has no planning rule",
+  "zakatPlanningHelpUnmappedOperation": "This kind of record can't be expressed in the planning input. Check the record's history.",
+  "zakatPlanningIssueAnniversaryValueUnconfirmed": "Investment value not confirmed for this date",
+  "zakatPlanningHelpAnniversaryValueUnconfirmed": "Record a value for this date, or confirm that the recorded value stands.",
+  "zakatPlanningIssuePolicyUnknownToBuild": "Policy version not known to this build",
+  "zakatPlanningHelpPolicyUnknownToBuild": "This estimate is shown as it was saved and is not evaluated again.",
+  "zakatPlanningClassification": "Comparison: {classification}",
+  "@zakatPlanningClassification": {
+    "placeholders": {
+      "classification": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningClassificationBelow": "Below the threshold",
+  "zakatPlanningClassificationMeets": "Meets the threshold",
+  "zakatPlanningClassificationUnknown": "Can't be compared",
+  "zakatPlanningClassificationAmbiguous": "Unclear within the day",
+  "zakatPlanningEventInterruption": "Hawl interrupted",
+  "zakatPlanningEventReachedAnniversary": "Anniversary reached",
+  "zakatPlanningEventStart": "Hawl start",
+  "zakatPlanningEventReview": "Point to review",
+  "zakatPlanningEventProjectedAnniversary": "Projected anniversary (provisional)",
+  "zakatPlanningHijriMonth1": "Muharram",
+  "zakatPlanningHijriMonth2": "Safar",
+  "zakatPlanningHijriMonth3": "Rabi al-Awwal",
+  "zakatPlanningHijriMonth4": "Rabi al-Thani",
+  "zakatPlanningHijriMonth5": "Jumada al-Awwal",
+  "zakatPlanningHijriMonth6": "Jumada al-Thani",
+  "zakatPlanningHijriMonth7": "Rajab",
+  "zakatPlanningHijriMonth8": "Shaban",
+  "zakatPlanningHijriMonth9": "Ramadan",
+  "zakatPlanningHijriMonth10": "Shawwal",
+  "zakatPlanningHijriMonth11": "Dhu al-Qadah",
+  "zakatPlanningHijriMonth12": "Dhu al-Hijjah",
+  "zakatPlanningHijriDate": "{day} {month} {year} AH",
+  "@zakatPlanningHijriDate": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningDualDate": "{gregorian} · {hijri}",
+  "@zakatPlanningDualDate": {
+    "placeholders": {
+      "gregorian": {
+        "type": "String"
+      },
+      "hijri": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningConvention": "Hijri calendar: {conventionId}",
+  "@zakatPlanningConvention": {
+    "placeholders": {
+      "conventionId": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningTimelineTitle": "Timeline and comparisons",
+  "zakatPlanningEventsHeading": "Hawl timeline",
+  "zakatPlanningNoEvents": "No hawl start in your records yet.",
+  "zakatPlanningPointsHeading": "Comparisons with nisab",
+  "zakatPlanningNoPoints": "No comparison points yet.",
+  "zakatPlanningSelectedBase": "Selected base: {amount}",
+  "@zakatPlanningSelectedBase": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningKnownSubtotal": "Known subtotal only: {amount}",
+  "@zakatPlanningKnownSubtotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningUnconverted": "Not converted: {amounts}",
+  "@zakatPlanningUnconverted": {
+    "placeholders": {
+      "amounts": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningBaseUnknown": "Selected base unknown",
+  "zakatPlanningThreshold": "Nisab threshold: {amount}",
+  "@zakatPlanningThreshold": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningThresholdMissing": "No nisab threshold: enter a dated gold price",
+  "zakatPlanningBenchmarkUsed": "Gold price of {date}, {days} days old",
+  "@zakatPlanningBenchmarkUsed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningUnobservedPrices": "Price movements between the gold prices you entered were not assessed.",
+  "zakatPlanningEnterFxAction": "Enter an exchange rate",
+  "zakatPlanningAccountsHeading": "Accounts not fully counted",
+  "zakatPlanningAccountExcluded": "{name}: excluded",
+  "@zakatPlanningAccountExcluded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningAccountUndecided": "{name}: not decided",
+  "@zakatPlanningAccountUndecided": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningAccountStale": "{name}: specified amount may be out of date",
+  "@zakatPlanningAccountStale": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningAccountsAllCounted": "Every account counts as you selected.",
+  "zakatPlanningSavedOn": "Saved for {date}: {amount}",
+  "@zakatPlanningSavedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningPricesTitle": "Gold prices",
+  "zakatPlanningScopeTitle": "Scope history",
+  "zakatPlanningStartDateTitle": "Start date",
+  "zakatPlanningEstimatesTitle": "Saved estimates",
+  "zakatPlanningPaymentsTitle": "Payments",
+  "zakatPlanningReviewTitle": "Anniversary review",
+  "zakatPlanningPricesIntro": "Enter the gold price you looked up, with its date and source. Prices are never fetched or filled in for you.",
+  "zakatPlanningPriceNewHeading": "New gold price",
+  "zakatPlanningPriceReplaceHeading": "Replace the price of {date}",
+  "@zakatPlanningPriceReplaceHeading": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningPriceUnitHeading": "Price quoted per",
+  "zakatPlanningUnitFineGram": "Gram of fine gold (99.99%)",
+  "zakatPlanningUnitThaiBar": "Baht-weight of 96.5% gold bar (15.244 g)",
+  "zakatPlanningUnitShortFineGram": "gram of fine gold",
+  "zakatPlanningUnitShortThaiBar": "baht-weight of 96.5% bar",
+  "zakatPlanningOrnamentWarning": "Use a bar price. Don't enter an ornament (jewellery) price as a bar price.",
+  "zakatPlanningPriceLabel": "Price",
+  "zakatPlanningPriceSourceLabel": "Source (where you saw this price)",
+  "zakatPlanningReasonLabel": "Reason",
+  "zakatPlanningReasonRequired": "Give a reason.",
+  "zakatPlanningThresholdPreview": "Nisab threshold on {date}: {amount} (85 g of fine gold)",
+  "@zakatPlanningThresholdPreview": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningPriceFutureDate": "The price date can't be in the future.",
+  "zakatPlanningPriceDateInvalid": "Use a date that has no other price in use.",
+  "zakatPlanningUnitRequired": "Choose the unit of the price.",
+  "zakatPlanningSavePriceAction": "Save price",
+  "zakatPlanningReplaceAction": "Replace",
+  "zakatPlanningRetireAction": "Retire",
+  "zakatPlanningRetireTitle": "Retire this price?",
+  "zakatPlanningRetireBody": "It stays in the history and no longer counts.",
+  "zakatPlanningCancelAction": "Cancel",
+  "zakatPlanningPriceHistoryHeading": "Price history",
+  "zakatPlanningPriceLine": "{date}: {price} per {unit}",
+  "@zakatPlanningPriceLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningPriceSource": "Source: {source}",
+  "@zakatPlanningPriceSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningInUse": "In use",
+  "zakatPlanningReplaced": "Replaced: {reason}",
+  "@zakatPlanningReplaced": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningRetired": "Retired: {reason}",
+  "@zakatPlanningRetired": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningNoPrices": "No gold price entered yet.",
+  "zakatPlanningSaved": "Saved.",
+  "zakatPlanningScopeIntro": "Dated choices of what counts. Change them in the ledger's selection editor; planning keeps no copy.",
+  "zakatPlanningScopeLine": "From {date}: {mode}",
+  "@zakatPlanningScopeLine": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningScopeSpecified": "From {date}: specified {amount}",
+  "@zakatPlanningScopeSpecified": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningScopeRationale": "Why: {rationale}",
+  "@zakatPlanningScopeRationale": {
+    "placeholders": {
+      "rationale": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningScopeCurrent": "Applies today",
+  "zakatPlanningScopeNone": "No selection yet",
+  "zakatPlanningFreshnessFresh": "Specified amount is up to date",
+  "zakatPlanningFreshnessStale": "Specified amount may be out of date",
+  "zakatPlanningEditSelectionAction": "Change selection",
+  "zakatPlanningNoAccounts": "No accounts yet.",
+  "zakatPlanningStartQuestion": "Do you know when the amount you selected first reached nisab?",
+  "zakatPlanningRecordsStartHeading": "Start found in your records",
+  "zakatPlanningInferredStart": "From your records",
+  "zakatPlanningInferredNone": "Your records don't show a start.",
+  "zakatPlanningYourStartHeading": "Your start date",
+  "zakatPlanningAssertionNone": "You haven't given a start date.",
+  "zakatPlanningAssertionExact": "Known date: {date}",
+  "@zakatPlanningAssertionExact": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningAssertionRange": "Between {from} and {to}",
+  "@zakatPlanningAssertionRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningAssertionSource": "How you know: {source}",
+  "@zakatPlanningAssertionSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningAssertionReason": "Reason: {reason}",
+  "@zakatPlanningAssertionReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningAssertionSuperseded": "Revised later",
+  "zakatPlanningSourceRecorded": "Records I have",
+  "zakatPlanningSourceRecollection": "My recollection",
+  "zakatPlanningSourceEstimate": "An estimate",
+  "zakatPlanningWindow": "Projected anniversary window (provisional): {from} to {to}",
+  "@zakatPlanningWindow": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningConflictRecord": "Conflicting record: below nisab on",
+  "zakatPlanningKindHeading": "What do you know?",
+  "zakatPlanningKindExact": "A known date",
+  "zakatPlanningKindRange": "A date range",
+  "zakatPlanningSourceHeading": "How do you know it?",
+  "zakatPlanningCalendarHeading": "Calendar",
+  "zakatPlanningCalendarGregorian": "Gregorian",
+  "zakatPlanningCalendarHijri": "Hijri",
+  "zakatPlanningRangeFromLabel": "Earliest date",
+  "zakatPlanningRangeToLabel": "Latest date",
+  "zakatPlanningHijriLabel": "Hijri date (year-month-day)",
+  "zakatPlanningHijriHelper": "For example 1447-05-29",
+  "zakatPlanningHijriInvalid": "Not a Hijri date in the supported range.",
+  "zakatPlanningHijriReadsAs": "Reads as {hijri} = {gregorian}",
+  "@zakatPlanningHijriReadsAs": {
+    "placeholders": {
+      "hijri": {
+        "type": "String"
+      },
+      "gregorian": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningSaveStartAction": "Save start date",
+  "zakatPlanningReviseStartAction": "Save as a revision",
+  "zakatPlanningWithdrawStartAction": "Withdraw start date",
+  "zakatPlanningWithdrawStartTitle": "Withdraw your start date?",
+  "zakatPlanningWithdrawKeeps": "Earlier versions stay in the history. Interruptions found in your records are never removed.",
+  "zakatPlanningHistoryHeading": "History",
+  "zakatPlanningWithdrawn": "Withdrawn: {reason}",
+  "@zakatPlanningWithdrawn": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningReviewIntro": "Values on the anniversary date, not today's.",
+  "zakatPlanningAnniversaryOf": "Anniversary",
+  "zakatPlanningItemOwned": "Owned on {date}: {balance}",
+  "@zakatPlanningItemOwned": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningItemSelection": "Selection: {mode}",
+  "@zakatPlanningItemSelection": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningItemContribution": "Counts: {amount}",
+  "@zakatPlanningItemContribution": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningItemNotCounted": "Not counted: {status}",
+  "@zakatPlanningItemNotCounted": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningContributionIncluded": "Counted",
+  "zakatPlanningContributionExcluded": "Excluded",
+  "zakatPlanningContributionUndecided": "Not decided",
+  "zakatPlanningContributionStale": "Specified amount may be out of date",
+  "zakatPlanningContributionUnknown": "Balance unknown",
+  "zakatPlanningContributionMissingFx": "Exchange rate missing",
+  "zakatPlanningItemRate": "Converted at {rate}",
+  "@zakatPlanningItemRate": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningItemLastValuation": "Last valuation: {date}",
+  "@zakatPlanningItemLastValuation": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningItemNoValuation": "No valuation recorded",
+  "zakatPlanningItemObserved": "Valued on this date in your records.",
+  "zakatPlanningItemConfirmed": "You confirmed the recorded value for this date (user-attested).",
+  "zakatPlanningRecordValueAction": "Record a value for this date",
+  "zakatPlanningUseRecordedAction": "Use the recorded value",
+  "zakatPlanningFormulaBaseTimesRate": "{base} × {rate} = {amount}",
+  "@zakatPlanningFormulaBaseTimesRate": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningRounded": "Rounded to the currency's smallest unit.",
+  "zakatPlanningPolicyLine": "Policy {policyId} (unapproved)",
+  "@zakatPlanningPolicyLine": {
+    "placeholders": {
+      "policyId": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningPreviewAction": "Review the estimate to save",
+  "zakatPlanningPreviewHeading": "Estimate to save",
+  "zakatPlanningPreviewBody": "It is saved exactly as shown. Later records never change it.",
+  "zakatPlanningDigest": "Inputs fingerprint: {digest}",
+  "@zakatPlanningDigest": {
+    "placeholders": {
+      "digest": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningSaveEstimateAction": "Save this estimate",
+  "zakatPlanningStaleReload": "Your records changed after this review, so nothing was saved. Reload the review and check it again.",
+  "zakatPlanningReloadAction": "Reload",
+  "zakatPlanningEstimateSaved": "Estimate saved.",
+  "zakatPlanningEstimateFor": "Estimate for {date}",
+  "@zakatPlanningEstimateFor": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningEstimateAmount": "{kind}: {amount}",
+  "@zakatPlanningEstimateAmount": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningAllocated": "Payments you allocated: {amount}",
+  "@zakatPlanningAllocated": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningRemaining": "Remaining after your allocations: {amount} (provisional)",
+  "@zakatPlanningRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningAllocatedMore": "You allocated {amount} more than the estimate (provisional)",
+  "@zakatPlanningAllocatedMore": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningRevisedAvailable": "A revised estimate is available",
+  "zakatPlanningCauseLedgerCorrection": "A ledger record changed",
+  "zakatPlanningCauseSelectionChange": "Your selection changed",
+  "zakatPlanningCauseBenchmarkChange": "A gold price changed",
+  "zakatPlanningCauseFxChange": "An exchange rate changed",
+  "zakatPlanningCauseAssertionChange": "Your start date changed",
+  "zakatPlanningCausePolicyVersion": "The policy version changed",
+  "zakatPlanningRevisedAmount": "Revised: {amount}",
+  "@zakatPlanningRevisedAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningSaveRevisionAction": "Save the revision",
+  "zakatPlanningRevises": "Revises an earlier estimate",
+  "zakatPlanningRevisedLater": "Revised later; this original stays visible",
+  "zakatPlanningWithdrawEstimateAction": "Withdraw",
+  "zakatPlanningWithdrawEstimateTitle": "Withdraw this estimate?",
+  "zakatPlanningWithdrawEstimateBody": "It stays visible with your reason.",
+  "zakatPlanningNoEstimates": "No saved estimates yet.",
+  "zakatPlanningPaymentsIntro": "Record what you paid. A payment is your own note; it is not proof that zakat was distributed or received.",
+  "zakatPlanningPaymentNewHeading": "New payment",
+  "zakatPlanningPaymentAmountLabel": "Amount",
+  "zakatPlanningPaymentCurrencyLabel": "Currency",
+  "zakatPlanningPaymentDateLabel": "Payment date",
+  "zakatPlanningPaymentNoteLabel": "Note (optional)",
+  "zakatPlanningLinkHeading": "Spending in your ledger",
+  "zakatPlanningLinkNone": "Don't link to spending",
+  "zakatPlanningLinkExisting": "Link to spending I already recorded",
+  "zakatPlanningLinkCreate": "Also record this as spending",
+  "zakatPlanningLinkExpenseLabel": "Recorded spending",
+  "zakatPlanningLinkAccountLabel": "Spend from account",
+  "zakatPlanningNoExpenses": "No recorded spending in this currency.",
+  "zakatPlanningDatedAmount": "{date}: {amount}",
+  "@zakatPlanningDatedAmount": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningSavePaymentAction": "Save payment",
+  "zakatPlanningNotReflected": "Not reflected in your balances",
+  "zakatPlanningReflected": "Recorded as spending in your ledger",
+  "zakatPlanningLinkedVoided": "Linked spending was voided",
+  "zakatPlanningVoided": "Voided: {reason}",
+  "@zakatPlanningVoided": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningPaymentLine": "Paid {amount} on {date}",
+  "@zakatPlanningPaymentLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningNoPayments": "No payments recorded yet.",
+  "zakatPlanningAllocateAction": "Allocate to a saved estimate",
+  "zakatPlanningAllocateHeading": "Allocate {amount}",
+  "@zakatPlanningAllocateHeading": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningAllocationAmountLabel": "Amount to allocate",
+  "zakatPlanningAdvanceNote": "This payment is dated before the anniversary. It stays unallocated unless you confirm, and the allocation then needs review.",
+  "zakatPlanningAdvanceConfirm": "Allocate it anyway (needs review)",
+  "zakatPlanningAdvanceRequired": "Confirm the allocation of a payment dated before the anniversary.",
+  "zakatPlanningForeignCurrency": "No saved estimate is in {currency}, and no conversion rule is approved, so this payment can't be allocated.",
+  "@zakatPlanningForeignCurrency": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningNoEstimateToAllocate": "No saved estimate with an amount to allocate to.",
+  "zakatPlanningSaveAllocationAction": "Save allocation",
+  "zakatPlanningAllocationLine": "Allocated {amount} to the estimate for {date}",
+  "@zakatPlanningAllocationLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "zakatPlanningAllocationAdvance": "Advance payment: needs review"
 }

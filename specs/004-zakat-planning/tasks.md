@@ -2,7 +2,7 @@
 
 **Feature:** 004-zakat-planning
 **Generated:** 2026-10-17
-**Status:** In progress. T001 and T003–T014 (Phase 1 record, Phase 2 pure planning domain, Phase 3 persistence, service and ports) are checked with host evidence in [validation/prerequisites.md](validation/prerequisites.md), [validation/domain.md](validation/domain.md), [validation/persistence.md](validation/persistence.md) and [validation/ports.md](validation/ports.md) (2026-10-17). T015–T024 and T029 are open. T002 and T025–T027 are deferred device/human gates and T028 is blocked on 005; they stay unchecked in this increment by design. User decisions 2026-10-17: emulators substitute devices; device and human validation is deferred; host tests are required; no new packages.
+**Status:** In progress. T001, T003–T014 (2026-10-17) and T015–T023 (2026-10-18: release-scope change, planning screens, fixtures and stories through the services, host gate) are checked with host evidence in [validation/prerequisites.md](validation/prerequisites.md), [validation/domain.md](validation/domain.md), [validation/persistence.md](validation/persistence.md), [validation/ports.md](validation/ports.md), [validation/release-scope-change.md](validation/release-scope-change.md), [validation/presentation.md](validation/presentation.md) and [validation/host.md](validation/host.md). T024 (independent review of the release-scope change) and T029 are open. T002 and T025–T027 are deferred device/human gates and T028 is blocked on 005; they stay unchecked in this increment by design. User decisions 2026-10-17: emulators substitute devices; device and human validation is deferred; host tests are required; no new packages.
 
 **Inputs:** [Specification](spec.md), [plan](plan.md), [data model](data-model.md), [contracts](contracts/planning.md), [002 tasks](../002-core-ledger/tasks.md), [003 plan](../003-zakat-policy/plan.md), [003 tasks](../003-zakat-policy/tasks.md), [003 fixtures.json](../003-zakat-policy/policy/fixtures.json), [005 data model](../005-capture-recovery/data-model.md), [constitution](../../.specify/memory/constitution.md).
 
@@ -214,7 +214,7 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
 
 ## Phase 4 — Presentation and wording
 
-- [ ] T015 Update the release-scope test deliberately, then add the planning ARB namespace.
+- [x] T015 Update the release-scope test deliberately, then add the planning ARB namespace.
   - Files: `apps/mobile/test/release_scope_test.dart`, `apps/mobile/lib/l10n/app_en.arb`, `apps/mobile/lib/l10n/app_th.arb`, `specs/004-zakat-planning/validation/release-scope-change.md`.
   - Depends: T014. Trace: FR-001, FR-023; ACC-13; 002 ACC-15, D-13, D-16.
   - Verify / done:
@@ -224,8 +224,9 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     4. Record the before/after rule, the rationale and the reviewer request in `validation/release-scope-change.md`.
 
     Done when `flutter gen-l10n` and the updated test pass, and the old global rule still applies to every key outside the namespace and to every route.
+    - Evidence (2026-10-18): Release-scope test rewritten first as pure checkers for rules 1–7 plus negative self-checks; against the unchanged 002 ARB rule 1 passed and rules 2–4 (missing labels) and 6–7 failed. After the 290 `zakatPlanning*` EN/TH keys (three labels, entry tile), the revised `noCalculationNotice` and the Thai obligation-claim list: `flutter gen-l10n` ok, `flutter test test/release_scope_test.dart` 13 passed. Duplicate scope checks narrowed deliberately in `test/presentation/app_test.dart` and the 003 `test/zakat/policy_test.dart` (gap G7). Before/after, rationale and the T024 reviewer request in [validation/release-scope-change.md](validation/release-scope-change.md); Thai list and labels in [validation/thai-string-review.md](validation/thai-string-review.md) for T026. T024 (independent review, product-owner sign-off) is open.
 
-- [ ] T016 Build the planning scaffold, provisional banner, routes and entry tile.
+- [x] T016 Build the planning scaffold, provisional banner, routes and entry tile.
   - Files: `apps/mobile/lib/features/zakat/presentation/planning_scaffold.dart`, `apps/mobile/lib/features/zakat/presentation/planning_home_screen.dart`, `apps/mobile/lib/features/zakat/presentation/planning_text.dart`, `apps/mobile/lib/features/zakat/presentation/planning_view_models.dart`, `apps/mobile/lib/app/routes.dart`, `apps/mobile/lib/app/dependencies.dart`, `apps/mobile/lib/features/ledger/presentation/overview_screen.dart`, `apps/mobile/lib/l10n/app_en.arb`, `apps/mobile/lib/l10n/app_th.arb`, `apps/mobile/test/presentation/zakat_planning_test.dart`.
   - Depends: T015. Trace: FR-001, FR-008, FR-023, FR-025; ACC-13.
   - Verify / done: Widget tests in English and Thai:
@@ -237,10 +238,11 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - planning unavailable shows a non-financial code, and the ledger keeps working.
 
     Done when the widget tests and the updated release-scope test pass.
+    - Evidence (2026-10-18): `flutter test test/presentation/zakat_planning_test.dart` (46 passed overall): every `/zakat-planning` route (8) renders the non-dismissible `ProvisionalBanner` with the three labels and one screen-reader node in English and Thai; every RES-01 reason and planning issue has text and "what would help"; icon-and-text statuses; text scale 2.0 without clipping; overview tile opens planning and shows no planning term or status; guard disabled shows only the explanation; `evaluationFailed`/`storageUnavailable` codes while the ledger keeps posting. See [validation/presentation.md](validation/presentation.md).
 
 ### Stories 1 and 2 — Dated nisab comparisons and the hawl timeline (P1)
 
-- [ ] T017 [US1, US2] Build the timeline and comparison screens.
+- [x] T017 [US1, US2] Build the timeline and comparison screens.
   - Files: `apps/mobile/lib/features/zakat/presentation/timeline_screen.dart`, `apps/mobile/lib/features/zakat/presentation/planning_view_models.dart`, `apps/mobile/lib/l10n/app_en.arb`, `apps/mobile/lib/l10n/app_th.arb`, `apps/mobile/test/presentation/zakat_planning_test.dart`.
   - Depends: T016. Trace: FR-006, FR-007, FR-008, FR-011, FR-025; ACC-03, ACC-05, ACC-13.
   - Verify / done: Widget tests with a fake service:
@@ -251,8 +253,9 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - an `updating` state keeps the previous view with an indicator; excluded, undecided and stale accounts are listed.
 
     Done when the tests pass in both languages.
+    - Evidence (2026-10-18): Same suite: FX-03 points (base, threshold, gold price date and age, classification, unobserved-price note), starts and anniversaries in Gregorian and Hijri with the convention ID, projected anniversaries labelled provisional, the three separate indicators, the review task opening the review, `updating` keeping the previous view, and excluded/undecided/stale accounts listed, in both languages. See [validation/presentation.md](validation/presentation.md).
 
-- [ ] T018 [US1] Build benchmark price entry and scope history screens.
+- [x] T018 [US1] Build benchmark price entry and scope history screens.
   - Files: `apps/mobile/lib/features/zakat/presentation/benchmark_screen.dart`, `apps/mobile/lib/features/zakat/presentation/scope_history_screen.dart`, `apps/mobile/lib/l10n/app_en.arb`, `apps/mobile/lib/l10n/app_th.arb`, `apps/mobile/test/presentation/zakat_planning_test.dart`.
   - Depends: T017. Trace: FR-003, FR-004, FR-005, FR-024; ACC-02, ACC-13.
   - Verify / done: Widget tests:
@@ -263,10 +266,11 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - missing FX for a point links to the 002 FX entry flow; private fields follow the 002 private-text rules.
 
     Done when the tests pass in both languages.
+    - Evidence (2026-10-18): Same suite: required date/unit/price/source, threshold preview (340,000.00 and 340,740.54) before saving, ornament warning, future date and zero rejected, Thai Buddhist-era date confirmed explicitly, replace/retire with reasons keeping history, one command ID across a simulated failure and a double tap, private-text rules, scope history with freshness opening the 002 selection editor, missing FX opening the 002 FX flow. See [validation/presentation.md](validation/presentation.md).
 
 ### Story 3 — Reconstruct or correct my start date (P1)
 
-- [ ] T019 [US3] Build the start-date screens.
+- [x] T019 [US3] Build the start-date screens.
   - Files: `apps/mobile/lib/features/zakat/presentation/start_date_screen.dart`, `apps/mobile/lib/l10n/app_en.arb`, `apps/mobile/lib/l10n/app_th.arb`, `apps/mobile/test/presentation/zakat_planning_test.dart`.
   - Depends: T018. Trace: FR-009, FR-010, FR-025; ACC-04, ACC-13; Journey B.
   - Verify / done: Widget tests:
@@ -278,10 +282,11 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - the "what would help" text appears for `startUnknown`.
 
     Done when the tests pass in both languages.
+    - Evidence (2026-10-18): Same suite: the start question, known date or range in Gregorian or Hijri, required source and reason, records' start and the user assertion shown separately with their evidence labels, conflict with the 2025-01-05 record, provisional range window, history with revisions and withdrawal, "what would help" for `startUnknown`, in both languages. See [validation/presentation.md](validation/presentation.md).
 
 ### Story 4 — Review the anniversary and save an estimate (P1)
 
-- [ ] T020 [US4] Build the anniversary review and saved estimate screens.
+- [x] T020 [US4] Build the anniversary review and saved estimate screens.
   - Files: `apps/mobile/lib/features/zakat/presentation/anniversary_review_screen.dart`, `apps/mobile/lib/features/zakat/presentation/snapshots_screen.dart`, `apps/mobile/lib/l10n/app_en.arb`, `apps/mobile/lib/l10n/app_th.arb`, `apps/mobile/test/presentation/zakat_planning_test.dart`.
   - Depends: T019. Trace: FR-012, FR-013, FR-014, FR-015, FR-016, FR-025; ACC-06, ACC-07, ACC-08, ACC-13; Journey E 2–5.
   - Verify / done: Widget tests:
@@ -292,10 +297,11 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - saved estimates stay visible after later spending; a revision notice lists causes; saving a revision links it; withdrawing requires a reason and keeps the original visible.
 
     Done when the tests pass in both languages.
+    - Evidence (2026-10-18): Same suite: itemisation as of 2026-01-21 (not today), formula `400,000.00 THB × 1/40 = 10,000.00 THB` with the amount kind and no obligation wording, "Record a value for this date" opening the 002 observation screen with the date prefilled, "Use the recorded value" as user-attested, preview-then-save, stale save saving nothing with a reload prompt, saved estimate unchanged by later spending, revised estimate with causes saved as a linked revision, withdrawal with a reason keeping the original, in both languages. See [validation/presentation.md](validation/presentation.md).
 
 ### Story 5 — Record what I paid (P2)
 
-- [ ] T021 [US5] Build the payment and allocation screens.
+- [x] T021 [US5] Build the payment and allocation screens.
   - Files: `apps/mobile/lib/features/zakat/presentation/payments_screen.dart`, `apps/mobile/lib/l10n/app_en.arb`, `apps/mobile/lib/l10n/app_th.arb`, `apps/mobile/test/presentation/zakat_planning_test.dart`.
   - Depends: T020. Trace: FR-017, FR-018, FR-019, FR-025; ACC-09, ACC-13; Journey E 6.
   - Verify / done: Widget tests:
@@ -306,10 +312,11 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - a retry after a simulated failure reuses both command IDs.
 
     Done when the tests pass in both languages.
+    - Evidence (2026-10-18): Same suite: three link choices with the declaration note, "Not reflected in your balances", "Linked spending was voided", same-currency allocation with the advance confirmation and provisional remaining/over-allocation text, the foreign-currency explanation, and one expense plus one payment with both command IDs reused after a simulated failure. See [validation/presentation.md](validation/presentation.md).
 
 ## Phase 5 — Verification and handoff
 
-- [ ] T022 Verify every 003 fixture and all five stories through the ledger and planning services.
+- [x] T022 Verify every 003 fixture and all five stories through the ledger and planning services.
   - Files: `apps/mobile/test/zakat/planning_fixtures_test.dart`, `apps/mobile/test/zakat/support/ledger_fixture_seeder.dart`, `apps/mobile/test/data/planning_story_test.dart`.
   - Depends: T021. Trace: FR-002, FR-007, FR-014, FR-015, FR-018; ACC-03, ACC-07, ACC-09.
   - Verify / done:
@@ -318,8 +325,9 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     3. Shuffle command order where the ledger allows it; results must not change.
 
     Done when all fixtures and story scenarios pass. Record the results in `validation/host.md`.
+    - Evidence (2026-10-18): `flutter test test/zakat/planning_fixtures_test.dart` 22 passed: FX-01 to FX-16 and the FX-02, FX-05, FX-11 and both FX-16 variants seeded on fresh encrypted datasets only through `LedgerService` and the planning service match `fixtures.json`; no fixture is inexpressible; two shuffled seeding orders per fixture give identical results (events keep their order: the ledger asks for review on a transient negative balance otherwise). `flutter test test/data/planning_story_test.dart` 11 passed (stories 1–5, FX-09 persistence after later spending, a revised estimate after a backdated correction, payments with each link type). See [validation/host.md](validation/host.md).
 
-- [ ] T023 Run the host gate and record results.
+- [x] T023 Run the host gate and record results.
   - Files: `specs/004-zakat-planning/validation/host.md`.
   - Depends: T022. Trace: FR-024; ACC-01–ACC-14.
   - Verify / done: Run `flutter gen-l10n`, `dart run build_runner build`, `flutter analyze` and the full `flutter test`. Confirm:
@@ -329,6 +337,7 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
     - no TODO, `skip` or `only` remains in planning tests.
 
     Record commands, counts and the toolchain. Done when everything passes.
+    - Evidence (2026-10-18): `flutter gen-l10n`, `dart run build_runner build` (no generated change), `dart format` (0 changed), `flutter analyze` no issues, full `flutter test` **1473 passed** (baseline 1385); `pubspec.yaml`/`pubspec.lock` unchanged; network, package and manifest checks pass; no planning logging, notification or socket; no TODO/skip/only in planning tests. Flutter 3.47.7, Dart 3.13.5. See [validation/host.md](validation/host.md).
 
 - [ ] T024 Independently review the release-scope test change.
   - Files: `specs/004-zakat-planning/validation/release-scope-change.md`.

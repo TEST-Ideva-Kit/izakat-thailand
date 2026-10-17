@@ -822,7 +822,14 @@ void main() {
             (jsonDecode(File('lib/l10n/$name').readAsStringSync())
                     as Map<String, Object?>)
                 .entries
-                .where((e) => !e.key.startsWith('@'))
+                // 004 T015 (D-13): the `zakatPlanning` namespace is governed
+                // by test/release_scope_test.dart (planning terms only
+                // there, no obligation claims, exact provisional labels).
+                .where(
+                  (e) =>
+                      !e.key.startsWith('@') &&
+                      !e.key.startsWith('zakatPlanning'),
+                )
                 .map((e) => e.value! as String);
         for (final value in values) {
           expect(forbidden.hasMatch(value), isFalse, reason: value);

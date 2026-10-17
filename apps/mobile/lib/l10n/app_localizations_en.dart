@@ -21,7 +21,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noCalculationNotice =>
-      'This prototype only records money you enter. It does not calculate zakat and does not decide what is zakatable.';
+      'Ledger screens only record what you enter. Zakat planning is provisional and does not decide what is zakatable.';
 
   @override
   String get localStorageNotice =>
@@ -1912,4 +1912,1069 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get correctionMaybeSaved =>
       'Saving couldn\'t be confirmed, so it may already be saved. Check the record\'s history, or try again: it is never saved twice.';
+
+  @override
+  String get zakatPlanningEntryTitle => 'Zakat planning';
+
+  @override
+  String get zakatPlanningEntrySubtitle =>
+      'Provisional estimates from the amounts you select';
+
+  @override
+  String get zakatPlanningTitle => 'Zakat planning';
+
+  @override
+  String get zakatPlanningBannerTitle => 'Provisional · Unapproved policy';
+
+  @override
+  String get zakatPlanningSelectedScopeLabel =>
+      'Based on the assets and amounts you selected.';
+
+  @override
+  String get zakatPlanningProvisionalLabel =>
+      'Provisional planning estimate — not a ruling and not a certified obligation.';
+
+  @override
+  String zakatPlanningUnapprovedPolicyLabel(String policyId) {
+    return 'Policy $policyId: not approved by a qualified Shafi\'i reviewer.';
+  }
+
+  @override
+  String get zakatPlanningDisabledExplanation =>
+      'Zakat planning is turned off in this build because its policy has not been approved by a qualified Shafi\'i reviewer. Your ledger works as usual.';
+
+  @override
+  String zakatPlanningUnavailable(String code) {
+    return 'Zakat planning is unavailable right now (code: $code). Your ledger keeps working.';
+  }
+
+  @override
+  String get zakatPlanningUpdating => 'Updating with your latest records…';
+
+  @override
+  String zakatPlanningAsOf(String date) {
+    return 'As of $date';
+  }
+
+  @override
+  String get zakatPlanningHomeIntro =>
+      'Plan with the history you recorded. Every figure here is a provisional planning estimate.';
+
+  @override
+  String get zakatPlanningTasksHeading => 'To do';
+
+  @override
+  String get zakatPlanningTaskAnniversaryReached =>
+      'Anniversary reached—review values';
+
+  @override
+  String zakatPlanningTrackingIndicator(String status) {
+    return 'Tracking: $status';
+  }
+
+  @override
+  String zakatPlanningEvidenceIndicator(String evidence) {
+    return 'Evidence: $evidence';
+  }
+
+  @override
+  String zakatPlanningResultIndicator(String result) {
+    return 'Result: $result';
+  }
+
+  @override
+  String get zakatPlanningStatusBelowNisab => 'Below nisab';
+
+  @override
+  String get zakatPlanningStatusHawlRunning => 'Hawl running';
+
+  @override
+  String get zakatPlanningStatusAnniversaryReached => 'Anniversary reached';
+
+  @override
+  String get zakatPlanningStatusNeedsReview => 'Needs review';
+
+  @override
+  String get zakatPlanningResultProvisional => 'Provisional estimate';
+
+  @override
+  String get zakatPlanningResultNone => 'No estimate yet';
+
+  @override
+  String get zakatPlanningAmountIllustrative => 'Illustrative — needs review';
+
+  @override
+  String get zakatPlanningAmountNone => 'No amount';
+
+  @override
+  String get zakatPlanningEvidenceSupportedByRecords => 'Supported by records';
+
+  @override
+  String get zakatPlanningEvidenceUserAttested => 'User-attested';
+
+  @override
+  String get zakatPlanningEvidenceEstimated => 'Estimated';
+
+  @override
+  String get zakatPlanningEvidenceIncomplete => 'Incomplete';
+
+  @override
+  String get zakatPlanningEvidenceNone => 'Not available';
+
+  @override
+  String get zakatPlanningReasonsHeading => 'What needs review';
+
+  @override
+  String zakatPlanningWhatHelps(String help) {
+    return 'What would help: $help';
+  }
+
+  @override
+  String get zakatPlanningReasonStartUnknown => 'Start unknown';
+
+  @override
+  String get zakatPlanningHelpStartUnknown =>
+      'Your first record already meets nisab, so your records don\'t show when it started. Tell us when the amount you selected first reached nisab, or record earlier history.';
+
+  @override
+  String get zakatPlanningReasonMissingBenchmark =>
+      'No gold price within 30 days';
+
+  @override
+  String get zakatPlanningHelpMissingBenchmark =>
+      'Enter a dated gold price from the 30 days before this date.';
+
+  @override
+  String get zakatPlanningReasonMissingFxRate => 'Exchange rate missing';
+
+  @override
+  String get zakatPlanningHelpMissingFxRate =>
+      'Enter an exchange rate dated the same day for the foreign-currency amount.';
+
+  @override
+  String get zakatPlanningReasonUndecidedSelection => 'Selection not decided';
+
+  @override
+  String get zakatPlanningHelpUndecidedSelection =>
+      'Decide whether this account counts, from the scope history.';
+
+  @override
+  String get zakatPlanningReasonStaleSelection =>
+      'Specified amount may be out of date';
+
+  @override
+  String get zakatPlanningHelpStaleSelection =>
+      'The balance changed after you specified an amount. Confirm the amount again.';
+
+  @override
+  String get zakatPlanningReasonScopeChangeOnly =>
+      'Changed only by your selection';
+
+  @override
+  String get zakatPlanningHelpScopeChangeOnly =>
+      'The comparison changed only because you changed what counts. Check that this matches your money.';
+
+  @override
+  String get zakatPlanningReasonIncompleteTransfer => 'Transfer not completed';
+
+  @override
+  String get zakatPlanningHelpIncompleteTransfer =>
+      'A transfer has an untracked side. Link it, or say where the money went.';
+
+  @override
+  String get zakatPlanningReasonDeclaredInvestment =>
+      'Includes declared investments';
+
+  @override
+  String get zakatPlanningHelpDeclaredInvestment =>
+      'Investment values are your own estimates. Record a dated valuation to check them.';
+
+  @override
+  String get zakatPlanningReasonBenchmarkOnlyCrossing =>
+      'Changed only by the gold price';
+
+  @override
+  String get zakatPlanningHelpBenchmarkOnlyCrossing =>
+      'Only the gold price moved the comparison. Check the prices entered around this date.';
+
+  @override
+  String get zakatPlanningReasonFxOnlyCrossing =>
+      'Changed only by the exchange rate';
+
+  @override
+  String get zakatPlanningHelpFxOnlyCrossing =>
+      'Only an exchange rate moved the comparison. Check the rates entered around this date.';
+
+  @override
+  String get zakatPlanningReasonAdjustmentTiming => 'Valuation timing';
+
+  @override
+  String get zakatPlanningHelpAdjustmentTiming =>
+      'A valuation changed the base. Record when the value actually changed.';
+
+  @override
+  String get zakatPlanningReasonRestrictedOrDisputed =>
+      'Restricted or disputed money';
+
+  @override
+  String get zakatPlanningHelpRestrictedOrDisputed =>
+      'Some money is restricted or disputed. A reviewer needs to decide how it counts.';
+
+  @override
+  String get zakatPlanningReasonChronologyUnknown =>
+      'Order within the day unknown';
+
+  @override
+  String get zakatPlanningHelpChronologyUnknown =>
+      'Several entries share a date and their order could change the result. Add the time of each entry.';
+
+  @override
+  String get zakatPlanningReasonAssertionConflict =>
+      'Your start date conflicts with your records';
+
+  @override
+  String get zakatPlanningHelpAssertionConflict =>
+      'Your records show a point below nisab after the date you gave. Check both, then revise or withdraw your start date.';
+
+  @override
+  String get zakatPlanningReasonUnsupportedTransition =>
+      'A record can\'t be used here';
+
+  @override
+  String get zakatPlanningHelpUnsupportedTransition =>
+      'This kind of record has no reviewed planning rule yet. Check the record\'s history.';
+
+  @override
+  String get zakatPlanningReasonNegativeBalance => 'Negative balance';
+
+  @override
+  String get zakatPlanningHelpNegativeBalance =>
+      'A selected balance is below zero and is not deducted. Check the account\'s records.';
+
+  @override
+  String get zakatPlanningReasonAnniversaryBeforeRecords =>
+      'Anniversary before your first record';
+
+  @override
+  String get zakatPlanningHelpAnniversaryBeforeRecords =>
+      'The anniversary of your start date falls before your records begin, so it can\'t be checked. Record earlier history.';
+
+  @override
+  String get zakatPlanningReasonConflictingFxRates =>
+      'Conflicting exchange rates';
+
+  @override
+  String get zakatPlanningHelpConflictingFxRates =>
+      'More than one rate is recorded for this day. Keep one.';
+
+  @override
+  String get zakatPlanningIssueRepresentationUnresolved =>
+      'Portfolio view not chosen';
+
+  @override
+  String get zakatPlanningHelpRepresentationUnresolved =>
+      'Choose whether a portfolio counts as its total or its holdings, and reconcile a switch.';
+
+  @override
+  String get zakatPlanningIssueLedgerReviewOpen => 'Ledger item to review';
+
+  @override
+  String get zakatPlanningHelpLedgerReviewOpen =>
+      'A counted account has an open review item, such as an unknown balance. Resolve it in the ledger.';
+
+  @override
+  String get zakatPlanningIssueDateOutOfRange =>
+      'Date outside the supported calendar range';
+
+  @override
+  String get zakatPlanningHelpDateOutOfRange => 'Use dates from 1900 to 2199.';
+
+  @override
+  String get zakatPlanningIssueUnmappedOperation =>
+      'A record has no planning rule';
+
+  @override
+  String get zakatPlanningHelpUnmappedOperation =>
+      'This kind of record can\'t be expressed in the planning input. Check the record\'s history.';
+
+  @override
+  String get zakatPlanningIssueAnniversaryValueUnconfirmed =>
+      'Investment value not confirmed for this date';
+
+  @override
+  String get zakatPlanningHelpAnniversaryValueUnconfirmed =>
+      'Record a value for this date, or confirm that the recorded value stands.';
+
+  @override
+  String get zakatPlanningIssuePolicyUnknownToBuild =>
+      'Policy version not known to this build';
+
+  @override
+  String get zakatPlanningHelpPolicyUnknownToBuild =>
+      'This estimate is shown as it was saved and is not evaluated again.';
+
+  @override
+  String zakatPlanningClassification(String classification) {
+    return 'Comparison: $classification';
+  }
+
+  @override
+  String get zakatPlanningClassificationBelow => 'Below the threshold';
+
+  @override
+  String get zakatPlanningClassificationMeets => 'Meets the threshold';
+
+  @override
+  String get zakatPlanningClassificationUnknown => 'Can\'t be compared';
+
+  @override
+  String get zakatPlanningClassificationAmbiguous => 'Unclear within the day';
+
+  @override
+  String get zakatPlanningEventInterruption => 'Hawl interrupted';
+
+  @override
+  String get zakatPlanningEventReachedAnniversary => 'Anniversary reached';
+
+  @override
+  String get zakatPlanningEventStart => 'Hawl start';
+
+  @override
+  String get zakatPlanningEventReview => 'Point to review';
+
+  @override
+  String get zakatPlanningEventProjectedAnniversary =>
+      'Projected anniversary (provisional)';
+
+  @override
+  String get zakatPlanningHijriMonth1 => 'Muharram';
+
+  @override
+  String get zakatPlanningHijriMonth2 => 'Safar';
+
+  @override
+  String get zakatPlanningHijriMonth3 => 'Rabi al-Awwal';
+
+  @override
+  String get zakatPlanningHijriMonth4 => 'Rabi al-Thani';
+
+  @override
+  String get zakatPlanningHijriMonth5 => 'Jumada al-Awwal';
+
+  @override
+  String get zakatPlanningHijriMonth6 => 'Jumada al-Thani';
+
+  @override
+  String get zakatPlanningHijriMonth7 => 'Rajab';
+
+  @override
+  String get zakatPlanningHijriMonth8 => 'Shaban';
+
+  @override
+  String get zakatPlanningHijriMonth9 => 'Ramadan';
+
+  @override
+  String get zakatPlanningHijriMonth10 => 'Shawwal';
+
+  @override
+  String get zakatPlanningHijriMonth11 => 'Dhu al-Qadah';
+
+  @override
+  String get zakatPlanningHijriMonth12 => 'Dhu al-Hijjah';
+
+  @override
+  String zakatPlanningHijriDate(String day, String month, String year) {
+    return '$day $month $year AH';
+  }
+
+  @override
+  String zakatPlanningDualDate(String gregorian, String hijri) {
+    return '$gregorian · $hijri';
+  }
+
+  @override
+  String zakatPlanningConvention(String conventionId) {
+    return 'Hijri calendar: $conventionId';
+  }
+
+  @override
+  String get zakatPlanningTimelineTitle => 'Timeline and comparisons';
+
+  @override
+  String get zakatPlanningEventsHeading => 'Hawl timeline';
+
+  @override
+  String get zakatPlanningNoEvents => 'No hawl start in your records yet.';
+
+  @override
+  String get zakatPlanningPointsHeading => 'Comparisons with nisab';
+
+  @override
+  String get zakatPlanningNoPoints => 'No comparison points yet.';
+
+  @override
+  String zakatPlanningSelectedBase(String amount) {
+    return 'Selected base: $amount';
+  }
+
+  @override
+  String zakatPlanningKnownSubtotal(String amount) {
+    return 'Known subtotal only: $amount';
+  }
+
+  @override
+  String zakatPlanningUnconverted(String amounts) {
+    return 'Not converted: $amounts';
+  }
+
+  @override
+  String get zakatPlanningBaseUnknown => 'Selected base unknown';
+
+  @override
+  String zakatPlanningThreshold(String amount) {
+    return 'Nisab threshold: $amount';
+  }
+
+  @override
+  String get zakatPlanningThresholdMissing =>
+      'No nisab threshold: enter a dated gold price';
+
+  @override
+  String zakatPlanningBenchmarkUsed(String date, String days) {
+    return 'Gold price of $date, $days days old';
+  }
+
+  @override
+  String get zakatPlanningUnobservedPrices =>
+      'Price movements between the gold prices you entered were not assessed.';
+
+  @override
+  String get zakatPlanningEnterFxAction => 'Enter an exchange rate';
+
+  @override
+  String get zakatPlanningAccountsHeading => 'Accounts not fully counted';
+
+  @override
+  String zakatPlanningAccountExcluded(String name) {
+    return '$name: excluded';
+  }
+
+  @override
+  String zakatPlanningAccountUndecided(String name) {
+    return '$name: not decided';
+  }
+
+  @override
+  String zakatPlanningAccountStale(String name) {
+    return '$name: specified amount may be out of date';
+  }
+
+  @override
+  String get zakatPlanningAccountsAllCounted =>
+      'Every account counts as you selected.';
+
+  @override
+  String zakatPlanningSavedOn(String date, String amount) {
+    return 'Saved for $date: $amount';
+  }
+
+  @override
+  String get zakatPlanningPricesTitle => 'Gold prices';
+
+  @override
+  String get zakatPlanningScopeTitle => 'Scope history';
+
+  @override
+  String get zakatPlanningStartDateTitle => 'Start date';
+
+  @override
+  String get zakatPlanningEstimatesTitle => 'Saved estimates';
+
+  @override
+  String get zakatPlanningPaymentsTitle => 'Payments';
+
+  @override
+  String get zakatPlanningReviewTitle => 'Anniversary review';
+
+  @override
+  String get zakatPlanningPricesIntro =>
+      'Enter the gold price you looked up, with its date and source. Prices are never fetched or filled in for you.';
+
+  @override
+  String get zakatPlanningPriceNewHeading => 'New gold price';
+
+  @override
+  String zakatPlanningPriceReplaceHeading(String date) {
+    return 'Replace the price of $date';
+  }
+
+  @override
+  String get zakatPlanningPriceUnitHeading => 'Price quoted per';
+
+  @override
+  String get zakatPlanningUnitFineGram => 'Gram of fine gold (99.99%)';
+
+  @override
+  String get zakatPlanningUnitThaiBar =>
+      'Baht-weight of 96.5% gold bar (15.244 g)';
+
+  @override
+  String get zakatPlanningUnitShortFineGram => 'gram of fine gold';
+
+  @override
+  String get zakatPlanningUnitShortThaiBar => 'baht-weight of 96.5% bar';
+
+  @override
+  String get zakatPlanningOrnamentWarning =>
+      'Use a bar price. Don\'t enter an ornament (jewellery) price as a bar price.';
+
+  @override
+  String get zakatPlanningPriceLabel => 'Price';
+
+  @override
+  String get zakatPlanningPriceSourceLabel =>
+      'Source (where you saw this price)';
+
+  @override
+  String get zakatPlanningReasonLabel => 'Reason';
+
+  @override
+  String get zakatPlanningReasonRequired => 'Give a reason.';
+
+  @override
+  String zakatPlanningThresholdPreview(String date, String amount) {
+    return 'Nisab threshold on $date: $amount (85 g of fine gold)';
+  }
+
+  @override
+  String get zakatPlanningPriceFutureDate =>
+      'The price date can\'t be in the future.';
+
+  @override
+  String get zakatPlanningPriceDateInvalid =>
+      'Use a date that has no other price in use.';
+
+  @override
+  String get zakatPlanningUnitRequired => 'Choose the unit of the price.';
+
+  @override
+  String get zakatPlanningSavePriceAction => 'Save price';
+
+  @override
+  String get zakatPlanningReplaceAction => 'Replace';
+
+  @override
+  String get zakatPlanningRetireAction => 'Retire';
+
+  @override
+  String get zakatPlanningRetireTitle => 'Retire this price?';
+
+  @override
+  String get zakatPlanningRetireBody =>
+      'It stays in the history and no longer counts.';
+
+  @override
+  String get zakatPlanningCancelAction => 'Cancel';
+
+  @override
+  String get zakatPlanningPriceHistoryHeading => 'Price history';
+
+  @override
+  String zakatPlanningPriceLine(String date, String price, String unit) {
+    return '$date: $price per $unit';
+  }
+
+  @override
+  String zakatPlanningPriceSource(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get zakatPlanningInUse => 'In use';
+
+  @override
+  String zakatPlanningReplaced(String reason) {
+    return 'Replaced: $reason';
+  }
+
+  @override
+  String zakatPlanningRetired(String reason) {
+    return 'Retired: $reason';
+  }
+
+  @override
+  String get zakatPlanningNoPrices => 'No gold price entered yet.';
+
+  @override
+  String get zakatPlanningSaved => 'Saved.';
+
+  @override
+  String get zakatPlanningScopeIntro =>
+      'Dated choices of what counts. Change them in the ledger\'s selection editor; planning keeps no copy.';
+
+  @override
+  String zakatPlanningScopeLine(String date, String mode) {
+    return 'From $date: $mode';
+  }
+
+  @override
+  String zakatPlanningScopeSpecified(String date, String amount) {
+    return 'From $date: specified $amount';
+  }
+
+  @override
+  String zakatPlanningScopeRationale(String rationale) {
+    return 'Why: $rationale';
+  }
+
+  @override
+  String get zakatPlanningScopeCurrent => 'Applies today';
+
+  @override
+  String get zakatPlanningScopeNone => 'No selection yet';
+
+  @override
+  String get zakatPlanningFreshnessFresh => 'Specified amount is up to date';
+
+  @override
+  String get zakatPlanningFreshnessStale =>
+      'Specified amount may be out of date';
+
+  @override
+  String get zakatPlanningEditSelectionAction => 'Change selection';
+
+  @override
+  String get zakatPlanningNoAccounts => 'No accounts yet.';
+
+  @override
+  String get zakatPlanningStartQuestion =>
+      'Do you know when the amount you selected first reached nisab?';
+
+  @override
+  String get zakatPlanningRecordsStartHeading => 'Start found in your records';
+
+  @override
+  String get zakatPlanningInferredStart => 'From your records';
+
+  @override
+  String get zakatPlanningInferredNone => 'Your records don\'t show a start.';
+
+  @override
+  String get zakatPlanningYourStartHeading => 'Your start date';
+
+  @override
+  String get zakatPlanningAssertionNone => 'You haven\'t given a start date.';
+
+  @override
+  String zakatPlanningAssertionExact(String date) {
+    return 'Known date: $date';
+  }
+
+  @override
+  String zakatPlanningAssertionRange(String from, String to) {
+    return 'Between $from and $to';
+  }
+
+  @override
+  String zakatPlanningAssertionSource(String source) {
+    return 'How you know: $source';
+  }
+
+  @override
+  String zakatPlanningAssertionReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get zakatPlanningAssertionSuperseded => 'Revised later';
+
+  @override
+  String get zakatPlanningSourceRecorded => 'Records I have';
+
+  @override
+  String get zakatPlanningSourceRecollection => 'My recollection';
+
+  @override
+  String get zakatPlanningSourceEstimate => 'An estimate';
+
+  @override
+  String zakatPlanningWindow(String from, String to) {
+    return 'Projected anniversary window (provisional): $from to $to';
+  }
+
+  @override
+  String get zakatPlanningConflictRecord =>
+      'Conflicting record: below nisab on';
+
+  @override
+  String get zakatPlanningKindHeading => 'What do you know?';
+
+  @override
+  String get zakatPlanningKindExact => 'A known date';
+
+  @override
+  String get zakatPlanningKindRange => 'A date range';
+
+  @override
+  String get zakatPlanningSourceHeading => 'How do you know it?';
+
+  @override
+  String get zakatPlanningCalendarHeading => 'Calendar';
+
+  @override
+  String get zakatPlanningCalendarGregorian => 'Gregorian';
+
+  @override
+  String get zakatPlanningCalendarHijri => 'Hijri';
+
+  @override
+  String get zakatPlanningRangeFromLabel => 'Earliest date';
+
+  @override
+  String get zakatPlanningRangeToLabel => 'Latest date';
+
+  @override
+  String get zakatPlanningHijriLabel => 'Hijri date (year-month-day)';
+
+  @override
+  String get zakatPlanningHijriHelper => 'For example 1447-05-29';
+
+  @override
+  String get zakatPlanningHijriInvalid =>
+      'Not a Hijri date in the supported range.';
+
+  @override
+  String zakatPlanningHijriReadsAs(String hijri, String gregorian) {
+    return 'Reads as $hijri = $gregorian';
+  }
+
+  @override
+  String get zakatPlanningSaveStartAction => 'Save start date';
+
+  @override
+  String get zakatPlanningReviseStartAction => 'Save as a revision';
+
+  @override
+  String get zakatPlanningWithdrawStartAction => 'Withdraw start date';
+
+  @override
+  String get zakatPlanningWithdrawStartTitle => 'Withdraw your start date?';
+
+  @override
+  String get zakatPlanningWithdrawKeeps =>
+      'Earlier versions stay in the history. Interruptions found in your records are never removed.';
+
+  @override
+  String get zakatPlanningHistoryHeading => 'History';
+
+  @override
+  String zakatPlanningWithdrawn(String reason) {
+    return 'Withdrawn: $reason';
+  }
+
+  @override
+  String get zakatPlanningReviewIntro =>
+      'Values on the anniversary date, not today\'s.';
+
+  @override
+  String get zakatPlanningAnniversaryOf => 'Anniversary';
+
+  @override
+  String zakatPlanningItemOwned(String date, String balance) {
+    return 'Owned on $date: $balance';
+  }
+
+  @override
+  String zakatPlanningItemSelection(String mode) {
+    return 'Selection: $mode';
+  }
+
+  @override
+  String zakatPlanningItemContribution(String amount) {
+    return 'Counts: $amount';
+  }
+
+  @override
+  String zakatPlanningItemNotCounted(String status) {
+    return 'Not counted: $status';
+  }
+
+  @override
+  String get zakatPlanningContributionIncluded => 'Counted';
+
+  @override
+  String get zakatPlanningContributionExcluded => 'Excluded';
+
+  @override
+  String get zakatPlanningContributionUndecided => 'Not decided';
+
+  @override
+  String get zakatPlanningContributionStale =>
+      'Specified amount may be out of date';
+
+  @override
+  String get zakatPlanningContributionUnknown => 'Balance unknown';
+
+  @override
+  String get zakatPlanningContributionMissingFx => 'Exchange rate missing';
+
+  @override
+  String zakatPlanningItemRate(String rate) {
+    return 'Converted at $rate';
+  }
+
+  @override
+  String zakatPlanningItemLastValuation(String date) {
+    return 'Last valuation: $date';
+  }
+
+  @override
+  String get zakatPlanningItemNoValuation => 'No valuation recorded';
+
+  @override
+  String get zakatPlanningItemObserved =>
+      'Valued on this date in your records.';
+
+  @override
+  String get zakatPlanningItemConfirmed =>
+      'You confirmed the recorded value for this date (user-attested).';
+
+  @override
+  String get zakatPlanningRecordValueAction => 'Record a value for this date';
+
+  @override
+  String get zakatPlanningUseRecordedAction => 'Use the recorded value';
+
+  @override
+  String zakatPlanningFormulaBaseTimesRate(
+    String base,
+    String rate,
+    String amount,
+  ) {
+    return '$base × $rate = $amount';
+  }
+
+  @override
+  String get zakatPlanningRounded =>
+      'Rounded to the currency\'s smallest unit.';
+
+  @override
+  String zakatPlanningPolicyLine(String policyId) {
+    return 'Policy $policyId (unapproved)';
+  }
+
+  @override
+  String get zakatPlanningPreviewAction => 'Review the estimate to save';
+
+  @override
+  String get zakatPlanningPreviewHeading => 'Estimate to save';
+
+  @override
+  String get zakatPlanningPreviewBody =>
+      'It is saved exactly as shown. Later records never change it.';
+
+  @override
+  String zakatPlanningDigest(String digest) {
+    return 'Inputs fingerprint: $digest';
+  }
+
+  @override
+  String get zakatPlanningSaveEstimateAction => 'Save this estimate';
+
+  @override
+  String get zakatPlanningStaleReload =>
+      'Your records changed after this review, so nothing was saved. Reload the review and check it again.';
+
+  @override
+  String get zakatPlanningReloadAction => 'Reload';
+
+  @override
+  String get zakatPlanningEstimateSaved => 'Estimate saved.';
+
+  @override
+  String zakatPlanningEstimateFor(String date) {
+    return 'Estimate for $date';
+  }
+
+  @override
+  String zakatPlanningEstimateAmount(String kind, String amount) {
+    return '$kind: $amount';
+  }
+
+  @override
+  String zakatPlanningAllocated(String amount) {
+    return 'Payments you allocated: $amount';
+  }
+
+  @override
+  String zakatPlanningRemaining(String amount) {
+    return 'Remaining after your allocations: $amount (provisional)';
+  }
+
+  @override
+  String zakatPlanningAllocatedMore(String amount) {
+    return 'You allocated $amount more than the estimate (provisional)';
+  }
+
+  @override
+  String get zakatPlanningRevisedAvailable => 'A revised estimate is available';
+
+  @override
+  String get zakatPlanningCauseLedgerCorrection => 'A ledger record changed';
+
+  @override
+  String get zakatPlanningCauseSelectionChange => 'Your selection changed';
+
+  @override
+  String get zakatPlanningCauseBenchmarkChange => 'A gold price changed';
+
+  @override
+  String get zakatPlanningCauseFxChange => 'An exchange rate changed';
+
+  @override
+  String get zakatPlanningCauseAssertionChange => 'Your start date changed';
+
+  @override
+  String get zakatPlanningCausePolicyVersion => 'The policy version changed';
+
+  @override
+  String zakatPlanningRevisedAmount(String amount) {
+    return 'Revised: $amount';
+  }
+
+  @override
+  String get zakatPlanningSaveRevisionAction => 'Save the revision';
+
+  @override
+  String get zakatPlanningRevises => 'Revises an earlier estimate';
+
+  @override
+  String get zakatPlanningRevisedLater =>
+      'Revised later; this original stays visible';
+
+  @override
+  String get zakatPlanningWithdrawEstimateAction => 'Withdraw';
+
+  @override
+  String get zakatPlanningWithdrawEstimateTitle => 'Withdraw this estimate?';
+
+  @override
+  String get zakatPlanningWithdrawEstimateBody =>
+      'It stays visible with your reason.';
+
+  @override
+  String get zakatPlanningNoEstimates => 'No saved estimates yet.';
+
+  @override
+  String get zakatPlanningPaymentsIntro =>
+      'Record what you paid. A payment is your own note; it is not proof that zakat was distributed or received.';
+
+  @override
+  String get zakatPlanningPaymentNewHeading => 'New payment';
+
+  @override
+  String get zakatPlanningPaymentAmountLabel => 'Amount';
+
+  @override
+  String get zakatPlanningPaymentCurrencyLabel => 'Currency';
+
+  @override
+  String get zakatPlanningPaymentDateLabel => 'Payment date';
+
+  @override
+  String get zakatPlanningPaymentNoteLabel => 'Note (optional)';
+
+  @override
+  String get zakatPlanningLinkHeading => 'Spending in your ledger';
+
+  @override
+  String get zakatPlanningLinkNone => 'Don\'t link to spending';
+
+  @override
+  String get zakatPlanningLinkExisting => 'Link to spending I already recorded';
+
+  @override
+  String get zakatPlanningLinkCreate => 'Also record this as spending';
+
+  @override
+  String get zakatPlanningLinkExpenseLabel => 'Recorded spending';
+
+  @override
+  String get zakatPlanningLinkAccountLabel => 'Spend from account';
+
+  @override
+  String get zakatPlanningNoExpenses =>
+      'No recorded spending in this currency.';
+
+  @override
+  String zakatPlanningDatedAmount(String date, String amount) {
+    return '$date: $amount';
+  }
+
+  @override
+  String get zakatPlanningSavePaymentAction => 'Save payment';
+
+  @override
+  String get zakatPlanningNotReflected => 'Not reflected in your balances';
+
+  @override
+  String get zakatPlanningReflected => 'Recorded as spending in your ledger';
+
+  @override
+  String get zakatPlanningLinkedVoided => 'Linked spending was voided';
+
+  @override
+  String zakatPlanningVoided(String reason) {
+    return 'Voided: $reason';
+  }
+
+  @override
+  String zakatPlanningPaymentLine(String amount, String date) {
+    return 'Paid $amount on $date';
+  }
+
+  @override
+  String get zakatPlanningNoPayments => 'No payments recorded yet.';
+
+  @override
+  String get zakatPlanningAllocateAction => 'Allocate to a saved estimate';
+
+  @override
+  String zakatPlanningAllocateHeading(String amount) {
+    return 'Allocate $amount';
+  }
+
+  @override
+  String get zakatPlanningAllocationAmountLabel => 'Amount to allocate';
+
+  @override
+  String get zakatPlanningAdvanceNote =>
+      'This payment is dated before the anniversary. It stays unallocated unless you confirm, and the allocation then needs review.';
+
+  @override
+  String get zakatPlanningAdvanceConfirm => 'Allocate it anyway (needs review)';
+
+  @override
+  String get zakatPlanningAdvanceRequired =>
+      'Confirm the allocation of a payment dated before the anniversary.';
+
+  @override
+  String zakatPlanningForeignCurrency(String currency) {
+    return 'No saved estimate is in $currency, and no conversion rule is approved, so this payment can\'t be allocated.';
+  }
+
+  @override
+  String get zakatPlanningNoEstimateToAllocate =>
+      'No saved estimate with an amount to allocate to.';
+
+  @override
+  String get zakatPlanningSaveAllocationAction => 'Save allocation';
+
+  @override
+  String zakatPlanningAllocationLine(String amount, String date) {
+    return 'Allocated $amount to the estimate for $date';
+  }
+
+  @override
+  String get zakatPlanningAllocationAdvance => 'Advance payment: needs review';
 }

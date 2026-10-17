@@ -39,6 +39,9 @@ abstract final class OverviewKeys {
   static const review = ValueKey<String>('overview-review');
   static const settings = ValueKey<String>('overview-settings');
 
+  /// The entry tile of the Zakat planning section (004).
+  static const planning = ValueKey<String>('overview-planning');
+
   static ValueKey<String> account(AccountId id) =>
       ValueKey<String>('overview-account-${id.value}');
 }
@@ -209,6 +212,7 @@ class OverviewScreen extends StatefulWidget {
     this.onSale,
     this.onReview,
     this.onSettings,
+    this.onZakatPlanning,
   });
 
   final LedgerService service;
@@ -225,6 +229,10 @@ class OverviewScreen extends StatefulWidget {
   final VoidCallback? onSale;
   final VoidCallback? onReview;
   final VoidCallback? onSettings;
+
+  /// Opens the Zakat planning section. The tile shows no planning status
+  /// or term (004 D-12, release-scope rule 5).
+  final VoidCallback? onZakatPlanning;
 
   @override
   State<OverviewScreen> createState() => _OverviewScreenState();
@@ -374,6 +382,24 @@ class _OverviewScreenState extends State<OverviewScreen> {
                 onPressed: onReview,
                 icon: const Icon(Icons.fact_check_outlined),
                 label: Text(l10n.overviewReview),
+              ),
+              const SizedBox(height: 8),
+            ],
+            if (widget.onZakatPlanning case final onZakatPlanning?) ...[
+              Card(
+                margin: EdgeInsets.zero,
+                child: ListTile(
+                  key: OverviewKeys.planning,
+                  leading: const ExcludeSemantics(
+                    child: Icon(Icons.calculate_outlined),
+                  ),
+                  title: Text(l10n.zakatPlanningEntryTitle),
+                  subtitle: Text(l10n.zakatPlanningEntrySubtitle),
+                  trailing: const ExcludeSemantics(
+                    child: Icon(Icons.chevron_right),
+                  ),
+                  onTap: onZakatPlanning,
+                ),
               ),
               const SizedBox(height: 8),
             ],
