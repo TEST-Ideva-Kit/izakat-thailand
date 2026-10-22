@@ -79,3 +79,17 @@ T002 closed: analyze and both release builds pass, iOS deployment target is 15.0
 
 - **Release signing:** keep debug signing for the prototype. No keystore, no distributable build; a release keystore must be supplied outside the repository before any distribution.
 - **Test tooling:** `integration_test` (Flutter SDK package) is authorized as a dev-only dependency for T003 device tests, with its dev-only transitives (`flutter_driver`, `fuchsia_remote_debug_protocol`, `sync_http`, `webdriver`). `test_driver/integration_test.dart` supports profile-mode runs. `hooks.user_defines.sqlite3.source: sqlite3mc` selects SQLite3MultipleCiphers.
+
+## Packages approved 2026-10-22 (user decision 3; 005 T028/T029)
+
+The user approved exactly three runtime packages for 005 ([../../user-decisions-2026-10-22.md](../../user-decisions-2026-10-22.md), [../../005-capture-recovery/package-proposals.md](../../005-capture-recovery/package-proposals.md)). Each is pinned exactly in `apps/mobile/pubspec.yaml` and resolved by `flutter pub get` on 2026-10-22. Every version is the latest on pub.dev and compatible with Flutter `3.47.7` / Dart `3.13.5`.
+
+| Package | Pin | Publisher | Licence | Purpose (port) |
+| --- | --- | --- | --- | --- |
+| `image_picker` | `1.2.4` | flutter.dev (verified) | BSD-3-Clause, plus an Apache-2.0 notice in the Android/iOS implementations | System photo picker and camera (`ImageSourcePort`) |
+| `file_selector` | `1.1.0` | flutter.dev (verified) | BSD-3-Clause, plus an Apache-2.0 notice in `file_selector_android` | Choose a backup file to restore (`DocumentImportPort`) |
+| `share_plus` | `13.3.1` | fluttercommunity.dev (verified) | BSD-3-Clause | System share sheet for backups and CSV (`ExportDeliveryPort`) |
+
+Transitive runtime additions (26 lock entries, all BSD-3-Clause except `uuid`, MIT): the federated `image_picker_*` and `file_selector_*` implementations and platform interfaces, `share_plus_platform_interface`, `cross_file`, `flutter_plugin_android_lifecycle`, `mime`, `uuid`, `fixnum`, `http`/`http_parser` (declared by the two flutter.dev platform interfaces; imported only on the web, if at all) and `url_launcher_linux`/`_platform_interface`/`_web`/`_windows` (share_plus's desktop and web fallbacks). The release-scope test allows the `http` and `url_launcher_*` names only for those exact dependents. Details, the release APK manifest diff (no `INTERNET`, no new permission) and the adapter evidence: [../../005-capture-recovery/validation/packages.md](../../005-capture-recovery/validation/packages.md).
+
+No other package was added. `pdf`, OCR engines, `receive_sharing_intent` and `photo_manager` remain unapproved.

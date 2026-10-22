@@ -39,6 +39,7 @@ import '../features/ledger/presentation/templates_screen.dart';
 import '../features/ledger/presentation/transfer_screen.dart';
 import '../features/ledger/presentation/untracked_transfer_review.dart';
 import '../features/recovery/adapters/app_private_delivery.dart';
+import '../features/recovery/adapters/unavailable_document_import.dart';
 import '../features/recovery/application/backup_service.dart';
 import '../features/recovery/application/ports.dart';
 import '../features/recovery/application/restore_service.dart';
@@ -151,10 +152,12 @@ final class AppRouter {
     required this.planning,
     this.capture,
     this.imageSource = const UnavailableImageSource(),
+    this.camera = const UnavailableImageSource(),
     this.backup,
     this.restore,
     this.outbox,
     this.delivery = const AppPrivateDelivery(),
+    this.documentImport = const UnavailableDocumentImport(),
     this.reports,
   });
 
@@ -168,12 +171,14 @@ final class AppRouter {
   /// The slip inbox (005); its routes fall back home when not wired.
   final CaptureService? capture;
   final ImageSourcePort imageSource;
+  final ImageSourcePort camera;
 
   /// Backup and restore (005); their routes fall back home when not wired.
   final BackupService? backup;
   final RestoreService? restore;
   final OutboxStore? outbox;
   final ExportDeliveryPort delivery;
+  final DocumentImportPort documentImport;
 
   /// Reports and CSV export (005); their routes fall back home when not
   /// wired.
@@ -293,6 +298,7 @@ final class AppRouter {
         (context) => RestoreScreen(
           restore: restore!,
           storage: storage,
+          documentImport: documentImport,
           onBackupFirst: backup == null || outbox == null
               ? null
               : () => Navigator.of(context).pushNamed<void>(AppRoutes.backup),
@@ -302,6 +308,7 @@ final class AppRouter {
         (context) => InboxScreen(
           capture: capture!,
           imageSource: imageSource,
+          camera: camera,
           onReview: (id) =>
               Navigator.of(context)
                   .pushNamed<void>(AppRoutes.inboxReview, arguments: id),

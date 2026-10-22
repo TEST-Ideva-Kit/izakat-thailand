@@ -1,9 +1,11 @@
 /// Restore from a backup (005 T017; FR-016 to FR-019).
 ///
-/// This build restores only backups kept in the app-private outbox (no
-/// import adapter is approved). The chosen backup is validated on a staged
-/// copy with the passphrase, and each failure has its own plain message
-/// with "nothing changed". A valid backup shows its summary (date, app and
+/// A backup kept in the app-private outbox, or a backup file imported
+/// through the document import port (T029: another phone's backup), is
+/// validated on a staged copy with the passphrase. For an import, the file
+/// is chosen after the passphrase is entered and streamed straight into
+/// staging, so nothing is held open in between; each check picks it again.
+/// Each failure has its own plain message with "nothing changed". A valid backup shows its summary (date, app and
 /// data versions, record counts; no amounts) and policy IDs this build does
 /// not know, which are restored read-only. Replacing needs an explicit
 /// confirmation, and over an unreadable dataset also the reset
@@ -21,6 +23,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../platform/dataset_deletion.dart';
 import '../../ledger/presentation/ledger_format.dart';
 import '../../ledger/presentation/storage_view_model.dart';
+import '../application/ports.dart';
 import '../application/restore_service.dart';
 import '../data/outbox_store.dart';
 import '../data/restore_stager.dart';
@@ -41,6 +44,7 @@ abstract final class RestoreKeys {
   static const replace = ValueKey<String>('restore-replace');
   static const backupFirst = ValueKey<String>('restore-backup-first');
   static const done = ValueKey<String>('restore-done');
+  static const importFile = ValueKey<String>('restore-import-file');
 
   static ValueKey<String> entry(String name) =>
       ValueKey<String>('restore-entry-$name');
@@ -61,6 +65,16 @@ String recoveryOutcomeText(AppLocalizations l10n, RecoveryOutcome outcome) =>
       RecoveryOutcome.ioFailure => l10n.restoreOutcomeIoFailure,
     };
 
+String documentImportOutcomeText(
+  AppLocalizations l10n,
+  DocumentImportOutcome outcome,
+) => switch (outcome) {
+  DocumentImportOutcome.cancelled => l10n.restoreImportCancelled,
+  DocumentImportOutcome.permissionDenied => l10n.restoreImportPermissionDenied,
+  DocumentImportOutcome.unavailable => l10n.restoreImportUnavailable,
+  DocumentImportOutcome.failed => l10n.restoreImportFailed,
+};
+
 String restoreRefusalText(AppLocalizations l10n, RestoreRefusal refusal) =>
     switch (refusal) {
       RestoreRefusal.notConfirmed => l10n.restoreRefusalNotConfirmed,
@@ -72,10 +86,18 @@ String restoreRefusalText(AppLocalizations l10n, RestoreRefusal refusal) =>
     };
 
 class RestoreViewModel extends ChangeNotifier {
-  RestoreViewModel({required this._restore, required this._storage});
+  RestoreViewModel({
+    required this._restore,
+    required this._storage,
+    DocumentImportPort? documentImport,
+  }) : _import = documentImport;
+
+  /// The [selected] value of "Import a backup file"; never an outbox name.
+  static const String importChoice = 'import-file';
 
   final RestoreService _restore;
   final StorageViewModel _storage;
+  final DocumentImportPort? _import;
 
   bool loading = true;
   List<OutboxEntry> backups = const [];
@@ -88,6 +110,7 @@ class RestoreViewModel extends ChangeNotifier {
   RecoveryOutcome? failure;
   PassphraseIssue? issue;
   RestoreRefusal? refusal;
+  DocumentImportOutcome? importOutcome;
 
   StagedRestore? staged;
   PassphraseKey? _key;
@@ -125,7 +148,8 @@ class RestoreViewModel extends ChangeNotifier {
     _notify();
   }
 
-  /// Validates the selected backup with [passphrase] on a staged copy.
+  /// Validates the selected backup with [passphrase] on a staged copy. For
+  /// [importChoice] the file is chosen now and streamed into staging.
   Future<void> check(String passphrase) async {
     final name = selected;
     if (name == null || checking || replacing) return;
@@ -143,7 +167,20 @@ class RestoreViewModel extends ChangeNotifier {
     checking = true;
     _notify();
     try {
-      switch (await _restore.stageFromOutbox(name, key)) {
+      final StageResult result;
+      if (name == importChoice) {
+        switch (await _pickImport()) {
+          case DocumentImportRefused(:final outcome):
+            importOutcome = outcome;
+            key.dispose();
+            return;
+          case DocumentPicked(:final bytes):
+            result = await _restore.stageFromStream(bytes, key);
+        }
+      } else {
+        result = await _restore.stageFromOutbox(name, key);
+      }
+      switch (result) {
         case StageOk(staged: final ok):
           if (_disposed) {
             key.dispose();
@@ -164,6 +201,10 @@ class RestoreViewModel extends ChangeNotifier {
       _notify();
     }
   }
+
+  Future<DocumentImportResult> _pickImport() async =>
+      await _import?.pickBackup() ??
+      const DocumentImportRefused(DocumentImportOutcome.unavailable);
 
   void setReplaceUnderstood(bool value) {
     replaceUnderstood = value;
@@ -232,6 +273,7 @@ class RestoreViewModel extends ChangeNotifier {
     failure = null;
     issue = null;
     refusal = null;
+    importOutcome = null;
   }
 
   void _notify() {
@@ -252,11 +294,15 @@ class RestoreScreen extends StatefulWidget {
     super.key,
     required this.restore,
     required this.storage,
+    this.documentImport,
     this.onBackupFirst,
   });
 
   final RestoreService restore;
   final StorageViewModel storage;
+
+  /// Imports a backup file; without it only outbox backups are offered.
+  final DocumentImportPort? documentImport;
 
   /// Opens the backup screen (offered before replacing).
   final VoidCallback? onBackupFirst;
@@ -269,6 +315,7 @@ class _RestoreScreenState extends State<RestoreScreen> {
   late final RestoreViewModel _model = RestoreViewModel(
     restore: widget.restore,
     storage: widget.storage,
+    documentImport: widget.documentImport,
   )..load();
   final TextEditingController _passphrase = TextEditingController();
 
@@ -346,17 +393,20 @@ class _RestoreScreenState extends State<RestoreScreen> {
       if (model.issue case final i?) passphraseIssueText(l10n, i),
       if (model.failure case final f?) recoveryOutcomeText(l10n, f),
       if (model.refusal case final r?) restoreRefusalText(l10n, r),
+      if (model.importOutcome case final o?) documentImportOutcomeText(l10n, o),
     ];
+    final canImport = widget.documentImport != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(l10n.restoreBackupIntro),
-        const SizedBox(height: 8),
-        Text(l10n.restoreBackupOutboxOnly),
+        if (canImport) ...[
+          const SizedBox(height: 8),
+          Text(l10n.restoreBackupSources),
+        ],
         const SizedBox(height: 16),
-        if (model.backups.isEmpty)
-          Text(l10n.restoreBackupNone)
-        else
+        if (model.backups.isEmpty) Text(l10n.restoreBackupNone),
+        if (model.backups.isNotEmpty || canImport)
           RadioGroup<String>(
             groupValue: model.selected,
             onChanged: (name) {
@@ -371,6 +421,15 @@ class _RestoreScreenState extends State<RestoreScreen> {
                     enabled: !busy,
                     contentPadding: EdgeInsets.zero,
                     title: Text(entry.name),
+                  ),
+                if (canImport)
+                  RadioListTile<String>(
+                    key: RestoreKeys.importFile,
+                    value: RestoreViewModel.importChoice,
+                    enabled: !busy,
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l10n.restoreImportFileOption),
+                    subtitle: Text(l10n.restoreImportFileHint),
                   ),
               ],
             ),

@@ -2,6 +2,8 @@
 
 **Snapshot:** extracted on 2026-10-18 from `apps/mobile/lib/l10n/app_th.arb` (sha256 `0cfaff9d5571c35f618516ff432b428e2278ec55fcba54a1fff00a21419be44b`) and `app_en.arb` (sha256 `151b023d64c0872740072aa54e3364b00baf3a1d733a872c47f5dea2d78b1a3f`). 173 new keys (`capture*`, `backup*`, `restoreBackup*`, `restoreOutcome*`, `restoreRefusal*`, `delivery*`, `settingsBackupHeading`) plus 2 revised 002 keys. Thai and English define the same keys. **Re-extract before the review session** if either hash has changed.
 
+**Revised 2026-10-22 (T028/T029):** 5 keys revised in place below (`captureImageUnavailable`, `deliveryNotAvailable`, `reportsExportNotAvailable`; `backupSameInstallLimitation` renamed `backupKeepCopyElsewhere`; `restoreBackupOutboxOnly` renamed `restoreBackupSources`) and 7 keys added (section "T028/T029 additions" at the end). The hashes above are of the 2026-10-18 snapshot; re-extract before the session.
+
 **Status:** not reviewed. The Thai text was written by the developer, not reviewed by a native speaker. This is part of the deferred human gate T025 (005 D-12); T025 stays unchecked. Record the reviewer as a role (for example "native Thai speaker, finance-literate, not on the build team").
 
 ## How to review
@@ -18,7 +20,7 @@ Follow the procedure of the 002 sheet ([../../002-core-ledger/validation/thai-st
 
 4. **Direction.** เงินเข้า (รายรับ) / เงินออก (รายจ่าย) / โอนระหว่างบัญชีของฉันเอง: natural for bank-transfer slips?
 
-5. **Same-install limitation** (`backupSameInstallLimitation`) must say plainly that a backup does not survive losing or resetting the phone in this build.
+5. **Keeping a copy elsewhere** (`backupKeepCopyElsewhere`, formerly `backupSameInstallLimitation`, revised 2026-10-22) must say plainly that a backup kept only on this phone does not survive losing or resetting it, and that “Save or share” keeps a copy elsewhere.
 
 6. **Fingerprint.** `captureDeleteBody` uses ลายนิ้วมือของรูปภาพ for the image fingerprint (SHA-256). Could it be confused with the biometric fingerprint mentioned in `backupSeparateFromDeviceLock`? Suggest another word if so.
 
@@ -34,7 +36,7 @@ Follow the procedure of the 002 sheet ([../../002-core-ledger/validation/thai-st
 | Key | English source | Thai (current) | Verdict |
 |---|---|---|---|
 | `captureInboxIntro` | Slips wait here until you check them. Nothing is added to your records until you confirm. | สลิปจะรออยู่ที่นี่จนกว่าคุณจะตรวจสอบ ไม่มีสิ่งใดถูกบันทึกลงในรายการของคุณจนกว่าคุณจะยืนยัน | |
-| `captureImageUnavailable` | Adding a slip from a photo is not available in this build. You can enter it manually. | การเพิ่มสลิปจากรูปภาพยังไม่มีในรุ่นนี้ คุณกรอกสลิปเองได้ | |
+| `captureImageUnavailable` | Adding a slip from a photo isn't available on this phone. You can enter it manually. | การเพิ่มสลิปจากรูปภาพใช้ไม่ได้บนโทรศัพท์เครื่องนี้ คุณกรอกสลิปเองได้ | |
 | `captureStateConfirming` | Finishing — completes when your data is available again | กำลังบันทึก — จะเสร็จเมื่อข้อมูลของคุณพร้อมใช้งานอีกครั้ง | |
 | `captureStatePosted` | Posted | บันทึกแล้ว | |
 | `captureStateDismissed` | Dismissed | ปัดตกแล้ว | |
@@ -95,13 +97,13 @@ Follow the procedure of the 002 sheet ([../../002-core-ledger/validation/thai-st
 |---|---|---|---|
 | `backupForgottenWarning` | Nobody, including iZakat, can recover a forgotten backup passphrase. Without it the backup can't be opened. | ไม่มีใคร รวมถึง iZakat กู้วลีรหัสสำรองข้อมูลที่ลืมได้ หากไม่มีวลีรหัสจะเปิดข้อมูลสำรองไม่ได้ | |
 | `backupSeparateFromDeviceLock` | The backup passphrase is separate from your fingerprint, face unlock and screen lock. | วลีรหัสสำรองข้อมูลแยกจากลายนิ้วมือ การปลดล็อกด้วยใบหน้า และการล็อกหน้าจอ | |
-| `backupSameInstallLimitation` | This build keeps backups only inside iZakat on this phone. They don't protect you if the phone is lost or reset, or if iZakat is removed, until a save or share option is available. | รุ่นนี้เก็บข้อมูลสำรองไว้ใน iZakat บนโทรศัพท์เครื่องนี้เท่านั้น จึงยังไม่ช่วยหากโทรศัพท์สูญหาย ถูกรีเซ็ต หรือ iZakat ถูกลบ จนกว่าจะมีตัวเลือกบันทึกหรือแชร์ | |
+| `backupKeepCopyElsewhere` | Backups are kept inside iZakat on this phone. To be protected if the phone is lost or reset, or if iZakat is removed, use “Save or share” to keep a copy somewhere else. | ข้อมูลสำรองเก็บไว้ใน iZakat บนโทรศัพท์เครื่องนี้ หากต้องการให้ปลอดภัยเมื่อโทรศัพท์สูญหาย ถูกรีเซ็ต หรือ iZakat ถูกลบ ให้ใช้ “บันทึกหรือแชร์” เพื่อเก็บสำเนาไว้ที่อื่น | |
 | `backupPolicyRules` | Use 12 to 128 characters: letters, digits, spaces, punctuation or Thai. Don't start with "raw:" or "x'". | ใช้ 12 ถึง 128 ตัวอักษร: ตัวอักษร ตัวเลข ช่องว่าง เครื่องหมายวรรคตอน หรืออักษรไทย และห้ามขึ้นต้นด้วย "raw:" หรือ "x'" | |
 | `backupPassphraseLabel` | Backup passphrase | วลีรหัสสำรองข้อมูล | |
 | `backupPassphraseConfirmLabel` | Backup passphrase again | วลีรหัสสำรองข้อมูลอีกครั้ง | |
 | `backupUnderstand` | I understand a forgotten backup passphrase can't be recovered | ฉันเข้าใจว่าวลีรหัสสำรองข้อมูลที่ลืมจะกู้คืนไม่ได้ | |
 | `backupCreatedVerified` | Backup created and verified | สร้างและตรวจสอบข้อมูลสำรองแล้ว | |
-| `deliveryNotAvailable` | Save or share is not available in this build. The backup stays inside iZakat on this phone. | การบันทึกหรือแชร์ยังไม่มีในรุ่นนี้ ข้อมูลสำรองยังอยู่ใน iZakat บนโทรศัพท์เครื่องนี้ | |
+| `deliveryNotAvailable` | Save or share isn't available on this phone. The backup stays inside iZakat. | การบันทึกหรือแชร์ใช้ไม่ได้บนโทรศัพท์เครื่องนี้ ข้อมูลสำรองยังอยู่ใน iZakat | |
 | `deliveryDelivered` | The backup was handed over. | ส่งต่อข้อมูลสำรองแล้ว | |
 | `deliveryCancelled` | Nothing was saved or shared. | ไม่มีการบันทึกหรือแชร์ | |
 | `deliveryFailed` | Saving or sharing failed. The backup is still kept in iZakat. | บันทึกหรือแชร์ไม่สำเร็จ ข้อมูลสำรองยังอยู่ใน iZakat | |
@@ -117,7 +119,7 @@ Follow the procedure of the 002 sheet ([../../002-core-ledger/validation/thai-st
 | `backupOutcomeIoFailure` | The backup couldn't be written. Nothing was kept. | เขียนข้อมูลสำรองไม่ได้ ไม่มีการเก็บสิ่งใดไว้ | |
 | `backupOutcomeVerificationFailed` | The backup failed its check and was not kept. Try again. | ข้อมูลสำรองไม่ผ่านการตรวจสอบจึงไม่ได้เก็บไว้ โปรดลองอีกครั้ง | |
 | `restoreBackupIntro` | Restoring replaces all records on this phone with the backup. Nothing is merged. | การกู้คืนจะแทนที่รายการทั้งหมดบนโทรศัพท์เครื่องนี้ด้วยข้อมูลสำรอง ไม่มีการรวมข้อมูล | |
-| `restoreBackupOutboxOnly` | This build can restore only backups kept inside iZakat on this phone. | รุ่นนี้กู้คืนได้เฉพาะข้อมูลสำรองที่เก็บไว้ใน iZakat บนโทรศัพท์เครื่องนี้ | |
+| `restoreBackupSources` | Choose a backup kept in iZakat on this phone, or import a backup file, for example one saved from another phone. | เลือกข้อมูลสำรองที่เก็บไว้ใน iZakat บนโทรศัพท์เครื่องนี้ หรือนำเข้าไฟล์ข้อมูลสำรอง เช่น ไฟล์ที่บันทึกไว้จากโทรศัพท์เครื่องอื่น | |
 | `restoreBackupPassphraseLabel` | Backup passphrase | วลีรหัสสำรองข้อมูล | |
 | `restoreBackupUnknownRules` | Saved estimates made under rules this version doesn't know ({ids}) are restored for viewing only. | ประมาณการที่บันทึกภายใต้กฎที่รุ่นนี้ไม่รู้จัก ({ids}) จะกู้คืนไว้ให้ดูได้อย่างเดียว | |
 | `restoreBackupReplaceWarning` | Your current records on this phone will be replaced by this backup. Nothing is merged. | รายการปัจจุบันบนโทรศัพท์เครื่องนี้จะถูกแทนที่ด้วยข้อมูลสำรองนี้ ไม่มีการรวมข้อมูล | |
@@ -291,7 +293,31 @@ Questions for the reviewer:
 | `reportsExportClose` | Close | ปิด | |
 | `reportsExportWorking` | Preparing the file… | กำลังเตรียมไฟล์… | |
 | `reportsExportDelivered` | The file was handed over. iZakat kept no copy. | ส่งไฟล์แล้ว iZakat ไม่เก็บสำเนาไว้ | |
-| `reportsExportNotAvailable` | Save or share is not available in this build. No file was written. | การบันทึกหรือแชร์ยังไม่พร้อมใช้งานในรุ่นนี้ ไม่มีการเขียนไฟล์ | |
+| `reportsExportNotAvailable` | Save or share isn't available on this phone. No file was written. | การบันทึกหรือแชร์ใช้ไม่ได้บนโทรศัพท์เครื่องนี้ ไม่มีการเขียนไฟล์ | |
 | `reportsExportFailed` | Saving or sharing failed. iZakat kept no copy. | การบันทึกหรือแชร์ล้มเหลว iZakat ไม่เก็บสำเนาไว้ | |
 | `reportsExportNeedsAcknowledgement` | Confirm that you understand the file is not encrypted. | โปรดยืนยันว่าคุณเข้าใจว่าไฟล์ไม่ได้เข้ารหัส | |
 | `reportsExportScope` | Based only on records and choices entered in iZakat. | อิงจากรายการและตัวเลือกที่บันทึกใน iZakat เท่านั้น | |
+
+## T028/T029 additions and revisions (2026-10-22, high priority)
+
+The approved photo picker, camera, share sheet and backup-file import replaced the "not available in this build" texts. Review these first: they decide whether a user understands that a backup must be saved elsewhere to survive a lost phone, and how to restore it on another phone.
+
+| Key | English source | Thai (current) | Verdict |
+|---|---|---|---|
+| `captureTakePhotoAction` | Take a photo of a slip | ถ่ายรูปสลิป | |
+| `restoreImportFileOption` | Import a backup file | นำเข้าไฟล์ข้อมูลสำรอง | |
+| `restoreImportFileHint` | Enter its passphrase, then choose the file. | กรอกวลีรหัสของไฟล์ก่อน แล้วจึงเลือกไฟล์ | |
+| `restoreImportCancelled` | No file was chosen. Nothing changed. | ไม่ได้เลือกไฟล์ ไม่มีสิ่งใดเปลี่ยนแปลง | |
+| `restoreImportPermissionDenied` | iZakat wasn't allowed to open that file. Nothing changed. | iZakat ไม่ได้รับอนุญาตให้เปิดไฟล์นั้น ไม่มีสิ่งใดเปลี่ยนแปลง | |
+| `restoreImportUnavailable` | Importing a backup file isn't available on this phone. Nothing changed. | การนำเข้าไฟล์ข้อมูลสำรองใช้ไม่ได้บนโทรศัพท์เครื่องนี้ ไม่มีสิ่งใดเปลี่ยนแปลง | |
+| `restoreImportFailed` | The file couldn't be opened. Nothing changed. | เปิดไฟล์ไม่ได้ ไม่มีสิ่งใดเปลี่ยนแปลง | |
+
+Revised keys (also updated in place above):
+
+| Key | English (new) | Thai (new) | Thai (before) | Verdict |
+|---|---|---|---|---|
+| `captureImageUnavailable` | Adding a slip from a photo isn't available on this phone. You can enter it manually. | การเพิ่มสลิปจากรูปภาพใช้ไม่ได้บนโทรศัพท์เครื่องนี้ คุณกรอกสลิปเองได้ | การเพิ่มสลิปจากรูปภาพยังไม่มีในรุ่นนี้ คุณกรอกสลิปเองได้ | |
+| `backupKeepCopyElsewhere` | Backups are kept inside iZakat on this phone. To be protected if the phone is lost or reset, or if iZakat is removed, use “Save or share” to keep a copy somewhere else. | ข้อมูลสำรองเก็บไว้ใน iZakat บนโทรศัพท์เครื่องนี้ หากต้องการให้ปลอดภัยเมื่อโทรศัพท์สูญหาย ถูกรีเซ็ต หรือ iZakat ถูกลบ ให้ใช้ “บันทึกหรือแชร์” เพื่อเก็บสำเนาไว้ที่อื่น | (`backupSameInstallLimitation`) รุ่นนี้เก็บข้อมูลสำรองไว้ใน iZakat บนโทรศัพท์เครื่องนี้เท่านั้น จึงยังไม่ช่วยหากโทรศัพท์สูญหาย ถูกรีเซ็ต หรือ iZakat ถูกลบ จนกว่าจะมีตัวเลือกบันทึกหรือแชร์ | |
+| `deliveryNotAvailable` | Save or share isn't available on this phone. The backup stays inside iZakat. | การบันทึกหรือแชร์ใช้ไม่ได้บนโทรศัพท์เครื่องนี้ ข้อมูลสำรองยังอยู่ใน iZakat | การบันทึกหรือแชร์ยังไม่มีในรุ่นนี้ ข้อมูลสำรองยังอยู่ใน iZakat บนโทรศัพท์เครื่องนี้ | |
+| `restoreBackupSources` | Choose a backup kept in iZakat on this phone, or import a backup file, for example one saved from another phone. | เลือกข้อมูลสำรองที่เก็บไว้ใน iZakat บนโทรศัพท์เครื่องนี้ หรือนำเข้าไฟล์ข้อมูลสำรอง เช่น ไฟล์ที่บันทึกไว้จากโทรศัพท์เครื่องอื่น | (`restoreBackupOutboxOnly`) รุ่นนี้กู้คืนได้เฉพาะข้อมูลสำรองที่เก็บไว้ใน iZakat บนโทรศัพท์เครื่องนี้ | |
+| `reportsExportNotAvailable` | Save or share isn't available on this phone. No file was written. | การบันทึกหรือแชร์ใช้ไม่ได้บนโทรศัพท์เครื่องนี้ ไม่มีการเขียนไฟล์ | การบันทึกหรือแชร์ยังไม่พร้อมใช้งานในรุ่นนี้ ไม่มีการเขียนไฟล์ | |

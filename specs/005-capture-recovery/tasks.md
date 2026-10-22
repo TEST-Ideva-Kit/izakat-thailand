@@ -2,7 +2,7 @@
 
 **Feature:** 005-capture-recovery  
 **Generated:** 2026-10-17  
-**Status:** In progress. T001–T010, T012–T017 and T019–T022 are complete (host only); 11 tasks are unchecked. No dependency is installed or approved by this document.
+**Status:** In progress. T001–T010, T012–T017, T019–T022, T028 (image source only) and T029 are complete (host only); 9 tasks are unchecked. `image_picker`, `file_selector` and `share_plus` were approved by the user on 2026-10-22 and installed for T028/T029; this document approves no dependency.
 
 **Inputs:**
 
@@ -574,7 +574,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
   - Depends: T023, user approval in [package-proposals.md](package-proposals.md) and a consented held-out corpus. Trace: FR-002, FR-003; ACC-16.
   - Verify / done: the adapter passes the T004 contract with no network, and the merged manifest still has no `INTERNET`. Report per template ≥95% exact amount/date and p95 ≤5 s on agreed devices. Publish the supported-slip matrix. Unchecked until approval and corpus exist.
 
-- [ ] T028 **Blocked (D-04, D-08)** — Adopt approved image-source, share-intake and (optional) discovery adapters.
+- [x] T028 (Was blocked on D-04; image source approved 2026-10-22. Share intake and discovery stay unapproved, D-04/D-08.) Adopt approved image-source, share-intake and (optional) discovery adapters.
   - Files: `apps/mobile/pubspec.yaml`, `apps/mobile/lib/features/capture/adapters/`, `apps/mobile/android/app/src/main/AndroidManifest.xml`, `apps/mobile/ios/Runner/Info.plist`, `apps/mobile/test/data/image_source_adapter_test.dart`.
   - Depends: T027 or T023, plus user approval. Trace: FR-001, FR-008, FR-010; ACC-04, ACC-13.
   - Verify / done:
@@ -584,8 +584,14 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - No `INTERNET` or broad media permission is added without a recorded decision.
 
     Emulator permission-revocation run is deferred.
+  - Evidence (2026-10-22): **host only, image source only**. `image_picker 1.2.4` installed under user decision 3 of 2026-10-22; `receive_sharing_intent` and `photo_manager` are not approved, so share intake and discovery keep `UnavailableImageSource` and discovery stays off. The "T027 or T023" dependency is met by neither (T023 has no recorded gate run); the user decision and the per-task host runs below stand in for it. Test-first: `test/data/image_source_adapter_test.dart` first failed to compile (no adapter), then passed 10/10 over a fake `plugins.flutter.io/image_picker` channel:
+    - every platform state maps to a port result: `cancelled`, `*_access_denied`/`*_restricted` → `permissionDenied`, `no_available_camera` and a missing plugin → `unavailable`, other codes → `failed`. The pickers report no "limited" or "revoked" state; those outcomes are not produced;
+    - the picker's temporary copy is deleted for every result, and copies of a pick the OS interrupted (Android lost data) are deleted before the next pick and never imported;
+    - the 15 MiB cap is checked before reading (exactly 15 MiB accepted); the media type comes from the leading bytes (JPEG, PNG, WebP, HEIC/HEIF) and anything else is `failed`; no metadata, resize or re-encode is requested.
 
-- [ ] T029 **Blocked (D-04)** — Adopt approved delivery and import adapters to enable cross-device recovery.
+    `ImagePickerSource.gallery()`/`.camera()` are wired in `AppDependencies.production()`; the inbox gains "Take a photo of a slip" (`capture_test.dart` +2). Release APK merged manifest: no `INTERNET`, `CAMERA`, `READ_MEDIA_*` or other new permission; the app declares no `CAMERA`, so Android hands capture to the camera app. iOS `NSCameraUsageDescription` and `NSPhotoLibraryUsageDescription` added (English; the project has no `InfoPlist.strings` localisation). Full host suite: 1675/1675. `flutter analyze` is clean, and `dart format` changed 0 hand-written files. **Remaining for devices:** picker, camera, permission denial and revocation on emulators (T011), lost-data cleanup after process death, HEIC from the iOS picker. Details: `validation/packages.md`.
+
+- [x] T029 (Was blocked on D-04; approved 2026-10-22.) Adopt approved delivery and import adapters to enable cross-device recovery.
   - Files: `apps/mobile/pubspec.yaml`, `apps/mobile/lib/features/recovery/adapters/`, `apps/mobile/test/data/delivery_adapter_test.dart`.
   - Depends: T023 and user approval. Trace: FR-015, FR-016, FR-021; ACC-05, ACC-11, ACC-13.
   - Verify / done:
@@ -595,6 +601,13 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - The no-`INTERNET` manifest is preserved.
 
     Cross-device restore emulator run is deferred.
+  - Evidence (2026-10-22): **host only**. `share_plus 13.3.1` and `file_selector 1.1.0` installed under user decision 3 of 2026-10-22. The "T023" dependency has no recorded gate run; the user decision and the host runs below stand in for it. Test-first: `test/data/delivery_adapter_test.dart` first failed to compile (no adapters), then passed 13/13 over fake `dev.fluttercommunity.plus/share` and `plugins.flutter.io/file_selector` channels:
+    - save/share hands over only a verified container (the backup screen reads the outbox entry) or in-memory CSV (unchanged `ReportService`, after the acknowledgement); refused names write nothing;
+    - the hand-off file lives in `outbox/tmp/<name>` and is deleted on return for every outcome, with the copy share_plus makes in `<cache>/share_plus/` on Android; a termination mid-hand-off is covered by the existing launch sweep;
+    - import streams the chosen file into `staging/` before validation and deletes the picker's copy after reading or cancelling; staging now enforces `maxBackupContainerBytes` (1 GiB) while copying and cancels the source (a stream size cap requested with this task; staging had none);
+    - cross-device restore on the host: a backup shared from one install is imported on another install, staged from the stream and restored with equal tables except identity, leaving no temporary file.
+
+    Wired in `AppDependencies.production()`; `compose` now gives reports and backups the same delivery port. The restore screen offers "Import a backup file" (passphrase first, then the file); the same-install warning became "keep a copy elsewhere" (`recovery_test.dart` +2, `reports_test.dart` +1). Release APK merged manifest: no `INTERNET` or other new permission; share_plus adds a non-exported FileProvider and receiver; file_selector adds nothing. `release_scope_test.dart` allows the three packages and, by exact dependents, the transitive `http` and `url_launcher_*` names (+2 tests). Full host suite: 1675/1675. **Remaining for devices:** share sheet and document picker on emulators, whether share targets read the file before it is deleted, force-stop during import, cross-device restore between two emulators (T018, T024). Details: `validation/packages.md`.
 
 - [ ] T030 **Blocked (D-09)** — Adopt an approved PDF renderer with verified Thai output.
   - Files: `apps/mobile/pubspec.yaml`, `apps/mobile/lib/features/reports/adapters/pdf_renderer.dart`, `apps/mobile/test/data/pdf_renderer_test.dart`.
@@ -616,7 +629,7 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
 | US3 (P1) | T012, T013 | T017, T018 (deferred) | Verified passphrase-encrypted backup; termination-safe. |
 | US4 (P1) | T014, T015, T016 | T017, T018 (deferred) | Validated, confirmed, resumable replace-only restore under a fresh key. |
 | US5 (P2) | T019, T020, T022 | T021 | Local reports; plaintext CSV only by warned explicit action. |
-| US6 (P3) | — | T027–T030 (blocked) | Real OCR, pick, share, discovery, delivery and PDF after approval. |
+| US6 (P3) | — | T028, T029 (host); T027, T030 (blocked) | Pick, camera, share and import adopted (host); OCR, share intake, discovery and PDF after approval. |
 
 | Acceptance | Primary implementation | Final evidence |
 |---|---|---|

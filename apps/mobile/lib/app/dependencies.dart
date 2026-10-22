@@ -3,6 +3,7 @@
 /// once and passes it down.
 library;
 
+import '../features/capture/adapters/image_picker_source.dart';
 import '../features/capture/adapters/manual_entry_ocr.dart';
 import '../features/capture/adapters/unavailable_image_source.dart';
 import '../features/capture/application/capture_service.dart';
@@ -13,6 +14,8 @@ import '../features/ledger/application/ports.dart';
 import '../features/ledger/presentation/language_controller.dart';
 import '../features/ledger/presentation/open_editors.dart';
 import '../features/recovery/adapters/app_private_delivery.dart';
+import '../features/recovery/adapters/file_selector_import.dart';
+import '../features/recovery/adapters/share_sheet_delivery.dart';
 import '../features/recovery/adapters/unavailable_document_import.dart';
 import '../features/recovery/application/backup_service.dart';
 import '../features/recovery/application/ports.dart';
@@ -47,6 +50,7 @@ final class AppDependencies {
     required this.capture,
     required this.reports,
     this.imageSource = const UnavailableImageSource(),
+    this.camera = const UnavailableImageSource(),
     this.delivery = const AppPrivateDelivery(),
     this.documentImport = const UnavailableDocumentImport(),
     this.backup,
@@ -57,7 +61,9 @@ final class AppDependencies {
   /// Everything above the storage lifecycle, built from explicit ports.
   /// Backup and restore need the dataset directory and key store ([files],
   /// [keyStore]) and the bootstrap's [swap]; without them they stay
-  /// unwired and their entry points are hidden.
+  /// unwired and their entry points are hidden. The platform ports
+  /// default to the placeholders; [production] passes the approved
+  /// adapters, and one [delivery] port serves reports and backups.
   factory AppDependencies.compose({
     required StorageLifecycle lifecycle,
     required Clock clock,
@@ -65,6 +71,10 @@ final class AppDependencies {
     DatasetFileSystem? files,
     KeyStore? keyStore,
     RestoreSwap? swap,
+    ImageSourcePort imageSource = const UnavailableImageSource(),
+    ImageSourcePort camera = const UnavailableImageSource(),
+    ExportDeliveryPort delivery = const AppPrivateDelivery(),
+    DocumentImportPort documentImport = const UnavailableDocumentImport(),
   }) {
     final service = LedgerService(store: lifecycle, clock: clock, ids: ids);
     final recovery = files != null && keyStore != null && swap != null;
@@ -83,8 +93,8 @@ final class AppDependencies {
         ids: ids,
         build: PlanningBuild.syntheticPrototype,
       ),
-      // No OCR engine or image source is approved (005 D-02 to D-04): every
-      // field starts "not read" and the photo button says so.
+      // No OCR engine is approved (005 D-02, D-03): every field starts
+      // "not read".
       capture: CaptureService(
         store: lifecycle,
         ledger: service,
@@ -94,12 +104,12 @@ final class AppDependencies {
         ids: ids,
       ),
       // Reports read 004 through its own adapters; plaintext CSV goes only
-      // to the delivery port, which in this build reports "not available".
+      // to the delivery port, after the user's acknowledgement.
       reports: ReportService.withPlanningSources(
         ledger: service,
         store: lifecycle,
         clock: clock,
-        delivery: const AppPrivateDelivery(),
+        delivery: delivery,
         exportHistory: LedgerExportHistoryLog(lifecycle),
       ),
       backup: recovery
@@ -127,14 +137,23 @@ final class AppDependencies {
             )
           : null,
       outbox: recovery ? OutboxStore(files.directoryPath) : null,
+      imageSource: imageSource,
+      camera: camera,
+      delivery: delivery,
+      documentImport: documentImport,
     );
   }
 
   /// The production graph: app-private dataset directory, platform secure
-  /// storage for the key, device clock and secure random IDs. Nothing here
-  /// opens, creates or touches the network.
+  /// storage for the key, device clock and secure random IDs, and the
+  /// approved picker, share and document adapters (005 T028/T029, user
+  /// decision 2026-10-22). Nothing here opens, creates or touches the
+  /// network.
   static Future<AppDependencies> production() async {
     final files = await IoDatasetFileSystem.appPrivate();
+    final delivery = await ShareSheetDelivery.forPlatform(
+      outboxTmpDirectory: OutboxStore(files.directoryPath).tmpPath,
+    );
     final keyStore = SecureKeyStore();
     final clock = SystemClock(timeZoneId: deviceTimeZoneId(DateTime.now()));
     final swap = RestoreSwap(files: files, keyStore: keyStore);
@@ -156,6 +175,10 @@ final class AppDependencies {
       files: files,
       keyStore: keyStore,
       swap: swap,
+      imageSource: const ImagePickerSource.gallery(),
+      camera: const ImagePickerSource.camera(),
+      delivery: delivery,
+      documentImport: const FileSelectorImport(),
     );
   }
 
@@ -178,14 +201,17 @@ final class AppDependencies {
   /// On-device reports and the CSV export (005).
   final ReportService reports;
 
-  /// The photo picker port; unavailable until an adapter is approved.
+  /// The system photo picker port.
   final ImageSourcePort imageSource;
 
-  /// Hands backups out of the app; not available in this build.
+  /// The camera port.
+  final ImageSourcePort camera;
+
+  /// Hands backups and CSV reports to the system share sheet.
   final ExportDeliveryPort delivery;
 
-  /// Imports a backup file; not available in this build, so restore offers
-  /// only backups kept in the app (same-install limitation).
+  /// Chooses a backup file to restore, which enables recovery on another
+  /// phone.
   final DocumentImportPort documentImport;
 
   /// Encrypted backup and restore (005); null when not wired.

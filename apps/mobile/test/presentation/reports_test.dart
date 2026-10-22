@@ -28,12 +28,14 @@ import 'package:mobile/features/recovery/adapters/app_private_delivery.dart';
 import 'package:mobile/features/recovery/application/ports.dart';
 import 'package:mobile/features/reports/application/report_service.dart';
 import 'package:mobile/features/reports/data/export_history_store.dart';
+import 'package:mobile/features/reports/domain/csv_writer.dart';
 import 'package:mobile/features/reports/domain/report_models.dart';
 import 'package:mobile/features/reports/presentation/export_sheet.dart';
 import 'package:mobile/features/reports/presentation/reports_screen.dart';
 import 'package:mobile/features/zakat/application/planning_ports.dart';
 import 'package:mobile/l10n/app_localizations.dart';
 
+import '../support/fake_capture_ports.dart';
 import '../support/fake_recovery_ports.dart';
 import '../support/fake_report_sources.dart';
 import '../support/presentation_harness.dart';
@@ -775,6 +777,49 @@ void main() {
     );
     expect(assessments, isA<ReportReady<AssessmentReport>>());
     expect(deps.delivery, isA<AppPrivateDelivery>());
+  });
+
+  // T028/T029: production passes the approved adapters to compose, which
+  // must use one delivery port for both reports and backups.
+  test('compose wires the given delivery port to reports and exposes the '
+      'given image, camera and import ports', () async {
+    final h = await RecoveryHarness.create();
+    addTearDown(h.dispose);
+    await h.seed(entries: 1);
+    final delivery = FakeDelivery(outcomes: [DeliveryOutcome.cancelled]);
+    final gallery = FakeImageSource();
+    final camera = FakeImageSource();
+    final import = FakeDocumentImport();
+    final deps = AppDependencies.compose(
+      lifecycle: h.lifecycle,
+      clock: h.clock,
+      ids: SecureIdGenerator(),
+      imageSource: gallery,
+      camera: camera,
+      delivery: delivery,
+      documentImport: import,
+    );
+    expect(identical(deps.delivery, delivery), isTrue);
+    expect(identical(deps.imageSource, gallery), isTrue);
+    expect(identical(deps.camera, camera), isTrue);
+    expect(identical(deps.documentImport, import), isTrue);
+    final result = await deps.reports.exportCsv(
+      SummaryExportRequest(reportingCurrency: thb),
+      meta: ExportMeta(
+        scopeStatement: 'Based on user-selected inputs only.',
+        selectionLabel: 'Based on the assets and amounts you selected.',
+        generatedAtUtc: DateTime.utc(2026, 10, 22, 9),
+        asOf: CalendarDate(2026, 10, 22),
+        language: 'en',
+        appVersion: appBuildVersion,
+        prototype: true,
+        prototypeNotice: 'synthetic-data prototype',
+        encryptionNotice: 'none — this file is not an encrypted backup',
+      ),
+      warningAcknowledgedAtUtc: DateTime.utc(2026, 10, 22, 9),
+    );
+    expect('$result', 'ExportAttempted(cancelled)');
+    expect(delivery.deliveries.single.mediaType, ExportMediaType.csv);
   });
 }
 

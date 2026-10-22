@@ -15,6 +15,10 @@
 ///   (004 D-09).
 /// - V7: write failures, `storageFull` for no space, otherwise `ioFailure`.
 ///
+/// Before V1, the copy stops as soon as the source exceeds the size cap
+/// ([maxBackupContainerBytes]): the source is cancelled and the candidate
+/// is reported as `notABackup` (T029, imported files).
+///
 /// Every failure deletes the staging directory. The live dataset is never
 /// opened. Nothing here logs; outcomes are codes without paths or content.
 library;
@@ -39,6 +43,11 @@ import '../domain/recovery_outcomes.dart';
 /// Payload file name inside a staging directory.
 const String stagedPayloadFileName = 'payload.db';
 const String _containerPartName = 'container.part';
+
+/// Largest container staged (1 GiB). Far above a synthetic-prototype
+/// backup; it bounds the storage an imported file can take. A larger file
+/// is not treated as a backup of this build.
+const int maxBackupContainerBytes = 1024 * 1024 * 1024;
 
 /// A validated candidate awaiting the user's replace confirmation.
 final class StagedRestore {
@@ -98,6 +107,7 @@ class RestoreStager {
     this._minimumSchemaVersion = 1,
     Set<String> knownPolicyIds = const {},
     Random? random,
+    this._maxContainerBytes = maxBackupContainerBytes,
     @visibleForTesting this._onStep,
   }) : _knownPolicyIds = Set.unmodifiable(knownPolicyIds),
        _ids = SecureIdGenerator(random);
@@ -111,6 +121,9 @@ class RestoreStager {
   final int _minimumSchemaVersion;
   final Set<String> _knownPolicyIds;
   final SecureIdGenerator _ids;
+
+  /// The size cap of a staged container.
+  final int _maxContainerBytes;
 
   /// Test seam called after `copy`, `extract` and `validate`. An exception
   /// thrown here is handled like a failure of that step.
@@ -156,12 +169,8 @@ class RestoreStager {
   ) async {
     await Directory(directory).create(recursive: true);
     final containerPath = p.join(directory, _containerPartName);
-    final sink = File(containerPath).openWrite();
-    try {
-      await sink.addStream(source);
-      await sink.flush();
-    } finally {
-      await sink.close();
+    if (!await _copyCapped(source, containerPath, _maxContainerBytes)) {
+      return const StageFailed(RecoveryOutcome.notABackup);
     }
     await _step('copy');
 
@@ -252,6 +261,28 @@ class RestoreStager {
   }
 
   Future<void> _step(String name) async => _onStep?.call(name);
+
+  /// Copies [source] to [path]; false, with the source cancelled at the
+  /// first chunk over [maxBytes], when it is larger. Static so that the
+  /// closure captures no stager state (the payload check later runs a
+  /// closure on another isolate from `_stage`).
+  static Future<bool> _copyCapped(
+    Stream<List<int>> source,
+    String path,
+    int maxBytes,
+  ) async {
+    final sink = File(path).openWrite();
+    var copied = 0;
+    try {
+      await sink.addStream(
+        source.takeWhile((chunk) => (copied += chunk.length) <= maxBytes),
+      );
+      await sink.flush();
+    } finally {
+      await sink.close();
+    }
+    return copied <= maxBytes;
+  }
 
   static Future<List<int>> _readLeading(File file, int length) async {
     final handle = await file.open();

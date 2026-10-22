@@ -2964,11 +2964,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get captureAddPhotoAction => 'เพิ่มสลิปจากรูปภาพ';
 
   @override
+  String get captureTakePhotoAction => 'ถ่ายรูปสลิป';
+
+  @override
   String get captureEnterManuallyAction => 'กรอกเอง';
 
   @override
   String get captureImageUnavailable =>
-      'การเพิ่มสลิปจากรูปภาพยังไม่มีในรุ่นนี้ คุณกรอกสลิปเองได้';
+      'การเพิ่มสลิปจากรูปภาพใช้ไม่ได้บนโทรศัพท์เครื่องนี้ คุณกรอกสลิปเองได้';
 
   @override
   String get captureImageCancelled =>
@@ -3291,8 +3294,8 @@ class AppLocalizationsTh extends AppLocalizations {
       'วลีรหัสสำรองข้อมูลแยกจากลายนิ้วมือ การปลดล็อกด้วยใบหน้า และการล็อกหน้าจอ';
 
   @override
-  String get backupSameInstallLimitation =>
-      'รุ่นนี้เก็บข้อมูลสำรองไว้ใน iZakat บนโทรศัพท์เครื่องนี้เท่านั้น จึงยังไม่ช่วยหากโทรศัพท์สูญหาย ถูกรีเซ็ต หรือ iZakat ถูกลบ จนกว่าจะมีตัวเลือกบันทึกหรือแชร์';
+  String get backupKeepCopyElsewhere =>
+      'ข้อมูลสำรองเก็บไว้ใน iZakat บนโทรศัพท์เครื่องนี้ หากต้องการให้ปลอดภัยเมื่อโทรศัพท์สูญหาย ถูกรีเซ็ต หรือ iZakat ถูกลบ ให้ใช้ “บันทึกหรือแชร์” เพื่อเก็บสำเนาไว้ที่อื่น';
 
   @override
   String get backupPolicyRules =>
@@ -3389,7 +3392,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get deliveryNotAvailable =>
-      'การบันทึกหรือแชร์ยังไม่มีในรุ่นนี้ ข้อมูลสำรองยังอยู่ใน iZakat บนโทรศัพท์เครื่องนี้';
+      'การบันทึกหรือแชร์ใช้ไม่ได้บนโทรศัพท์เครื่องนี้ ข้อมูลสำรองยังอยู่ใน iZakat';
 
   @override
   String get deliveryDelivered => 'ส่งต่อข้อมูลสำรองแล้ว';
@@ -3452,8 +3455,8 @@ class AppLocalizationsTh extends AppLocalizations {
       'การกู้คืนจะแทนที่รายการทั้งหมดบนโทรศัพท์เครื่องนี้ด้วยข้อมูลสำรอง ไม่มีการรวมข้อมูล';
 
   @override
-  String get restoreBackupOutboxOnly =>
-      'รุ่นนี้กู้คืนได้เฉพาะข้อมูลสำรองที่เก็บไว้ใน iZakat บนโทรศัพท์เครื่องนี้';
+  String get restoreBackupSources =>
+      'เลือกข้อมูลสำรองที่เก็บไว้ใน iZakat บนโทรศัพท์เครื่องนี้ หรือนำเข้าไฟล์ข้อมูลสำรอง เช่น ไฟล์ที่บันทึกไว้จากโทรศัพท์เครื่องอื่น';
 
   @override
   String get restoreBackupNone => 'ไม่มีข้อมูลสำรองบนโทรศัพท์เครื่องนี้';
@@ -3543,6 +3546,26 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get restoreOutcomeIoFailure =>
       'อ่านหรือเขียนข้อมูลสำรองไม่ได้ ไม่มีสิ่งใดเปลี่ยนแปลง';
+
+  @override
+  String get restoreImportFileOption => 'นำเข้าไฟล์ข้อมูลสำรอง';
+
+  @override
+  String get restoreImportFileHint => 'กรอกวลีรหัสของไฟล์ก่อน แล้วจึงเลือกไฟล์';
+
+  @override
+  String get restoreImportCancelled => 'ไม่ได้เลือกไฟล์ ไม่มีสิ่งใดเปลี่ยนแปลง';
+
+  @override
+  String get restoreImportPermissionDenied =>
+      'iZakat ไม่ได้รับอนุญาตให้เปิดไฟล์นั้น ไม่มีสิ่งใดเปลี่ยนแปลง';
+
+  @override
+  String get restoreImportUnavailable =>
+      'การนำเข้าไฟล์ข้อมูลสำรองใช้ไม่ได้บนโทรศัพท์เครื่องนี้ ไม่มีสิ่งใดเปลี่ยนแปลง';
+
+  @override
+  String get restoreImportFailed => 'เปิดไฟล์ไม่ได้ ไม่มีสิ่งใดเปลี่ยนแปลง';
 
   @override
   String get restoreRefusalNotConfirmed => 'โปรดยืนยันการแทนที่ก่อน';
@@ -3791,7 +3814,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get reportsExportNotAvailable =>
-      'การบันทึกหรือแชร์ยังไม่พร้อมใช้งานในรุ่นนี้ ไม่มีการเขียนไฟล์';
+      'การบันทึกหรือแชร์ใช้ไม่ได้บนโทรศัพท์เครื่องนี้ ไม่มีการเขียนไฟล์';
 
   @override
   String get reportsExportFailed =>

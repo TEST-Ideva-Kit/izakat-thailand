@@ -1,6 +1,6 @@
 /// The restore service (005 plan "Restore design"; FR-016 to FR-019).
 ///
-/// 1. Stage: a verified outbox container (or, after T029, an imported
+/// 1. Stage: a verified outbox container (or, since T029, an imported
 ///    stream) is copied into `staging/<restoreId>/` and validated (V1–V7).
 ///    The manifest summary is shown; nothing else is decrypted for display.
 /// 2. Replace: only with a [ReplaceConfirmation] of that staged restore. An

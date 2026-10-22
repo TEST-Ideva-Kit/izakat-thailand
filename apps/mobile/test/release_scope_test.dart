@@ -102,7 +102,9 @@ final RegExp _forbiddenPackage = RegExp(
   r'onesignal.*|.*_messaging|.*push.*)$',
 );
 
-/// The authorized direct runtime dependencies (toolchain.md).
+/// The authorized direct runtime dependencies (toolchain.md). The last
+/// three were approved by the user on 2026-10-22 (005
+/// package-proposals.md).
 const Set<String> _authorizedDirect = {
   'flutter',
   'flutter_localizations',
@@ -112,7 +114,62 @@ const Set<String> _authorizedDirect = {
   'path_provider',
   'path',
   'intl',
+  'image_picker',
+  'file_selector',
+  'share_plus',
 };
+
+/// Transitive packages whose names match [_forbiddenPackage] but which the
+/// 2026-10-22 approval brings in, each allowed only while every package
+/// that depends on it is in its set (005 validation/packages.md):
+/// - `http`: declared by the two flutter.dev platform interfaces, which
+///   import it only on the web (`dart.library.js_interop`) or not at all;
+/// - `url_launcher_*`: share_plus's Linux, Windows and web fallbacks
+///   (mailto). No Android or iOS url_launcher implementation may appear,
+///   and lib/ may not import any of them.
+const Map<String, Set<String>> _approvedTransitive = {
+  'http': {
+    'file_selector_platform_interface',
+    'image_picker_platform_interface',
+  },
+  'url_launcher_platform_interface': {
+    'share_plus',
+    'url_launcher_linux',
+    'url_launcher_web',
+    'url_launcher_windows',
+  },
+  'url_launcher_linux': {'share_plus'},
+  'url_launcher_web': {'share_plus'},
+  'url_launcher_windows': {'share_plus'},
+};
+
+/// Packages of the `dart pub deps --style=list` output whose names match
+/// [_forbiddenPackage] and are not allowed by [_approvedTransitive] for
+/// their actual dependents.
+List<String> _packageClosureViolations(List<String> lines) {
+  final dependents = <String, Set<String>>{};
+  final names = <String>{};
+  String? current;
+  for (final line in lines) {
+    if (line.startsWith('- ')) {
+      current = line.substring(2).split(' ').first;
+      names.add(current);
+    } else if (line.startsWith('  - ') && current != null) {
+      dependents
+          .putIfAbsent(line.substring(4).split(' ').first, () => {})
+          .add(current);
+    }
+  }
+  return [
+    for (final name in names)
+      if (_forbiddenPackage.hasMatch(name))
+        if (_approvedTransitive[name] case final allowed?
+            when allowed.containsAll(dependents[name] ?? const <String>{}))
+          ...const <String>[]
+        else
+          '$name <- ${(dependents[name] ?? const <String>{}).toList()..sort()}',
+  ];
+}
 
 String _code(File file) => file
     .readAsLinesSync()
@@ -1112,9 +1169,13 @@ void main() {
         if (line.startsWith('- ')) line.substring(2).split(' ').first,
     };
     expect(names, contains('drift'));
-    for (final name in names) {
-      expect(_forbiddenPackage.hasMatch(name), isFalse, reason: name);
-    }
+    expect(_packageClosureViolations(lines), isEmpty);
+    expect(names.where((n) => n.startsWith('url_launcher')).toSet(), {
+      'url_launcher_linux',
+      'url_launcher_platform_interface',
+      'url_launcher_web',
+      'url_launcher_windows',
+    });
     final direct = <String>{};
     var inDirect = false;
     for (final line in lines) {
@@ -1131,11 +1192,76 @@ void main() {
     expect(direct, _authorizedDirect);
   });
 
+  test('the transitive exemptions hold only for their approved dependents', () {
+    expect(
+      _packageClosureViolations([
+        '- http 1.6.0',
+        '- file_selector_platform_interface 2.7.0',
+        '  - http >=0.13.0 <2.0.0',
+        '- url_launcher_web 2.4.3',
+        '- share_plus 13.3.1',
+        '  - url_launcher_web ^2.4.2',
+      ]),
+      isEmpty,
+    );
+    expect(
+      _packageClosureViolations([
+        '- http 1.6.0',
+        '- mobile 1.0.0+1',
+        '  - http 1.6.0',
+        '- url_launcher_android 6.3.0',
+        '- share_plus 13.3.1',
+        '  - url_launcher_android ^6.0.0',
+        '- dio 5.0.0',
+      ]),
+      ['http <- [mobile]', 'url_launcher_android <- [share_plus]', 'dio <- []'],
+    );
+  });
+
+  test('no Android plugin in the build requests a network, camera or broad '
+      'media permission (plugin manifests; the merged manifest is checked '
+      'on the release APK, 005 validation/packages.md)', () {
+    final plugins =
+        (jsonDecode(File('.flutter-plugins-dependencies').readAsStringSync())
+                as Map<String, Object?>)['plugins']!
+            as Map<String, Object?>;
+    final android = [
+      for (final plugin in plugins['android']! as List<Object?>)
+        plugin! as Map<String, Object?>,
+    ];
+    expect(
+      android.map((p) => p['name']),
+      containsAll([
+        'image_picker_android',
+        'file_selector_android',
+        'share_plus',
+      ]),
+    );
+    final banned = RegExp(
+      r'permission\.(INTERNET|ACCESS_NETWORK_STATE|CAMERA|READ_MEDIA_\w+|'
+      r'READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE|'
+      r'MANAGE_EXTERNAL_STORAGE|ACCESS_MEDIA_LOCATION)',
+    );
+    for (final plugin in android) {
+      final manifest = File(
+        '${plugin['path']}android/src/main/AndroidManifest.xml',
+      );
+      if (!manifest.existsSync()) continue;
+      expect(
+        banned.hasMatch(manifest.readAsStringSync()),
+        isFalse,
+        reason: '${plugin['name']}',
+      );
+    }
+  });
+
   test('the release Android manifest requests no network permission', () {
     final main = File('android/app/src/main/AndroidManifest.xml')
         .readAsStringSync();
     expect(main, isNot(contains('android.permission.INTERNET')));
     expect(main, isNot(contains('ACCESS_NETWORK_STATE')));
+    // The system pickers need no camera or media permission (005 D-08).
+    expect(main, isNot(contains('uses-permission')));
     expect(main, contains('android:allowBackup="false"'));
     // Only the debug and profile tooling manifests may add INTERNET.
     for (final dir in Directory('android/app/src').listSync()) {
@@ -1153,6 +1279,7 @@ void main() {
       r'package:http\b|package:dio|dart:html|HttpClient|HttpServer|'
       r'\bSocket\b|RawSocket|WebSocket|SecureSocket|InternetAddress|'
       r'Uri\.https?\(|NetworkImage|Image\.network|'
+      r'package:url_launcher|launchUrl|ShareParams\([^)]*\buri:|'
       r'firebase|analytics|crashlytics|sentry|supabase',
     );
     final files = Directory('lib')

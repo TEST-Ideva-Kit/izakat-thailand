@@ -71,7 +71,7 @@ class DatasetSettingsScreen extends StatelessWidget {
                     if (onBackup != null || onRestore != null) ...[
                       const SizedBox(height: 24),
                       SectionHeading(l10n.settingsBackupHeading),
-                      Text(l10n.backupSameInstallLimitation),
+                      Text(l10n.backupKeepCopyElsewhere),
                       if (onBackup case final open?) ...[
                         const SizedBox(height: 8),
                         OutlinedButton.icon(

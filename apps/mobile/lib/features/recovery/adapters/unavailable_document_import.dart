@@ -1,5 +1,5 @@
-/// The production [DocumentImportPort] until an import adapter is approved
-/// (D-04). Restore is offered only from the app-private outbox. It performs
+/// The default [DocumentImportPort] when the approved `FileSelectorImport`
+/// is not wired (host tests). Every pick reports `unavailable`. It performs
 /// no IO and opens no socket.
 library;
 

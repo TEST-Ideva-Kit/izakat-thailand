@@ -4,7 +4,8 @@
 /// (FR-027). Results are typed, cross the boundary without exceptions and
 /// carry no platform message text: the UI maps each outcome code to a
 /// localized explanation, and manual entry stays available for every
-/// outcome (FR-008). No package supplies an adapter in this build; see
+/// outcome (FR-008). Only the image source has a package adapter
+/// (`image_picker`, T028); share intake, discovery and OCR do not. See
 /// `specs/005-capture-recovery/package-proposals.md`.
 /// Pure Dart: no Flutter, IO or network dependency.
 library;

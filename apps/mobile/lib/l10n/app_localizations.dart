@@ -5093,6 +5093,12 @@ abstract class AppLocalizations {
   /// **'Add slip from photo'**
   String get captureAddPhotoAction;
 
+  /// No description provided for @captureTakePhotoAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo of a slip'**
+  String get captureTakePhotoAction;
+
   /// No description provided for @captureEnterManuallyAction.
   ///
   /// In en, this message translates to:
@@ -5102,7 +5108,7 @@ abstract class AppLocalizations {
   /// No description provided for @captureImageUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Adding a slip from a photo is not available in this build. You can enter it manually.'**
+  /// **'Adding a slip from a photo isn\'t available on this phone. You can enter it manually.'**
   String get captureImageUnavailable;
 
   /// No description provided for @captureImageCancelled.
@@ -5675,11 +5681,11 @@ abstract class AppLocalizations {
   /// **'The backup passphrase is separate from your fingerprint, face unlock and screen lock.'**
   String get backupSeparateFromDeviceLock;
 
-  /// No description provided for @backupSameInstallLimitation.
+  /// No description provided for @backupKeepCopyElsewhere.
   ///
   /// In en, this message translates to:
-  /// **'This build keeps backups only inside iZakat on this phone. They don\'t protect you if the phone is lost or reset, or if iZakat is removed, until a save or share option is available.'**
-  String get backupSameInstallLimitation;
+  /// **'Backups are kept inside iZakat on this phone. To be protected if the phone is lost or reset, or if iZakat is removed, use “Save or share” to keep a copy somewhere else.'**
+  String get backupKeepCopyElsewhere;
 
   /// No description provided for @backupPolicyRules.
   ///
@@ -5822,7 +5828,7 @@ abstract class AppLocalizations {
   /// No description provided for @deliveryNotAvailable.
   ///
   /// In en, this message translates to:
-  /// **'Save or share is not available in this build. The backup stays inside iZakat on this phone.'**
+  /// **'Save or share isn\'t available on this phone. The backup stays inside iZakat.'**
   String get deliveryNotAvailable;
 
   /// No description provided for @deliveryDelivered.
@@ -5921,11 +5927,11 @@ abstract class AppLocalizations {
   /// **'Restoring replaces all records on this phone with the backup. Nothing is merged.'**
   String get restoreBackupIntro;
 
-  /// No description provided for @restoreBackupOutboxOnly.
+  /// No description provided for @restoreBackupSources.
   ///
   /// In en, this message translates to:
-  /// **'This build can restore only backups kept inside iZakat on this phone.'**
-  String get restoreBackupOutboxOnly;
+  /// **'Choose a backup kept in iZakat on this phone, or import a backup file, for example one saved from another phone.'**
+  String get restoreBackupSources;
 
   /// No description provided for @restoreBackupNone.
   ///
@@ -6070,6 +6076,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The backup couldn\'t be read or written. Nothing changed.'**
   String get restoreOutcomeIoFailure;
+
+  /// No description provided for @restoreImportFileOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a backup file'**
+  String get restoreImportFileOption;
+
+  /// No description provided for @restoreImportFileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter its passphrase, then choose the file.'**
+  String get restoreImportFileHint;
+
+  /// No description provided for @restoreImportCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'No file was chosen. Nothing changed.'**
+  String get restoreImportCancelled;
+
+  /// No description provided for @restoreImportPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'iZakat wasn\'t allowed to open that file. Nothing changed.'**
+  String get restoreImportPermissionDenied;
+
+  /// No description provided for @restoreImportUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing a backup file isn\'t available on this phone. Nothing changed.'**
+  String get restoreImportUnavailable;
+
+  /// No description provided for @restoreImportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file couldn\'t be opened. Nothing changed.'**
+  String get restoreImportFailed;
 
   /// No description provided for @restoreRefusalNotConfirmed.
   ///
@@ -6456,7 +6498,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportsExportNotAvailable.
   ///
   /// In en, this message translates to:
-  /// **'Save or share is not available in this build. No file was written.'**
+  /// **'Save or share isn\'t available on this phone. No file was written.'**
   String get reportsExportNotAvailable;
 
   /// No description provided for @reportsExportFailed.

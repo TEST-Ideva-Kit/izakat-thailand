@@ -48,8 +48,8 @@ class OutboxStore {
   String get path =>
       p.join(_datasetDirectory, IoDatasetFileSystem.outboxDirectoryName);
 
-  /// `izakat_dataset/outbox/tmp`: transient plaintext hand-off reserved for
-  /// a future delivery adapter (T029). Nothing in this build writes it.
+  /// `izakat_dataset/outbox/tmp`: the delivery adapter's transient hand-off
+  /// file (T029), deleted when the share sheet returns and swept at launch.
   String get tmpPath => p.join(path, 'tmp');
 
   /// Whether [name] is the name of a verified container.

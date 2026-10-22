@@ -3,8 +3,9 @@
 /// Lists every candidate with its state in words and an icon. A candidate
 /// left `confirming` by a termination is settled first ([CaptureService.
 /// recoverOnLaunch]) before the list is shown. New candidates come from the
-/// image source port or, always, from "Enter manually". Every port outcome
-/// is a localized message; nothing here posts, and no slip value is logged.
+/// photo picker or camera ports or, always, from "Enter manually". Every
+/// port outcome is a localized message; nothing here posts, and no slip
+/// value is logged.
 library;
 
 import 'package:flutter/material.dart';
@@ -23,6 +24,7 @@ import '../domain/slip_fields.dart';
 /// Keys for tests and accessibility checks (non-financial).
 abstract final class InboxKeys {
   static const addPhoto = ValueKey<String>('inbox-add-photo');
+  static const takePhoto = ValueKey<String>('inbox-take-photo');
   static const enterManually = ValueKey<String>('inbox-enter-manually');
   static const message = ValueKey<String>('inbox-message');
 
@@ -148,10 +150,15 @@ final class InboxUnavailableMessage extends InboxMessage {
 }
 
 class InboxViewModel extends ChangeNotifier {
-  InboxViewModel({required this._capture, required this._imageSource});
+  InboxViewModel({
+    required this._capture,
+    required this._imageSource,
+    this._camera,
+  });
 
   final CaptureService _capture;
   final ImageSourcePort _imageSource;
+  final ImageSourcePort? _camera;
 
   bool loading = true;
   bool busy = false;
@@ -184,9 +191,17 @@ class InboxViewModel extends ChangeNotifier {
     });
   }
 
-  /// Asks the image source for a slip. Returns the item to open, if any.
-  Future<CaptureItemId?> addFromPhoto() => _busy(() async {
-    final outcome = await _capture.pickAndImport(_imageSource);
+  /// Asks the photo picker for a slip. Returns the item to open, if any.
+  Future<CaptureItemId?> addFromPhoto() => _addFrom(_imageSource);
+
+  /// Asks the camera for a slip. Returns the item to open, if any.
+  Future<CaptureItemId?> addFromCamera() => switch (_camera) {
+    final camera? => _addFrom(camera),
+    null => Future.value(),
+  };
+
+  Future<CaptureItemId?> _addFrom(ImageSourcePort port) => _busy(() async {
+    final outcome = await _capture.pickAndImport(port);
     switch (outcome) {
       case CaptureImportCreated(:final record):
         return record.item.id;
@@ -243,11 +258,15 @@ class InboxScreen extends StatefulWidget {
     super.key,
     required this.capture,
     required this.imageSource,
+    this.camera,
     required this.onReview,
   });
 
   final CaptureService capture;
   final ImageSourcePort imageSource;
+
+  /// The camera; without it only the photo picker is offered.
+  final ImageSourcePort? camera;
 
   /// Opens the review of one item; the inbox reloads when it returns.
   final Future<void> Function(CaptureItemId id) onReview;
@@ -260,6 +279,7 @@ class _InboxScreenState extends State<InboxScreen> {
   late final InboxViewModel _inbox = InboxViewModel(
     capture: widget.capture,
     imageSource: widget.imageSource,
+    camera: widget.camera,
   )..load();
 
   @override
@@ -334,6 +354,15 @@ class _InboxScreenState extends State<InboxScreen> {
           icon: const Icon(Icons.add_photo_alternate_outlined),
           label: Text(l10n.captureAddPhotoAction),
         ),
+        if (widget.camera != null) ...[
+          const SizedBox(height: 8),
+          FilledButton.tonalIcon(
+            key: InboxKeys.takePhoto,
+            onPressed: inbox.busy ? null : () => _open(inbox.addFromCamera),
+            icon: const Icon(Icons.photo_camera_outlined),
+            label: Text(l10n.captureTakePhotoAction),
+          ),
+        ],
         const SizedBox(height: 8),
         // Manual entry stays available whatever the image source did.
         OutlinedButton.icon(

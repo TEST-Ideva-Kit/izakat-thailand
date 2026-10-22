@@ -2,7 +2,8 @@
 /// container and procedure", "Reports and export design").
 ///
 /// Results are typed and carry no platform message text, path or file
-/// name. No package supplies an adapter in this build (FR-015, FR-027); see
+/// name (FR-015, FR-027). The approved `share_plus` and `file_selector`
+/// adapters live in `recovery/adapters/` (T029); see
 /// `specs/005-capture-recovery/package-proposals.md`.
 /// Pure Dart: no Flutter, IO or network dependency.
 library;

@@ -4,12 +4,13 @@
 /// suggest, correct or learn, and both fields are cleared as soon as they
 /// are read. The screen states, before creation, that a forgotten
 /// passphrase cannot be recovered, that it is separate from biometrics and
-/// the screen lock, and that this build keeps backups only inside the app
-/// on this phone. Progress is shown and the backup can be cancelled. A
-/// result shows "Created and verified" with the date and record counts
-/// only; "Save or share" goes through the delivery port, which in this build
-/// reports that it is not available. Passphrases are never stored, logged
-/// or shown; the key bytes are zero-filled after use.
+/// the screen lock, and that backups are kept inside the app on this phone
+/// until the user saves or shares a copy elsewhere. Progress is shown and
+/// the backup can be cancelled. A result shows "Created and verified" with
+/// the date and record counts only; "Save or share" hands the verified,
+/// encrypted container to the delivery port (the system share sheet, T029).
+/// Passphrases are never stored, logged or shown; the key bytes are
+/// zero-filled after use.
 library;
 
 import 'dart:async';
@@ -351,10 +352,7 @@ class _BackupScreenState extends State<BackupScreen> {
           icon: Icons.fingerprint,
           text: l10n.backupSeparateFromDeviceLock,
         ),
-        _Notice(
-          icon: Icons.phone_android,
-          text: l10n.backupSameInstallLimitation,
-        ),
+        _Notice(icon: Icons.phone_android, text: l10n.backupKeepCopyElsewhere),
         const SizedBox(height: 8),
         Text(l10n.backupKeptCount('${model.kept}', '$maxVerifiedBackups')),
         const SizedBox(height: 16),
@@ -481,7 +479,7 @@ class _VerifiedCard extends StatelessWidget {
             ),
             for (final line in manifestCountLines(l10n, manifest)) Text(line),
             const SizedBox(height: 8),
-            Text(l10n.backupSameInstallLimitation),
+            Text(l10n.backupKeepCopyElsewhere),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               key: BackupKeys.share,

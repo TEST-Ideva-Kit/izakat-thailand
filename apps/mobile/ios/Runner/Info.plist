@@ -26,6 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>iZakat uses the camera only when you take a photo of a slip. The photo is kept on this phone.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>iZakat opens only the photo you choose when you add a slip. The photo is kept on this phone.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

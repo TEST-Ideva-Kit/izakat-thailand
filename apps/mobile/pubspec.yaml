@@ -39,6 +39,10 @@ dependencies:
   path_provider: 2.1.6
   path: 1.9.1
   intl: 0.20.3
+  # Approved 2026-10-22 (005 package-proposals.md; toolchain.md).
+  image_picker: 1.2.4
+  file_selector: 1.1.0
+  share_plus: 13.3.1
 
 dev_dependencies:
   flutter_test:

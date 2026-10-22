@@ -2995,11 +2995,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureAddPhotoAction => 'Add slip from photo';
 
   @override
+  String get captureTakePhotoAction => 'Take a photo of a slip';
+
+  @override
   String get captureEnterManuallyAction => 'Enter manually';
 
   @override
   String get captureImageUnavailable =>
-      'Adding a slip from a photo is not available in this build. You can enter it manually.';
+      'Adding a slip from a photo isn\'t available on this phone. You can enter it manually.';
 
   @override
   String get captureImageCancelled => 'No photo was chosen. Nothing was added.';
@@ -3327,8 +3330,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'The backup passphrase is separate from your fingerprint, face unlock and screen lock.';
 
   @override
-  String get backupSameInstallLimitation =>
-      'This build keeps backups only inside iZakat on this phone. They don\'t protect you if the phone is lost or reset, or if iZakat is removed, until a save or share option is available.';
+  String get backupKeepCopyElsewhere =>
+      'Backups are kept inside iZakat on this phone. To be protected if the phone is lost or reset, or if iZakat is removed, use “Save or share” to keep a copy somewhere else.';
 
   @override
   String get backupPolicyRules =>
@@ -3425,7 +3428,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deliveryNotAvailable =>
-      'Save or share is not available in this build. The backup stays inside iZakat on this phone.';
+      'Save or share isn\'t available on this phone. The backup stays inside iZakat.';
 
   @override
   String get deliveryDelivered => 'The backup was handed over.';
@@ -3487,8 +3490,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Restoring replaces all records on this phone with the backup. Nothing is merged.';
 
   @override
-  String get restoreBackupOutboxOnly =>
-      'This build can restore only backups kept inside iZakat on this phone.';
+  String get restoreBackupSources =>
+      'Choose a backup kept in iZakat on this phone, or import a backup file, for example one saved from another phone.';
 
   @override
   String get restoreBackupNone => 'No backups are kept on this phone.';
@@ -3578,6 +3581,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get restoreOutcomeIoFailure =>
       'The backup couldn\'t be read or written. Nothing changed.';
+
+  @override
+  String get restoreImportFileOption => 'Import a backup file';
+
+  @override
+  String get restoreImportFileHint =>
+      'Enter its passphrase, then choose the file.';
+
+  @override
+  String get restoreImportCancelled => 'No file was chosen. Nothing changed.';
+
+  @override
+  String get restoreImportPermissionDenied =>
+      'iZakat wasn\'t allowed to open that file. Nothing changed.';
+
+  @override
+  String get restoreImportUnavailable =>
+      'Importing a backup file isn\'t available on this phone. Nothing changed.';
+
+  @override
+  String get restoreImportFailed =>
+      'The file couldn\'t be opened. Nothing changed.';
 
   @override
   String get restoreRefusalNotConfirmed => 'Confirm the replacement first.';
@@ -3829,7 +3854,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsExportNotAvailable =>
-      'Save or share is not available in this build. No file was written.';
+      'Save or share isn\'t available on this phone. No file was written.';
 
   @override
   String get reportsExportFailed =>

@@ -64,11 +64,14 @@ Future<void> _enter(WidgetTester tester, Finder finder, String text) async {
 
 /// One open in-memory ledger with two accounts and the capture service.
 final class _World {
-  _World({ImageSourcePort? source}) : source = source ?? FakeImageSource();
+  _World({ImageSourcePort? source, ImageSourcePort? camera})
+    : source = source ?? FakeImageSource(),
+      camera = camera ?? FakeImageSource();
 
   final MemoryLedger ledger = MemoryLedger(today: CalendarDate(2026, 10, 18));
   final FakeOcr ocr = FakeOcr();
   final ImageSourcePort source;
+  final ImageSourcePort camera;
   late final CaptureService capture = CaptureService(
     store: ledger.store,
     ledger: ledger.service,
@@ -110,6 +113,7 @@ final class _World {
   Widget inbox(BuildContext context) => InboxScreen(
     capture: capture,
     imageSource: source,
+    camera: camera,
     onReview: (id) =>
         Navigator.of(context)
             .push<void>(MaterialPageRoute(builder: (c) => review(c, id))),
@@ -477,12 +481,41 @@ void main() {
         expect(await world.items(tester), isEmpty);
       });
 
-      testWidgets('"Add slip from photo" says it is not available in this '
-          'build while UnavailableImageSource is wired', (tester) async {
-        final world = _World(source: const UnavailableImageSource());
+      // T028: the camera is a second image source port.
+      testWidgets('"Take a photo of a slip" imports through the camera port '
+          'only, and its outcomes have the same messages', (tester) async {
+        final camera = FakeImageSource();
+        final gallery = FakeImageSource();
+        final world = _World(source: gallery, camera: camera);
+        await world.seed(tester);
+        await _pumpInbox(tester, world, locale: locale);
+        expect(find.text(l10n.captureTakePhotoAction), findsOneWidget);
+        camera.script([
+          const ImageSourceRefused(ImageSourceOutcome.permissionDenied),
+        ]);
+        await _tap(tester, find.byKey(InboxKeys.takePhoto));
+        expect(find.text(l10n.captureImagePermissionDenied), findsOneWidget);
+        camera.script([ImagePicked(_image(7), ImageMediaType.jpeg)]);
+        world.ocr.script([const OcrNotRecognized(OcrFailure.unavailable)]);
+        await _tap(tester, find.byKey(InboxKeys.takePhoto));
+        expect(find.byType(CaptureReviewScreen), findsOneWidget);
+        expect(camera.calls, ['pick', 'pick']);
+        expect(gallery.calls, isEmpty);
+        final items = await world.items(tester);
+        expect(items.single.item.source, CaptureSource.imagePick);
+      });
+
+      testWidgets('both photo buttons say a photo is not available on this '
+          'phone while UnavailableImageSource is wired', (tester) async {
+        final world = _World(
+          source: const UnavailableImageSource(),
+          camera: const UnavailableImageSource(),
+        );
         await world.seed(tester);
         await _pumpInbox(tester, world, locale: locale);
         await _tap(tester, find.byKey(InboxKeys.addPhoto));
+        expect(find.text(l10n.captureImageUnavailable), findsOneWidget);
+        await _tap(tester, find.byKey(InboxKeys.takePhoto));
         expect(find.text(l10n.captureImageUnavailable), findsOneWidget);
         expect(
           imageSourceOutcomeText(l10n, ImageSourceOutcome.unavailable),

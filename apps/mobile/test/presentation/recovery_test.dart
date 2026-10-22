@@ -16,6 +16,7 @@ import 'package:mobile/features/ledger/application/ports.dart';
 import 'package:mobile/features/ledger/presentation/dataset_settings_screen.dart';
 import 'package:mobile/features/ledger/presentation/storage_view_model.dart';
 import 'package:mobile/features/recovery/adapters/app_private_delivery.dart';
+import 'package:mobile/features/recovery/application/ports.dart';
 import 'package:mobile/features/recovery/application/backup_service.dart';
 import 'package:mobile/features/recovery/application/restore_service.dart';
 import 'package:mobile/features/recovery/data/backup_history_store.dart';
@@ -32,6 +33,7 @@ import 'package:mobile/l10n/app_localizations.dart';
 import 'package:mobile/platform/dataset_bootstrap.dart';
 import 'package:mobile/platform/key_store.dart';
 
+import '../support/fake_recovery_ports.dart';
 import '../support/recovery_harness.dart';
 import '../zakat/support/planning_store.dart';
 
@@ -174,7 +176,7 @@ void main() {
 
         expect(find.text(l10n.backupForgottenWarning), findsOneWidget);
         expect(find.text(l10n.backupSeparateFromDeviceLock), findsOneWidget);
-        expect(find.text(l10n.backupSameInstallLimitation), findsOneWidget);
+        expect(find.text(l10n.backupKeepCopyElsewhere), findsOneWidget);
         _expectSecret(_field(tester, BackupKeys.passphrase));
         _expectSecret(_field(tester, BackupKeys.confirmation));
 
@@ -356,7 +358,9 @@ void main() {
           locale: locale,
         );
         await _until(tester, () => find.byKey(RestoreKeys.entry(name)).exists);
-        expect(find.text(l10n.restoreBackupOutboxOnly), findsOneWidget);
+        // Without an import port only the outbox is offered.
+        expect(find.byKey(RestoreKeys.importFile), findsNothing);
+        expect(find.text(l10n.restoreBackupSources), findsNothing);
         await _tap(tester, find.byKey(RestoreKeys.entry(name)));
         _expectSecret(_field(tester, RestoreKeys.passphrase));
 
@@ -443,6 +447,87 @@ void main() {
         await _until(tester, () => find.text(damaged).exists);
         expect(recoveryOutcomeText(l10n, RecoveryOutcome.damaged), damaged);
         expect(await _real(tester, h.dumpLive), before);
+      });
+
+      // T029: restore from an imported file (another install's backup).
+      testWidgets('"Import a backup file" asks for the file after the '
+          'passphrase, stages the stream and restores; each import outcome '
+          'has its own message', (tester) async {
+        final source = await _seeded(tester);
+        addTearDown(() => _real(tester, source.dispose));
+        final name = await _backup(tester, source);
+        final bytes = await _real(
+          tester,
+          () => source.outbox.fileFor(name).readAsBytes(),
+        );
+        final h = await _seeded(tester);
+        addTearDown(() => _real(tester, h.dispose));
+        final identity = h.lifecycle.status.identity;
+        final imports = FakeDocumentImport([
+          for (final outcome in DocumentImportOutcome.values)
+            DocumentImportRefused(outcome),
+          DocumentPicked(Stream.value(bytes)),
+          DocumentPicked(Stream.value(bytes)),
+        ]);
+        final storage = StorageViewModel(h.lifecycle);
+        addTearDown(storage.dispose);
+        await _pump(
+          tester,
+          (_) => RestoreScreen(
+            restore: h.restoreService(),
+            storage: storage,
+            documentImport: imports,
+          ),
+          locale: locale,
+        );
+        await _until(tester, () => find.byKey(RestoreKeys.importFile).exists);
+        expect(find.text(l10n.restoreBackupNone), findsOneWidget);
+        expect(find.text(l10n.restoreBackupSources), findsOneWidget);
+        expect(find.text(l10n.restoreImportFileOption), findsOneWidget);
+        await _tap(tester, find.byKey(RestoreKeys.importFile));
+        expect(find.text(l10n.restoreImportFileHint), findsOneWidget);
+        expect(imports.calls, 0, reason: 'picked only after the passphrase');
+
+        final messages = <String>{};
+        for (final outcome in DocumentImportOutcome.values) {
+          await _enter(
+            tester,
+            find.byKey(RestoreKeys.passphrase),
+            testPassphrase,
+          );
+          await _tap(tester, find.byKey(RestoreKeys.check));
+          final text = documentImportOutcomeText(l10n, outcome);
+          await _until(tester, () => find.text(text).exists);
+          messages.add(text);
+        }
+        expect(messages, hasLength(DocumentImportOutcome.values.length));
+
+        await _enter(
+          tester,
+          find.byKey(RestoreKeys.passphrase),
+          otherPassphrase,
+        );
+        await _tap(tester, find.byKey(RestoreKeys.check));
+        final wrong = recoveryOutcomeText(l10n, RecoveryOutcome.wrongPassword);
+        await _until(tester, () => find.text(wrong).exists);
+        expect(h.listUnder('staging'), isEmpty);
+
+        await _enter(
+          tester,
+          find.byKey(RestoreKeys.passphrase),
+          testPassphrase,
+        );
+        await _tap(tester, find.byKey(RestoreKeys.check));
+        await _until(tester, () => find.byKey(RestoreKeys.summary).exists);
+        expect(imports.calls, DocumentImportOutcome.values.length + 2);
+        await _tap(tester, find.byKey(RestoreKeys.replaceUnderstood));
+        await _tap(tester, find.byKey(RestoreKeys.replace));
+        await _until(
+          tester,
+          () => find.text(l10n.restoreBackupCompleted).exists,
+        );
+        expect(h.lifecycle.status.identity, isNot(identity));
+        expect(h.listUnder('staging'), isEmpty);
       });
 
       testWidgets('over an unavailable dataset the reset confirmation is '
