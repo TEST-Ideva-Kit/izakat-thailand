@@ -16,7 +16,7 @@
 | iOS simulators | Unavailable | `xcrun simctl list devices available` failed because `CoreSimulatorService` was unavailable (`connection refused`). |
 | Physical Android/iOS devices | Availability not verified in this session | No `adb` device tooling or physical-device identifier was available to this worker. |
 
-The reference matrix remains pending: Pixel 6a / Android 14, iPhone 11 / iOS 17, Android API 24 and iOS 15 minimum checks, plus a current OS check on each platform. A simulator is not a substitute for ACC-09 or ACC-10 physical-device proof.
+The reference matrix remains pending: Pixel 6a / Android 14, iPhone 11 / iOS 17, Android API 24 and iOS 16 minimum checks (iOS 15 until the 2026-10-22 decision below), plus a current OS check on each platform. A simulator is not a substitute for ACC-09 or ACC-10 physical-device proof.
 
 ## Allowed dependency decision
 
@@ -40,7 +40,7 @@ No auth, networking, analytics, OCR, biometrics, Supabase, or SQLCipher package 
 ## Native privacy decisions to validate after the shell builds
 
 - Android minimum remains **API 24**. `flutter_secure_storage 11.2.0`'s shipped Android build configuration also requires `minSdk = 24`. Configure both legacy Auto Backup rules and Android 12+ data-extraction rules; do not rely on `allowBackup=false` as a complete transfer-control claim.
-- iOS minimum remains **15.0**. The key is device-only and available only while unlocked; database close/cache clear on background or lock is an application responsibility. The iOS backup-exclusion API and installed-artifact behavior must be captured during T004.
+- iOS minimum was **15.0**; since 2026-10-22 it is **16.0** (see "iOS minimum raised to 16.0" below). The key is device-only and available only while unlocked; database close/cache clear on background or lock is an application responsibility. The iOS backup-exclusion API and installed-artifact behavior must be captured during T004.
 - T003 may only use a random 32-byte key, a marker-first lifecycle, one background database owner, and a release-active cipher guard. An absent, wrong, locked, corrupt, or I/O-failing state must be unavailable/recovery, never an empty replacement dataset.
 
 ## Upstream sources checked
@@ -73,7 +73,7 @@ T001 is **complete**. T002 is **in progress**. T003--T005 and all downstream tas
 | `flutter doctor -v` other | iOS 27.0 simulator runtime not installed; CocoaPods reported not working (iOS build succeeded regardless). |
 | `flutter devices` | Only macOS desktop and Chrome. No physical Android/iOS device. |
 
-T002 closed: analyze and both release builds pass, iOS deployment target is 15.0, SDK and packages are pinned and locked. `gen-l10n`/`build_runner` have no inputs yet and belong to later tasks. Device/OS matrix evidence is still owed by T004/T005 (no physical devices connected).
+T002 closed: analyze and both release builds pass, iOS deployment target is 15.0 (raised to 16.0 on 2026-10-22), SDK and packages are pinned and locked. `gen-l10n`/`build_runner` have no inputs yet and belong to later tasks. Device/OS matrix evidence is still owed by T004/T005 (no physical devices connected).
 
 ## Decisions recorded 2026-10-10 (user)
 
@@ -92,4 +92,18 @@ The user approved exactly three runtime packages for 005 ([../../user-decisions-
 
 Transitive runtime additions (26 lock entries, all BSD-3-Clause except `uuid`, MIT): the federated `image_picker_*` and `file_selector_*` implementations and platform interfaces, `share_plus_platform_interface`, `cross_file`, `flutter_plugin_android_lifecycle`, `mime`, `uuid`, `fixnum`, `http`/`http_parser` (declared by the two flutter.dev platform interfaces; imported only on the web, if at all) and `url_launcher_linux`/`_platform_interface`/`_web`/`_windows` (share_plus's desktop and web fallbacks). The release-scope test allows the `http` and `url_launcher_*` names only for those exact dependents. Details, the release APK manifest diff (no `INTERNET`, no new permission) and the adapter evidence: [../../005-capture-recovery/validation/packages.md](../../005-capture-recovery/validation/packages.md).
 
-No other package was added. `pdf`, OCR engines, `receive_sharing_intent` and `photo_manager` remain unapproved.
+No other package was added at that point. `pdf`, `receive_sharing_intent` and `photo_manager` remain unapproved; for OCR see the next section.
+
+## OCR spike package approved 2026-10-22 (product owner; 005 T027 spike)
+
+The product owner approved an on-device OCR spike on 2026-10-22: `flutter_onnxruntime` plus bundled PaddleOCR PP-OCRv5 models behind the existing `OcrPort`. Pinned exactly in `apps/mobile/pubspec.yaml` and resolved by `flutter pub get` on 2026-10-22 (one lock entry; its Dart dependencies `path_provider`, `plugin_platform_interface`, `web` and `flutter_web_plugins` were already in the lock).
+
+| Package | Pin | Publisher | Licence | Native runtime | Purpose (port) |
+| --- | --- | --- | --- | --- | --- |
+| `flutter_onnxruntime` | `1.9.0` (published 2026-10-06; lock sha256 `94565ad2a3f6f92b2e09c1b274c8e5f47f7c0cda0675c5484d5e16a2c4761123`) | masic.ai (verified) | MIT | ONNX Runtime `1.28.0` (MIT): Android `com.microsoft.onnxruntime:onnxruntime-android:1.28.0` (Maven Central); iOS through Swift Package Manager `masicai/onnxruntime-swift-package-manager` `1.28.0` (revision `3fb68950a5967c8c120f9f99a1a850a43985a4c9`, binary checksum `7e031979787f2da0f3ff45d18431db93c4443033020b210413b287a855870c3c`), a repackaging of Microsoft's `pod-archive-onnxruntime-c-1.28.0` | On-device text detection and recognition (`OcrPort`, adapter `PaddleOcr`) |
+
+ONNX Runtime 1.29 and later turn usage telemetry on by default in the official Android and iOS builds; the plugin pins 1.28.0, and `test/release_scope_test.dart` fails if that pin changes. The bundled models (Apache-2.0, 12.7 MB), licence and network checks, size deltas and the release builds are in [../../005-capture-recovery/validation/ocr-spike.md](../../005-capture-recovery/validation/ocr-spike.md).
+
+### iOS minimum raised to 16.0 (decision 2026-10-22)
+
+ONNX Runtime's iOS package requires iOS 16, so the iOS deployment target moved from 15.0 to **16.0** (`ios/Runner.xcodeproj/project.pbxproj`, all three build configurations; the project uses Swift Package Manager and has no Podfile). This makes the open "iOS 15 minimum OS" gate moot: the minimum-OS check is now an iOS 16 run. Android is unchanged at **API 24**: the ONNX Runtime Android package declares `minSdkVersion 24` and the plugin `minSdk 21`.

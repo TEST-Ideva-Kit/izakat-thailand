@@ -5,6 +5,7 @@ library;
 
 import '../features/capture/adapters/image_picker_source.dart';
 import '../features/capture/adapters/manual_entry_ocr.dart';
+import '../features/capture/adapters/paddle_ocr.dart';
 import '../features/capture/adapters/unavailable_image_source.dart';
 import '../features/capture/application/capture_service.dart';
 import '../features/capture/application/ports.dart';
@@ -64,6 +65,7 @@ final class AppDependencies {
   /// unwired and their entry points are hidden. The platform ports
   /// default to the placeholders; [production] passes the approved
   /// adapters, and one [delivery] port serves reports and backups.
+  /// [ocr] defaults to manual entry (every field "not read").
   factory AppDependencies.compose({
     required StorageLifecycle lifecycle,
     required Clock clock,
@@ -75,6 +77,7 @@ final class AppDependencies {
     ImageSourcePort camera = const UnavailableImageSource(),
     ExportDeliveryPort delivery = const AppPrivateDelivery(),
     DocumentImportPort documentImport = const UnavailableDocumentImport(),
+    OcrPort ocr = const ManualEntryOcr(),
   }) {
     final service = LedgerService(store: lifecycle, clock: clock, ids: ids);
     final recovery = files != null && keyStore != null && swap != null;
@@ -93,12 +96,13 @@ final class AppDependencies {
         ids: ids,
         build: PlanningBuild.syntheticPrototype,
       ),
-      // No OCR engine is approved (005 D-02, D-03): every field starts
-      // "not read".
+      // Fields come only from a registered template, and the production
+      // registry is empty (005 D-02): every field starts "not read" even
+      // when the OCR spike recognises text.
       capture: CaptureService(
         store: lifecycle,
         ledger: service,
-        ocr: const ManualEntryOcr(),
+        ocr: ocr,
         templates: SlipTemplateRegistry.production,
         clock: clock,
         ids: ids,
@@ -147,8 +151,10 @@ final class AppDependencies {
   /// The production graph: app-private dataset directory, platform secure
   /// storage for the key, device clock and secure random IDs, and the
   /// approved picker, share and document adapters (005 T028/T029, user
-  /// decision 2026-10-22). Nothing here opens, creates or touches the
-  /// network.
+  /// decision 2026-10-22), and the on-device PaddleOCR spike, which loads
+  /// its bundled models on first use and behaves as manual entry if they
+  /// do not load (005 T027 spike, decision 2026-10-22). Nothing here
+  /// opens, creates or touches the network.
   static Future<AppDependencies> production() async {
     final files = await IoDatasetFileSystem.appPrivate();
     final delivery = await ShareSheetDelivery.forPlatform(
@@ -179,6 +185,7 @@ final class AppDependencies {
       camera: const ImagePickerSource.camera(),
       delivery: delivery,
       documentImport: const FileSelectorImport(),
+      ocr: PaddleOcr.bundled(),
     );
   }
 
@@ -195,7 +202,7 @@ final class AppDependencies {
   /// The Zakat planning service on the same dataset (004).
   final ZakatPlanningService planning;
 
-  /// The slip inbox (005) with the manual-entry OCR placeholder.
+  /// The slip inbox (005) with the given OCR port.
   final CaptureService capture;
 
   /// On-device reports and the CSV export (005).

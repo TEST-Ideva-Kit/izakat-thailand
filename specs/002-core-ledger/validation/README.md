@@ -2,7 +2,7 @@
 
 **Recorded:** 2026-10-11.
 
-**Handoff status:** incomplete. T040 stays unchecked because not every required prototype check passes. Outstanding: physical-device runs, iOS 15 minimum OS, screen-reader and native-Thai acceptance, baseline-device performance and the usability study.
+**Handoff status:** incomplete. T040 stays unchecked because not every required prototype check passes. Outstanding: physical-device runs, the iOS minimum OS (iOS 16 since the 2026-10-22 decision, which makes the iOS 15 gate moot; [toolchain.md](toolchain.md)), screen-reader and native-Thai acceptance, baseline-device performance and the usability study.
 
 This page indexes the evidence that exists. It labels every result by where it ran:
 - **host:** macOS test runner;

@@ -27,7 +27,7 @@ The [implementation task list](002-core-ledger/tasks.md) has 40 tasks mapped to 
 - **Built:** the prototype in `apps/mobile` — domain, encrypted repository, service, and the screens for all five stories.
 - **Passing:** every automated check on the host, on Android API 36 and API 24 emulators (debug and profile, airplane mode) and on an iOS 18.6 simulator (debug).
 - **Open:**
-  - the Phase 1 device gate (T003–T005), which has no physical-device evidence and no iOS 15 run;
+  - the Phase 1 device gate (T003–T005), which has no physical-device evidence and no minimum-iOS run (the minimum moved from iOS 15 to iOS 16 on 2026-10-22, making the iOS 15 gate moot);
   - device privacy (T036), accessibility (T037), baseline performance (T038) and the usability study (T039).
 
 The handoff is recorded as **incomplete** in [validation/README.md](002-core-ledger/validation/README.md), with per-ACC evidence, limitations, commands and open decisions. Device policy amendment (2026-10-17): emulator and simulator evidence, labelled emulator-substituted, replaces physical devices for this prototype. A physical run is still required before any distributable build, and human gates are unchanged. `apps/mobile` is now committed on branch `002-core-ledger`; features 003 to 005 were built on the same branch.

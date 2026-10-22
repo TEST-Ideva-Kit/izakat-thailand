@@ -34,7 +34,7 @@ A FAIL keeps the task open. Fix it, then re-run every affected check.
 | Android baseline | Pixel 6a, Android 14 | Physical. Factory-reset test device. Google test account for backup only. |
 | Android minimum | API 24 (Android 7.0) | Physical if available. Otherwise an x86_64/arm64 API 24 emulator image (allowed for min-OS per acceptance; label it). |
 | iOS baseline | iPhone 11, iOS 17 | Physical. Passcode set. Test Apple ID for iCloud backup only. |
-| iOS minimum | iOS 15 | Physical if available. Otherwise an iOS 15 simulator (allowed for min-OS; backup/Keychain-lock checks need hardware). |
+| iOS minimum | iOS 16 (was iOS 15 until the 2026-10-22 decision, [toolchain.md](toolchain.md)) | Physical if available. Otherwise an iOS 16 simulator (allowed for min-OS; backup/Keychain-lock checks need hardware). |
 
 If a baseline device cannot be obtained, write the substitute (equal or slower hardware, same OS major) into `validation/performance.md` **before** any measurement. Never switch device after a result.
 
@@ -71,7 +71,7 @@ tool/device/android_plaintext_client_check.sh <serial> --keep   # T004 plaintext
 tool/device/android_backup_checks.sh <serial>           # T004 backup/transfer (needs the kept dataset)
 tool/device/android_kill_mid_commit.sh <serial>         # T021/ACC-08 real process death (15 cases, ~30-45 min)
 tool/device/android_before_first_unlock.sh <serial>     # T003 locked state (interactive, reboots)
-# iOS (iPhone 11, then iOS 15)
+# iOS (iPhone 11, then iOS 16, the minimum since 2026-10-22)
 tool/device/ios_log_scan.sh <udid> 600 &                # capture while the suites run
 for s in encrypted_storage_test privacy_storage_test dataset_deletion_test ledger_fault_injection_test; do
   flutter drive --profile --driver=test_driver/integration_test.dart --target=integration_test/$s.dart -d <id>; done
@@ -300,7 +300,7 @@ If iOS does not revoke Keychain access within 90 s (behaviour varies by version)
 - no content flashes on return before the reload completes;
 - the B3 `SplashBoard` snapshot images show the cover.
 
-Repeat on iOS 15.
+Repeat on iOS 16 (the minimum since 2026-10-22).
 
 ### B7. Reinstall with a surviving Keychain item: orphan key (T003, ACC-10)
 
@@ -325,10 +325,10 @@ Same probe and pass criteria as A7. The script sends `SIGKILL` to the Runner PID
 
 Same as A8: airplane mode on, swipe the app away, relaunch.
 
-### B10. Minimum OS (iOS 15)
+### B10. Minimum OS (iOS 16; iOS 15 until 2026-10-22)
 
 - On hardware, repeat B2, B3, B5 and B6.
-- On a simulator, add the iOS 15 runtime (Xcode > Settings > Components) and run the B2 suites with `-d <simulator id>`. A simulator proves nothing about Keychain locking, backups or file protection; label it.
+- On a simulator, add the iOS 16 runtime (Xcode > Settings > Components) and run the B2 suites with `-d <simulator id>`. A simulator proves nothing about Keychain locking, backups or file protection; label it.
 
 ## 5. T036 (final packages)
 

@@ -43,6 +43,8 @@ dependencies:
   image_picker: 1.2.4
   file_selector: 1.1.0
   share_plus: 13.3.1
+  # OCR spike approved 2026-10-22 (005 package-proposals.md; toolchain.md).
+  flutter_onnxruntime: 1.9.0
 
 dev_dependencies:
   flutter_test:
@@ -77,6 +79,11 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   generate: true
+
+  # Bundled PaddleOCR PP-OCRv5 models (Apache-2.0; provenance and SHA-256 in
+  # specs/005-capture-recovery/validation/ocr-spike.md). Never downloaded.
+  assets:
+    - assets/ocr/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

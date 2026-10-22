@@ -103,8 +103,9 @@ final RegExp _forbiddenPackage = RegExp(
 );
 
 /// The authorized direct runtime dependencies (toolchain.md). The last
-/// three were approved by the user on 2026-10-22 (005
-/// package-proposals.md).
+/// four were approved by the user on 2026-10-22 (005
+/// package-proposals.md): three platform adapters and the OCR spike's
+/// ONNX Runtime binding (005 validation/ocr-spike.md).
 const Set<String> _authorizedDirect = {
   'flutter',
   'flutter_localizations',
@@ -117,6 +118,7 @@ const Set<String> _authorizedDirect = {
   'image_picker',
   'file_selector',
   'share_plus',
+  'flutter_onnxruntime',
 };
 
 /// Transitive packages whose names match [_forbiddenPackage] but which the
@@ -1235,6 +1237,7 @@ void main() {
         'image_picker_android',
         'file_selector_android',
         'share_plus',
+        'flutter_onnxruntime',
       ]),
     );
     final banned = RegExp(
@@ -1253,6 +1256,50 @@ void main() {
         reason: '${plugin['name']}',
       );
     }
+  });
+
+  test('flutter_onnxruntime pins ONNX Runtime 1.28.0 on Android and iOS: '
+      'below 1.29, whose official builds turn usage telemetry on by default '
+      '(005 validation/ocr-spike.md)', () {
+    final plugins =
+        (jsonDecode(File('.flutter-plugins-dependencies').readAsStringSync())
+                as Map<String, Object?>)['plugins']!
+            as Map<String, Object?>;
+    String path(String platform) => [
+      for (final plugin in plugins[platform]! as List<Object?>)
+        if (plugin case {'name': 'flutter_onnxruntime', 'path': String path})
+          path,
+    ].single;
+    final android = path('android');
+    expect(android, endsWith('flutter_onnxruntime-1.9.0/'));
+    final gradle = File('${android}android/build.gradle').readAsStringSync();
+    expect(
+      RegExp(r'onnxruntime-android:([\d.]+)')
+          .allMatches(gradle)
+          .map((m) => m.group(1))
+          .toSet(),
+      {'1.28.0'},
+    );
+    final ios = path('ios');
+    expect(ios, android);
+    final podspec = File('${ios}ios/flutter_onnxruntime.podspec')
+        .readAsStringSync();
+    expect(
+      RegExp(r"dependency 'onnxruntime-objc', '([\d.]+)'")
+          .allMatches(podspec)
+          .map((m) => m.group(1))
+          .toSet(),
+      {'1.28.0'},
+    );
+    final package = File('${ios}ios/flutter_onnxruntime/Package.swift')
+        .readAsStringSync();
+    expect(
+      RegExp(r'onnxruntime-swift-package-manager", exact: "([\d.]+)"')
+          .allMatches(package)
+          .map((m) => m.group(1))
+          .toSet(),
+      {'1.28.0'},
+    );
   });
 
   test('the release Android manifest requests no network permission', () {
@@ -1280,7 +1327,9 @@ void main() {
       r'\bSocket\b|RawSocket|WebSocket|SecureSocket|InternetAddress|'
       r'Uri\.https?\(|NetworkImage|Image\.network|'
       r'package:url_launcher|launchUrl|ShareParams\([^)]*\buri:|'
-      r'firebase|analytics|crashlytics|sentry|supabase',
+      r'firebase|analytics|crashlytics|sentry|supabase|'
+      // The ONNX Runtime Azure execution provider runs inference remotely.
+      r'AZURE',
     );
     final files = Directory('lib')
         .listSync(recursive: true)

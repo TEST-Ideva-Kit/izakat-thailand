@@ -2,7 +2,7 @@
 
 **Recorded:** 2026-10-18.
 
-**Handoff status:** incomplete. T031 stays unchecked because T023 (the recorded host gate), the deferred emulator and human tasks (T011, T018, T024–T026) and the tasks blocked on package approval (T027, T030) are open. ACC-13 to ACC-16 are open. **Update 2026-10-22:** T028 (image source only) and T029 were completed on the host with the three packages the user approved that day ([packages.md](packages.md)).
+**Handoff status:** incomplete. T031 stays unchecked because T023 (the recorded host gate), the deferred emulator and human tasks (T011, T018, T024–T026) and the tasks blocked on package approval (T027, T030) are open. ACC-13 to ACC-16 are open. **Update 2026-10-22:** T028 (image source only) and T029 were completed on the host with the three packages the user approved that day ([packages.md](packages.md)). The same day the product owner approved an on-device OCR spike (`flutter_onnxruntime` with bundled PaddleOCR Thai models, [ocr-spike.md](ocr-spike.md)); T027 stays open.
 
 This page indexes the evidence that exists. **All of it is host evidence** (macOS test runner, real SQLite3MultipleCiphers files for crypto, storage and restore; fakes only for OCR and platform adapters). No emulator, simulator, physical device, accessibility, native-Thai or usability evidence exists for this feature.
 
@@ -10,7 +10,7 @@ This page indexes the evidence that exists. **All of it is host evidence** (macO
 > - a production, distribution or security-review claim: the backup cipher choice is unreviewed, and builds are debug-signed or unsigned;
 > - store publication;
 > - scholar approval or a certified obligation: reports carry the provisional, UNAPPROVED `provisional-2026.1` labels from 004 and show no outstanding obligation;
-> - working OCR: the production template registry is empty and `ManualEntryOcr` reads nothing, so every slip is "unsupported" with manual fields (D-02);
+> - working OCR: since 2026-10-22 the PaddleOCR spike recognises text on the device ([ocr-spike.md](ocr-spike.md)), but the production template registry is empty, so every slip is still "unsupported" with manual fields (D-02), and no real slip has been evaluated;
 > - cross-device recovery on a device: since 2026-10-22 the share and import adapters exist and a backup moves between two installs on the host ([packages.md](packages.md)), but no emulator or device has run it (T018).
 >
 > Device and human gates are deferred under the prototype device policy of 2026-10-17 (emulator-substituted evidence later; see [002 plan](../../002-core-ledger/plan.md) Phase 1). Human gates are unchanged.
@@ -28,6 +28,7 @@ This page indexes the evidence that exists. **All of it is host evidence** (macO
 | [presentation.md](presentation.md) | T010, T017, T021: inbox, review, backup, restore and reports screens |
 | [thai-string-review.md](thai-string-review.md) | Native Thai review sheet for the 173 new keys, plus 7 added and 5 revised on 2026-10-22 (T025). Not reviewed |
 | [packages.md](packages.md) | T028 (image source), T029 (2026-10-22): installation of `image_picker`, `file_selector`, `share_plus`; pub.dev checks, licences, transitive additions, release APK merged-manifest diff, adapters, host tests |
+| [ocr-spike.md](ocr-spike.md) | T027 spike (2026-10-22): `flutter_onnxruntime` and bundled PaddleOCR PP-OCRv5 models; licences, provenance and SHA-256, network review, iOS 16 minimum, host tests, synthetic evaluation (not slip-matrix evidence), release builds, and the owner-run real-slip evaluation kit |
 
 Planning documents: [spec](../spec.md), [plan](../plan.md), [data model](../data-model.md), [package proposals](../package-proposals.md), [tasks](../tasks.md). Upstream: [004 handoff](../../004-zakat-planning/validation/README.md). There is no `host.md`: T023 has not been recorded.
 
@@ -52,7 +53,7 @@ Test files are under `apps/mobile/test/`. Counts are those recorded in the linke
 | ACC-13 No INTERNET, no sockets, no logging | `release_scope_test.dart` (package closure with exact transitive exemptions, plugin manifests, main manifest, socket scan, wording); release APK merged manifest has no `INTERNET` or new permission (2026-10-22, [packages.md](packages.md)) | **Deferred (T024):** sockets and logs on emulators; backup exclusion of new directories |
 | ACC-14 Accessibility | None | **Deferred human gate (T025).** Review sheet: [thai-string-review.md](thai-string-review.md) |
 | ACC-15 Usability | None | **Deferred human gate (T026)** |
-| ACC-16 OCR accuracy 95% and p95 5 s | None | **Blocked (T027):** corpus (D-02) and OCR engine (D-03) |
+| ACC-16 OCR accuracy 95% and p95 5 s | None on real slips. Synthetic slips only, through a Python reference of the same pipeline ([ocr-spike.md](ocr-spike.md)) | **Open (T027):** owner-run evaluation on the user's phone, consented corpus and supported-slip matrix (D-02); engine is a spike (D-03) |
 
 Counts for the suites came from separate runs. The host gate (T023, one recorded run of format, gen-l10n, build_runner, analyze and the full suite with the grep checks) is not recorded.
 

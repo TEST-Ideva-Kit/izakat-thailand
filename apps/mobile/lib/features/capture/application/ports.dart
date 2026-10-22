@@ -4,8 +4,10 @@
 /// (FR-027). Results are typed, cross the boundary without exceptions and
 /// carry no platform message text: the UI maps each outcome code to a
 /// localized explanation, and manual entry stays available for every
-/// outcome (FR-008). Only the image source has a package adapter
-/// (`image_picker`, T028); share intake, discovery and OCR do not. See
+/// outcome (FR-008). The image source has a package adapter
+/// (`image_picker`, T028) and OCR an on-device spike adapter
+/// (`flutter_onnxruntime` with bundled PaddleOCR models, T027 spike);
+/// share intake and discovery do not. See
 /// `specs/005-capture-recovery/package-proposals.md`.
 /// Pure Dart: no Flutter, IO or network dependency.
 library;
@@ -183,7 +185,7 @@ final class OcrNotRecognized extends OcrResult {
   String toString() => 'OcrNotRecognized(${outcome.name})';
 }
 
-/// On-device text recognition (proposals 1–2, D-02/D-03).
+/// On-device text recognition (D-02/D-03; spike adapter `PaddleOcr`).
 abstract interface class OcrPort {
   OcrEngineInfo get info;
 

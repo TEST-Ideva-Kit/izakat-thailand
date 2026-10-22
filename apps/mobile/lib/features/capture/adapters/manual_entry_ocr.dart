@@ -1,4 +1,5 @@
-/// The production [OcrPort] until an engine is approved (D-02, D-03).
+/// The default [OcrPort], and the fallback of the PaddleOCR spike when its
+/// models do not load (D-02, D-03).
 ///
 /// It recognises nothing, so every field stays `notRead` and the user
 /// enters values manually. It performs no IO and opens no socket.

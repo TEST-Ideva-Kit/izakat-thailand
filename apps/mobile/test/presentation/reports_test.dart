@@ -9,11 +9,15 @@
 // its policy, provisional and unapproved-policy labels. Synthetic data only.
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/app/dependencies.dart';
 import 'package:mobile/core/time/effective_date.dart';
+import 'package:mobile/features/capture/application/capture_service.dart';
+import 'package:mobile/features/capture/application/ports.dart';
+import 'package:mobile/features/capture/domain/capture_item.dart';
 import 'package:mobile/features/ledger/application/ports.dart';
 import 'package:mobile/features/ledger/domain/accounts.dart';
 import 'package:mobile/features/ledger/domain/entries.dart';
@@ -820,6 +824,27 @@ void main() {
     );
     expect('$result', 'ExportAttempted(cancelled)');
     expect(delivery.deliveries.single.mediaType, ExportMediaType.csv);
+  });
+
+  test('compose wires the given OCR port to the capture inbox (production '
+      'passes the PaddleOCR spike, 005 ocr-spike.md)', () async {
+    final h = await RecoveryHarness.create();
+    addTearDown(h.dispose);
+    await h.seed(entries: 1);
+    final ocr = FakeOcr();
+    final deps = AppDependencies.compose(
+      lifecycle: h.lifecycle,
+      clock: h.clock,
+      ids: SecureIdGenerator(),
+      ocr: ocr,
+    );
+    final bytes = Uint8List.fromList([0x89, 0x50, 0x4E, 0x47, 7, 7]);
+    final outcome = await deps.capture.importImage(
+      ImagePicked(bytes, ImageMediaType.png),
+      source: CaptureSource.imagePick,
+    );
+    expect(outcome, isA<CaptureImportCreated>());
+    expect(ocr.recognizedBytes, [bytes]);
   });
 }
 

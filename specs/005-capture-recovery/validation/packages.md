@@ -14,7 +14,7 @@ Checked on 2026-10-22 through the pub.dev API (`https://pub.dev/api/packages/<na
 | `file_selector` | `1.1.0` | flutter.dev | BSD-3-Clause (`file_selector_android` adds the Apache-2.0 `aFileChooser` notice) | Dart `^3.9.0`, Flutter `>=3.35.0` | Android SDK 21+, iOS 12+ | 2025-11-21 |
 | `share_plus` | `13.3.1` | fluttercommunity.dev | BSD-3-Clause | Dart `>=3.10.0 <4.0.0`, Flutter `>=3.38.1` | Android (Java 17, AGP ≥ 8.12.1, Gradle ≥ 8.13), iOS 13+ | 2026-10-01 |
 
-The app's minimums (Android API 24, iOS 15.0, AGP 9.1.0, Gradle 9.3.1, Java 17 target) satisfy all three.
+The app's minimums (Android API 24, iOS 15.0, AGP 9.1.0, Gradle 9.3.1, Java 17 target) satisfy all three. (The iOS minimum moved to 16.0 on 2026-10-22 for the OCR spike, [ocr-spike.md](ocr-spike.md); all three still fit.)
 
 **Licence notices.** Flutter bundles every package licence into `assets/flutter_assets/NOTICES.Z`. In the release APK built below, NOTICES lists `image_picker` (including the Android and iOS implementation text), `file_selector`, `file_selector_ios`, `file_selector_platform_interface`, `share_plus`, `share_plus_platform_interface`, `cross_file`, `uuid`, `mime`, `http`, `url_launcher_*` and the Apache-2.0 `aFileChooser` notice. All licences are permissive (BSD-3-Clause, Apache-2.0, MIT for `uuid`).
 

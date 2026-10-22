@@ -16,7 +16,7 @@ The first increment runs entirely on-device without a login or network dependenc
 | Concern | Decision |
 |---|---|
 | Language / SDK | Flutter and Dart; exact stable SDK versions pinned after Phase 1 toolchain verification. Neither executable was available during planning. |
-| Platforms | iOS and Android; candidate minimums iOS 15 / Android API 24, subject to the complete pinned dependency matrix. No web target. |
+| Platforms | iOS and Android; candidate minimums iOS 15 / Android API 24, subject to the complete pinned dependency matrix. No web target. **Update 2026-10-22:** the iOS minimum moved to iOS 16 (product-owner decision for the 005 OCR spike; ONNX Runtime needs iOS 16), so the iOS 15 gate is moot ([validation/toolchain.md](validation/toolchain.md)). |
 | UI | Material widgets, feature view models using SDK `ChangeNotifier`, `ListenableBuilder`, `Navigator`, explicit constructor injection. Thai/English ARB localization. |
 | Storage | Drift, native background DB owner, SQLite3MultipleCiphers build hook, random per-dataset key held by platform-protected secure storage. Provisional until device proof. |
 | Financial domain | Pure Dart value objects and deterministic validation/replay; integer minor units, rational FX and checked arithmetic. See [data-model.md](data-model.md). |
