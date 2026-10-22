@@ -1,7 +1,7 @@
 # Package proposals: Capture and recovery
 
 **Date:** 2026-10-17 | **Feature:** 005-capture-recovery  
-**Status:** Every entry is **PROPOSED — awaiting user approval**. Nothing is installed; `apps/mobile/pubspec.yaml` is unchanged.
+**Status:** User decision 2026-10-22: `image_picker`, `file_selector` and `share_plus` are **APPROVED for installation**, subject to the checks below (licence recorded, strictly on-device, no `INTERNET` permission added to the main manifest). `pdf` and every other entry stay **PROPOSED**. OCR: the user suggested a CPU-based engine, **IndraOCR**, instead of the entries below; its existence, licence, Thai support, on-device operation and Flutter/mobile support are unverified and must be researched before it is proposed. Nothing is installed yet.
 
 The constitution forbids new dependencies without explicit authorization. This feature therefore ships ports with manual, unavailable and fake adapters (see [plan.md](plan.md)). This document lists the packages that would supply the blocked capabilities so the user can decide.
 
