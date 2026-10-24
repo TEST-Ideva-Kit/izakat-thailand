@@ -82,8 +82,10 @@ flutter:
 
   # Bundled PaddleOCR PP-OCRv5 models (Apache-2.0; provenance and SHA-256 in
   # specs/005-capture-recovery/validation/ocr-spike.md). Never downloaded.
+  # Third-party notices for the licence page (lib/app/third_party_notices.dart).
   assets:
     - assets/ocr/
+    - assets/licenses/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

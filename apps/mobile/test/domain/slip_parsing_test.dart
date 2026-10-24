@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/core/money/currency_registry.dart';
 import 'package:mobile/core/time/effective_date.dart';
 import 'package:mobile/features/capture/domain/capture_item.dart';
+import 'package:mobile/features/capture/domain/generic_slip_template.dart';
 import 'package:mobile/features/capture/domain/slip_fields.dart';
 import 'package:mobile/features/capture/domain/slip_parsing.dart';
 import 'package:mobile/features/capture/domain/slip_templates.dart';
@@ -34,9 +35,19 @@ void main() {
       expect(amount.currencyMarker, 'บาท');
       expect(parseSlipAmount('THB 1,250.00', thb)!.amount.minorUnits, 125000);
       expect(parseSlipAmount('1250.00THB', thb)!.currencyMarker, 'THB');
+      final baht = parseSlipAmount('฿1,250.00', thb)!;
+      expect(baht.amount.minorUnits, 125000);
+      expect(baht.currencyMarker, '฿');
+      expect(parseSlipAmount('฿ 1,250.00 บาท', thb), isNull);
       final bare = parseSlipAmount('1,250.5', thb)!;
       expect(bare.amount.minorUnits, 125050);
       expect(bare.currencyMarker, isNull);
+    });
+
+    test('a decomposed SARA AM is composed and nothing else changes', () {
+      expect(composeSaraAm('จ\u0e4d\u0e32นวน'), 'จ\u0e33นวน');
+      expect(composeSaraAm('\u0e4d'), '\u0e4d');
+      expect(composeSaraAm('1,250.00 บาท'), '1,250.00 บาท');
     });
 
     test('Thai digits are read as Latin digits', () {
@@ -175,9 +186,18 @@ void main() {
   });
 
   group('template registry', () {
-    test('the production registry is empty', () {
+    // D-02 as changed on 2026-10-24: no bank-specific template ships, only
+    // the generic label-based fallback (generic_slip_template_test.dart).
+    test('the production registry has no bank-specific template', () {
       expect(SlipTemplateRegistry.production.templates, isEmpty);
-      final extraction = SlipTemplateRegistry.production.extract(slipA);
+      expect(
+        SlipTemplateRegistry.production.fallback?.id,
+        genericThaiSlipTemplateId,
+      );
+      // Digits, a date and a baht amount, but no slip label.
+      final extraction = SlipTemplateRegistry.production.extract(
+        OcrText(['UNKNOWN SYNTHETIC LAYOUT', '17/10/2569', '1,250.00 บาท']),
+      );
       expect(extraction.matched, isFalse);
       expect(extraction.fields.values, everyElement(const FieldNotRead()));
     });

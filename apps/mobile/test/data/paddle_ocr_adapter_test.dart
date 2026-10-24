@@ -17,6 +17,7 @@ import 'package:mobile/features/capture/adapters/paddle_ocr.dart';
 import 'package:mobile/features/capture/adapters/paddle_ocr_pipeline.dart';
 import 'package:mobile/features/capture/application/ports.dart';
 import 'package:mobile/features/capture/domain/capture_item.dart';
+import 'package:mobile/features/capture/domain/generic_slip_template.dart';
 import 'package:mobile/features/capture/domain/slip_fields.dart';
 import 'package:mobile/features/capture/domain/slip_templates.dart';
 
@@ -159,14 +160,59 @@ void main() {
         (extraction.fields[SlipField.amount]! as FieldRead).value,
         '1250.00',
       );
-      expect(
-        SlipTemplateRegistry.production
-            .extract(recognized.text)
-            .fields
-            .values
-            .every((f) => f is FieldNotRead),
-        isTrue,
+      // Since 2026-10-24 the production registry's generic label template
+      // reads the labelled values too (D-02 change).
+      final production = SlipTemplateRegistry.production.extract(
+        recognized.text,
       );
+      expect(production.templateId, genericThaiSlipTemplateId);
+      expect(production.fields[SlipField.amount]!.value, '1250.00');
+      expect(production.fields[SlipField.reference]!.value, 'SYN000000001');
+    });
+
+    test('the production registry reads labels whose values are on the next '
+        'row, with Thai digits and a fee row in between', () async {
+      final inference = _FakeInference(
+        _regions([
+          [0.05, 0.02, 0.60, 0.10], // reference label
+          [0.05, 0.14, 0.60, 0.22], // reference value
+          [0.05, 0.30, 0.40, 0.38], // amount label
+          [0.05, 0.42, 0.60, 0.50], // amount value
+          [0.05, 0.58, 0.60, 0.66], // fee label
+          [0.05, 0.70, 0.60, 0.78], // fee value
+        ]),
+        [
+          'เลขที่รายการ:',
+          'SYNREF0000000001',
+          'จำนวน:',
+          '๑,๒๕๐.๐๐ บาท',
+          'ค่าธรรมเนียม:',
+          '0.00 บาท',
+        ],
+      );
+      final ocr = PaddleOcr(
+        load: () async => PaddleOcrModels(inference, _dictionary),
+        decode: (_) async => _white(400, 300),
+      );
+      final result = await ocr.recognize(Uint8List.fromList([4, 5, 6]));
+      final text = (result as OcrRecognized).text;
+      expect(text.lines, [
+        'เลขที่รายการ:',
+        'SYNREF0000000001',
+        'จำนวน:',
+        '๑,๒๕๐.๐๐ บาท',
+        'ค่าธรรมเนียม:',
+        '0.00 บาท',
+      ]);
+      final fields = SlipTemplateRegistry.production.extract(text).fields;
+      expect(
+        fields[SlipField.amount],
+        const FieldRead('1250.00', sourceText: '๑,๒๕๐.๐๐ บาท'),
+      );
+      expect(fields[SlipField.fee]!.value, '0.00');
+      expect(fields[SlipField.reference]!.value, 'SYNREF0000000001');
+      // Every field still goes through the user's confirmation.
+      expect(fields[SlipField.date], const FieldNotRead());
     });
 
     test('an image without text is recognised with no lines', () async {

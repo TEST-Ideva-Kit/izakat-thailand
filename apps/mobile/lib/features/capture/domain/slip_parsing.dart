@@ -24,11 +24,20 @@ String normalizeThaiDigits(String text) => String.fromCharCodes(
   ),
 );
 
+/// Replaces NIKHAHIT + SARA AA (U+0E4D U+0E32), which OCR engines often
+/// emit, with SARA AM (U+0E33): the canonical form the backup passphrase
+/// policy also uses (`canonicalPassphrase`).
+String composeSaraAm(String text) => text.replaceAll('\u0e4d\u0e32', '\u0e33');
+
 /// Markers that name Thai baht on a slip.
-const Map<String, String> _currencyMarkers = {'บาท': 'THB', 'THB': 'THB'};
+const Map<String, String> _currencyMarkers = {
+  'บาท': 'THB',
+  'THB': 'THB',
+  '฿': 'THB',
+};
 
 final RegExp _markedAmount = RegExp(
-  r'^(?:(THB)\s*)?([0-9][0-9,]*(?:\.[0-9]+)?)\s*(บาท|THB)?$',
+  r'^(?:(THB|฿)\s*)?([0-9][0-9,]*(?:\.[0-9]+)?)\s*(บาท|THB)?$',
 );
 
 /// An amount read from slip text.
@@ -38,14 +47,15 @@ final class SlipAmount {
   /// Nonnegative magnitude in the template currency.
   final Money amount;
 
-  /// The verbatim currency marker (`บาท` or `THB`), when the text has one.
+  /// The verbatim currency marker (`บาท`, `THB` or `฿`), when the text has
+  /// one.
   final String? currencyMarker;
 }
 
-/// Reads a slip amount such as `1,250.00 บาท`, `THB 1,250.00` or Thai-digit
-/// `๑,๒๕๐.๐๐`. Returns null, never a rounded or default value, for malformed
-/// grouping, excess fractional digits, a sign, or a marker that does not name
-/// [currency].
+/// Reads a slip amount such as `1,250.00 บาท`, `THB 1,250.00`, `฿1,250.00`
+/// or Thai-digit `๑,๒๕๐.๐๐`. Returns null, never a rounded or default value,
+/// for malformed grouping, excess fractional digits, a sign, or a marker that
+/// does not name [currency].
 SlipAmount? parseSlipAmount(String text, Currency currency) {
   final match = _markedAmount.firstMatch(normalizeThaiDigits(text.trim()));
   if (match == null) return null;
@@ -75,6 +85,10 @@ const List<(String, String)> _thaiMonths = [
   ('พ.ย.', 'พฤศจิกายน'),
   ('ธ.ค.', 'ธันวาคม'),
 ];
+
+/// Every Thai month abbreviation and full name [parseSlipDate] reads.
+Iterable<String> get thaiMonthTokens =>
+    _thaiMonths.expand((month) => [month.$1, month.$2]);
 
 int? _thaiMonth(String token) {
   for (var i = 0; i < _thaiMonths.length; i++) {

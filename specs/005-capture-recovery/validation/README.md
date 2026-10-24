@@ -10,7 +10,7 @@ This page indexes the evidence that exists. **All of it is host evidence** (macO
 > - a production, distribution or security-review claim: the backup cipher choice is unreviewed, and builds are debug-signed or unsigned;
 > - store publication;
 > - scholar approval or a certified obligation: reports carry the provisional, UNAPPROVED `provisional-2026.1` labels from 004 and show no outstanding obligation;
-> - working OCR: since 2026-10-22 the PaddleOCR spike recognises text on the device ([ocr-spike.md](ocr-spike.md)), but the production template registry is empty, so every slip is still "unsupported" with manual fields (D-02), and no real slip has been evaluated;
+> - working OCR: since 2026-10-22 the PaddleOCR spike recognises text on the device ([ocr-spike.md](ocr-spike.md)), and since 2026-10-24 a generic label-based template can read fields that the user must confirm, but its accuracy on real slips is unmeasured, no slip is "supported" (D-02) and no real slip has been evaluated;
 > - cross-device recovery on a device: since 2026-10-22 the share and import adapters exist and a backup moves between two installs on the host ([packages.md](packages.md)), but no emulator or device has run it (T018).
 >
 > Device and human gates are deferred under the prototype device policy of 2026-10-17 (emulator-substituted evidence later; see [002 plan](../../002-core-ledger/plan.md) Phase 1). Human gates are unchanged.

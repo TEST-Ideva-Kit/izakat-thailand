@@ -1,14 +1,18 @@
 /// Versioned supported-slip templates and their registry.
 ///
 /// Recognised text maps to fields only through an explicitly registered
-/// template. No match (or more than one) yields no field values. The
-/// production registry ships empty until a consented slip corpus exists
-/// (spec D-02); tests register clearly synthetic `SYNTHETIC-*` templates.
+/// template. A bank-specific template takes precedence over the registry's
+/// generic fallback; no match, or more than one bank-specific match, yields
+/// no field values. The production registry has no bank-specific template
+/// until a consented slip corpus exists, and the generic label-based Thai
+/// template as its fallback (spec D-02, changed 2026-10-24); tests register
+/// clearly synthetic `SYNTHETIC-*` templates.
 /// Pure Dart: no Flutter, database or network dependency.
 library;
 
 import '../../../core/money/currency_registry.dart';
 import '../../../core/time/effective_date.dart';
+import 'generic_slip_template.dart';
 import 'slip_fields.dart';
 import 'slip_parsing.dart';
 
@@ -24,12 +28,21 @@ final class OcrText {
   /// The text as stored with the capture item.
   String get text => lines.join('\n');
 
+  /// The trimmed, non-empty lines a field rule may read. Lines that state a
+  /// balance are dropped first, so balance text can never become a ledger
+  /// value (FR-009).
+  List<String> get fieldLines => [
+    for (final line in lines)
+      if (line.trim() case final trimmed
+          when trimmed.isNotEmpty && !_balanceLike.hasMatch(trimmed))
+        trimmed,
+  ];
+
   @override
   String toString() => 'OcrText(${lines.length} lines)';
 }
 
-/// Lines that state a balance are dropped before any field rule runs, so
-/// balance text can never become a ledger value (FR-009).
+/// Balance wording; see [OcrText.fieldLines].
 final RegExp _balanceLike = RegExp(
   r'คงเหลือ|balance|available',
   caseSensitive: false,
@@ -106,10 +119,7 @@ final class RuleSlipTemplate implements SlipTemplate {
 
   @override
   Map<SlipField, SlipFieldValue> extract(OcrText text) {
-    final lines = text.lines
-        .map((line) => line.trim())
-        .where((line) => line.isNotEmpty && !_balanceLike.hasMatch(line))
-        .toList();
+    final lines = text.fieldLines;
     final fields = <SlipField, SlipFieldValue>{
       for (final field in SlipField.values) field: const FieldNotRead(),
     };
@@ -175,34 +185,50 @@ final class SlipExtraction {
 
 /// The explicit, versioned set of supported templates.
 final class SlipTemplateRegistry {
-  /// Throws [ArgumentError] for duplicate template IDs or a nonpositive
-  /// version, which are programming errors in the bundled list.
-  SlipTemplateRegistry(Iterable<SlipTemplate> templates)
+  /// Throws [ArgumentError] for duplicate template IDs (including the
+  /// [fallback]'s) or a nonpositive version, which are programming errors in
+  /// the bundled list.
+  SlipTemplateRegistry(Iterable<SlipTemplate> templates, {this.fallback})
     : templates = List.unmodifiable(templates) {
     final ids = <String>{};
-    for (final template in this.templates) {
+    for (final template in [...this.templates, ?fallback]) {
       if (!ids.add(template.id) || template.version < 1) {
         throw ArgumentError.value(template.id, 'templates', 'invalid entry');
       }
     }
   }
 
-  /// The production registry: empty until the supported-slip corpus decision
-  /// (D-02), so every slip is unsupported and filled in by hand.
-  static final SlipTemplateRegistry production = SlipTemplateRegistry(const []);
+  /// The production registry: no bank-specific template until the
+  /// supported-slip corpus decision (D-02), and the generic label-based
+  /// Thai template as the fallback (product-owner decision 2026-10-24).
+  static final SlipTemplateRegistry production = SlipTemplateRegistry(
+    const [],
+    fallback: GenericThaiSlipTemplate(CurrencyRegistry.bundled.lookup('THB')!),
+  );
 
+  /// Bank-specific templates.
   final List<SlipTemplate> templates;
 
-  /// Extracts fields with the single matching template. No match, or more
-  /// than one, yields every field `notRead`.
+  /// The generic template, used only when no bank-specific template
+  /// matches.
+  final SlipTemplate? fallback;
+
+  /// Extracts fields with the single matching bank-specific template, or
+  /// else with the [fallback] if it matches. Two or more matching
+  /// bank-specific templates are a conflict that the fallback does not
+  /// settle; that, or no match at all, yields every field `notRead`.
   SlipExtraction extract(OcrText text) {
     final matching = templates.where((t) => t.matches(text)).toList();
-    if (matching.length != 1) {
+    final template = switch (matching) {
+      [final single] => single,
+      [] when fallback?.matches(text) ?? false => fallback!,
+      _ => null,
+    };
+    if (template == null) {
       return SlipExtraction._(null, {
         for (final field in SlipField.values) field: const FieldNotRead(),
       });
     }
-    final template = matching.single;
     final extracted = template.extract(text);
     return SlipExtraction._(template, {
       for (final field in SlipField.values)

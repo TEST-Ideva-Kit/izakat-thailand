@@ -113,7 +113,21 @@ T007 implementation notes (2026-10-17, `capture/domain/duplicates.dart`):
 `SlipTemplate { id, version, displayName, matches(OcrText) → bool, extract(OcrText) → Map<Field, FieldResult> }`
 
 - Templates are code plus fixtures, versioned. A template change bumps `version`. Stored items keep the version that produced them, and "Read again" re-parses the stored `ocr_text` with the current version.
-- The production registry ships empty (D-02). Test templates are named `SYNTHETIC-*`, and their fixtures contain no real bank name, account number or person.
+- ~~The production registry ships empty (D-02).~~ **Changed 2026-10-24 (product-owner decision, D-02):** the production registry has no bank-specific template and the generic label-based Thai template `GENERIC-TH-LABELS` v1 (`capture/domain/generic_slip_template.dart`) as its fallback. Test templates are named `SYNTHETIC-*`, and their fixtures contain no real bank name, account number or person.
+- **Template precedence (changed 2026-10-24).** `SlipTemplateRegistry(templates, fallback:)` holds bank-specific templates and at most one generic fallback; IDs are unique across both.
+  - Exactly one matching bank-specific template is used, even when the generic template also matches.
+  - Two or more matching bank-specific templates are still a conflict: the slip is unmatched (every field `notRead`), and the generic template does not settle it.
+  - The generic template is used only when no bank-specific template matches and the generic template itself matches. Otherwise the slip is unmatched.
+- **Generic template rules (2026-10-24).** Label sets adapted from thai-slip-ocr (MIT, Copyright (c) 2026 Wutthiwat; notice on the licence page).
+  - Lines are trimmed, balance lines dropped first (as for every template), and NIKHAHIT + SARA AA composed to SARA AM.
+  - It matches when a line starts with an amount label (not on a fee line) or a reference label.
+  - Amount labels: จำนวนเงิน, จำนวน, ยอดรวมทั้งหมด, ยอดชำระทั้งหมด (and the OCR form ยอดชำระทังหมด), ยอดเงิน, `amount` (optionally after total/transfer/payment/paid/net) and `total`, optionally followed by `(บาท)`, `(THB)` or `(฿)`. Fee: ค่าธรรมเนียม, `fee`. Reference: เลขที่รายการ, เลขอ้างอิง, รหัสอ้างอิง, `reference`, `ref`, `ref no`. Counterparty: โอนไปยัง, ไปยัง, ผู้รับเงิน, ผู้รับ, `to`.
+  - The value is the text after the label on the same line. If nothing follows the label, it is the first of the next two lines that parses, stopping at a fee line or another label. Non-empty text after a label that does not parse gives no value; later lines are not searched.
+  - A line containing ค่าธรรมเนียม or `fee` is never an amount.
+  - Amounts use the amount parser, which now also accepts a `฿` prefix. References are 6–60 letters, digits or hyphens with at least one digit, whitespace removed, digits kept verbatim. A counterparty is 2–100 characters with at least one letter.
+  - A field is `read` only when every labelled value agrees (amounts compared in minor units). Otherwise it is `notRead`. The currency is `read` only from a marker on an agreeing amount.
+  - Dates are found anywhere (numeric `d/m/y` with `/`, `.` or `-`, and Thai month names) and parsed by the rules below with the format never marked unambiguous, so the date is always `ambiguous` and needs confirmation. Disagreeing dates give `notRead`. No date defaults to now, and none is decoded from a reference.
+  - The time field is never read.
 - Thai date parsing:
   - Month abbreviations ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค. and full month names.
   - A year of 4 digits ≥2400 gives a BE candidate. A 2-digit year gives both BE-20xx and CE-20xx candidates.

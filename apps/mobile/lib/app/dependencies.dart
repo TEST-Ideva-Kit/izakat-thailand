@@ -96,9 +96,10 @@ final class AppDependencies {
         ids: ids,
         build: PlanningBuild.syntheticPrototype,
       ),
-      // Fields come only from a registered template, and the production
-      // registry is empty (005 D-02): every field starts "not read" even
-      // when the OCR spike recognises text.
+      // Fields come only from a registered template. The production
+      // registry has no bank-specific template and the generic label-based
+      // Thai template as its fallback (005 D-02, changed 2026-10-24); every
+      // read field still needs the user's confirmation.
       capture: CaptureService(
         store: lifecycle,
         ledger: service,

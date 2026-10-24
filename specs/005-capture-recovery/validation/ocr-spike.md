@@ -68,6 +68,7 @@ python3 -m venv venv && ./venv/bin/pip install onnxruntime==1.28.0 numpy pillow 
 - **Already listed:** the plugin's MIT licence appears in Flutter's `NOTICES`.
 - **Not yet listed:** ONNX Runtime (MIT, plus its third-party notices) is linked natively from Maven and SPM, and the models are Apache-2.0 assets. Flutter does not collect either automatically. The prototype is not distributed (debug-signed APK, unsigned iOS).
 - **Before distribution:** add the ONNX Runtime licence and `ThirdPartyNotices`, and the Apache-2.0 licence for the models, to the app's licence page, for example through `LicenseRegistry`.
+- **Done 2026-10-24 (registry only):** both are now registered through `LicenseRegistry`, with the thai-slip-ocr notice, by `registerThirdPartyNotices()` at startup. Details are in "Generic label-based template" below. The app still has no licence-page entry point.
 
 ## Minimum OS changes
 
@@ -109,7 +110,7 @@ Thai digits are left as recognised; the existing slip parser normalises them.
 - **Fallback:** models load on first use, not at app start. If they do not load (missing asset, session error) the port returns exactly `ManualEntryOcr`'s result (`unavailable`, every field "not read") and does not retry during that run.
 - **Privacy:** recognised text is never printed or logged; `toString` of every new type omits it.
 
-**Fields are still not read.** Fields come only from a registered template, and the production registry is empty (D-02). The spike therefore stores recognised text in the encrypted capture item, but every slip remains "unsupported" with manual fields, until templates exist for supported slips.
+**Fields** come only from a registered template. Until 2026-10-24 the production registry was empty (D-02), so every slip stayed "unsupported" with manual fields. Since then the generic label-based template can read fields, and the user confirms each one (below).
 
 ## Host tests (test-first)
 
@@ -231,9 +232,71 @@ How to read the counts:
   - EXIF orientation of camera photos: the platform decoder is expected to apply it, but this is untested.
   - HEIC decoding on Android.
   - Recognition of real slips, logos and backgrounds.
-- **Licence notices** for ONNX Runtime and the models are not yet in the app (see above).
-- **Fields are still not read:** no production templates exist (D-02).
+- **Licence notices:** registered since 2026-10-24, but no licence page is reachable in the app yet (see "Generic label-based template").
+- **Field accuracy is unmeasured:** since 2026-10-24 only the generic label-based template reads fields, and it has not been measured on any real slip (D-02).
 - **Detection input size:** detection resizing follows the models' `inference.yml` (long side ≤ 960). PaddleOCR's full pipeline instead scales the short side to at least 64, up to 4000 px. Larger inputs may help small slip text but cost time. Tune this with the evaluation kit.
+
+## Generic label-based template (2026-10-24)
+
+**Authority:** product-owner decision of 2026-10-24 ([user decisions](../../user-decisions-2026-10-22.md) row 9). It overrides the "empty production registry" part of D-02 only; the per-bank supported-slip matrix stays deferred.
+
+**What changed.**
+- `SlipTemplateRegistry.production` has no bank-specific template, and `GenericThaiSlipTemplate` (`GENERIC-TH-LABELS` v1, `lib/features/capture/domain/generic_slip_template.dart`, pure Dart) as its `fallback`.
+- Precedence: a single matching bank-specific template wins over the generic one. Two matching bank-specific templates still give an unmatched slip, which the generic template does not settle. Rules: [data-model.md](../data-model.md), "Slip template contract".
+- Unchanged: every field needs the user's confirmation, balance lines are dropped first, and field states are `read`, `notRead` and `ambiguous` as before. Dates are always `ambiguous`.
+- Parser additions: the amount parser accepts a `฿` prefix, and `composeSaraAm` (`slip_parsing.dart`) composes NIKHAHIT + SARA AA.
+  - `composeSaraAm` applies the same rule as `canonicalPassphrase` in the backup policy. That function is not imported, because `test/domain/passphrase_policy_test.dart` allows only `dart:` imports in the passphrase file.
+
+**Source and attribution.** Label sets and the "label line or next two lines, stopping at a fee line" idea come from [thai-slip-ocr](https://github.com/wutthiwatth/thai-slip-ocr) (`ocr/ocr.go`, read 2026-10-24). They were rewritten in Dart; no Go code was copied.
+- Licence: MIT, "Copyright (c) 2026 Wutthiwat". The `LICENSE` file was checked on 2026-10-24 (SHA-256 `9f3ad5c0…99ea1`).
+- **Not adopted:**
+  - the `time.Now()` fallback;
+  - two-digit-year guessing (`+2000`/`+2500`): both BE and CE readings are offered instead;
+  - the fixed-percentage amount crop region and the Tesseract retries;
+  - the bare "first decimal anywhere" amount fallback;
+  - the TrueMoney 7-Eleven reference timestamp: it assumes `20yy`, so it is skipped rather than offered as a date.
+- Payee labels map to `counterpartyText`.
+
+**Licence notices.** `lib/app/third_party_notices.dart` registers four verbatim upstream files from `assets/licenses/` with `LicenseRegistry`. `main()` calls it before `runApp`. `test/release_notices_test.dart` checks the registered entries and copyright lines, pins each file's SHA-256 and the exact file set, and checks the `pubspec.yaml` asset entry and the call order in `main`.
+
+| File | Package on the licence page | Source (fetched 2026-10-24) | SHA-256 |
+|---|---|---|---|
+| `thai-slip-ocr.LICENSE.txt` | thai-slip-ocr | `wutthiwatth/thai-slip-ocr` `main/LICENSE` (MIT) | `9f3ad5c013ac2c5d831065287a53b517ad8f197fd50679b53508d38db5299ea1` |
+| `onnxruntime.LICENSE.txt` | ONNX Runtime | `microsoft/onnxruntime` tag `v1.28.0`, `LICENSE` (MIT) | `2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c` |
+| `onnxruntime.ThirdPartyNotices.txt` | ONNX Runtime | same tag, `ThirdPartyNotices.txt` (325,054 bytes) | `0e07b95f3a8d6230037707c5c4a2b554d12c4cb67369669ac255635528ffcee2` |
+| `PaddleOCR.LICENSE.txt` | PaddleOCR PP-OCRv5 models | `PaddlePaddle/PaddleOCR` `main/LICENSE` (Apache-2.0, "Copyright (c) 2016 PaddlePaddle Authors"); the model cards say Apache-2.0 and ship no NOTICE | `3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e` |
+
+- **Still open before distribution:** the app has no licence-page entry point (no `showLicensePage` or `AboutListTile`). One must be added, for example in settings, so these notices and Flutter's `NOTICES` reach the user. The notices add 338,569 bytes of assets.
+
+**Synthetic label layouts (tests only).** The fixtures in `test/fixtures/generic_slip_cases.dart` imitate only label wording and line layout. No real slip, bank name, account or person was used.
+
+| Fixture | Imitated label style |
+|---|---|
+| Style 1 `styleNextLine` | KBank-style: `เลขที่รายการ:` / `จำนวน:` / `ค่าธรรมเนียม:` with values on the next line |
+| Style 2 `styleSameLine` | SCB-style: `รหัสอ้างอิง:` and `จำนวนเงิน` with the value on the same line, a spaced reference |
+| Style 3 `styleEnglishLabels` | Krungsri-style English labels: `Amount (THB)`, `Fee`, `Ref. No.`, `To` |
+| Style 4 `styleThaiDigits` | Paotang-style bill payment: `ยอดชำระทั้งหมด`, Thai digits |
+| Style 5 `styleWallet` | TrueMoney-style wallet: `ยอดเงิน ฿…`, `เลขอ้างอิง`, two-digit-year numeric date |
+| Style 6 `styleEnglishOnly` | English-only slip with a day/month-ambiguous date |
+
+The tests also cover:
+- OCR variants: decomposed SARA AM, and `ยอดชำระทังหมด` without MAI THO;
+- a fee label between the amount label and its value;
+- conflicting amounts, references and dates;
+- agreeing amounts in two notations;
+- balance lines;
+- missing labels;
+- unparseable values;
+- the precedence rules.
+
+`test/data/paddle_ocr_adapter_test.dart` runs `PaddleOcr` over a fake inference into the production registry: a label row and a value row become two lines, and the generic template reads them. `test/presentation/reports_test.dart` checks that the composed app's capture inbox uses the production registry.
+
+**Verification (2026-10-24, host only).**
+- Test-first: `test/domain/generic_slip_template_test.dart`, `test/release_notices_test.dart` and the changed `slip_parsing_test.dart` first failed to load (no implementation). Then they passed: 23/23, 3/3 and 22/22.
+- Two mutations were each caught: dropping the label stop in the next-line window, and letting the generic template settle a conflict between two bank-specific templates.
+- `flutter test` (full host suite) passed 1748/1748, up from 1720. `flutter analyze` found no issues, and `dart format` is clean.
+
+**Accuracy on real slips is unmeasured.** This template is not supported-slip evidence (PRD §8 gate 2, ACC-16). Real slips may use other wording, put two columns on one row, or produce OCR errors in labels. Each would give `notRead` or a value the user must confirm or correct. The owner-run evaluation kit (above) and a consented corpus are still needed.
 
 ## IndraOCR (researched, not adopted)
 

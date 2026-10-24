@@ -18,6 +18,9 @@ import 'package:mobile/core/time/effective_date.dart';
 import 'package:mobile/features/capture/application/capture_service.dart';
 import 'package:mobile/features/capture/application/ports.dart';
 import 'package:mobile/features/capture/domain/capture_item.dart';
+import 'package:mobile/features/capture/domain/generic_slip_template.dart';
+import 'package:mobile/features/capture/domain/slip_fields.dart';
+import 'package:mobile/features/capture/domain/slip_templates.dart';
 import 'package:mobile/features/ledger/application/ports.dart';
 import 'package:mobile/features/ledger/domain/accounts.dart';
 import 'package:mobile/features/ledger/domain/entries.dart';
@@ -831,7 +834,15 @@ void main() {
     final h = await RecoveryHarness.create();
     addTearDown(h.dispose);
     await h.seed(entries: 1);
-    final ocr = FakeOcr();
+    final ocr = FakeOcr(
+      results: [
+        OcrRecognized(
+          OcrText(['จำนวนเงิน 1,250.00 บาท']),
+          engineId: 'fake-ocr',
+          engineVersion: '1',
+        ),
+      ],
+    );
     final deps = AppDependencies.compose(
       lifecycle: h.lifecycle,
       clock: h.clock,
@@ -845,6 +856,11 @@ void main() {
     );
     expect(outcome, isA<CaptureImportCreated>());
     expect(ocr.recognizedBytes, [bytes]);
+    // The composed capture inbox uses the production registry, whose
+    // generic label template reads the amount (005 D-02, 2026-10-24).
+    final item = (outcome as CaptureImportCreated).record.item;
+    expect(item.templateId, genericThaiSlipTemplateId);
+    expect(item.fields[SlipField.amount]!.value, '1250.00');
   });
 }
 

@@ -166,6 +166,10 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
     - `SlipTemplateRegistry.production` is empty.
 
     Balance-like lines are dropped before rules run (`SYNTHETIC-LOOSE`). The source scan finds no `double`. The fixtures are `SYNTHETIC-A`/`-B`/`-LOOSE` only. Details: `validation/capture-domain.md`.
+  - Change (2026-10-24, product-owner decision; D-02 changed): the production registry is no longer empty. It holds the generic label-based Thai template `GENERIC-TH-LABELS` v1 (`capture/domain/generic_slip_template.dart`) as a fallback behind bank-specific templates (none yet). Two matching bank-specific templates still give an unmatched slip.
+    - The "production registry is empty" check is replaced by "no bank-specific template, generic fallback".
+    - Test-first: `test/domain/generic_slip_template_test.dart` (fixtures `test/fixtures/generic_slip_cases.dart`, six synthetic label layouts) first failed to load, then passed 23/23. The full host suite passed 1748/1748.
+    - Field confirmation rules are unchanged. Details: [data-model.md](data-model.md) and `validation/ocr-spike.md`.
 
 ### Story 2 — Avoid importing the same slip twice (P1)
 
@@ -574,6 +578,9 @@ Each task owns the files it lists. A task may also update the shared ARB files, 
   - Depends: T023, user approval in [package-proposals.md](package-proposals.md) and a consented held-out corpus. Trace: FR-002, FR-003; ACC-16.
   - Verify / done: the adapter passes the T004 contract with no network, and the merged manifest still has no `INTERNET`. Report per template ≥95% exact amount/date and p95 ≤5 s on agreed devices. Publish the supported-slip matrix. Unchecked until approval and corpus exist.
   - Progress (2026-10-22, **spike, still unchecked**): the product owner approved an on-device spike. `flutter_onnxruntime 1.9.0` (ONNX Runtime 1.28.0) and the bundled PaddleOCR PP-OCRv5 mobile detection and Thai recognition models (Apache-2.0) are installed; `PaddleOcr` is the production `OcrPort` and behaves as manual entry when the models do not load. Host tests for the pure-Dart pipeline and the adapter (fake inference and a fake plugin channel) pass (full suite 1720/1720); the release APK merged manifest is unchanged (no `INTERNET`); iOS minimum raised to 16.0. Synthetic-slip results from a Python reference with the real models are **not** slip-matrix evidence, and the production template registry is still empty (D-02), so no field is read yet. Remaining: the owner-run real-slip evaluation on the user's phone (`integration_test/ocr_slip_eval_test.dart`), a consented corpus and the supported-slip matrix. Details: `validation/ocr-spike.md`.
+  - Progress (2026-10-24, **still unchecked**): by product-owner decision, the production registry now has a generic, bank-agnostic, label-based Thai template (`GENERIC-TH-LABELS` v1) as its fallback, so recognised slips can get read fields, each still confirmed by the user. Its accuracy on real slips is **unmeasured**; it is not a supported-slip matrix.
+    - The ONNX Runtime 1.28.0 licence and `ThirdPartyNotices.txt`, the PaddleOCR Apache-2.0 licence and the thai-slip-ocr MIT notice are now registered with `LicenseRegistry` at startup (`lib/app/third_party_notices.dart`, `test/release_notices_test.dart`).
+    - The app has no licence-page entry point yet; one must ship before any distributable build. Details: `validation/ocr-spike.md`, "Generic label-based template".
 
 - [x] T028 (Was blocked on D-04; image source approved 2026-10-22. Share intake and discovery stay unapproved, D-04/D-08.) Adopt approved image-source, share-intake and (optional) discovery adapters.
   - Files: `apps/mobile/pubspec.yaml`, `apps/mobile/lib/features/capture/adapters/`, `apps/mobile/android/app/src/main/AndroidManifest.xml`, `apps/mobile/ios/Runner/Info.plist`, `apps/mobile/test/data/image_source_adapter_test.dart`.

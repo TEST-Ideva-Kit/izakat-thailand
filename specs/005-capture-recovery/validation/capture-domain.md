@@ -49,7 +49,7 @@ Test-first: both suites were written first and failed to load because the domain
 | `03/04/26` → both day/month orders | Requires confirmation even when the template marks its dates unambiguous. |
 | Unmatched text with digits → no values | "unmatched text with digits gives no values". Two matching templates also count as unmatched. |
 | Incorrect OCR 1,520.00 editable to 1,250.00 as `userCorrected` | An end-to-end test runs extraction, recognition, edit and `validateConfirmation`, which gives 125000. |
-| Production registry empty | "the production registry is empty" |
+| Production registry empty | "the production registry is empty" (2026-10-24: replaced by "the production registry has no bank-specific template" after the D-02 change; see [ocr-spike.md](ocr-spike.md)) |
 | No `double` in parsing | Source scan of `lib/features/capture/domain/` |
 
 Fixtures (`test/fixtures/capture_cases.dart`) define `SYNTHETIC-A`, `SYNTHETIC-B` and `SYNTHETIC-LOOSE`. They contain no real bank name, account number or person.
