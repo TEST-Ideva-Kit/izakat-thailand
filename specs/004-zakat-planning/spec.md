@@ -187,7 +187,7 @@ These are domain concepts. The schema, IDs and transaction boundaries are in [da
 | ACC-15 | Planning journeys (stories 1–5) run on the Android API 36/24 emulators and the iOS 18.6 simulator, labelled emulator-substituted. | **Deferred.** |
 | ACC-16 | VoiceOver/TalkBack, enlarged text and native Thai review of the planning screens and wording. | **Deferred human gate.** |
 | ACC-17 | Usability with clearly labelled simulated histories (PRD §9): participants explain their hawl status, the start-date uncertainty and the provisional estimate. | **Deferred human gate.** |
-| ACC-18 | A qualified Shafi'i reviewer approves a policy version and fixtures (003 T003) before any non-provisional result is shown. | **Deferred human gate.** Stays open. |
+| ACC-18 | The owner records al-Majmūʿ citations and approves a policy version and fixtures (003 T003, PRD §3) before any non-provisional result is shown. | **Deferred human gate.** Stays open. |
 
 ACC-01 to ACC-14 show that the code executes an unapproved proposal on synthetic data. They do not show that any result is religiously correct, nor that the feature is ready for real data.
 

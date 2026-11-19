@@ -10,7 +10,7 @@
 **Policy:** [provisional-2026.1](policy/provisional-2026.1.md). **Fixtures:** [fixtures.md](policy/fixtures.md) and [fixtures.json](policy/fixtures.json)
 
 **User need:** Before Zakat planning (PRD step 3) can be built, the project needs four things:
-- a written, versioned rule set that a qualified Shafi'i reviewer can approve or correct;
+- a written, versioned rule set that the owner can approve or correct by recording al-Majmūʿ citations (PRD §3);
 - a deterministic Hijri calendar;
 - a defined treatment of nisab prices, FX, and uncertain history;
 - executable worked examples proving that the code does what the document says.
@@ -54,7 +54,7 @@ As the product owner preparing for scholarly review, I can read every calculatio
 **Independent test:** Walk through PRD §3 bullet by bullet and find the rule IDs that cover each item. Confirm that the header states UNAPPROVED, has no reviewer and no approval date, and forbids certified presentation.
 
 1. Given PRD §3, when each checklist item is looked up in the policy's coverage table, then at least one rule ID addresses it, with proposed behaviour, alternatives, references, and status.
-2. Given any rule, then its status is "OPEN — requires qualified Shafi'i reviewer". It cites only PRD links or named works, and marks missing passages as "reference needed".
+2. Given any rule, then its status is "OPEN — requires owner-recorded al-Majmūʿ citation (PRD §3)". It cites only PRD links or named works, and marks missing passages as "reference needed".
 3. Given the policy model in code, when a caller requests an approved or certified result under `provisional-2026.1`, then the request is impossible or rejected. Every result carries the policy ID and the `UNAPPROVED` status.
 
 ### Story 2 — Convert dates to Hijri and compute anniversaries deterministically (P1)
@@ -154,7 +154,7 @@ These are domain concepts, not a schema. Persistence is PRD step 3.
 | ACC-06 | The fixture runner executes every entry in `fixtures.json`, including variants, alternatives marked non-executed, and negative checks. | `flutter test test/zakat/policy_fixtures_test.dart` |
 | ACC-07 | No result can be certified. The policy ID, UNAPPROVED status, and label keys are present on every result. | `flutter test test/zakat/policy_test.dart` |
 | ACC-08 | The domain is pure. 002's release-scope test, the whole host suite, and `flutter analyze` pass, with no new dependencies. | `flutter analyze`; `flutter test` |
-| ACC-09 | A qualified Shafi'i reviewer approves a policy version and its fixtures. | **Deferred human gate.** Stays open in this increment. |
+| ACC-09 | The owner records an al-Majmūʿ citation for every rule and approves a policy version and its fixtures (PRD §3). | **Deferred human gate.** Stays open in this increment. |
 
 Passing ACC-01 to ACC-08 shows that the code matches an unapproved proposal. It does not show the proposal is religiously correct. ACC-09 is required before PRD step 3 may present any non-provisional result (PRD §8 release requirement 1).
 

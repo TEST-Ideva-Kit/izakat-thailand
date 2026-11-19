@@ -40,7 +40,7 @@ Test files are under `apps/mobile/test/zakat/`. Counts are those recorded in [do
 | ACC-06 Fixture runner | `policy_fixtures_test.dart` (28): all of FX-01 to FX-16, variants, negative checks, alternatives not produced. `domain_review_test.dart` holds the regression tests for the independent review | Independent re-review of the fixture correction (FX-14) and the 2026-10-17 rule changes |
 | ACC-07 No certification | `policy_test.dart` (10 at the first run, 11 since the 004 T024 fixes): unapproved status, label keys, `isCertified == false` | Certified presentation is undefined until step 3; stays false even for an approved version |
 | ACC-08 Purity and health | `policy_test.dart` purity checks; `release_scope_test.dart` (002); `flutter analyze` clean and no dependency change at 2026-10-17 | Re-run on the current tree (see Reproduce) |
-| ACC-09 Shafi'i approval | None | **Deferred human gate (T003).** A qualified Shafi'i reviewer approves a policy version and fixtures. Open |
+| ACC-09 Shafi'i approval | None | **Deferred human gate (T003).** The owner records an al-Majmūʿ citation for every rule and approves a policy version and fixtures (PRD §3). Open |
 
 ## Tasks T001-T013
 

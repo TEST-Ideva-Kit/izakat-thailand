@@ -38,7 +38,7 @@ Paths are relative to `izakat-thailand/`. Run Dart commands from `apps/mobile/` 
 - [ ] T002 [DEFERRED — scholarly gate] Enable non-provisional planning results only under an approved policy version.
   - Files: `apps/mobile/lib/features/zakat/application/planning_availability.dart`, `specs/004-zakat-planning/validation/policy-enablement.md`.
   - Depends: T013, 003 T003 (external). Trace: FR-001; ACC-18; PRD §3, §8 release requirement 1.
-  - Verify / done: After a named qualified Shafi'i reviewer approves a policy version and its fixtures (003 T003), add that version, re-run ACC-03 against the approved fixtures, review every label and status text, and record the evidence. **Stays unchecked in this increment.** Engineering acceptance never substitutes for it.
+  - Verify / done: After the owner records al-Majmūʿ citations and approves a policy version and its fixtures (003 T003), add that version, re-run ACC-03 against the approved fixtures, review every label and status text, and record the evidence. **Stays unchecked in this increment.** Engineering acceptance never substitutes for it.
 
 ## Phase 2 — Pure planning domain
 

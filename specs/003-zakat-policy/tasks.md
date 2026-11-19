@@ -52,11 +52,11 @@ Mark a task complete only after its stated procedure passes and its evidence is 
   - Verify / done: Record the candidate providers, licensing terms, historical coverage, unit/purity definitions (for example the 96.5% baht-weight bar), freshness limits, and how the data reaches the device as public reference data without uploading financial data. Done only with a product-owner decision and licensing evidence. **Stays unchecked in this increment.** The prototype uses user-entered or synthetic prices only.
   - Left unchecked (2026-10-17): deferred product/licensing gate. No provider decision or licensing evidence exists.
 
-- [ ] T003 [DEFERRED — scholarly gate] Obtain qualified Shafi'i review and approval of a policy version and fixtures.
+- [ ] T003 [DEFERRED — scholarly gate] Obtain owner-recorded al-Majmūʿ citations (PRD §3) and approval of a policy version and fixtures.
   - Files: `specs/003-zakat-policy/policy/<approved-version>.md`, `specs/003-zakat-policy/policy/fixtures.json` (new approved version, with the old one retained), `specs/003-zakat-policy/validation/policy-approval.md`.
   - Depends: T001. Trace: FR-001, FR-002; ACC-09; PRD §3, §8 release requirement 1, §9.
   - Verify / done:
-    1. A named qualified Shafi'i reviewer records the following per rule ID: approve, change, or reject, with references.
+    1. The owner records the following per rule ID: approve, change, or reject, with references.
     2. The reviewer settles the open decisions: D-POL-01 and D-POL-03 to D-POL-10.
     3. The reviewer approves the fixture set.
     4. A new policy version is issued. `provisional-2026.1` stays unchanged as history.

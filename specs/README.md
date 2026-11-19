@@ -7,8 +7,13 @@
 - Flutter for iOS and Android.
 - An encrypted on-device database holds financial records and history.
 - OCR, financial calculations, reminders, and reports run on-device.
-- Supabase serves public reference data, such as gold-price snapshots, approved policy versions, and educational content. No personal financial records are uploaded in v1.
+- Supabase is limited to optional anonymous/email-code identity and minimal free-scan/verified subscription entitlement metadata; public reference providers remain a separate decision. No personal financial records or slip content are uploaded.
+- Android-first validated slip auto-import, default device lock and monthly native-store Pro automation are approved requirements; implementation is not yet complete.
 - Cloud backup and synchronization remain future, opt-in work requiring a separate encryption and recovery design.
+
+## Current product decision (2026-11-08)
+
+[006 — Android slip automation, identity and Pro](006-android-slip-automation/spec.md) records the confirmed next milestone under PRD v1.2 and constitution v3.0.0. It supersedes older all-free, no-network and universal OCR-confirmation constraints. Financial processing remains local and religious approval remains unchanged. Sections below describe the earlier prototype/evidence history; their old scope decisions do not override feature 006.
 
 ## Planning status
 
@@ -48,4 +53,4 @@ Open across all three: the policy decisions D-POL-01 to D-POL-10, the 004 decisi
 
 This first increment is a ledger prototype. Its builds are debug-signed or unsigned and are not for distribution. The remaining PRD requirements, including Zakat planning, on-device capture, encrypted backup/restore, and reports, remain required before the first production release.
 
-Production Zakat conclusions remain subject to the PRD's qualified Shafi'i policy approval requirements. This architecture decision does not establish policy approval or market validation.
+Production Zakat conclusions remain subject to the PRD §3 policy approval requirements (owner-recorded al-Majmūʿ citation for every ruling). This architecture decision does not establish policy approval or market validation.
