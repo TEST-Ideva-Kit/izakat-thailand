@@ -343,9 +343,34 @@ class _InboxScreenState extends State<InboxScreen> {
   Widget _body(BuildContext context, AppLocalizations l10n) {
     final inbox = _inbox;
     final message = inbox.message;
+    final pending = inbox.items
+        .where(
+          (record) =>
+              record.item.state == CaptureState.awaitingReview ||
+              record.item.state == CaptureState.confirming,
+        )
+        .toList();
+    final earlier = inbox.items.where(
+      (record) =>
+          record.item.state == CaptureState.posted ||
+          record.item.state == CaptureState.dismissed,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (pending.isNotEmpty) ...[
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.captureNeedsReviewCount(pending.length),
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+          const SizedBox(height: 8),
+          for (final record in pending)
+            _ItemTile(record: record, onTap: () => _review(record.item.id)),
+          const Divider(),
+        ],
         Text(l10n.captureInboxIntro),
         const SizedBox(height: 16),
         FilledButton.icon(
@@ -391,9 +416,17 @@ class _InboxScreenState extends State<InboxScreen> {
           Center(child: CircularProgressIndicator(semanticsLabel: l10n.loading))
         else if (inbox.items.isEmpty)
           Text(l10n.captureInboxEmpty)
-        else
-          for (final record in inbox.items)
+        else if (earlier.isNotEmpty) ...[
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.captureEarlierSlips,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+          for (final record in earlier)
             _ItemTile(record: record, onTap: () => _review(record.item.id)),
+        ],
       ],
     );
   }

@@ -828,6 +828,17 @@
   "zakatPlanningAllocationLine": "จัดสรร {amount} ให้ประมาณการของวันที่ {date}",
   "zakatPlanningAllocationAdvance": "จ่ายล่วงหน้า: ต้องตรวจทาน",
   "captureInboxTitle": "กล่องสลิป",
+  "captureViewImage": "ดูสลิปต้นฉบับ",
+  "captureExtraDetails": "หมวดหมู่และหมายเหตุ",
+  "captureNeedsReviewCount": "{count} สลิปที่ต้องตรวจสอบ",
+  "captureEarlierSlips": "สลิปก่อนหน้า",
+  "@captureNeedsReviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "captureInboxIntro": "สลิปจะรออยู่ที่นี่จนกว่าคุณจะตรวจสอบ ไม่มีสิ่งใดถูกบันทึกลงในรายการของคุณจนกว่าคุณจะยืนยัน",
   "captureInboxEmpty": "ยังไม่มีสลิปในกล่อง",
   "captureAddPhotoAction": "เพิ่มสลิปจากรูปภาพ",

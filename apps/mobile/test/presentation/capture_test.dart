@@ -4,6 +4,7 @@
 // zone), with FakeOcr and FakeImageSource. Nothing posts without the
 // user's explicit direction, account and date; "Not read" is a labelled
 // state, never a value or zero. Synthetic data only.
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:drift/drift.dart' show Variable;
@@ -213,6 +214,15 @@ void main() {
 
         await _tap(tester, find.byKey(InboxKeys.enterManually));
         expect(find.byType(CaptureReviewScreen), findsOneWidget);
+        expect(find.byKey(CaptureReviewKeys.viewSlip), findsNothing);
+        final confirm = find.byKey(CaptureReviewKeys.confirm);
+        expect(confirm.hitTestable(), findsOneWidget);
+        expect(
+          find.byKey(CaptureReviewKeys.field(SlipField.reference)),
+          findsNothing,
+        );
+        await _tap(tester, find.byKey(CaptureReviewKeys.slipDetails));
+        expect(confirm.hitTestable(), findsOneWidget);
         // Every field is labelled "Not read"; nothing shows a zero.
         for (final field in SlipField.values) {
           expect(
@@ -319,6 +329,8 @@ void main() {
         await _pumpInbox(tester, world, locale: locale);
         await _tap(tester, find.byKey(InboxKeys.addPhoto));
         expect(find.byType(CaptureReviewScreen), findsOneWidget);
+        expect(find.byKey(CaptureReviewKeys.viewSlip), findsOneWidget);
+        expect(find.byKey(CaptureReviewKeys.categoryDetails), findsOneWidget);
 
         Finder state(SlipField field, String text) => find.descendant(
           of: find.byKey(CaptureReviewKeys.fieldState(field)),
@@ -329,7 +341,7 @@ void main() {
           state(SlipField.date, l10n.captureFieldAmbiguous),
           findsOneWidget,
         );
-        expect(state(SlipField.time, l10n.captureFieldNotRead), findsOneWidget);
+        expect(state(SlipField.time, l10n.captureFieldNotRead), findsNothing);
         // The slip's readings are offered; none is chosen for the user.
         final be = _beReading(CalendarDate(2026, 10, 17), '17 ต.ค. 69');
         final ce = DateCandidate(
@@ -371,6 +383,30 @@ void main() {
           state(SlipField.amount, l10n.captureFieldUserCorrected),
           findsOneWidget,
         );
+      });
+
+      testWidgets('the original slip opens without posting the entry', (
+        tester,
+      ) async {
+        final world = _World();
+        await world.seed(tester);
+        final bytes = base64Decode(
+          'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4'
+          'nGNQaDAAAAGUANHragfEAAAAAElFTkSuQmCC',
+        );
+        (world.source as FakeImageSource).script([
+          ImagePicked(bytes, ImageMediaType.png),
+        ]);
+        await _pumpInbox(tester, world, locale: locale);
+        await _tap(tester, find.byKey(InboxKeys.addPhoto));
+        await _tap(tester, find.byKey(CaptureReviewKeys.viewSlip));
+        expect(find.byType(InteractiveViewer), findsOneWidget);
+        final preview = tester.widget<Image>(find.byType(Image));
+        expect((preview.image as MemoryImage).bytes, bytes);
+        await _back(tester);
+        expect(find.byType(InteractiveViewer), findsNothing);
+        expect(find.byKey(CaptureReviewKeys.confirm).hitTestable(), findsOne);
+        expect(await world.slipOperations(tester), 0);
       });
 
       testWidgets('a probable duplicate blocks posting until the user '
@@ -552,6 +588,7 @@ void main() {
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
         await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
         // Field states carry an icon and words, not colour alone.
+        await _tap(tester, find.byKey(CaptureReviewKeys.slipDetails));
         final notRead = find.descendant(
           of: find.byKey(CaptureReviewKeys.fieldState(SlipField.time)),
           matching: find.byType(Icon),

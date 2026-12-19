@@ -2985,6 +2985,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureInboxTitle => 'Slip inbox';
 
   @override
+  String get captureViewImage => 'View original slip';
+
+  @override
+  String get captureExtraDetails => 'Category and note';
+
+  @override
+  String captureNeedsReviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count slips to review',
+      one: '1 slip to review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get captureEarlierSlips => 'Earlier slips';
+
+  @override
   String get captureInboxIntro =>
       'Slips wait here until you check them. Nothing is added to your records until you confirm.';
 

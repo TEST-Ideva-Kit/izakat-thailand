@@ -372,6 +372,22 @@ class CaptureService {
   // ---------------------------------------------------------------------
   // Review
 
+  /// Reads one local attachment on demand for the review screen.
+  Future<Uint8List?> slipImage(CaptureItemId id) async {
+    final repository = _repository;
+    if (repository == null) return null;
+    try {
+      final record = await repository.load(id);
+      final attachment = record?.item.attachmentId;
+      return attachment == null
+          ? null
+          : await repository.attachmentBytes(attachment);
+    } on Object catch (error) {
+      if (_isUnavailable(error)) return null;
+      rethrow;
+    }
+  }
+
   Future<List<CaptureRecord>> inbox() async {
     final repository = _repository;
     if (repository == null) return const [];

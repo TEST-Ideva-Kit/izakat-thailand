@@ -43,6 +43,9 @@ abstract final class CaptureReviewKeys {
   static const delete = ValueKey<String>('capture-delete');
   static const dialogConfirm = ValueKey<String>('capture-dialog-confirm');
   static const openEntry = ValueKey<String>('capture-open-entry');
+  static const viewSlip = ValueKey<String>('capture-view-slip');
+  static const slipDetails = ValueKey<String>('capture-slip-details');
+  static const categoryDetails = ValueKey<String>('capture-category-details');
   static const duplicateBanner = ValueKey<String>('capture-duplicates');
   static const note = ValueKey<String>('capture-note');
   static const noCategory = ValueKey<String>('capture-no-category');
@@ -477,6 +480,7 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
     for (final f in _textFields) f: TextEditingController(),
   };
   final TextEditingController _note = TextEditingController();
+  final ScrollController _scroll = ScrollController();
   int _seeded = -1;
 
   @override
@@ -486,6 +490,7 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
       c.dispose();
     }
     _note.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -539,6 +544,51 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
     onConfirm: _review.dismiss,
   );
 
+  Future<void> _viewSlip() async {
+    if (!PrivacyCover.allowsSubmission(context)) return;
+    final bytes = await widget.capture.slipImage(widget.itemId);
+    if (!mounted || !PrivacyCover.allowsSubmission(context)) return;
+    final l10n = AppLocalizations.of(context);
+    final image = bytes == null ? null : MemoryImage(bytes);
+    try {
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l10n.captureViewImage),
+          content: image == null
+              ? Text(l10n.captureImageUnavailable)
+              : SizedBox(
+                  width: 520,
+                  height: MediaQuery.sizeOf(context).height * .55,
+                  child: InteractiveViewer(
+                    child: Image(
+                      image: image,
+                      fit: BoxFit.contain,
+                      semanticLabel: l10n.captureViewImage,
+                      errorBuilder: (_, _, _) =>
+                          Text(l10n.captureImageUnavailable),
+                    ),
+                  ),
+                ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l10n.cancelAction),
+            ),
+          ],
+        ),
+      );
+    } finally {
+      await image?.evict();
+    }
+  }
+
+  Future<void> _post() async {
+    FocusScope.of(context).unfocus();
+    await _act(_review.confirm);
+    if (mounted && _scroll.hasClients) _scroll.jumpTo(0);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -547,14 +597,42 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
       body: SafeArea(
         child: ListenableBuilder(
           listenable: _review,
-          builder: (context, _) => SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 600),
-                child: _body(context, l10n),
+          builder: (context, _) => Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  controller: _scroll,
+                  padding: const EdgeInsets.all(16),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 600),
+                      child: _body(context, l10n),
+                    ),
+                  ),
+                ),
               ),
-            ),
+              if (_review.editable)
+                Material(
+                  elevation: 2,
+                  color: Theme.of(context).colorScheme.surface,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 600),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: FilledButton(
+                            key: CaptureReviewKeys.confirm,
+                            onPressed: _review.busy ? null : _post,
+                            child: Text(l10n.captureConfirmAction),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
         ),
       ),
@@ -616,30 +694,45 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
           const SizedBox(height: 8),
           Text(l10n.captureReviewIntro),
         ],
+        if (problems.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          FeedbackList(problems),
+        ],
         if (review.record!.flags.isNotEmpty) ...[
           const SizedBox(height: 12),
           _duplicates(context, l10n, review.record!.flags),
         ],
+        if (item.attachmentId != null) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            key: CaptureReviewKeys.viewSlip,
+            onPressed: review.busy ? null : _viewSlip,
+            icon: const Icon(Icons.receipt_long_outlined),
+            label: Text(l10n.captureViewImage),
+          ),
+        ],
         const SizedBox(height: 16),
-        SectionHeading(l10n.captureFieldsHeading),
-        for (final field in _textFields)
+        for (final field in [SlipField.amount, SlipField.currency])
           _fieldInput(context, l10n, item, field, editable),
+        if (review.editable) ..._choices(context, l10n, editable),
         const SizedBox(height: 8),
         SectionHeading(l10n.captureDateHeading),
         _FieldStateRow(item: item, field: SlipField.date),
         if (review.editable) ..._dateChoice(context, l10n, editable),
-        if (review.editable) ..._choices(context, l10n, editable),
         const SizedBox(height: 16),
-        FeedbackList(problems),
+        if (review.editable) _categoryAndNote(l10n, editable),
+        ExpansionTile(
+          key: CaptureReviewKeys.slipDetails,
+          tilePadding: EdgeInsets.zero,
+          title: Text(l10n.captureFieldsHeading),
+          children: [
+            for (final field in _textFields.skip(2))
+              _fieldInput(context, l10n, item, field, editable),
+          ],
+        ),
         if (message == CaptureReviewMessage.saved)
           Semantics(liveRegion: true, child: Text(l10n.captureSaved)),
         if (review.editable) ...[
-          const SizedBox(height: 8),
-          FilledButton(
-            key: CaptureReviewKeys.confirm,
-            onPressed: editable ? () => _act(review.confirm) : null,
-            child: Text(l10n.captureConfirmAction),
-          ),
           const SizedBox(height: 8),
           OutlinedButton(
             key: CaptureReviewKeys.save,
@@ -863,7 +956,19 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
           key: CaptureReviewKeys.account,
           onChosen: (id) => review.choose(accountId: id),
         ),
-        if (review.categories.isNotEmpty) ...[
+      ],
+    ];
+  }
+
+  Widget _categoryAndNote(AppLocalizations l10n, bool editable) {
+    final review = _review;
+    return ExpansionTile(
+      key: CaptureReviewKeys.categoryDetails,
+      tilePadding: EdgeInsets.zero,
+      title: Text(l10n.captureExtraDetails),
+      children: [
+        if (review.direction != CaptureDirection.ownTransfer &&
+            review.categories.isNotEmpty) ...[
           SectionHeading(l10n.captureCategoryHeading),
           RadioGroup<String?>(
             groupValue: review.categoryId,
@@ -891,16 +996,15 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
             ),
           ),
         ],
+        PrivateTextField(
+          key: CaptureReviewKeys.note,
+          controller: _note,
+          enabled: editable,
+          decoration: InputDecoration(labelText: l10n.captureNoteLabel),
+          onChanged: (v) => review.choose(note: v),
+        ),
       ],
-      const SizedBox(height: 8),
-      PrivateTextField(
-        key: CaptureReviewKeys.note,
-        controller: _note,
-        enabled: editable,
-        decoration: InputDecoration(labelText: l10n.captureNoteLabel),
-        onChanged: (v) => review.choose(note: v),
-      ),
-    ];
+    );
   }
 
   Widget _duplicates(

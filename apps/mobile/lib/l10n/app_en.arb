@@ -1974,6 +1974,17 @@
   },
   "zakatPlanningAllocationAdvance": "Advance payment: needs review",
   "captureInboxTitle": "Slip inbox",
+  "captureViewImage": "View original slip",
+  "captureExtraDetails": "Category and note",
+  "captureNeedsReviewCount": "{count, plural, =1{1 slip to review} other{{count} slips to review}}",
+  "captureEarlierSlips": "Earlier slips",
+  "@captureNeedsReviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "captureInboxIntro": "Slips wait here until you check them. Nothing is added to your records until you confirm.",
   "captureInboxEmpty": "No slips in the inbox.",
   "captureAddPhotoAction": "Add slip from photo",

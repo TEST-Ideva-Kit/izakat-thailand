@@ -5075,6 +5075,30 @@ abstract class AppLocalizations {
   /// **'Slip inbox'**
   String get captureInboxTitle;
 
+  /// No description provided for @captureViewImage.
+  ///
+  /// In en, this message translates to:
+  /// **'View original slip'**
+  String get captureViewImage;
+
+  /// No description provided for @captureExtraDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Category and note'**
+  String get captureExtraDetails;
+
+  /// No description provided for @captureNeedsReviewCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 slip to review} other{{count} slips to review}}'**
+  String captureNeedsReviewCount(int count);
+
+  /// No description provided for @captureEarlierSlips.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier slips'**
+  String get captureEarlierSlips;
+
   /// No description provided for @captureInboxIntro.
   ///
   /// In en, this message translates to:

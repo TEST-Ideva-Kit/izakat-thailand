@@ -2954,6 +2954,20 @@ class AppLocalizationsTh extends AppLocalizations {
   String get captureInboxTitle => 'กล่องสลิป';
 
   @override
+  String get captureViewImage => 'ดูสลิปต้นฉบับ';
+
+  @override
+  String get captureExtraDetails => 'หมวดหมู่และหมายเหตุ';
+
+  @override
+  String captureNeedsReviewCount(int count) {
+    return '$count สลิปที่ต้องตรวจสอบ';
+  }
+
+  @override
+  String get captureEarlierSlips => 'สลิปก่อนหน้า';
+
+  @override
   String get captureInboxIntro =>
       'สลิปจะรออยู่ที่นี่จนกว่าคุณจะตรวจสอบ ไม่มีสิ่งใดถูกบันทึกลงในรายการของคุณจนกว่าคุณจะยืนยัน';
 
