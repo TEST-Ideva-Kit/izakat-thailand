@@ -281,6 +281,18 @@ Database _openVerified(_OpenRequest request) {
     if (_readInt(db, 'PRAGMA temp_store') != _tempStoreMemory) {
       throw const _OpenFailure(EncryptedOpenFailure.ioFailure);
     }
+    if (Platform.isAndroid) {
+      // The Android rollback journal exposed the schema during a write.
+      // Use the encrypted WAL path and sync every committed transaction.
+      final mode = db.select('PRAGMA journal_mode = WAL').single.values.single;
+      if (mode != 'wal') {
+        throw const _OpenFailure(EncryptedOpenFailure.ioFailure);
+      }
+      db.execute('PRAGMA synchronous = FULL');
+      if (_readInt(db, 'PRAGMA synchronous') != 2) {
+        throw const _OpenFailure(EncryptedOpenFailure.ioFailure);
+      }
+    }
     return db;
   } on _OpenFailure {
     db?.close();

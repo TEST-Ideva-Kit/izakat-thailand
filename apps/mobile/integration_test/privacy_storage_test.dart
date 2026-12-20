@@ -175,12 +175,20 @@ void main() {
       'and after commit; temp_store is memory', (tester) async {
     await tester.runAsync(() async {
       final owner = bootstrap();
+      // Release the process-wide path even if a privacy assertion fails.
+      addTearDown(owner.close);
       final state = await owner.createDataset();
       expect(state, isA<DatasetOpen>(), reason: '$state');
       final db = _ProbeDatabase((state as DatasetOpen).connection.connection);
 
       final tempStore = await db.customSelect('PRAGMA temp_store').getSingle();
       expect(tempStore.data.values.single, 2, reason: 'MEMORY');
+      if (Platform.isAndroid) {
+        final mode = await db.customSelect('PRAGMA journal_mode').getSingle();
+        final sync = await db.customSelect('PRAGMA synchronous').getSingle();
+        expect(mode.data.values.single, 'wal');
+        expect(sync.data.values.single, 2, reason: 'FULL');
+      }
 
       final alias = datasetKeyAlias(
         state.identity.datasetId,
@@ -213,7 +221,7 @@ void main() {
       await db.insertRows(
         12000,
         before: () async {
-          // The rollback journal holds pages of this open transaction.
+          // Inspect every sidecar while the write transaction is open.
           sawEntries.addAll(await files.datasetEntries());
           (midHits, _) = await _scan(appRoot, needles);
           final (datasetHits, _) = await _scan(files.directory, datasetNeedles);
@@ -221,6 +229,9 @@ void main() {
         },
       );
       expect(midHits, isEmpty, reason: 'mid-transaction plaintext');
+      if (Platform.isAndroid) expect(sawEntries, contains('ledger.db-wal'));
+      final (committedHits, _) = await _scan(files.directory, datasetNeedles);
+      expect(committedHits, isEmpty, reason: 'committed sidecar plaintext');
       debugPrint('T004 entries during transaction: ${sawEntries.toList()}');
 
       // Large sort over an unindexed expression: would spill to a temp file
@@ -263,6 +274,7 @@ void main() {
   testWidgets('privacy cover closes the real dataset in background and '
       'reopens committed data on return', (tester) async {
     final owner = bootstrap();
+    addTearDown(owner.close);
     late final DatasetOpen created;
     await tester.runAsync(() async {
       created = await owner.createDataset() as DatasetOpen;
