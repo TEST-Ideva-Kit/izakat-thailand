@@ -73,9 +73,10 @@ def home(site, lang, approved):
     for feature in copy["features"]:
         parts.append(f"<li><h3>{esc(feature['heading'])}</h3><p>{esc(feature['text'])}</p></li>")
         md += [f"## {feature['heading']}", "", feature["text"], ""]
-    parts += ["</ul>", f'<section class="note"><h2>{esc(copy["note_heading"])}</h2><p>{esc(copy["note"])}</p></section>',
+    parts += ["</ul>", f'<section class="note" id="policy"><h2>{esc(copy["policy_heading"])}</h2><p>{esc(copy["policy"])}</p></section>',
+              f'<section class="note" id="review"><h2>{esc(copy["note_heading"])}</h2><p>{esc(copy["note"])}</p></section>',
               f'<h2 id="articles">{esc(copy["articles_heading"])}</h2>']
-    md += [f"## {copy['note_heading']}", "", copy["note"], "", f"## {copy['articles_heading']}", ""]
+    md += [f"## {copy['policy_heading']}", "", copy["policy"], "", f"## {copy['note_heading']}", "", copy["note"], "", f"## {copy['articles_heading']}", ""]
     if approved:
         parts.append("<ul>")
         for article in approved:

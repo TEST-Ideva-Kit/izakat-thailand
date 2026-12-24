@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 LANGS = ("th", "en")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+){0,9}")
 SOURCE_ID = re.compile(r"[a-z0-9][a-z0-9-]{2,63}")
-CAPS = {"title": 120, "summary": 300, "heading": 120, "text": 1200, "excerpt": 300, "sections": 12, "paragraphs": 8}
+CAPS = {"title": 120, "summary": 300, "heading": 120, "text": 1200, "excerpt": 500, "sections": 12, "paragraphs": 8}
 DISCLAIMER = {"en": "Estimate under the app's Shafi'i policy · consult a scholar if unsure",
               "th": "ประมาณการตามนโยบายมัซฮับชาฟิอีของแอป · หากไม่แน่ใจโปรดปรึกษาผู้รู้"}
 RAW_URL = re.compile(r"(?i)https?://|www\.|\b[a-z0-9-]+\.(?:com|org|net|or\.th|go\.th|ac\.th|co\.th|jo|eg|io)\b")

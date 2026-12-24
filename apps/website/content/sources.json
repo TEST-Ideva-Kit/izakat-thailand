@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "id": "jaizakat-policy",
+    "url": "https://jaizakat.com/en/#policy",
+    "publisher": "JaiZakat",
+    "title": "How the app estimates",
+    "language": "en",
+    "excerpt": "Estimates follow JaiZakat's Shafi'i policy: nisab is 85 g of gold at a Thai gold price, the lunar hawl restarts if money falls below nisab, debts are not deducted, and the rate is 2.5%. These rules await scholarly citation, so amounts are provisional.",
+    "fetched_at": "2026-12-24",
+    "verified": true
+  },
+  {
+    "publisher": "JaiZakat",
+    "language": "en",
+    "fetched_at": "2026-12-24",
+    "verified": true,
+    "id": "jaizakat-review",
+    "url": "https://jaizakat.com/en/#review",
+    "title": "Provisional estimate · needs review",
+    "excerpt": "JaiZakat shows estimates, not religious rulings. Investment values you enter yourself are not checked by the app. If your situation is unusual, ask a qualified scholar. When a balance, a gold price or a date is missing, the app says the estimate needs review instead of showing a final amount."
+  },
+  {
+    "publisher": "JaiZakat",
+    "language": "en",
+    "fetched_at": "2026-12-24",
+    "verified": true,
+    "id": "jaizakat-privacy",
+    "url": "https://jaizakat.com/en/privacy/",
+    "title": "Privacy",
+    "excerpt": "No account is required. Your ledger is stored on your device, with no analytics or trackers."
+  }
+]
