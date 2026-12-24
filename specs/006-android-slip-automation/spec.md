@@ -1,6 +1,6 @@
 # 006 — Android slip automation and identity
 
-**Status:** Product decisions confirmed 2026-11-08; amended 2026-11-17 (automatic reading on app open, Pro and billing removed); implementation not started.
+**Status** · Android selected-folder scanning and review are implemented. The automatic posting path requires a validated bank layout and a proven account and direction. Production currently sends scanned slips to review because no bank-specific posting route has been validated.
 **Authority:** Product-owner decisions of 2026-11-08 and 2026-11-17, synchronized PRD v1.4, constitution v3.0.0.
 **Target:** `apps/mobile` (Flutter), Android first and iOS afterward. The retained web/backend stack is not the mobile implementation.
 

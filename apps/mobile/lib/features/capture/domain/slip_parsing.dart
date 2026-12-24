@@ -37,7 +37,8 @@ const Map<String, String> _currencyMarkers = {
 };
 
 final RegExp _markedAmount = RegExp(
-  r'^(?:(THB|฿)\s*)?([0-9][0-9,]*(?:\.[0-9]+)?)\s*(บาท|THB)?$',
+  r'^(?:(THB|฿)\s*)?([0-9][0-9,]*(?:\.[0-9]+)?)\s*(บาท|THB|฿)?$',
+  caseSensitive: false,
 );
 
 /// An amount read from slip text.
@@ -63,7 +64,10 @@ SlipAmount? parseSlipAmount(String text, Currency currency) {
   final suffix = match.group(3);
   if (prefix != null && suffix != null) return null;
   final marker = prefix ?? suffix;
-  if (marker != null && _currencyMarkers[marker] != currency.code) return null;
+  if (marker != null &&
+      _currencyMarkers[marker.toUpperCase()] != currency.code) {
+    return null;
+  }
   return switch (Money.parseMagnitude(match.group(2)!, currency)) {
     MoneyOk(:final value) => SlipAmount(amount: value, currencyMarker: marker),
     MoneyFailure() => null,
@@ -86,22 +90,60 @@ const List<(String, String)> _thaiMonths = [
   ('ธ.ค.', 'ธันวาคม'),
 ];
 
-/// Every Thai month abbreviation and full name [parseSlipDate] reads.
-Iterable<String> get thaiMonthTokens =>
-    _thaiMonths.expand((month) => [month.$1, month.$2]);
+const _englishMonths = [
+  'january',
+  'february',
+  'march',
+  'april',
+  'may',
+  'june',
+  'july',
+  'august',
+  'september',
+  'october',
+  'november',
+  'december',
+];
 
-int? _thaiMonth(String token) {
-  for (var i = 0; i < _thaiMonths.length; i++) {
-    final (abbreviation, name) = _thaiMonths[i];
-    if (token == abbreviation || token == name) return i + 1;
+// Keep matching and parsing in sync. OCR may split Thai initials or omit dots.
+final _monthNames = <String, int>{
+  for (var i = 0; i < 12; i++) ...{
+    _thaiMonths[i].$1.replaceAll('.', ''): i + 1,
+    _thaiMonths[i].$2: i + 1,
+    _englishMonths[i]: i + 1,
+    _englishMonths[i].substring(0, 3): i + 1,
+  },
+};
+final _monthPattern = [
+  for (final (short, full) in _thaiMonths) ...[
+    full,
+    short.split('.').where((s) => s.isNotEmpty).join(r'\s*\.?\s*') + r'\.?',
+  ],
+  for (final name in _englishMonths) ...[name, name.substring(0, 3) + r'\.?'],
+].join('|');
+
+const _numericPattern =
+    r'(\d{1,2})\s*([/.\-])\s*(\d{1,2})\s*\2\s*(\d{4}|\d{2})';
+final _namedPattern = r'(\d{1,2})\s*(' + _monthPattern + r')\s*(\d{4}|\d{2})';
+final _numericDate = RegExp('^$_numericPattern\$');
+final _namedMonthDate = RegExp('^$_namedPattern\$', caseSensitive: false);
+
+/// Search the normalized OCR text but return the original Thai digits and spacing.
+final _datePatterns = [
+  for (final pattern in [_numericPattern, _namedPattern])
+    RegExp(
+      r'(?<![a-z0-9])(?<![0-9][.,])' + pattern + r'(?![a-z0-9])',
+      caseSensitive: false,
+    ),
+];
+Iterable<String> slipDateFragments(String text) sync* {
+  final digits = normalizeThaiDigits(text);
+  for (final pattern in _datePatterns) {
+    for (final match in pattern.allMatches(digits)) {
+      yield text.substring(match.start, match.end);
+    }
   }
-  return null;
 }
-
-final RegExp _numericDate = RegExp(
-  r'^(\d{1,2})([/.\-])(\d{1,2})\2(\d{2}|\d{4})$',
-);
-final RegExp _namedMonthDate = RegExp(r'^(\d{1,2})\s*(\S+?)\s*(\d{2}|\d{4})$');
 
 /// Four-digit years at or above this value are Buddhist Era.
 const int _buddhistEraYear = 2400;
@@ -144,7 +186,11 @@ DateParseResult parseSlipDate(String text, {bool unambiguousFormat = false}) {
         ..add((DateFieldOrder.monthDayYear, calendar, year, first, second));
     }
   } else if (named != null) {
-    final month = _thaiMonth(named.group(2)!);
+    final month =
+        _monthNames[named
+            .group(2)!
+            .toLowerCase()
+            .replaceAll(RegExp(r'[.\s]'), '')];
     if (month == null) {
       return DateInvalid(text, DateInvalidReason.unrecognizedFormat);
     }
@@ -183,4 +229,40 @@ DateParseResult parseSlipDate(String text, {bool unambiguousFormat = false}) {
     candidates: List.unmodifiable(candidates),
     suggested: null,
   );
+}
+
+/// An abbreviated year can mean either 20yy CE or 25yy BE. Compare both
+/// in the current Buddhist era before checking whether the date is in range.
+int paymentYear(String digits, int currentYear) {
+  final currentBE = currentYear + buddhistEraOffset;
+  int distance(int year) => (year + buddhistEraOffset - currentBE).abs();
+  return _yearReadings(digits)
+      .map((reading) => reading.$2)
+      .reduce((a, b) => distance(a) < distance(b) ? a : b);
+}
+
+/// Compare normalized slip years in BE. Only resolve competing calendars,
+/// never competing day/month orders or unrelated OCR readings.
+List<DateCandidate> paymentDateOptions(
+  List<DateCandidate> readings,
+  CalendarDate today,
+) {
+  if (readings.isEmpty) return const [];
+  final original = readings.first.interpretation.originalText;
+  var options = readings;
+  if (readings.every((c) => c.interpretation.originalText == original)) {
+    final source = normalizeThaiDigits(original.trim());
+    final digits =
+        _numericDate.firstMatch(source)?.group(4) ??
+        _namedMonthDate.firstMatch(source)?.group(3);
+    if (digits != null && digits.length == 2) {
+      final year = paymentYear(digits, today.year);
+      options = readings.where((c) => c.date.year == year).toList();
+    }
+  }
+  if (options.any((c) => c.date.isAfter(today))) {
+    // Do not turn a future reading into a different date by elimination.
+    return const [];
+  }
+  return {for (final c in options) c.date: c}.values.toList();
 }

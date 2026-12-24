@@ -249,6 +249,66 @@ SelectionRevision? governingSelection({
   _NoneApplies() || _Conflict() => null,
 };
 
+/// Reconfirms the specified amount governing [effectiveDate] against the
+/// owned [balance] on that date. The user supplies the amount again; nothing
+/// is carried forward, scaled or clamped. Earlier revisions are kept.
+Validated<SelectionRevision> reconfirmSpecified({
+  required String id,
+  required Account account,
+  required List<SelectionRevision> history,
+  required EffectiveDate effectiveDate,
+  required Money specifiedAmount,
+  required AccountBalance balance,
+  required DateTime recordedAtUtc,
+  String? rationale,
+}) {
+  final prior = governingSelection(history: history, asOf: effectiveDate.date);
+  if (prior == null ||
+      prior.accountId != account.id ||
+      prior.mode != SelectionMode.specified) {
+    return const Invalid([
+      FieldError('priorRevisionId', FieldErrorCode.invalidLink),
+    ]);
+  }
+  return confirmSelection(
+    id: id,
+    account: account,
+    effectiveDate: effectiveDate,
+    mode: SelectionMode.specified,
+    balance: balance,
+    recordedAtUtc: recordedAtUtc,
+    specifiedAmount: specifiedAmount,
+    rationale: rationale,
+    priorRevisionId: prior.id,
+  );
+}
+
+/// Why an account's selection leaves a comparison incomplete.
+enum SelectionGap { undecided, stale, balanceUnknown, missing, conflicting }
+
+/// The gap in [value], or null when its contribution is resolved.
+SelectionGap? selectionGap(SelectionValue value) => switch (value) {
+  SelectedAmount() || ExcludedByUser() => null,
+  UndecidedSelection() => SelectionGap.undecided,
+  StaleSpecified() => SelectionGap.stale,
+  SelectionBalanceUnknown() => SelectionGap.balanceUnknown,
+  NoSelection() => SelectionGap.missing,
+  ConflictingSelections() => SelectionGap.conflicting,
+};
+
+/// The accounts that make a comparison at one point incomplete.
+final class SelectionCompleteness {
+  SelectionCompleteness.of(Map<AccountId, SelectionValue> values)
+    : gaps = Map.unmodifiable({
+        for (final entry in values.entries)
+          entry.key: ?selectionGap(entry.value),
+      });
+
+  final Map<AccountId, SelectionGap> gaps;
+
+  bool get isComplete => gaps.isEmpty;
+}
+
 sealed class _Governance {
   const _Governance();
 }

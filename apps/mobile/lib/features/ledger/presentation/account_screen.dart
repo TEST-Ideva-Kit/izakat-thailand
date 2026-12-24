@@ -321,11 +321,33 @@ class _AccountScreenState extends State<AccountScreen> {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.accountScreenTitle)),
+      bottomNavigationBar: SafeArea(
+        top: false,
+        minimum: const EdgeInsets.fromLTRB(16, 6, 16, 12),
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: SizedBox(
+              width: double.infinity,
+              child: ListenableBuilder(
+                listenable: _form,
+                builder: (context, _) => FilledButton(
+                  key: AccountFormKeys.save,
+                  onPressed: _form.saving ? null : _save,
+                  child: Text(l10n.saveAccountAction),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: _form,
           builder: (context, _) => SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 600),
@@ -381,7 +403,7 @@ class _AccountScreenState extends State<AccountScreen> {
           textInputAction: TextInputAction.next,
           onChanged: (v) => form.update((f) => f.name = v),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 10),
         SectionHeading(l10n.accountTypeLabel),
         if (_error(l10n, 'type') case final e?) ErrorLine(e),
         RadioGroup<AccountType>(
@@ -389,12 +411,14 @@ class _AccountScreenState extends State<AccountScreen> {
           onChanged: (v) {
             if (!locked) form.update((f) => f.type = v);
           },
-          child: Column(
+          child: _ChoiceRows(
             children: [
               for (final t in AccountType.values)
                 RadioListTile<AccountType>(
                   key: AccountFormKeys.type(t),
                   value: t,
+                  dense: true,
+                  minTileHeight: 48,
                   enabled: !locked,
                   contentPadding: EdgeInsets.zero,
                   title: Text(accountTypeText(l10n, t)),
@@ -421,28 +445,24 @@ class _AccountScreenState extends State<AccountScreen> {
           const SizedBox(height: 8),
           Text(l10n.investmentDetailsNote),
         ],
-        const SizedBox(height: 16),
-        SectionHeading(l10n.currencyLabel),
-        RadioGroup<String>(
-          groupValue: form.currencyCode,
-          onChanged: (v) {
-            if (!locked && v != null) form.update((f) => f.currencyCode = v);
-          },
-          child: Column(
-            children: [
-              for (final code in form.currencyCodes)
-                RadioListTile<String>(
-                  key: AccountFormKeys.currency(code),
-                  value: code,
-                  enabled: !locked,
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(code),
-                ),
-            ],
-          ),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(l10n.currencyLabel, style: text.titleMedium),
+            for (final code in form.currencyCodes)
+              ChoiceChip(
+                key: AccountFormKeys.currency(code),
+                label: Text(code),
+                selected: form.currencyCode == code,
+                onSelected: locked
+                    ? null
+                    : (_) => form.update((f) => f.currencyCode = code),
+              ),
+          ],
         ),
-        const SizedBox(height: 16),
-        SectionHeading(l10n.openingHeading),
+        const Divider(height: 12),
         DateChoiceTile(
           label: l10n.openingDateLabel,
           date: form.openingDate,
@@ -453,6 +473,8 @@ class _AccountScreenState extends State<AccountScreen> {
         ),
         SwitchListTile(
           key: AccountFormKeys.shared,
+          dense: true,
+          minTileHeight: 48,
           contentPadding: EdgeInsets.zero,
           title: Text(l10n.sharedAccountLabel),
           value: form.shared,
@@ -525,9 +547,9 @@ class _AccountScreenState extends State<AccountScreen> {
             ),
           ],
         ],
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         SectionHeading(l10n.selectionHeading),
-        Text(l10n.selectionExplanation),
+        Text(l10n.selectionExplanation, style: text.bodySmall),
         if (_error(l10n, 'mode') != null) ErrorLine(l10n.selectionRequired),
         SelectionModeChoices(
           mode: form.mode,
@@ -544,21 +566,37 @@ class _AccountScreenState extends State<AccountScreen> {
             error: _error(l10n, 'specifiedAmount'),
             onChanged: (v) => form.update((f) => f.specifiedText = v),
           ),
+        const SizedBox(height: 8),
         PrivateTextField(
           key: AccountFormKeys.rationale,
           enabled: !form.saving,
           decoration: InputDecoration(labelText: l10n.rationaleLabel),
           onChanged: (v) => form.update((f) => f.rationale = v),
         ),
-        const SizedBox(height: 24),
-        FilledButton(
-          key: AccountFormKeys.save,
-          onPressed: form.saving ? null : _save,
-          child: Text(l10n.saveAccountAction),
-        ),
       ],
     );
   }
+}
+
+/// Keep whole radio labels readable at larger text sizes.
+class _ChoiceRows extends StatelessWidget {
+  const _ChoiceRows({required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final paired =
+          box.maxWidth >= MediaQuery.textScalerOf(context).scale(324);
+      if (!paired) return Column(children: children);
+      return Wrap(
+        children: [
+          for (final child in children)
+            SizedBox(width: box.maxWidth / 2, child: child),
+        ],
+      );
+    },
+  );
 }
 
 /// The four explicit selection options; nothing is preselected.
@@ -584,12 +622,14 @@ class SelectionModeChoices extends StatelessWidget {
       onChanged: (v) {
         if (enabled && v != null) onChanged(v);
       },
-      child: Column(
+      child: _ChoiceRows(
         children: [
           for (final m in SelectionMode.values)
             RadioListTile<SelectionMode>(
               key: keyFor(m),
               value: m,
+              dense: true,
+              minTileHeight: 48,
               enabled: enabled,
               contentPadding: EdgeInsets.zero,
               title: Text(selectionModeText(l10n, m)),

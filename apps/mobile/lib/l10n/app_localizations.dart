@@ -5075,6 +5075,60 @@ abstract class AppLocalizations {
   /// **'Slip inbox'**
   String get captureInboxTitle;
 
+  /// No description provided for @slipFolderHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a folder containing bank slips. iZakat reads supported images there on this device.'**
+  String get slipFolderHelp;
+
+  /// No description provided for @slipChooseFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose slip folder'**
+  String get slipChooseFolder;
+
+  /// No description provided for @slipAutomaticSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Read slips automatically'**
+  String get slipAutomaticSetting;
+
+  /// No description provided for @slipScanNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan now'**
+  String get slipScanNow;
+
+  /// No description provided for @slipNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get slipNotNow;
+
+  /// No description provided for @slipScanPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'New slips found. Scan now?'**
+  String get slipScanPrompt;
+
+  /// No description provided for @slipReadingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading new slips ({count} remaining)'**
+  String slipReadingCount(int count);
+
+  /// No description provided for @slipScanResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{posted} posted · {pending} to review'**
+  String slipScanResult(int posted, int pending);
+
+  /// No description provided for @slipFolderUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Some images could not be read. You can still add a slip manually.'**
+  String get slipFolderUnavailable;
+
   /// No description provided for @captureViewImage.
   ///
   /// In en, this message translates to:
@@ -5225,6 +5279,36 @@ abstract class AppLocalizations {
   /// **'Possible duplicate'**
   String get captureItemPossibleDuplicate;
 
+  /// No description provided for @slipView.
+  ///
+  /// In en, this message translates to:
+  /// **'View slip'**
+  String get slipView;
+
+  /// No description provided for @slipSuggestedCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'SCB layout suggests {code} · Tap to confirm'**
+  String slipSuggestedCurrency(Object code);
+
+  /// No description provided for @slipSuggestedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested from slip'**
+  String get slipSuggestedDate;
+
+  /// No description provided for @slipToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get slipToday;
+
+  /// No description provided for @slipCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date'**
+  String get slipCalendar;
+
   /// No description provided for @captureReviewTitle.
   ///
   /// In en, this message translates to:
@@ -5252,7 +5336,7 @@ abstract class AppLocalizations {
   /// No description provided for @captureOcrRecognized.
   ///
   /// In en, this message translates to:
-  /// **'Text was read on this phone. Check every value.'**
+  /// **'Check the values read from your slip.'**
   String get captureOcrRecognized;
 
   /// No description provided for @captureOcrUnavailable.
@@ -5276,7 +5360,7 @@ abstract class AppLocalizations {
   /// No description provided for @captureFieldsHeading.
   ///
   /// In en, this message translates to:
-  /// **'Slip values'**
+  /// **'Other slip details'**
   String get captureFieldsHeading;
 
   /// No description provided for @captureFieldAmount.
@@ -5372,7 +5456,7 @@ abstract class AppLocalizations {
   /// No description provided for @captureDateHeading.
   ///
   /// In en, this message translates to:
-  /// **'Date of the payment'**
+  /// **'Payment date'**
   String get captureDateHeading;
 
   /// No description provided for @captureDateSlipReadings.
@@ -5390,25 +5474,25 @@ abstract class AppLocalizations {
   /// No description provided for @captureDirectionHeading.
   ///
   /// In en, this message translates to:
-  /// **'What does this slip record?'**
+  /// **'Transaction type'**
   String get captureDirectionHeading;
 
   /// No description provided for @captureDirectionIncome.
   ///
   /// In en, this message translates to:
-  /// **'Money received (income)'**
+  /// **'Income'**
   String get captureDirectionIncome;
 
   /// No description provided for @captureDirectionSpending.
   ///
   /// In en, this message translates to:
-  /// **'Money paid (spending)'**
+  /// **'Spending'**
   String get captureDirectionSpending;
 
   /// No description provided for @captureDirectionTransfer.
   ///
   /// In en, this message translates to:
-  /// **'Transfer between my own accounts'**
+  /// **'Own transfer'**
   String get captureDirectionTransfer;
 
   /// No description provided for @captureAccountHeading.
@@ -5462,7 +5546,7 @@ abstract class AppLocalizations {
   /// No description provided for @captureSaved.
   ///
   /// In en, this message translates to:
-  /// **'Saved. Nothing was posted.'**
+  /// **'Slip fields saved. Account, category and note are only saved when you post.'**
   String get captureSaved;
 
   /// No description provided for @captureEditRejected.
@@ -5666,13 +5750,13 @@ abstract class AppLocalizations {
   /// No description provided for @captureIssueDateRequired.
   ///
   /// In en, this message translates to:
-  /// **'Choose or type the date.'**
+  /// **'Choose the payment date.'**
   String get captureIssueDateRequired;
 
   /// No description provided for @captureIssueDateMismatch.
   ///
   /// In en, this message translates to:
-  /// **'The date doesn\'t match the slip. Choose or type it again.'**
+  /// **'The date doesn\'t match the slip. Choose the payment date again.'**
   String get captureIssueDateMismatch;
 
   /// No description provided for @capturePending.
@@ -6542,6 +6626,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Based only on records and choices entered in iZakat.'**
   String get reportsExportScope;
+
+  /// No description provided for @dailyAddRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Add record'**
+  String get dailyAddRecord;
+
+  /// No description provided for @dailyEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add record'**
+  String get dailyEntryTitle;
+
+  /// No description provided for @dailyEntrySpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending'**
+  String get dailyEntrySpending;
+
+  /// No description provided for @dailyEntryIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get dailyEntryIncome;
+
+  /// No description provided for @dailyEntryTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get dailyEntryTransfer;
+
+  /// No description provided for @dailyEntryAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get dailyEntryAmountLabel;
+
+  /// No description provided for @dailyEntryAmountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the amount on the keypad'**
+  String get dailyEntryAmountHint;
+
+  /// No description provided for @dailyEntryCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get dailyEntryCategory;
+
+  /// No description provided for @dailyEntrySuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested from your earlier record'**
+  String get dailyEntrySuggested;
+
+  /// No description provided for @dailyEntryAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'From account'**
+  String get dailyEntryAccount;
+
+  /// No description provided for @dailyEntryAccountIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'To account'**
+  String get dailyEntryAccountIncome;
+
+  /// No description provided for @dailyEntryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (shop or description)'**
+  String get dailyEntryNote;
+
+  /// No description provided for @dailyEntrySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get dailyEntrySave;
+
+  /// No description provided for @dailyEntrySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get dailyEntrySaved;
+
+  /// No description provided for @dailyEntryNeedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above zero.'**
+  String get dailyEntryNeedAmount;
+
+  /// No description provided for @dailyEntryNeedAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account.'**
+  String get dailyEntryNeedAccount;
+
+  /// No description provided for @dailyEntryNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a THB account or use Detailed entry for other currencies.'**
+  String get dailyEntryNoAccounts;
+
+  /// No description provided for @dailyEntryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved. Your entry is still here; try again.'**
+  String get dailyEntryFailed;
+
+  /// No description provided for @dailyKeyBackspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete last digit'**
+  String get dailyKeyBackspace;
+
+  /// No description provided for @dailyKeyClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear amount'**
+  String get dailyKeyClear;
+
+  /// No description provided for @dailyKeyPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Plus'**
+  String get dailyKeyPlus;
+
+  /// No description provided for @dailyKeyMinus.
+  ///
+  /// In en, this message translates to:
+  /// **'Minus'**
+  String get dailyKeyMinus;
+
+  /// No description provided for @dailyKeyTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Times'**
+  String get dailyKeyTimes;
+
+  /// No description provided for @dailyKeyDivide.
+  ///
+  /// In en, this message translates to:
+  /// **'Divided by'**
+  String get dailyKeyDivide;
+
+  /// No description provided for @dailyKeyPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Decimal point'**
+  String get dailyKeyPoint;
+
+  /// No description provided for @dailyCategoryFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get dailyCategoryFood;
+
+  /// No description provided for @dailyCategoryTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get dailyCategoryTransport;
+
+  /// No description provided for @dailyCategoryShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get dailyCategoryShopping;
+
+  /// No description provided for @dailyCategoryBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get dailyCategoryBills;
+
+  /// No description provided for @dailyCategoryHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get dailyCategoryHealth;
+
+  /// No description provided for @dailyCategoryFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get dailyCategoryFamily;
+
+  /// No description provided for @dailyCategorySadaqah.
+  ///
+  /// In en, this message translates to:
+  /// **'Sadaqah'**
+  String get dailyCategorySadaqah;
+
+  /// No description provided for @dailyCategorySalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary'**
+  String get dailyCategorySalary;
+
+  /// No description provided for @dailyCategoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get dailyCategoryOther;
+
+  /// No description provided for @dailyEntryAddTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tag'**
+  String get dailyEntryAddTag;
+
+  /// No description provided for @dailyTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag {tag}'**
+  String dailyTag(String tag);
+
+  /// No description provided for @dailyRemoveTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove tag {tag}'**
+  String dailyRemoveTag(String tag);
+
+  /// No description provided for @homeActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activity'**
+  String get homeActivity;
+
+  /// No description provided for @fullEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed entry'**
+  String get fullEntry;
+
+  /// No description provided for @homeTools.
+  ///
+  /// In en, this message translates to:
+  /// **'More tools'**
+  String get homeTools;
+
+  /// No description provided for @homeEmptyActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Your latest records will appear here.'**
+  String get homeEmptyActivity;
 }
 
 class _AppLocalizationsDelegate

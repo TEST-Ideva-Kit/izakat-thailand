@@ -33,6 +33,7 @@ final class HistoryFilter implements Canonical {
     Set<EntryType> types = const {},
     Set<String> categoryIds = const {},
     this.includeVoided = false,
+    this.newestFirst = false,
   }) : accountIds = Set.unmodifiable(accountIds),
        types = Set.unmodifiable(types),
        categoryIds = Set.unmodifiable(categoryIds);
@@ -44,6 +45,11 @@ final class HistoryFilter implements Canonical {
   final Set<String> categoryIds;
   final bool includeVoided;
 
+  /// Reverses the stable display order. Home previews use this to fetch the
+  /// newest records before applying their small page limit. History keeps its
+  /// chronological default.
+  final bool newestFirst;
+
   @override
   List<Object?> get canonicalFields => [
     from,
@@ -52,6 +58,7 @@ final class HistoryFilter implements Canonical {
     [for (final t in types) t.name]..sort(),
     [...categoryIds]..sort(),
     includeVoided,
+    newestFirst,
   ];
 
   String get fingerprint => canonicalEncode(this);
@@ -59,10 +66,27 @@ final class HistoryFilter implements Canonical {
 
 /// Opaque position in a history listing, bound to one ledger revision.
 final class HistoryCursor {
-  const HistoryCursor._(this.revision, this._afterKey, this._filter);
+  const HistoryCursor._display(
+    this.revision,
+    this._afterDisplayKey,
+    this._filter,
+  ) : _afterEffectiveDate = null,
+      _afterRecordedAtUtc = null,
+      _afterOperationId = null;
+
+  const HistoryCursor._recent(
+    this.revision,
+    this._filter, {
+    required this._afterEffectiveDate,
+    required this._afterRecordedAtUtc,
+    required this._afterOperationId,
+  }) : _afterDisplayKey = null;
 
   final LedgerRevision revision;
-  final String _afterKey;
+  final String? _afterDisplayKey;
+  final String? _afterEffectiveDate;
+  final int? _afterRecordedAtUtc;
+  final String? _afterOperationId;
   final String _filter;
 }
 
@@ -291,17 +315,41 @@ class LedgerQueries {
         );
       }
       if (cursor != null) {
-        where.add('r.display_key > ?');
-        args.add(Variable.withString(cursor._afterKey));
+        if (filter.newestFirst) {
+          where.add(
+            '(r.effective_date < ? OR (r.effective_date = ? AND '
+            '(r.recorded_at_utc < ? OR (r.recorded_at_utc = ? AND '
+            'r.operation_id < ?))))',
+          );
+          final date = cursor._afterEffectiveDate;
+          final recordedAt = cursor._afterRecordedAtUtc;
+          final operationId = cursor._afterOperationId;
+          if (date == null || recordedAt == null || operationId == null) {
+            return HistoryRevisionChanged(revision);
+          }
+          args.addAll([
+            Variable.withString(date),
+            Variable.withString(date),
+            Variable.withInt(recordedAt),
+            Variable.withInt(recordedAt),
+            Variable.withString(operationId),
+          ]);
+        } else {
+          final key = cursor._afterDisplayKey;
+          if (key == null) return HistoryRevisionChanged(revision);
+          where.add('r.display_key > ?');
+          args.add(Variable.withString(key));
+        }
       }
       args.add(Variable.withInt(pageSize + 1));
       final rows = await db
           .customSelect(
-            'SELECT r.operation_id, r.revision, r.display_key '
+            'SELECT r.operation_id, r.revision, r.display_key, '
+            'r.effective_date, r.recorded_at_utc '
             'FROM operation_revisions r JOIN operations o ON o.id = '
             'r.operation_id AND o.current_revision = r.revision '
             '${where.isEmpty ? '' : 'WHERE ${where.join(' AND ')}'} '
-            'ORDER BY r.display_key LIMIT ?',
+            'ORDER BY ${filter.newestFirst ? 'r.effective_date DESC, r.recorded_at_utc DESC, r.operation_id DESC' : 'r.display_key ASC'} LIMIT ?',
             variables: args,
             readsFrom: {db.operationRevisions, db.operations},
           )
@@ -315,11 +363,23 @@ class LedgerQueries {
         revision: revision,
         entries: entries,
         next: rows.length > pageSize
-            ? HistoryCursor._(
-                revision,
-                page.last.read<String>('display_key'),
-                fingerprint,
-              )
+            ? filter.newestFirst
+                  ? HistoryCursor._recent(
+                      revision,
+                      fingerprint,
+                      afterEffectiveDate: page.last.read<String>(
+                        'effective_date',
+                      ),
+                      afterRecordedAtUtc: page.last.read<int>(
+                        'recorded_at_utc',
+                      ),
+                      afterOperationId: page.last.read<String>('operation_id'),
+                    )
+                  : HistoryCursor._display(
+                      revision,
+                      page.last.read<String>('display_key'),
+                      fingerprint,
+                    )
             : null,
       );
     });

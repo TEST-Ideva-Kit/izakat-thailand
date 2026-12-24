@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../features/ledger/presentation/issue_text.dart';
@@ -18,9 +20,90 @@ abstract final class AppKeys {
   );
 }
 
-ThemeData _theme() => ThemeData(
-  colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF00695C)),
-);
+ThemeData _theme() {
+  const brandGreen = Color(0xFF53B175);
+  const ink = Color(0xFF1C2B24);
+  const mutedInk = Color(0xFF546158);
+  const border = Color(0xFFD9E3DB);
+  const field = Color(0xFFF0F4EF);
+  final colors = ColorScheme.fromSeed(seedColor: brandGreen).copyWith(
+    primary: const Color(0xFF235D42),
+    onPrimary: Colors.white,
+    primaryContainer: const Color(0xFFE2F3E7),
+    onPrimaryContainer: const Color(0xFF153B27),
+    inverseSurface: const Color(0xFF173B2D),
+    onInverseSurface: const Color(0xFFF3FAF4),
+    inversePrimary: const Color(0xFFB2E7BF),
+    tertiaryContainer: const Color(0xFFF6EDDA),
+    onTertiaryContainer: const Color(0xFF543D20),
+    surface: const Color(0xFFFAFCF8),
+    surfaceContainerLowest: Colors.white,
+    onSurface: ink,
+    onSurfaceVariant: mutedInk,
+    outlineVariant: border,
+  );
+  final theme = ThemeData(colorScheme: colors);
+  final type = theme.textTheme;
+  final corners = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(14),
+  );
+  const fieldBorder = OutlineInputBorder(
+    borderRadius: BorderRadius.all(Radius.circular(12)),
+  );
+  return theme.copyWith(
+    scaffoldBackgroundColor: colors.surface,
+    textTheme: type.copyWith(
+      headlineLarge: type.headlineLarge?.copyWith(
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.7,
+      ),
+      headlineSmall: type.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
+      titleLarge: type.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+      titleMedium: type.titleMedium?.copyWith(
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0,
+      ),
+      labelLarge: type.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Color(0xFFFAFCF8),
+      foregroundColor: ink,
+      surfaceTintColor: Colors.transparent,
+    ),
+    cardTheme: CardThemeData(
+      color: colors.surfaceContainerLowest,
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      shape: corners.copyWith(side: const BorderSide(color: border)),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(64, 52),
+        shape: corners,
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(64, 48),
+        shape: corners,
+      ),
+    ),
+    inputDecorationTheme: InputDecorationThemeData(
+      filled: true,
+      fillColor: field,
+      border: fieldBorder,
+      enabledBorder: fieldBorder.copyWith(
+        borderSide: BorderSide(color: colors.outline),
+      ),
+    ),
+    chipTheme: theme.chipTheme.copyWith(
+      backgroundColor: colors.surfaceContainerLowest,
+      selectedColor: colors.primaryContainer,
+      side: const BorderSide(color: border),
+    ),
+    dividerTheme: const DividerThemeData(color: border),
+  );
+}
 
 /// The app root: localization, theme, routes and the privacy cover wired to
 /// the storage lifecycle. No login, analytics, network or policy step.
@@ -33,7 +116,7 @@ class IzakatApp extends StatefulWidget {
   State<IzakatApp> createState() => _IzakatAppState();
 }
 
-class _IzakatAppState extends State<IzakatApp> {
+class _IzakatAppState extends State<IzakatApp> with WidgetsBindingObserver {
   final GlobalKey<NavigatorState> _navigator = GlobalKey<NavigatorState>();
   late final StorageViewModel _storage = StorageViewModel(_lifecycle);
   late final AppRouter _router = AppRouter(
@@ -44,6 +127,7 @@ class _IzakatAppState extends State<IzakatApp> {
     editors: widget.dependencies.editors,
     planning: widget.dependencies.planning,
     capture: widget.dependencies.capture,
+    automaticSlipImport: widget.dependencies.automaticSlipImport,
     imageSource: widget.dependencies.imageSource,
     camera: widget.dependencies.camera,
     backup: widget.dependencies.backup,
@@ -77,15 +161,39 @@ class _IzakatAppState extends State<IzakatApp> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _lifecycle.addListener(_onStorageChanged);
     _storage.start();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    widget.dependencies.automaticSlipImport?.pause();
     _lifecycle.removeListener(_onStorageChanged);
     _storage.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _resumeSlipImport();
+    } else {
+      widget.dependencies.automaticSlipImport?.pause();
+    }
+  }
+
+  void _resumeSlipImport() {
+    final scanner = widget.dependencies.automaticSlipImport;
+    final identity = _lifecycle.status.identity;
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    if (scanner != null &&
+        _sessionOpen &&
+        identity != null &&
+        (lifecycle == null || lifecycle == AppLifecycleState.resumed)) {
+      unawaited(scanner.resume(identity));
+    }
   }
 
   void _onStorageChanged() {
@@ -103,6 +211,7 @@ class _IzakatAppState extends State<IzakatApp> {
       _reopen = const [];
       _reopenFor = null;
       _openIdentity = identity;
+      _resumeSlipImport();
       if (reopen.isNotEmpty) {
         // Back to the work in progress, on its saved draft.
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -115,6 +224,7 @@ class _IzakatAppState extends State<IzakatApp> {
         });
       }
     } else {
+      widget.dependencies.automaticSlipImport?.pause();
       _reopen = widget.dependencies.editors.targets;
       _reopenFor = _openIdentity;
       // Drop every route that may hold views of the closed session.
@@ -186,9 +296,63 @@ class _IzakatAppState extends State<IzakatApp> {
               onShowRecovery: _revealRecovery,
             ),
           ),
-          child: child ?? const SizedBox.shrink(),
+          child: _withSlipStatus(context, child ?? const SizedBox.shrink()),
         ),
       ),
+    );
+  }
+
+  Widget _withSlipStatus(BuildContext context, Widget child) {
+    final scanner = widget.dependencies.automaticSlipImport;
+    if (scanner == null) return child;
+    final l10n = AppLocalizations.of(context);
+    return ListenableBuilder(
+      listenable: scanner,
+      child: child,
+      builder: (context, child) {
+        final reading = scanner.remaining > 0;
+        final prompt = !scanner.automatic && scanner.discovered > 0;
+        if (!reading && !prompt) return child!;
+        return Column(
+          children: [
+            Material(
+              color: Theme.of(context).colorScheme.secondaryContainer,
+              child: SafeArea(
+                bottom: false,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 4,
+                  ),
+                  child: reading
+                      ? Semantics(
+                          liveRegion: true,
+                          child: Text(l10n.slipReadingCount(scanner.remaining)),
+                        )
+                      : Column(
+                          children: [
+                            Text(l10n.slipScanPrompt),
+                            Wrap(
+                              children: [
+                                TextButton(
+                                  onPressed: () => scanner.scan(force: true),
+                                  child: Text(l10n.slipScanNow),
+                                ),
+                                TextButton(
+                                  onPressed: scanner.dismissPrompt,
+                                  child: Text(l10n.slipNotNow),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                ),
+              ),
+            ),
+            Expanded(child: child!),
+          ],
+        );
+      },
     );
   }
 }

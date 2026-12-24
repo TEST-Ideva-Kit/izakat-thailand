@@ -1,0 +1,314 @@
+{
+  "_meta": {
+    "description": "Expert-verified Shafi'i jurisprudence Zakat calculation test cases",
+    "madhab": "Shafi'i",
+    "nisab_reference": {
+      "gold_grams": 85,
+      "silver_grams": 595,
+      "note": "Nisab for gold is 20 mithqal (~85g); for silver 200 dirhams (~595g). Values used here are in USD at $60/g gold and $0.80/g silver for test fixture stability."
+    },
+    "rate": 0.025,
+    "hawl_days": 354,
+    "sources": [
+      "Reliance of the Traveller (Umdat al-Salik), Ahmad ibn Naqib al-Misri, Book H (Zakat)",
+      "Al-Majmu' Sharh al-Muhadhdhab, Imam al-Nawawi",
+      "Fiqh al-Zakah, Yusuf al-Qaradawi (comparative reference)"
+    ],
+    "validated_by": "PLACEHOLDER — must be reviewed by a qualified Shafi'i scholar before production use"
+  },
+  "cases": [
+    {
+      "id": "TC-001",
+      "description": "Cash only — meets Nisab, Hawl complete",
+      "category": "cash",
+      "assets": [
+        { "type": "cash", "value": 10000, "currency": "USD", "hawlDaysElapsed": 354 }
+      ],
+      "liabilities": [],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealth": 10000,
+      "expectedZakatDue": 250,
+      "expectedMeetsNisab": true,
+      "notes": "2.5% of $10,000. Nisab gold equivalent at $60/g × 85g = $5,100."
+    },
+    {
+      "id": "TC-002",
+      "description": "Cash only — below Nisab",
+      "category": "cash",
+      "assets": [
+        { "type": "cash", "value": 3000, "currency": "USD", "hawlDaysElapsed": 354 }
+      ],
+      "liabilities": [],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealth": 3000,
+      "expectedZakatDue": 0,
+      "expectedMeetsNisab": false,
+      "notes": "$3,000 < $5,100 Nisab threshold. No Zakat due."
+    },
+    {
+      "id": "TC-003",
+      "description": "Cash — Hawl not yet complete",
+      "category": "hawl",
+      "assets": [
+        { "type": "cash", "value": 10000, "currency": "USD", "hawlDaysElapsed": 200 }
+      ],
+      "liabilities": [],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealth": 10000,
+      "expectedZakatDue": 0,
+      "expectedMeetsNisab": true,
+      "expectedMeetsHawl": false,
+      "notes": "Hawl (354 lunar days) not yet elapsed. No Zakat due even though Nisab is met."
+    },
+    {
+      "id": "TC-004",
+      "description": "Gold — meets Nisab by gold standard",
+      "category": "gold",
+      "assets": [
+        { "type": "gold", "value": 90, "unit": "grams", "currency": "USD", "hawlDaysElapsed": 354, "pricePerGram": 60 }
+      ],
+      "liabilities": [],
+      "nisabGoldGrams": 85,
+      "expectedZakatableWealth": 5400,
+      "expectedZakatDue": 135,
+      "expectedMeetsNisab": true,
+      "notes": "90g gold × $60/g = $5,400. 2.5% = $135. Meets 85g Nisab."
+    },
+    {
+      "id": "TC-005",
+      "description": "Gold — below Nisab",
+      "category": "gold",
+      "assets": [
+        { "type": "gold", "value": 80, "unit": "grams", "currency": "USD", "hawlDaysElapsed": 354, "pricePerGram": 60 }
+      ],
+      "liabilities": [],
+      "nisabGoldGrams": 85,
+      "expectedZakatableWealth": 4800,
+      "expectedZakatDue": 0,
+      "expectedMeetsNisab": false,
+      "notes": "80g < 85g Nisab threshold. No Zakat due."
+    },
+    {
+      "id": "TC-006",
+      "description": "Silver — meets Nisab by silver standard",
+      "category": "silver",
+      "assets": [
+        { "type": "silver", "value": 600, "unit": "grams", "currency": "USD", "hawlDaysElapsed": 354, "pricePerGram": 0.80 }
+      ],
+      "liabilities": [],
+      "nisabSilverGrams": 595,
+      "expectedZakatableWealth": 480,
+      "expectedZakatDue": 12,
+      "expectedMeetsNisab": true,
+      "notes": "600g silver × $0.80/g = $480. Meets 595g silver Nisab. 2.5% = $12."
+    },
+    {
+      "id": "TC-007",
+      "description": "Cash with liability deduction — net above Nisab",
+      "category": "liability-deduction",
+      "assets": [
+        { "type": "cash", "value": 15000, "currency": "USD", "hawlDaysElapsed": 354 }
+      ],
+      "liabilities": [
+        { "type": "debt", "amount": 3000, "currency": "USD" }
+      ],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealth": 12000,
+      "expectedZakatDue": 300,
+      "expectedMeetsNisab": true,
+      "notes": "$15,000 - $3,000 liability = $12,000 net. 2.5% = $300."
+    },
+    {
+      "id": "TC-008",
+      "description": "Cash with liability deduction — net falls below Nisab",
+      "category": "liability-deduction",
+      "assets": [
+        { "type": "cash", "value": 8000, "currency": "USD", "hawlDaysElapsed": 354 }
+      ],
+      "liabilities": [
+        { "type": "debt", "amount": 5000, "currency": "USD" }
+      ],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealth": 3000,
+      "expectedZakatDue": 0,
+      "expectedMeetsNisab": false,
+      "notes": "$8,000 - $5,000 = $3,000 net. Below $5,100 Nisab. No Zakat."
+    },
+    {
+      "id": "TC-009",
+      "description": "Mixed assets — cash + gold",
+      "category": "mixed",
+      "assets": [
+        { "type": "cash", "value": 4000, "currency": "USD", "hawlDaysElapsed": 354 },
+        { "type": "gold", "value": 50, "unit": "grams", "currency": "USD", "hawlDaysElapsed": 354, "pricePerGram": 60 }
+      ],
+      "liabilities": [],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealth": 7000,
+      "expectedZakatDue": 175,
+      "expectedMeetsNisab": true,
+      "notes": "$4,000 cash + 50g gold × $60 = $3,000. Total $7,000 > $5,100 Nisab. 2.5% = $175."
+    },
+    {
+      "id": "TC-010",
+      "description": "Mixed assets — cash + gold + silver with liability",
+      "category": "mixed",
+      "assets": [
+        { "type": "cash", "value": 5000, "currency": "USD", "hawlDaysElapsed": 354 },
+        { "type": "gold", "value": 30, "unit": "grams", "currency": "USD", "hawlDaysElapsed": 354, "pricePerGram": 60 },
+        { "type": "silver", "value": 200, "unit": "grams", "currency": "USD", "hawlDaysElapsed": 354, "pricePerGram": 0.80 }
+      ],
+      "liabilities": [
+        { "type": "debt", "amount": 1000, "currency": "USD" }
+      ],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealth": 5960,
+      "expectedZakatDue": 149,
+      "expectedMeetsNisab": true,
+      "notes": "$5,000 + $1,800 gold + $160 silver - $1,000 = $5,960. 2.5% = $149."
+    },
+    {
+      "id": "TC-011",
+      "description": "Business assets — stocks meeting Nisab",
+      "category": "business-assets",
+      "assets": [
+        { "type": "stocks", "value": 20000, "currency": "USD", "hawlDaysElapsed": 354 }
+      ],
+      "liabilities": [],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealth": 20000,
+      "expectedZakatDue": 500,
+      "expectedMeetsNisab": true,
+      "notes": "Traded stocks are fully zakatable in Shafi'i madhab at 2.5%. $20,000 × 2.5% = $500."
+    },
+    {
+      "id": "TC-012",
+      "description": "Hawl boundary — exactly 354 days (Hawl just met)",
+      "category": "hawl",
+      "assets": [
+        { "type": "cash", "value": 10000, "currency": "USD", "hawlDaysElapsed": 354 }
+      ],
+      "liabilities": [],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealth": 10000,
+      "expectedZakatDue": 250,
+      "expectedMeetsNisab": true,
+      "expectedMeetsHawl": true,
+      "notes": "Hawl is exactly met at 354 lunar days. Zakat is due."
+    },
+    {
+      "id": "TC-013",
+      "description": "Hawl boundary — 353 days (one day short)",
+      "category": "hawl",
+      "assets": [
+        { "type": "cash", "value": 10000, "currency": "USD", "hawlDaysElapsed": 353 }
+      ],
+      "liabilities": [],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealth": 10000,
+      "expectedZakatDue": 0,
+      "expectedMeetsNisab": true,
+      "expectedMeetsHawl": false,
+      "notes": "One day short of Hawl. No Zakat due yet."
+    },
+    {
+      "id": "TC-014",
+      "description": "Multi-currency — USD and THB assets",
+      "category": "multi-currency",
+      "assets": [
+        { "type": "cash", "value": 5000, "currency": "USD", "hawlDaysElapsed": 354 },
+        { "type": "cash", "value": 100000, "currency": "THB", "hawlDaysElapsed": 354, "exchangeRateToUSD": 0.028 }
+      ],
+      "liabilities": [],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealthUSD": 7800,
+      "expectedZakatDueUSD": 195,
+      "expectedMeetsNisab": true,
+      "notes": "$5,000 + (100,000 THB × 0.028) = $5,000 + $2,800 = $7,800. 2.5% = $195."
+    },
+    {
+      "id": "TC-015",
+      "description": "Zero assets — no Zakat",
+      "category": "edge",
+      "assets": [],
+      "liabilities": [],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealth": 0,
+      "expectedZakatDue": 0,
+      "expectedMeetsNisab": false,
+      "notes": "No assets entered. No Zakat due."
+    },
+    {
+      "id": "TC-016",
+      "description": "Liability exceeds assets — no negative Zakat",
+      "category": "liability-deduction",
+      "assets": [
+        { "type": "cash", "value": 3000, "currency": "USD", "hawlDaysElapsed": 354 }
+      ],
+      "liabilities": [
+        { "type": "debt", "amount": 5000, "currency": "USD" }
+      ],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealth": 0,
+      "expectedZakatDue": 0,
+      "expectedMeetsNisab": false,
+      "notes": "Liabilities exceed assets. Zakatable wealth floored at 0. No Zakat due."
+    },
+    {
+      "id": "TC-017",
+      "description": "Gold jewellery — personal use exception (Shafi'i: zakatable)",
+      "category": "gold",
+      "assets": [
+        { "type": "gold", "value": 100, "unit": "grams", "currency": "USD", "hawlDaysElapsed": 354, "pricePerGram": 60, "isPersonalUse": true }
+      ],
+      "liabilities": [],
+      "nisabGoldGrams": 85,
+      "expectedZakatableWealth": 6000,
+      "expectedZakatDue": 150,
+      "expectedMeetsNisab": true,
+      "notes": "In Shafi'i madhab, gold jewellery used for personal adornment is still zakatable (unlike Hanafi). 100g × $60 = $6,000. 2.5% = $150."
+    },
+    {
+      "id": "TC-018",
+      "description": "Property held for investment — zakatable in Shafi'i",
+      "category": "business-assets",
+      "assets": [
+        { "type": "property", "value": 100000, "currency": "USD", "hawlDaysElapsed": 354, "heldForInvestment": true }
+      ],
+      "liabilities": [],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealth": 100000,
+      "expectedZakatDue": 2500,
+      "expectedMeetsNisab": true,
+      "notes": "Property held for investment/resale (not personal residence) is zakatable. $100,000 × 2.5% = $2,500."
+    },
+    {
+      "id": "TC-019",
+      "description": "Personal residence property — not zakatable",
+      "category": "edge",
+      "assets": [
+        { "type": "property", "value": 200000, "currency": "USD", "hawlDaysElapsed": 354, "heldForInvestment": false, "isPersonalResidence": true }
+      ],
+      "liabilities": [],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealth": 0,
+      "expectedZakatDue": 0,
+      "expectedMeetsNisab": false,
+      "notes": "Personal residence is exempt from Zakat in Shafi'i madhab. Not included in zakatable wealth."
+    },
+    {
+      "id": "TC-020",
+      "description": "Exactly at Nisab threshold — Zakat due",
+      "category": "edge",
+      "assets": [
+        { "type": "cash", "value": 5100, "currency": "USD", "hawlDaysElapsed": 354 }
+      ],
+      "liabilities": [],
+      "nisabValueUSD": 5100,
+      "expectedZakatableWealth": 5100,
+      "expectedZakatDue": 127.50,
+      "expectedMeetsNisab": true,
+      "notes": "Wealth exactly equals Nisab. Zakat is due. $5,100 × 2.5% = $127.50."
+    }
+  ]
+}

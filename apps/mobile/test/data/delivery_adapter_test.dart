@@ -306,21 +306,18 @@ void main() {
       addTearDown(h.dispose);
       var emitted = 0;
       var cancelled = false;
-      final source = StreamController<List<int>>();
-      source
-        ..onListen = () {
-          Future<void> pump() async {
-            while (!cancelled && emitted < 100) {
-              emitted++;
-              source.add(Uint8List(64));
-              await Future<void>.delayed(Duration.zero);
-            }
-            if (!cancelled) await source.close();
+      // Respect consumer backpressure so cancellation does not depend on I/O timing.
+      Stream<List<int>> source() async* {
+        try {
+          while (emitted < 100) {
+            emitted++;
+            yield Uint8List(64);
           }
-
-          unawaited(pump());
+        } finally {
+          cancelled = true;
         }
-        ..onCancel = () => cancelled = true;
+      }
+
       final key = restoreKey();
       addTearDown(key.dispose);
       final stager = RestoreStager(
@@ -328,10 +325,10 @@ void main() {
         currentSchemaVersion: 3,
         maxContainerBytes: 200,
       );
-      final result = await stager.stage(source.stream, key);
+      final result = await stager.stage(source(), key);
       expect('$result', 'StageFailed(notABackup)');
       expect(cancelled, isTrue);
-      expect(emitted, lessThan(10));
+      expect(emitted, 4, reason: 'the fourth 64-byte chunk exceeds 200 bytes');
       expect(h.listUnder('staging'), isEmpty);
     });
 

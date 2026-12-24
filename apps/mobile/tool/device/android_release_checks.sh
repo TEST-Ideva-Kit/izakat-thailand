@@ -72,12 +72,27 @@ sleep 5
 uid="$(izk_adb shell pm list packages -U "${IZK_PACKAGE}" | tr -d '\r' | awk -v pkg="package:${IZK_PACKAGE}" '$1 == pkg { sub("uid:", "", $2); print $2; exit }')"
 [[ -n "${uid}" ]] || izk_die "could not read the app uid"
 sockets=0
+socket_error=""
 for table in tcp tcp6 udp udp6; do
-  izk_adb shell cat "/proc/net/${table}" | tr -d '\r' >"${IZK_EVIDENCE}/proc_net_${table}.txt" || true
-  owned="$(awk -v uid="${uid}" 'NR > 1 && $8 == uid' "${IZK_EVIDENCE}/proc_net_${table}.txt" | wc -l | tr -d ' ')"
+  table_file="${IZK_EVIDENCE}/proc_net_${table}.txt"
+  if ! izk_adb shell cat "/proc/net/${table}" | tr -d '\r' >"${table_file}"; then
+    socket_error="could not read /proc/net/${table}"
+    break
+  fi
+  if ! owned="$(awk -v uid="${uid}" '
+    NR == 1 { if (NF < 8) exit 1; next }
+    NF < 8 { exit 1 }
+    $8 == uid { count++ }
+    END { if (NR == 0) exit 1; print count + 0 }
+  ' "${table_file}")"; then
+    socket_error="malformed /proc/net/${table}"
+    break
+  fi
   sockets=$((sockets + owned))
 done
-if [[ "${sockets}" == "0" ]]; then
+if [[ -n "${socket_error}" ]]; then
+  izk_result FAIL sockets "${socket_error}; socket gate is inconclusive"
+elif [[ "${sockets}" == "0" ]]; then
   izk_result PASS sockets "0 sockets for uid ${uid}"
 else
   izk_result FAIL sockets "${sockets} sockets for uid ${uid}"
@@ -99,4 +114,15 @@ izk_result MANUAL screenshots "inspect foreground.png (expect black) and recents
 
 izk_adb logcat -d >"${IZK_EVIDENCE}/logcat.txt"
 izk_scan_file "${IZK_EVIDENCE}/logcat.txt" logcat
-izk_log "done: $(grep -c '^FAIL' "${IZK_EVIDENCE}/results.tsv" || true) FAIL rows; see results.tsv"
+failures="$(awk '$1 == "FAIL" { count++ } END { print count + 0 }' "${IZK_EVIDENCE}/results.tsv")"
+manuals="$(awk '$1 == "MANUAL" { count++ } END { print count + 0 }' "${IZK_EVIDENCE}/results.tsv")"
+if [[ "${failures}" != "0" ]]; then
+  izk_log "failed: ${failures} FAIL rows; ${manuals} MANUAL check(s) pending; see results.tsv"
+  exit 1
+fi
+if [[ "${manuals}" != "0" ]]; then
+  izk_log "no FAIL rows; ${manuals} MANUAL check(s) pending; see results.tsv"
+  exit 2
+else
+  izk_log "passed: no FAIL or MANUAL rows; see results.tsv"
+fi

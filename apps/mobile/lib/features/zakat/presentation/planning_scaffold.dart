@@ -32,7 +32,8 @@ class ProvisionalBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
-    final text = TextStyle(color: scheme.onTertiaryContainer);
+    final text = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: scheme.onTertiaryContainer);
     return Semantics(
       container: true,
       child: MergeSemantics(
@@ -58,8 +59,9 @@ class ProvisionalBanner extends StatelessWidget {
                     children: [
                       Text(
                         l10n.zakatPlanningBannerTitle,
-                        style: text.copyWith(fontWeight: FontWeight.bold),
+                        style: text?.copyWith(fontWeight: FontWeight.w700),
                       ),
+                      const SizedBox(height: 4),
                       Text(l10n.zakatPlanningSelectedScopeLabel, style: text),
                       Text(l10n.zakatPlanningProvisionalLabel, style: text),
                       Text(

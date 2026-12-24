@@ -1,7 +1,7 @@
 /// The capture inbox service (005 T009; plan "Capture inbox design").
 ///
-/// A candidate never posts until the user confirms it. Import and
-/// recognition only write the inbox; the ledger changes only through
+/// Import and recognition only write the inbox. A user confirmation or a
+/// validated automatic import changes the ledger through
 /// [LedgerService.submit] of an ordinary 002 income, expense or transfer
 /// command with `EntrySource.slip`.
 ///
@@ -293,6 +293,7 @@ class CaptureService {
   Future<CaptureImportOutcome> importImage(
     ImageSourceResult result, {
     required CaptureSource source,
+    bool Function()? canRecognize,
   }) async {
     final ImagePicked picked;
     switch (result) {
@@ -320,7 +321,9 @@ class CaptureService {
         case CaptureImported(:final record):
           await _step(CaptureStep.imported);
           return CaptureImportCreated(
-            await _recognize(repository, record, picked.bytes),
+            canRecognize?.call() == false
+                ? record
+                : await _recognize(repository, record, picked.bytes),
           );
       }
     } on Object catch (error) {
@@ -399,6 +402,14 @@ class CaptureService {
     }
   }
 
+  Future<CaptureRecord?> pendingDiscovery(CaptureItemId id) async {
+    final record = await _repository?.load(id);
+    return record?.item.source == CaptureSource.discovery &&
+            record?.item.state == CaptureState.awaitingReview
+        ? record
+        : null;
+  }
+
   /// Sets [field] from user input; the flags are recomputed.
   Future<CaptureUpdateOutcome> editField(
     CaptureItemId id,
@@ -456,14 +467,17 @@ class CaptureService {
   /// library documentation.
   Future<CaptureConfirmOutcome> confirm(
     CaptureItemId id,
-    ConfirmationChoices choices,
-  ) async {
+    ConfirmationChoices choices, {
+    LedgerRevision? automaticAtRevision,
+    bool Function()? canPost,
+  }) async {
     final repository = _repository;
     if (repository == null) return const CaptureUnavailable();
     try {
       var record = await repository.load(id);
       if (record == null) return const CaptureUnavailable();
       if (record.item.state == CaptureState.confirming) {
+        if (automaticAtRevision != null) return const CapturePending();
         return await _submitAndSettle(repository, record);
       }
       final ConfirmedCapture confirmed;
@@ -485,10 +499,12 @@ class CaptureService {
       if (needsDuplicateDecision(record.flags)) {
         return CaptureDuplicateDecisionRequired(record);
       }
+      if (canPost?.call() == false) return const CapturePending();
       final command = LedgerCommand(
         id: CommandId(_ids.newId()),
-        expectedRevision: await _ledger.currentRevision(),
-        payload: _payload(confirmed),
+        expectedRevision:
+            automaticAtRevision ?? await _ledger.currentRevision(),
+        payload: _payload(confirmed, automatic: automaticAtRevision != null),
       );
       final next = record.item.beginConfirming(
         confirmed,
@@ -505,7 +521,7 @@ class CaptureService {
             nowUtc: _clock.nowUtc(),
           );
           await _step(CaptureStep.confirmingPersisted);
-          return await _submitAndSettle(repository, saved);
+          return await _submitAndSettle(repository, saved, canSubmit: canPost);
       }
     } on Object catch (error) {
       if (_isUnavailable(error)) return const CaptureUnavailable();
@@ -515,7 +531,9 @@ class CaptureService {
 
   /// Resubmits every `confirming` item's stored command unchanged and
   /// settles it. Run after the dataset opens, before showing the inbox.
-  Future<CaptureRecoverySummary> recoverOnLaunch() async {
+  Future<CaptureRecoverySummary> recoverOnLaunch({
+    bool Function()? canSubmit,
+  }) async {
     final repository = _repository;
     if (repository == null) {
       return const CaptureRecoverySummary(unavailable: true);
@@ -528,7 +546,11 @@ class CaptureService {
         (r) => r.item.state == CaptureState.confirming,
       );
       for (final record in confirming) {
-        switch (await _submitAndSettle(repository, record)) {
+        switch (await _submitAndSettle(
+          repository,
+          record,
+          canSubmit: canSubmit,
+        )) {
           case CapturePosted():
             posted++;
           case CaptureReturnedToReview():
@@ -558,8 +580,10 @@ class CaptureService {
 
   Future<CaptureConfirmOutcome> _submitAndSettle(
     CaptureRepository repository,
-    CaptureRecord record,
-  ) async {
+    CaptureRecord record, {
+    bool Function()? canSubmit,
+  }) async {
+    if (canSubmit?.call() == false) return const CapturePending();
     final id = record.item.pendingCommandId!;
     final command = decodePendingCommand(id, record.item.pendingCommand!);
     final CommandResult result;
@@ -628,11 +652,13 @@ class CaptureService {
 
   /// The 002 command for [c]: a date-only effective date with the slip's
   /// original date text and the reading the user confirmed.
-  CommandPayload _payload(ConfirmedCapture c) {
+  CommandPayload _payload(ConfirmedCapture c, {required bool automatic}) {
     final date = EffectiveDate.dateOnly(
       date: c.date.date,
       timeZoneId: _clock.timeZoneId,
-      source: DateEvidenceSource.userEntered,
+      source: automatic
+          ? DateEvidenceSource.template
+          : DateEvidenceSource.userEntered,
       interpretation: c.date.interpretation,
     );
     return switch (c.direction) {

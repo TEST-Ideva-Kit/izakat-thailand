@@ -88,11 +88,13 @@ class DateTextField extends StatefulWidget {
   const DateTextField({
     super.key,
     required this.state,
+    this.label,
     required this.onChanged,
     this.enabled = true,
   });
 
   final DateTextState state;
+  final String? label;
   final ValueChanged<DateTextState> onChanged;
   final bool enabled;
 
@@ -104,6 +106,15 @@ class _DateTextFieldState extends State<DateTextField> {
   late final TextEditingController _controller = TextEditingController(
     text: widget.state.text,
   );
+
+  @override
+  void didUpdateWidget(DateTextField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.state.text != widget.state.text &&
+        _controller.text != widget.state.text) {
+      _controller.text = widget.state.text;
+    }
+  }
 
   @override
   void dispose() {
@@ -126,7 +137,7 @@ class _DateTextFieldState extends State<DateTextField> {
           enabled: widget.enabled,
           keyboardType: TextInputType.datetime,
           decoration: InputDecoration(
-            labelText: l10n.dateTextLabel,
+            labelText: widget.label ?? l10n.dateTextLabel,
             helperText: l10n.dateTextHelper,
             errorText: switch (result) {
               DateInvalid(reason: DateInvalidReason.unrecognizedFormat) =>

@@ -13,6 +13,9 @@ node_modules/
 Thumbs.db
 *.swp
 *.tmp
+.next/
+coverage/
+*.tsbuildinfo
 
 # ── Secrets ───────────────────────────────────────────────────────────────
 .env
@@ -25,3 +28,6 @@ Thumbs.db
 
 .omc/
 .claude/
+
+# Workspace-local Flutter SDK installed for the mobile prototype.
+.tooling/flutter/

@@ -12,6 +12,7 @@ import '../../../core/money/currency_registry.dart';
 import '../../../core/money/money.dart';
 import '../../../core/money/rate_evidence.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../daily/presentation/recent_activity.dart';
 import '../application/ledger_service.dart';
 import '../application/ports.dart';
 import '../data/ledger_queries.dart';
@@ -263,6 +264,28 @@ class _OverviewScreenState extends State<OverviewScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final colors = Theme.of(context).colorScheme;
+
+    Widget destination(
+      Key key,
+      IconData icon,
+      String label,
+      VoidCallback onTap, {
+      String? description,
+    }) => Material(
+      type: MaterialType.transparency,
+      child: ListTile(
+        key: key,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+        minVerticalPadding: 12,
+        leading: Icon(icon, color: colors.primary),
+        title: Text(label),
+        subtitle: description == null ? null : Text(description),
+        trailing: const ExcludeSemantics(child: Icon(Icons.chevron_right)),
+        onTap: onTap,
+      ),
+    );
+
     return ListenableBuilder(
       listenable: _overview,
       builder: (context, _) {
@@ -274,19 +297,13 @@ class _OverviewScreenState extends State<OverviewScreen> {
               header: true,
               child: Text(
                 l10n.overviewTitle,
-                style: Theme.of(context).textTheme.headlineSmall,
+                style: Theme.of(context).textTheme.titleLarge,
               ),
             ),
-            // The date of the figures shown (the previous day's, marked
-            // pending, right after midnight).
-            Text(
-              l10n.overviewAsOf(
-                formatDate(
-                  context,
-                  data?.view.query.asOf ?? _overview.query.asOf,
-                ),
+            if (data == null)
+              Text(
+                l10n.overviewAsOf(formatDate(context, _overview.query.asOf)),
               ),
-            ),
             if (data != null && data.pending)
               // Announced when it appears.
               Semantics(
@@ -309,150 +326,172 @@ class _OverviewScreenState extends State<OverviewScreen> {
               )
             else ...[
               if (_overview.unavailable) ErrorLine(l10n.storageReadFailed),
-              _WealthCard(data, stale: _overview.unavailable),
-              _SelectedCard(data, stale: _overview.unavailable),
-              _AccountsCard(data),
-            ],
-            const SizedBox(height: 12),
-            if (widget.onNewEntry case final onNewEntry?) ...[
-              FilledButton.icon(
-                key: OverviewKeys.newEntry,
-                onPressed: onNewEntry,
-                icon: const Icon(Icons.add),
-                label: Text(l10n.overviewNewEntry),
+              _WealthCard(
+                data,
+                stale: _overview.unavailable,
+                onManageAccounts: widget.onManageAccounts,
               ),
-              const SizedBox(height: 8),
             ],
-            if (widget.onHistory case final onHistory?) ...[
-              OutlinedButton.icon(
-                key: OverviewKeys.history,
-                onPressed: onHistory,
-                icon: const Icon(Icons.history),
-                label: Text(l10n.overviewHistory),
+            if (data == null)
+              destination(
+                OverviewKeys.manageAccounts,
+                Icons.account_balance_wallet_outlined,
+                l10n.manageAccountsAction,
+                widget.onManageAccounts,
               ),
+            if (widget.onHistory != null || widget.onInbox != null) ...[
               const SizedBox(height: 8),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final shortcuts = [
+                    if (widget.onHistory case final onHistory?)
+                      OutlinedButton.icon(
+                        key: OverviewKeys.history,
+                        onPressed: onHistory,
+                        icon: const Icon(Icons.history),
+                        label: Text(l10n.overviewHistory),
+                      ),
+                    if (widget.onInbox case final onInbox?)
+                      OutlinedButton.icon(
+                        key: OverviewKeys.inbox,
+                        onPressed: onInbox,
+                        icon: const Icon(Icons.receipt_long_outlined),
+                        label: Text(l10n.captureInboxTitle),
+                      ),
+                  ];
+                  if (shortcuts.length == 2 &&
+                      constraints.maxWidth >= 328 &&
+                      MediaQuery.textScalerOf(context).scale(14) <= 18) {
+                    return Row(
+                      children: [
+                        Expanded(child: shortcuts.first),
+                        const SizedBox(width: 8),
+                        Expanded(child: shortcuts.last),
+                      ],
+                    );
+                  }
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 8,
+                    children: shortcuts,
+                  );
+                },
+              ),
             ],
-            if (widget.onDrafts case final onDrafts?) ...[
-              OutlinedButton.icon(
-                key: OverviewKeys.drafts,
-                onPressed: onDrafts,
-                icon: const Icon(Icons.edit_note),
-                label: Text(l10n.overviewDrafts),
+            if (data != null &&
+                widget.onHistory != null &&
+                data.accounts.isNotEmpty &&
+                !_overview.unavailable) ...[
+              const SizedBox(height: 16),
+              RecentActivity(
+                key: ValueKey((
+                  widget.service,
+                  data.ledger.revision,
+                  data.ledger.asOf,
+                )),
+                service: widget.service,
+                ledger: data.ledger,
               ),
-              const SizedBox(height: 8),
-            ],
-            if (widget.onTransfer case final onTransfer?) ...[
-              OutlinedButton.icon(
-                key: OverviewKeys.transfer,
-                onPressed: onTransfer,
-                icon: const Icon(Icons.swap_horiz),
-                label: Text(l10n.overviewTransfer),
-              ),
-              const SizedBox(height: 8),
-            ],
-            if (widget.onUntracked case final onUntracked?) ...[
-              OutlinedButton.icon(
-                key: OverviewKeys.untracked,
-                onPressed: onUntracked,
-                icon: const Icon(Icons.link),
-                label: Text(l10n.overviewUntracked),
-              ),
-              const SizedBox(height: 8),
-            ],
-            if (widget.onFx case final onFx?) ...[
-              OutlinedButton.icon(
-                key: OverviewKeys.fx,
-                onPressed: onFx,
-                icon: const Icon(Icons.currency_exchange),
-                label: Text(l10n.overviewFx),
-              ),
-              const SizedBox(height: 8),
-            ],
-            if (widget.onObservation case final onObservation?) ...[
-              OutlinedButton.icon(
-                key: OverviewKeys.observation,
-                onPressed: onObservation,
-                icon: const Icon(Icons.edit_calendar),
-                label: Text(l10n.overviewObservation),
-              ),
-              const SizedBox(height: 8),
-            ],
-            if (widget.onSale case final onSale?) ...[
-              OutlinedButton.icon(
-                key: OverviewKeys.sale,
-                onPressed: onSale,
-                icon: const Icon(Icons.sell_outlined),
-                label: Text(l10n.overviewSale),
-              ),
-              const SizedBox(height: 8),
-            ],
-            if (widget.onInbox case final onInbox?) ...[
-              OutlinedButton.icon(
-                key: OverviewKeys.inbox,
-                onPressed: onInbox,
-                icon: const Icon(Icons.receipt_long_outlined),
-                label: Text(l10n.captureInboxTitle),
-              ),
-              const SizedBox(height: 8),
-            ],
-            if (widget.onReports case final onReports?) ...[
-              OutlinedButton.icon(
-                key: OverviewKeys.reports,
-                onPressed: onReports,
-                icon: const Icon(Icons.summarize_outlined),
-                label: Text(l10n.reportsEntryAction),
-              ),
-              const SizedBox(height: 8),
-            ],
-            if (widget.onReview case final onReview?) ...[
-              OutlinedButton.icon(
-                key: OverviewKeys.review,
-                onPressed: onReview,
-                icon: const Icon(Icons.fact_check_outlined),
-                label: Text(l10n.overviewReview),
-              ),
-              const SizedBox(height: 8),
             ],
             if (widget.onZakatPlanning case final onZakatPlanning?) ...[
+              const SizedBox(height: 16),
               Card(
-                margin: EdgeInsets.zero,
-                child: ListTile(
-                  key: OverviewKeys.planning,
-                  leading: const ExcludeSemantics(
-                    child: Icon(Icons.calculate_outlined),
-                  ),
-                  title: Text(l10n.zakatPlanningEntryTitle),
-                  subtitle: Text(l10n.zakatPlanningEntrySubtitle),
-                  trailing: const ExcludeSemantics(
-                    child: Icon(Icons.chevron_right),
-                  ),
-                  onTap: onZakatPlanning,
+                clipBehavior: Clip.antiAlias,
+                child: destination(
+                  OverviewKeys.planning,
+                  Icons.calculate_outlined,
+                  l10n.zakatPlanningEntryTitle,
+                  onZakatPlanning,
+                  description: l10n.zakatPlanningEntrySubtitle,
                 ),
               ),
-              const SizedBox(height: 8),
             ],
-            FilledButton.icon(
-              key: OverviewKeys.manageAccounts,
-              onPressed: widget.onManageAccounts,
-              icon: const Icon(Icons.account_balance_wallet_outlined),
-              label: Text(l10n.manageAccountsAction),
-            ),
-            const SizedBox(height: 8),
-            OutlinedButton.icon(
-              key: OverviewKeys.groups,
-              onPressed: widget.onPortfolioGroups,
-              icon: const Icon(Icons.account_tree_outlined),
-              label: Text(l10n.portfolioGroupsAction),
-            ),
-            if (widget.onSettings case final onSettings?) ...[
-              const SizedBox(height: 8),
-              OutlinedButton.icon(
-                key: OverviewKeys.settings,
-                onPressed: onSettings,
-                icon: const Icon(Icons.settings_outlined),
-                label: Text(l10n.overviewSettings),
+            if (data != null) ...[
+              const SizedBox(height: 20),
+              _AccountsCard(data),
+              const SizedBox(height: 12),
+              _SelectedCard(data, stale: _overview.unavailable),
+            ],
+            const SizedBox(height: 20),
+            const Divider(),
+            const SizedBox(height: 4),
+            SectionHeading(l10n.homeTools),
+            if (widget.onNewEntry case final onNewEntry?)
+              destination(
+                OverviewKeys.newEntry,
+                Icons.post_add,
+                l10n.fullEntry,
+                onNewEntry,
               ),
-            ],
+            if (widget.onDrafts case final onDrafts?)
+              destination(
+                OverviewKeys.drafts,
+                Icons.edit_note,
+                l10n.overviewDrafts,
+                onDrafts,
+              ),
+            if (widget.onTransfer case final onTransfer?)
+              destination(
+                OverviewKeys.transfer,
+                Icons.swap_horiz,
+                l10n.overviewTransfer,
+                onTransfer,
+              ),
+            if (widget.onUntracked case final onUntracked?)
+              destination(
+                OverviewKeys.untracked,
+                Icons.link,
+                l10n.overviewUntracked,
+                onUntracked,
+              ),
+            if (widget.onFx case final onFx?)
+              destination(
+                OverviewKeys.fx,
+                Icons.currency_exchange,
+                l10n.overviewFx,
+                onFx,
+              ),
+            if (widget.onObservation case final onObservation?)
+              destination(
+                OverviewKeys.observation,
+                Icons.edit_calendar,
+                l10n.overviewObservation,
+                onObservation,
+              ),
+            if (widget.onSale case final onSale?)
+              destination(
+                OverviewKeys.sale,
+                Icons.sell_outlined,
+                l10n.overviewSale,
+                onSale,
+              ),
+            if (widget.onReports case final onReports?)
+              destination(
+                OverviewKeys.reports,
+                Icons.summarize_outlined,
+                l10n.reportsEntryAction,
+                onReports,
+              ),
+            if (widget.onReview case final onReview?)
+              destination(
+                OverviewKeys.review,
+                Icons.fact_check_outlined,
+                l10n.overviewReview,
+                onReview,
+              ),
+            destination(
+              OverviewKeys.groups,
+              Icons.account_tree_outlined,
+              l10n.portfolioGroupsAction,
+              widget.onPortfolioGroups,
+            ),
+            if (widget.onSettings case final onSettings?)
+              destination(
+                OverviewKeys.settings,
+                Icons.settings_outlined,
+                l10n.overviewSettings,
+                onSettings,
+              ),
           ],
         );
       },
@@ -482,9 +521,11 @@ class _Status extends StatelessWidget {
 }
 
 class _Amounts extends StatelessWidget {
-  const _Amounts(this.amounts);
+  const _Amounts(this.amounts, {this.prominent = false, this.color});
 
   final Map<String, Money> amounts;
+  final bool prominent;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -493,7 +534,16 @@ class _Amounts extends StatelessWidget {
       for (final amount in amounts.values)
         Text(
           formatMoney(context, amount),
-          style: Theme.of(context).textTheme.headlineSmall,
+          style:
+              (prominent
+                      ? Theme.of(context).textTheme.displaySmall
+                      : Theme.of(context).textTheme.headlineSmall)
+                  ?.copyWith(
+                    color: color,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: prominent ? -0.6 : null,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
         ),
     ],
   );
@@ -530,9 +580,14 @@ class _Issues extends StatelessWidget {
 }
 
 class _WealthCard extends StatelessWidget {
-  const _WealthCard(this.data, {required this.stale});
+  const _WealthCard(
+    this.data, {
+    required this.stale,
+    required this.onManageAccounts,
+  });
 
   final OverviewData data;
+  final VoidCallback onManageAccounts;
 
   /// The last read failed: the figures are kept but not confirmed.
   final bool stale;
@@ -547,50 +602,110 @@ class _WealthCard extends StatelessWidget {
     final reporting = view.reportingWealth;
     final code = view.query.reportingCurrency.code;
     final foreign = aggregate.recordedWealth.keys.any((c) => c != code);
-    return Card(
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final text = theme.textTheme;
+    return Material(
       key: OverviewKeys.wealth,
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SectionHeading(l10n.wealthHeading),
-            if (data.accounts.isEmpty)
-              Text(l10n.wealthNoAccounts)
-            else if (aggregate.recordedWealth.isEmpty)
-              Text(l10n.noAmountKnown)
-            else
-              _Amounts(aggregate.recordedWealth),
-            if (data.accounts.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              _Status(
-                complete: !stale && issues.isEmpty,
-                text: stale
-                    ? l10n.overviewFiguresNotConfirmed
-                    : issues.isEmpty
-                    ? l10n.wealthComplete
-                    : l10n.wealthIncomplete,
-              ),
-              _Issues(issues, names),
-            ],
-            if (foreign) ...[
-              const SizedBox(height: 8),
-              Text(switch (reporting) {
-                CompleteReportingTotal(:final total) => l10n.reportingTotal(
-                  code,
-                  formatMoney(context, total),
-                  formatDate(context, view.query.asOf),
+      color: colors.inverseSurface,
+      borderRadius: BorderRadius.circular(16),
+      child: IconTheme.merge(
+        data: IconThemeData(color: colors.inversePrimary),
+        child: DefaultTextStyle.merge(
+          style: TextStyle(color: colors.onInverseSurface),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: Text(
+                          l10n.wealthHeading,
+                          style: text.titleMedium?.copyWith(
+                            color: colors.onInverseSurface,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    const ExcludeSemantics(
+                      child: Icon(Icons.account_balance_wallet_outlined),
+                    ),
+                  ],
                 ),
-                IncompleteReportingTotal(:final missingCurrencies) =>
-                  l10n.reportingIncomplete(
-                    code,
-                    formatDate(context, view.query.asOf),
-                    missingCurrencies.join(', '),
+                const SizedBox(height: 6),
+                if (data.accounts.isEmpty)
+                  Text(l10n.wealthNoAccounts)
+                else if (aggregate.recordedWealth.isEmpty)
+                  Text(l10n.noAmountKnown)
+                else
+                  _Amounts(
+                    aggregate.recordedWealth,
+                    prominent: true,
+                    color: colors.onInverseSurface,
                   ),
-                null => l10n.reportingOverflow,
-              }),
-            ],
-          ],
+                const SizedBox(height: 6),
+                Text(
+                  l10n.overviewAsOf(formatDate(context, view.query.asOf)),
+                  style: text.bodySmall?.copyWith(color: colors.inversePrimary),
+                ),
+                if (data.accounts.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  _Status(
+                    complete: !stale && issues.isEmpty,
+                    text: stale
+                        ? l10n.overviewFiguresNotConfirmed
+                        : issues.isEmpty
+                        ? l10n.wealthComplete
+                        : l10n.wealthIncomplete,
+                  ),
+                  _Issues(issues, names),
+                ],
+                if (foreign) ...[
+                  const SizedBox(height: 8),
+                  Text(switch (reporting) {
+                    CompleteReportingTotal(:final total) => l10n.reportingTotal(
+                      code,
+                      formatMoney(context, total),
+                      formatDate(context, view.query.asOf),
+                    ),
+                    IncompleteReportingTotal(:final missingCurrencies) =>
+                      l10n.reportingIncomplete(
+                        code,
+                        formatDate(context, view.query.asOf),
+                        missingCurrencies.join(', '),
+                      ),
+                    null => l10n.reportingOverflow,
+                  }),
+                ],
+                const SizedBox(height: 12),
+                Divider(
+                  height: 1,
+                  color: colors.onInverseSurface.withValues(alpha: .25),
+                ),
+                const SizedBox(height: 4),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    key: OverviewKeys.manageAccounts,
+                    onPressed: onManageAccounts,
+                    style: TextButton.styleFrom(
+                      foregroundColor: colors.inversePrimary,
+                      padding: EdgeInsets.zero,
+                    ),
+                    iconAlignment: IconAlignment.end,
+                    icon: const Icon(Icons.arrow_forward, size: 18),
+                    label: Text(l10n.manageAccountsAction),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -665,28 +780,27 @@ class _AccountsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final aggregate = data.view.aggregate;
+    final theme = Theme.of(context);
     final accounts = data.accounts.values.toList()
       ..sort((a, b) => a.name.compareTo(b.name));
     if (accounts.isEmpty) return const SizedBox.shrink();
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SectionHeading(l10n.accountsHeading),
-            for (final a in accounts)
+            for (final (index, a) in accounts.indexed) ...[
+              if (index > 0) const Divider(height: 1),
               MergeSemantics(
                 key: OverviewKeys.account(a.id),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        a.name,
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
+                      Text(a.name, style: theme.textTheme.titleSmall),
                       Text(
                         balanceText(
                           context,
@@ -695,19 +809,28 @@ class _AccountsCard extends StatelessWidget {
                                 UnknownBalanceReason.noOpeningValue,
                               ),
                         ),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
                       ),
+                      const SizedBox(height: 3),
                       Text(
                         aggregate.alternativeAccounts.contains(a.id)
                             ? l10n.alternativeText
                             : aggregate.countedAccounts.contains(a.id)
                             ? l10n.countedText
                             : l10n.notCountedText,
+                        style: theme.textTheme.bodySmall,
                       ),
-                      Text(selectionValueText(context, data.selectionOf(a.id))),
+                      Text(
+                        selectionValueText(context, data.selectionOf(a.id)),
+                        style: theme.textTheme.bodySmall,
+                      ),
                     ],
                   ),
                 ),
               ),
+            ],
           ],
         ),
       ),

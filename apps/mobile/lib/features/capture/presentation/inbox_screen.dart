@@ -14,7 +14,9 @@ import '../../../core/money/currency_registry.dart';
 import '../../../core/money/money.dart';
 import '../../../core/time/effective_date.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../platform/privacy_cover.dart';
 import '../../ledger/presentation/ledger_format.dart';
+import '../application/automatic_slip_import.dart';
 import '../application/capture_service.dart';
 import '../application/ports.dart';
 import '../domain/capture_item.dart';
@@ -154,11 +156,13 @@ class InboxViewModel extends ChangeNotifier {
     required this._capture,
     required this._imageSource,
     this._camera,
+    this._canSubmit,
   });
 
   final CaptureService _capture;
   final ImageSourcePort _imageSource;
   final ImageSourcePort? _camera;
+  final bool Function()? _canSubmit;
 
   bool loading = true;
   bool busy = false;
@@ -169,9 +173,10 @@ class InboxViewModel extends ChangeNotifier {
 
   /// Settles `confirming` items once, then lists the inbox.
   Future<void> load() async {
-    if (!_recovered) {
+    if (!_recovered && _canSubmit?.call() != false) {
       _recovered = true;
-      await _capture.recoverOnLaunch();
+      final recovered = await _capture.recoverOnLaunch(canSubmit: _canSubmit);
+      _recovered = recovered.pending == 0 && !recovered.unavailable;
     }
     items = _ordered(await _capture.inbox());
     loading = false;
@@ -259,6 +264,7 @@ class InboxScreen extends StatefulWidget {
     required this.capture,
     required this.imageSource,
     this.camera,
+    this.automaticSlipImport,
     required this.onReview,
   });
 
@@ -267,6 +273,7 @@ class InboxScreen extends StatefulWidget {
 
   /// The camera; without it only the photo picker is offered.
   final ImageSourcePort? camera;
+  final AutomaticSlipImport? automaticSlipImport;
 
   /// Opens the review of one item; the inbox reloads when it returns.
   final Future<void> Function(CaptureItemId id) onReview;
@@ -280,10 +287,33 @@ class _InboxScreenState extends State<InboxScreen> {
     capture: widget.capture,
     imageSource: widget.imageSource,
     camera: widget.camera,
+    canSubmit: () {
+      final state = WidgetsBinding.instance.lifecycleState;
+      return mounted &&
+          (state == null || state == AppLifecycleState.resumed) &&
+          PrivacyCover.allowsSubmission(context);
+    },
   )..load();
+
+  bool _scanWasBusy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.automaticSlipImport?.addListener(_scanChanged);
+    _scanWasBusy = widget.automaticSlipImport?.busy ?? false;
+  }
+
+  void _scanChanged() {
+    final busy = widget.automaticSlipImport!.busy;
+    if (_scanWasBusy && !busy) _inbox.load();
+    _scanWasBusy = busy;
+    setState(() {});
+  }
 
   @override
   void dispose() {
+    widget.automaticSlipImport?.removeListener(_scanChanged);
     _inbox.dispose();
     super.dispose();
   }
@@ -371,7 +401,36 @@ class _InboxScreenState extends State<InboxScreen> {
             _ItemTile(record: record, onTap: () => _review(record.item.id)),
           const Divider(),
         ],
-        Text(l10n.captureInboxIntro),
+        if (widget.automaticSlipImport case final scanner?) ...[
+          Text(l10n.slipFolderHelp),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.slipAutomaticSetting),
+            value: scanner.automatic,
+            onChanged: PrivacyCover.allowsSubmission(context)
+                ? scanner.setAutomatic
+                : null,
+          ),
+          Wrap(
+            spacing: 8,
+            children: [
+              OutlinedButton(
+                onPressed: scanner.busy ? null : scanner.chooseFolder,
+                child: Text(l10n.slipChooseFolder),
+              ),
+              OutlinedButton(
+                onPressed: scanner.busy
+                    ? null
+                    : () => scanner.scan(force: true),
+                child: Text(l10n.slipScanNow),
+              ),
+            ],
+          ),
+          if (scanner.unavailable) Text(l10n.slipFolderUnavailable),
+          if (scanner.posted + scanner.pending > 0)
+            Text(l10n.slipScanResult(scanner.posted, scanner.pending)),
+        ] else
+          Text(l10n.captureInboxIntro),
         const SizedBox(height: 16),
         FilledButton.icon(
           key: InboxKeys.addPhoto,

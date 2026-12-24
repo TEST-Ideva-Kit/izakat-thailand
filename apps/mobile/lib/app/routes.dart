@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../core/time/effective_date.dart';
 import '../features/capture/adapters/unavailable_image_source.dart';
+import '../features/capture/application/automatic_slip_import.dart';
 import '../features/capture/application/capture_service.dart';
 import '../features/capture/application/ports.dart';
 import '../features/capture/domain/capture_item.dart';
 import '../features/capture/presentation/capture_review_screen.dart';
 import '../features/capture/presentation/inbox_screen.dart';
+import '../features/daily/presentation/quick_entry_screen.dart';
 import '../features/ledger/application/ledger_service.dart';
 import '../features/ledger/application/ports.dart';
 import '../features/ledger/data/draft_repository.dart';
@@ -71,6 +73,7 @@ abstract final class AppRoutes {
   static const groups = '/groups';
 
   /// Arguments: the draft ID to resume, or null for a new entry.
+  static const quickEntry = '/quick-entry';
   static const entry = '/entry';
   static const history = '/history';
 
@@ -151,6 +154,7 @@ final class AppRouter {
     required this.editors,
     required this.planning,
     this.capture,
+    this.automaticSlipImport,
     this.imageSource = const UnavailableImageSource(),
     this.camera = const UnavailableImageSource(),
     this.backup,
@@ -170,6 +174,7 @@ final class AppRouter {
 
   /// The slip inbox (005); its routes fall back home when not wired.
   final CaptureService? capture;
+  final AutomaticSlipImport? automaticSlipImport;
   final ImageSourcePort imageSource;
   final ImageSourcePort camera;
 
@@ -307,6 +312,7 @@ final class AppRouter {
       AppRoutes.inbox when capture != null => page(
         (context) => InboxScreen(
           capture: capture!,
+          automaticSlipImport: automaticSlipImport,
           imageSource: imageSource,
           camera: camera,
           onReview: (id) =>
@@ -378,6 +384,16 @@ final class AppRouter {
       ),
       AppRoutes.groups => page(
         (_) => AggregationEditorScreen(service: service, clock: clock),
+      ),
+      AppRoutes.quickEntry => page(
+        (context) => QuickEntryScreen(
+          onAddAccount: () =>
+              Navigator.of(context).pushNamed<void>(AppRoutes.newAccount),
+          onDetailed: () => Navigator.of(context).pushNamed(AppRoutes.entry),
+          service: service,
+          clock: clock,
+          onTransfer: () => Navigator.of(context).pushNamed(AppRoutes.transfer),
+        ),
       ),
       AppRoutes.entry => page(
         (_) => EntryScreen(
@@ -577,6 +593,8 @@ final class AppRouter {
           onRestore: restore == null
               ? null
               : () => Navigator.of(context).pushNamed(AppRoutes.restore),
+          onQuickEntry: () =>
+              Navigator.of(context).pushNamed(AppRoutes.quickEntry),
           openBuilder: (context) => OverviewScreen(
             service: service,
             clock: clock,

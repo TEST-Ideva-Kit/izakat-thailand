@@ -141,6 +141,22 @@ void main() {
       ]);
     });
 
+    test(
+      'newest-first history limits after ordering and pages backwards',
+      () async {
+        final filter = HistoryFilter(newestFirst: true);
+        final first = await queries.history(filter, pageSize: 3) as HistoryPage;
+        expect(ids(first), ['t_dca', 'e_taxi', 'e_lunch']);
+
+        final second = await queries.history(
+          filter,
+          cursor: first.next,
+          pageSize: 3,
+        ) as HistoryPage;
+        expect(ids(second), ['e_bonus', 'open_fund', 'open_cash']);
+      },
+    );
+
     test('filters by date, account, type and category', () async {
       expect(
         ids(

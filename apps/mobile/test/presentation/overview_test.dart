@@ -673,6 +673,52 @@ void main() {
       semantics.dispose();
     });
 
+    testWidgets('frequent shortcuts stack at large Thai text sizes', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final ledger = MemoryLedger();
+      final activated = <Key>[];
+      await pumpRoute(
+        tester,
+        (_) => Scaffold(
+          body: SingleChildScrollView(
+            child: OverviewScreen(
+              service: ledger.service,
+              clock: ledger.clock,
+              onManageAccounts: () {},
+              onPortfolioGroups: () {},
+              onHistory: () => activated.add(OverviewKeys.history),
+              onInbox: () => activated.add(OverviewKeys.inbox),
+            ),
+          ),
+        ),
+        locale: const Locale('th'),
+      );
+      await pumpUntil(
+        tester,
+        () => find.byKey(OverviewKeys.wealth).evaluate().isNotEmpty,
+      );
+      final history = find.byKey(OverviewKeys.history);
+      final inbox = find.byKey(OverviewKeys.inbox);
+      expect(tester.getTopLeft(history).dy, tester.getTopLeft(inbox).dy);
+
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      await tester.pumpAndSettle();
+      expect(
+        tester.getTopLeft(history).dy,
+        lessThan(tester.getTopLeft(inbox).dy),
+      );
+      expect(tester.takeException(), isNull);
+
+      await _tap(tester, history);
+      await _tap(tester, inbox);
+      expect(activated, [OverviewKeys.history, OverviewKeys.inbox]);
+    });
+
     for (final locale in const [Locale('en'), Locale('th')]) {
       for (final scale in const [2.0, 3.2]) {
         testWidgets('${locale.languageCode} at $scale: overview and groups '

@@ -29,17 +29,20 @@ class ShellScaffold extends StatelessWidget {
     required this.body,
     this.onAbout,
     this.title,
+    this.bottomBar,
   });
 
   final LanguageController language;
   final Widget body;
   final VoidCallback? onAbout;
   final String? title;
+  final Widget? bottomBar;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
+      bottomNavigationBar: bottomBar,
       appBar: AppBar(
         title: Text(title ?? l10n.appTitle),
         actions: [
@@ -94,26 +97,34 @@ class ShellScaffold extends StatelessWidget {
 
 /// The prototype and scope disclaimer shown on every shell screen.
 class PrototypeNotice extends StatelessWidget {
-  const PrototypeNotice({super.key});
+  const PrototypeNotice({super.key, this.compact = false});
+
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
-    return Card(
-      color: scheme.tertiaryContainer,
+    final text = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: scheme.onTertiaryContainer);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: scheme.tertiaryContainer.withValues(alpha: compact ? .55 : 1),
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ExcludeSemantics(
               child: Icon(
-                Icons.science_outlined,
+                Icons.info_outline,
+                size: 20,
                 color: scheme.onTertiaryContainer,
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 10),
             Expanded(
               child: MergeSemantics(
                 child: Column(
@@ -121,13 +132,12 @@ class PrototypeNotice extends StatelessWidget {
                   children: [
                     Text(
                       l10n.prototypeNotice,
-                      style: TextStyle(color: scheme.onTertiaryContainer),
+                      style: text?.copyWith(fontWeight: FontWeight.w600),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      l10n.noCalculationNotice,
-                      style: TextStyle(color: scheme.onTertiaryContainer),
-                    ),
+                    if (!compact) ...[
+                      const SizedBox(height: 4),
+                      Text(l10n.noCalculationNotice, style: text),
+                    ],
                   ],
                 ),
               ),
@@ -147,6 +157,7 @@ class StorageGate extends StatelessWidget {
     required this.language,
     required this.onAbout,
     required this.openBuilder,
+    this.onQuickEntry,
     this.onRestore,
   });
 
@@ -160,6 +171,7 @@ class StorageGate extends StatelessWidget {
 
   /// Builds the ledger home; called only while a session is open.
   final WidgetBuilder openBuilder;
+  final VoidCallback? onQuickEntry;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -189,11 +201,36 @@ class StorageGate extends StatelessWidget {
       return ShellScaffold(
         language: language,
         onAbout: onAbout,
+        bottomBar: storage.view == StorageView.open && onQuickEntry != null
+            ? SafeArea(
+                top: false,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                  child: Center(
+                    heightFactor: 1,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 560),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.icon(
+                          key: const ValueKey('home-quick-entry'),
+                          onPressed: onQuickEntry,
+                          icon: const Icon(Icons.add),
+                          label: Text(l10n.dailyAddRecord),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            : null,
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const PrototypeNotice(),
-            const SizedBox(height: 16),
+            if (storage.view != StorageView.welcome) ...[
+              PrototypeNotice(compact: storage.view == StorageView.open),
+              const SizedBox(height: 16),
+            ],
             body,
             _Notice(storage),
           ],
@@ -331,15 +368,65 @@ class _WelcomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return _StatusBody(
-      icon: Icons.account_balance_wallet_outlined,
-      title: l10n.welcomeTitle,
-      body: [l10n.appSubtitle, l10n.localStorageNotice, l10n.welcomeBody],
-      actions: [
-        FilledButton(
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: colors.inverseSurface,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ExcludeSemantics(
+                  child: Icon(
+                    Icons.account_balance_wallet_outlined,
+                    size: 34,
+                    color: colors.inversePrimary,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    l10n.welcomeTitle,
+                    style: theme.textTheme.headlineLarge?.copyWith(
+                      color: colors.onInverseSurface,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  l10n.appSubtitle,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: colors.inversePrimary,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  l10n.localStorageNotice,
+                  style: TextStyle(color: colors.onInverseSurface),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 20),
+        Text(l10n.welcomeBody),
+        const SizedBox(height: 16),
+        const PrototypeNotice(),
+        const SizedBox(height: 16),
+        FilledButton.icon(
           key: ShellKeys.primaryAction,
           onPressed: storage.createDataset,
-          child: Text(l10n.createDatasetAction),
+          icon: const Icon(Icons.arrow_forward),
+          iconAlignment: IconAlignment.end,
+          label: Text(l10n.createDatasetAction),
         ),
       ],
     );

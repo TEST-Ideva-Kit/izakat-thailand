@@ -36,7 +36,7 @@ const String genericThaiSlipTemplateId = 'GENERIC-TH-LABELS';
 const String _lead = r'''^[\s|"'“”•*]*''';
 
 /// A currency named in parentheses after an amount label, such as
-/// `Amount (THB)`. It is part of the label and does not read the currency.
+/// `Amount (THB)`. Only a matched payment amount can use this marker.
 const String _labelCurrency = r'(?:\s*\((?:บาท|THB|฿)\))?';
 
 final RegExp _feeLine = RegExp(r'ค่าธรรมเนียม|\bfees?\b', caseSensitive: false);
@@ -79,20 +79,8 @@ final RegExp _whitespace = RegExp(r'\s+');
 final RegExp _payeeDecoration = RegExp(r'^[@©®()]+\s*');
 final RegExp _letter = RegExp('[A-Za-zก-ฮ]');
 
-/// Date-shaped text, matched on digit-normalised lines.
-final RegExp _numericDate = RegExp(
-  r'(?<!\d)\d{1,2}([/.\-])\d{1,2}\1(?:\d{4}|\d{2})(?!\d)',
-);
-final RegExp _namedMonthDate = RegExp(
-  r'(?<!\d)\d{1,2}\s*(?:' + _monthAlternation() + r')\s*(?:\d{4}|\d{2})(?!\d)',
-);
-
-/// Thai month tokens, longest first, as a regular-expression alternation.
-String _monthAlternation() {
-  final tokens = thaiMonthTokens.toList()
-    ..sort((a, b) => b.length.compareTo(a.length));
-  return tokens.map(RegExp.escape).join('|');
-}
+final _standaloneBaht = RegExp(r'^(?:บาท|THB|฿)$', caseSensitive: false);
+final _labelBaht = RegExp(r'\((บาท|THB|฿)\)$', caseSensitive: false);
 
 bool _isLabelLine(String line) =>
     _feeLine.hasMatch(line) ||
@@ -111,7 +99,7 @@ final class GenericThaiSlipTemplate implements SlipTemplate {
   String get id => genericThaiSlipTemplateId;
 
   @override
-  int get version => 1;
+  int get version => 2;
 
   @override
   String get displayName => 'Thai slip (generic labels)';
@@ -132,7 +120,27 @@ final class GenericThaiSlipTemplate implements SlipTemplate {
     };
     SlipAmount? amount(String source) => parseSlipAmount(source, currency);
 
-    final amounts = _labelled(lines, _amountLabel, amount, skipFeeLines: true);
+    String? baht;
+    final amounts = _labelled(
+      lines,
+      _amountLabel,
+      amount,
+      skipFeeLines: true,
+      onAmount: (label, start, end) {
+        baht ??= _labelBaht.firstMatch(label)?.group(1);
+        final rest = lines[start]
+            .substring(label.length)
+            .replaceFirst(_separator, '')
+            .trim();
+        if (_standaloneBaht.hasMatch(rest)) baht ??= rest;
+        // A separate OCR box may be directly before or after the number.
+        for (final i in [if (end > start) end - 1, end + 1]) {
+          if (i < lines.length && _standaloneBaht.hasMatch(lines[i])) {
+            baht ??= lines[i];
+          }
+        }
+      },
+    );
     if (_agreed(amounts, (a) => a.amount.toDecimalString())
         case (final source, final value)?) {
       fields[SlipField.amount] = FieldRead(
@@ -140,13 +148,10 @@ final class GenericThaiSlipTemplate implements SlipTemplate {
         sourceText: source,
       );
       for (final (_, candidate) in amounts) {
-        if (candidate.currencyMarker case final marker?) {
-          fields[SlipField.currency] = FieldRead(
-            currency.code,
-            sourceText: marker,
-          );
-          break;
-        }
+        baht ??= candidate.currencyMarker;
+      }
+      if (baht != null && currency.code == 'THB') {
+        fields[SlipField.currency] = FieldRead(currency.code, sourceText: baht);
       }
     }
 
@@ -185,6 +190,7 @@ List<(String, T)> _labelled<T extends Object>(
   RegExp label,
   T? Function(String source) read, {
   bool skipFeeLines = false,
+  void Function(String label, int start, int end)? onAmount,
 }) {
   final found = <(String, T)>[];
   for (var i = 0; i < lines.length; i++) {
@@ -193,15 +199,20 @@ List<(String, T)> _labelled<T extends Object>(
     final match = label.firstMatch(line);
     if (match == null) continue;
     final rest = line.substring(match.end).replaceFirst(_separator, '').trim();
-    if (rest.isNotEmpty) {
+    final markerOnly = onAmount != null && _standaloneBaht.hasMatch(rest);
+    if (rest.isNotEmpty && !markerOnly) {
       // A value after the label is the only candidate for this label.
-      if (read(rest) case final value?) found.add((rest, value));
+      if (read(rest) case final value?) {
+        found.add((rest, value));
+        onAmount?.call(match[0]!, i, i);
+      }
       continue;
     }
     for (var j = i + 1; j < lines.length && j <= i + 2; j++) {
       if (_isLabelLine(lines[j])) break;
       if (read(lines[j]) case final value?) {
         found.add((lines[j], value));
+        onAmount?.call(match[0]!, i, j);
         break;
       }
     }
@@ -218,7 +229,9 @@ List<(String, T)> _labelled<T extends Object>(
 
 String? _reference(String source) {
   final value = source.replaceAll(_whitespace, '');
-  return _referenceValue.hasMatch(value) && _digit.hasMatch(value)
+  return _referenceValue.hasMatch(value) &&
+          _digit.hasMatch(value) &&
+          !value.endsWith('-')
       ? value
       : null;
 }
@@ -234,20 +247,17 @@ String? _payee(String source) {
 /// offers the same readings, `notRead` when none does or they disagree.
 SlipFieldValue? _date(List<String> lines) {
   final readings = <(String, List<String>)>[];
-  for (final line in lines) {
-    final digits = normalizeThaiDigits(line);
-    for (final pattern in [_numericDate, _namedMonthDate]) {
-      for (final match in pattern.allMatches(digits)) {
-        // Digit normalisation keeps every index, so the source is verbatim.
-        final source = line.substring(match.start, match.end);
-        final candidates = switch (parseSlipDate(source)) {
-          DateRequiresConfirmation(:final candidates) => candidates,
-          DateResolved(:final candidate) => [candidate],
-          DateInvalid() => const <DateCandidate>[],
-        };
-        if (candidates.isEmpty) continue;
-        readings.add((source, [for (final c in candidates) c.date.toIso()]));
-      }
+  // Keep line breaks as whitespace only inside a structured date. Block
+  // references and labelled money rows so they cannot supply a day or year.
+  final text = lines.map((line) => _isLabelLine(line) ? '|' : line).join('\n');
+  for (final source in slipDateFragments(text)) {
+    final candidates = switch (parseSlipDate(source)) {
+      DateRequiresConfirmation(:final candidates) => candidates,
+      DateResolved(:final candidate) => [candidate],
+      DateInvalid() => const <DateCandidate>[],
+    };
+    if (candidates.isNotEmpty) {
+      readings.add((source, [for (final c in candidates) c.date.toIso()]));
     }
   }
   final agreed = _agreed(readings, (r) => r.join(','));

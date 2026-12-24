@@ -131,6 +131,31 @@ void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   WidgetController.hitTestWarningShouldBeFatal = true;
 
+  testWidgets('Office handoff 60 interaction', (tester) async {
+    final ledger = MemoryLedger();
+    final a = _Accounts();
+    await a.seed(tester, ledger);
+    await _openTransfer(tester, ledger);
+    final action = find.text('How transfers count');
+    expect(action, findsOneWidget);
+    expect(
+      find.text(
+        'Moving money between your own accounts keeps your combined balance the same and is not counted as spending.',
+      ),
+      findsNothing,
+    );
+    await tester.ensureVisible(action);
+    await tester.pump();
+    await tester.tap(action);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(
+      find.text(
+        'Moving money between your own accounts keeps your combined balance the same and is not counted as spending.',
+      ),
+      findsOneWidget,
+    );
+  });
   group('transfer', () {
     testWidgets('a DCA transfer with a fee moves principal once, previews '
         'both sides, and only the fee is an expense', (tester) async {

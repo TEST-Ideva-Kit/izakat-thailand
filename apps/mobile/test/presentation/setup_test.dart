@@ -173,6 +173,49 @@ void main() {
   });
 
   group('new account', () {
+    for (final locale in const [Locale('en'), Locale('th')]) {
+      testWidgets(
+        'account fields fit, choices pair up and Save stays fixed in ${locale.languageCode}',
+        (tester) async {
+          tester.view.physicalSize = const Size(390, 844);
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.reset);
+          final ledger = MemoryLedger();
+          await _openAccountForm(tester, ledger, locale: locale);
+          for (final key in [
+            AccountFormKeys.name,
+            ...AccountType.values.map(AccountFormKeys.type),
+            AccountFormKeys.currency('THB'),
+            AccountFormKeys.owned,
+
+            AccountFormKeys.save,
+          ]) {
+            expect(
+              find.byKey(key).hitTestable(),
+              findsOneWidget,
+              reason: key.toString(),
+            );
+          }
+          double top(Key k) => tester.getTopLeft(find.byKey(k)).dy;
+          expect(
+            top(AccountFormKeys.type(AccountType.cash)),
+            top(AccountFormKeys.type(AccountType.bank)),
+          );
+          expect(
+            top(AccountFormKeys.mode(SelectionMode.full)),
+            top(AccountFormKeys.mode(SelectionMode.specified)),
+          );
+          final saveY = top(AccountFormKeys.save);
+          await tester.ensureVisible(find.byKey(AccountFormKeys.rationale));
+          await tester.pumpAndSettle();
+          expect(top(AccountFormKeys.save), saveY);
+          expect(
+            find.byKey(AccountFormKeys.save).hitTestable(),
+            findsOneWidget,
+          );
+        },
+      );
+    }
     testWidgets('offers exactly the supported personal account types', (
       tester,
     ) async {

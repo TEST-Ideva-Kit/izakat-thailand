@@ -3,10 +3,8 @@
 /// Every field shows its provenance state in words with an icon: read,
 /// not read, several readings, entered or corrected by the user. A field
 /// that was not read is never shown as a value or zero. Posting needs the
-/// user's explicit direction, account (or transfer endpoints) and date:
-/// none is preselected or derived from the amount. The slip's date readings
-/// are offered for an explicit choice, and a typed date goes through the 002
-/// date-confirmation flow (Buddhist Era years accepted). An open
+/// user's direction, account and confirmation of the displayed date.
+/// A calendar suggestion never resolves ambiguous day/month order. An open
 /// probable-duplicate flag blocks posting until the user decides it.
 /// Dismissing keeps the slip (and its fingerprint); deleting removes it.
 /// Nothing here logs slip text or amounts.
@@ -20,6 +18,7 @@ import '../../../core/money/money.dart';
 import '../../../core/time/effective_date.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../platform/privacy_cover.dart';
+import '../../daily/presentation/category_style.dart';
 import '../../ledger/application/ledger_service.dart';
 import '../../ledger/application/ports.dart';
 import '../../ledger/data/draft_repository.dart';
@@ -33,10 +32,35 @@ import '../domain/capture_item.dart';
 import '../domain/duplicates.dart';
 import '../domain/slip_fields.dart';
 import '../domain/slip_parsing.dart';
+import '../domain/slip_templates.dart';
 import 'inbox_screen.dart';
+
+/// Convert the year before validating the day (e.g. 29 February 2567 BE).
+/// Material keeps the user's locale-specific order and validates the result.
+class PaymentCalendar extends GregorianCalendarDelegate {
+  const PaymentCalendar(this.currentYear);
+  final int currentYear;
+
+  @override
+  DateTime? parseCompactDate(
+    String? inputString,
+    MaterialLocalizations localizations,
+  ) {
+    if (inputString == null) return null;
+    final input = normalizeThaiDigits(inputString.trim());
+    final normalized = input.replaceFirstMapped(
+      RegExp(r'\b([0-9]{2}|[0-9]{4})$'),
+      (match) => paymentYear(match[1]!, currentYear).toString(),
+    );
+    return super.parseCompactDate(normalized, localizations);
+  }
+}
 
 /// Keys for tests and accessibility checks (non-financial).
 abstract final class CaptureReviewKeys {
+  static const today = ValueKey<String>('slip-today');
+  static const calendar = ValueKey<String>('slip-calendar');
+  static const currencyMenu = ValueKey<String>('slip-currency-menu');
   static const confirm = ValueKey<String>('capture-confirm');
   static const save = ValueKey<String>('capture-save');
   static const dismiss = ValueKey<String>('capture-dismiss');
@@ -138,13 +162,13 @@ class CaptureReviewViewModel extends ChangeNotifier {
   List<Account> accounts = const [];
   List<CategoryLabel> categories = const [];
 
-  // The user's explicit choices; nothing is preselected.
+  // Direction and accounts always require explicit choices.
   CaptureDirection? direction;
   AccountId? accountId;
   AccountId? fromAccountId;
   AccountId? toAccountId;
   DateCandidate? slipDate;
-  DateTextState typedDate = const DateTextState();
+  DateCandidate? pickedDate;
   String? categoryId;
   String note = '';
 
@@ -191,12 +215,14 @@ class CaptureReviewViewModel extends ChangeNotifier {
   void _setRecord(CaptureRecord next) {
     record = next;
     seed++;
-    final chosen = slipDate;
-    if (chosen != null && !slipDates.contains(chosen)) slipDate = null;
+    final options = slipDates;
+    if (!options.contains(slipDate)) slipDate = options.singleOrNull;
   }
 
-  /// The slip's own date readings offered for an explicit choice.
-  List<DateCandidate> get slipDates {
+  List<DateCandidate> get slipDates =>
+      paymentDateOptions(_readings, _clock.today());
+
+  List<DateCandidate> get _readings {
     final field = item?.fields[SlipField.date];
     if (field == null) return const [];
     final allowed = switch (field) {
@@ -239,11 +265,22 @@ class CaptureReviewViewModel extends ChangeNotifier {
     ];
   }
 
-  /// The date that will be confirmed: a typed date replaces the slip's.
-  DateCandidate? get confirmedDate =>
-      typedDate.isEmpty ? slipDate : typedDate.confirmed;
+  DateCandidate? get confirmedDate => pickedDate ?? slipDate;
 
-  void edit(SlipField field, String text) => _edits[field] = text;
+  void edit(SlipField field, String text) {
+    _edits[field] = text;
+    if (issues.isNotEmpty ||
+        message == CaptureReviewMessage.saved ||
+        field == SlipField.currency) {
+      _clearFeedback();
+      _notify();
+    }
+  }
+
+  void _clearFeedback() {
+    issues = const [];
+    if (message == CaptureReviewMessage.saved) message = null;
+  }
 
   void choose({
     CaptureDirection? direction,
@@ -251,18 +288,22 @@ class CaptureReviewViewModel extends ChangeNotifier {
     AccountId? fromAccountId,
     AccountId? toAccountId,
     DateCandidate? slipDate,
-    DateTextState? typedDate,
+    DateCandidate? pickedDate,
     String? categoryId,
     bool clearCategory = false,
     String? note,
   }) {
     if (!editable || busy) return;
+    _clearFeedback();
     if (direction != null) this.direction = direction;
     if (accountId != null) this.accountId = accountId;
     if (fromAccountId != null) this.fromAccountId = fromAccountId;
     if (toAccountId != null) this.toAccountId = toAccountId;
-    if (slipDate != null) this.slipDate = slipDate;
-    if (typedDate != null) this.typedDate = typedDate;
+    if (slipDate != null) {
+      this.slipDate = slipDate;
+      this.pickedDate = null;
+    }
+    if (pickedDate != null) this.pickedDate = pickedDate;
     if (categoryId != null) this.categoryId = categoryId;
     if (clearCategory) this.categoryId = null;
     if (note != null) this.note = note;
@@ -278,13 +319,6 @@ class CaptureReviewViewModel extends ChangeNotifier {
   Future<void> confirm() => _run(() async {
     if (!await _flushEdits()) return;
     final date = confirmedDate;
-    if (!typedDate.isEmpty && date != null) {
-      final iso = date.date.toIso();
-      if (item!.fields[SlipField.date]!.value != iso &&
-          !await _apply(SlipField.date, iso)) {
-        return;
-      }
-    }
     final transfer = direction == CaptureDirection.ownTransfer;
     final trimmed = note.trim();
     final outcome = await _capture.confirm(
@@ -353,6 +387,14 @@ class CaptureReviewViewModel extends ChangeNotifier {
 
   /// Saves every changed typed value; false if one was refused.
   Future<bool> _flushEdits() async {
+    // Never post the original OCR amount or currency after the user erased it.
+    issues = [
+      if (_edits[SlipField.amount]?.trim().isEmpty == true)
+        ConfirmationIssue.amountRequired,
+      if (_edits[SlipField.currency]?.trim().isEmpty == true)
+        ConfirmationIssue.currencyRequired,
+    ];
+    if (issues.isNotEmpty) return false;
     for (final field in _textFields) {
       final text = _edits[field]?.trim();
       if (text == null || text.isEmpty) continue;
@@ -363,6 +405,12 @@ class CaptureReviewViewModel extends ChangeNotifier {
       }
       if (!await _apply(field, value)) return false;
       _edits.remove(field);
+    }
+    if (pickedDate case final date?) {
+      final iso = date.date.toIso();
+      if (item!.fields[SlipField.date]!.value != iso) {
+        return _apply(SlipField.date, iso);
+      }
     }
     return true;
   }
@@ -593,7 +641,34 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.captureReviewTitle)),
+      appBar: AppBar(
+        title: Text(l10n.captureReviewTitle),
+        actions: [
+          ListenableBuilder(
+            listenable: _review,
+            builder: (context, _) {
+              if (_review.item?.attachmentId == null) {
+                return const SizedBox.shrink();
+              }
+              if (MediaQuery.sizeOf(context).width >=
+                  MediaQuery.textScalerOf(context).scale(350)) {
+                return TextButton.icon(
+                  key: CaptureReviewKeys.viewSlip,
+                  icon: const Icon(Icons.receipt_long_outlined),
+                  label: Text(l10n.slipView),
+                  onPressed: _review.busy ? null : _viewSlip,
+                );
+              }
+              return IconButton(
+                key: CaptureReviewKeys.viewSlip,
+                tooltip: l10n.captureViewImage,
+                onPressed: _review.busy ? null : _viewSlip,
+                icon: const Icon(Icons.receipt_long_outlined),
+              );
+            },
+          ),
+        ],
+      ),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: _review,
@@ -602,6 +677,8 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
               Expanded(
                 child: SingleChildScrollView(
                   controller: _scroll,
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
                   padding: const EdgeInsets.all(16),
                   child: Center(
                     child: ConstrainedBox(
@@ -682,18 +759,19 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _StatusLine(
-          icon: captureStateIcon(item.state),
-          text: captureStateText(l10n, item.state),
-          bold: true,
-        ),
-        const SizedBox(height: 8),
-        Text(_ocrText(l10n, item)),
-        if (item.state == CaptureState.posted) ..._posted(l10n, item),
-        if (review.editable) ...[
-          const SizedBox(height: 8),
-          Text(l10n.captureReviewIntro),
+        if (!review.editable) ...[
+          _StatusLine(
+            icon: captureStateIcon(item.state),
+            text: captureStateText(l10n, item.state),
+            bold: true,
+          ),
+          if (item.state == CaptureState.posted) ..._posted(l10n, item),
         ],
+        if (item.attachmentId != null || !review.editable)
+          Text(
+            _ocrText(l10n, item),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         if (problems.isNotEmpty) ...[
           const SizedBox(height: 12),
           FeedbackList(problems),
@@ -702,24 +780,44 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
           const SizedBox(height: 12),
           _duplicates(context, l10n, review.record!.flags),
         ],
-        if (item.attachmentId != null) ...[
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            key: CaptureReviewKeys.viewSlip,
-            onPressed: review.busy ? null : _viewSlip,
-            icon: const Icon(Icons.receipt_long_outlined),
-            label: Text(l10n.captureViewImage),
-          ),
-        ],
-        const SizedBox(height: 16),
-        for (final field in [SlipField.amount, SlipField.currency])
-          _fieldInput(context, l10n, item, field, editable),
+        const SizedBox(height: 12),
+        LayoutBuilder(
+          builder: (context, box) {
+            final amount = _fieldInput(
+              context,
+              l10n,
+              item,
+              SlipField.amount,
+              editable,
+            );
+            final currency = _fieldInput(
+              context,
+              l10n,
+              item,
+              SlipField.currency,
+              editable,
+            );
+            if (box.maxWidth < MediaQuery.textScalerOf(context).scale(320)) {
+              return Column(children: [amount, currency]);
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(flex: 3, child: amount),
+                const SizedBox(width: 12),
+                Expanded(flex: 2, child: currency),
+              ],
+            );
+          },
+        ),
         if (review.editable) ..._choices(context, l10n, editable),
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         SectionHeading(l10n.captureDateHeading),
-        _FieldStateRow(item: item, field: SlipField.date),
-        if (review.editable) ..._dateChoice(context, l10n, editable),
-        const SizedBox(height: 16),
+        if (review.editable)
+          ..._dateChoice(context, l10n, editable)
+        else
+          _FieldStateRow(item: item, field: SlipField.date),
+        const SizedBox(height: 12),
         if (review.editable) _categoryAndNote(l10n, editable),
         ExpansionTile(
           key: CaptureReviewKeys.slipDetails,
@@ -795,13 +893,15 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
   ) {
     final value = item.fields[field]!;
     final label = captureFieldLabel(l10n, field);
+    final hint = editable && field == SlipField.currency && item.ocrText != null
+        ? suggestedSlipCurrency(OcrText.fromText(item.ocrText!), item.fields)
+        : null;
     final amount = field == SlipField.amount || field == SlipField.fee;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _FieldStateRow(item: item, field: field),
           PrivateTextField(
             key: CaptureReviewKeys.field(field),
             controller: _fields[field],
@@ -817,11 +917,48 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
               hintText: value is FieldNotRead
                   ? l10n.captureFieldNotReadHint
                   : null,
-              helperText: field == SlipField.currency
-                  ? l10n.captureFieldCurrencyHelper
+              suffixIcon: field == SlipField.currency && editable
+                  ? PopupMenuButton<String>(
+                      key: CaptureReviewKeys.currencyMenu,
+                      tooltip: l10n.captureFieldCurrencyHelper,
+                      icon: const Icon(Icons.expand_more),
+                      onSelected: (code) {
+                        _fields[field]!.text = code;
+                        _review.edit(field, code);
+                        FocusScope.of(context).unfocus();
+                      },
+                      itemBuilder: (_) => [
+                        for (final code in widget.service.currencies.codes)
+                          PopupMenuItem(value: code, child: Text(code)),
+                      ],
+                    )
                   : null,
             ),
             onChanged: (text) => _review.edit(field, text),
+          ),
+          const SizedBox(height: 4),
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _fields[field]!,
+            builder: (context, input, _) {
+              if (input.text.isEmpty && hint != null) {
+                return Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: ActionChip(
+                    label: Text(l10n.slipSuggestedCurrency(hint)),
+                    onPressed: () {
+                      _fields[field]!.text = hint;
+                      _review.edit(field, hint);
+                      FocusScope.of(context).unfocus();
+                    },
+                  ),
+                );
+              }
+              return _FieldStateRow(
+                item: item,
+                field: field,
+                editedText: input.text.trim(),
+              );
+            },
           ),
         ],
       ),
@@ -835,15 +972,22 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
   ) {
     final review = _review;
     final offered = review.slipDates;
-    final typing = !review.typedDate.isEmpty;
+    final selected = review.confirmedDate;
     return [
-      if (offered.isNotEmpty) ...[
-        Text(l10n.captureDateSlipReadings),
-        if (review.slipDate == null && !typing) ErrorLine(l10n.dateNeedsChoice),
+      if (offered.length > 1 && review.pickedDate == null) ...[
+        if (selected == null &&
+            !review.issues.contains(ConfirmationIssue.dateRequired))
+          Text(
+            l10n.dateNeedsChoice,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         RadioGroup<DateCandidate>(
-          groupValue: typing ? null : review.slipDate,
+          groupValue: review.slipDate,
           onChanged: (c) {
-            if (editable && c != null) review.choose(slipDate: c);
+            if (editable && c != null) {
+              FocusScope.of(context).unfocus();
+              review.choose(slipDate: c);
+            }
           },
           child: Column(
             children: [
@@ -851,7 +995,8 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
                 RadioListTile<DateCandidate>(
                   key: CaptureReviewKeys.slipDate(c),
                   value: c,
-                  enabled: editable && !typing,
+                  enabled: editable,
+                  dense: true,
                   contentPadding: EdgeInsets.zero,
                   title: Text(formatDate(context, c.date)),
                   subtitle: Text(
@@ -865,14 +1010,72 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
           ),
         ),
       ],
-      const SizedBox(height: 8),
-      Text(l10n.captureDateOtherHint),
-      DateTextField(
-        state: review.typedDate,
-        enabled: editable,
-        onChanged: (s) => review.choose(typedDate: s),
+      Wrap(
+        spacing: 12,
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          if (selected != null &&
+              (offered.length <= 1 || review.pickedDate != null))
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  formatDate(context, selected.date),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                _FieldStateRow(
+                  item: review.item!,
+                  field: SlipField.date,
+                  editedText: review.pickedDate?.date.toIso(),
+                  suggested: review.pickedDate == null,
+                ),
+              ],
+            ),
+          if (offered.isEmpty && selected == null)
+            ActionChip(
+              key: CaptureReviewKeys.today,
+              label: Text(l10n.slipToday),
+              onPressed: editable
+                  ? () => _selectDate(widget.clock.today())
+                  : null,
+            ),
+          ActionChip(
+            key: CaptureReviewKeys.calendar,
+            avatar: const Icon(Icons.calendar_today_outlined, size: 17),
+            label: Text(l10n.slipCalendar),
+            onPressed: editable ? _pickDate : null,
+          ),
+        ],
       ),
+      if (offered.isEmpty && selected == null)
+        _FieldStateRow(item: review.item!, field: SlipField.date),
     ];
+  }
+
+  void _selectDate(CalendarDate date) {
+    FocusScope.of(context).unfocus();
+    _review.choose(pickedDate: DateTextState.read(date.toIso()).confirmed);
+  }
+
+  Future<void> _pickDate() async {
+    FocusScope.of(context).unfocus();
+    final today = widget.clock.today();
+    final last = DateTime(today.year, today.month, today.day);
+    final first = DateTime(today.year - 100);
+    final date = _review.confirmedDate?.date ?? today;
+    final shown = DateTime(date.year, date.month, date.day);
+    final picked = await showDatePicker(
+      context: context,
+      currentDate: last,
+      calendarDelegate: PaymentCalendar(today.year),
+      firstDate: first,
+      lastDate: last,
+      initialDate: shown.isBefore(first) || shown.isAfter(last) ? last : shown,
+    );
+    if (mounted && picked != null) {
+      _selectDate(CalendarDate(picked.year, picked.month, picked.day));
+    }
   }
 
   List<Widget> _choices(
@@ -882,66 +1085,66 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
   ) {
     final review = _review;
     final direction = review.direction;
+    final currency = _fields[SlipField.currency]!.text.trim().toUpperCase();
+    final sameCurrency = review.accounts.every(
+      (a) => a.currency.code == currency,
+    );
     Widget accounts({
       required AccountId? selected,
       required ValueKey<String> Function(AccountId id) key,
       required void Function(AccountId id) onChosen,
-    }) => RadioGroup<AccountId>(
-      groupValue: selected,
-      onChanged: (id) {
-        if (editable && id != null) onChosen(id);
-      },
-      child: Column(
-        children: [
-          for (final a in review.accounts)
-            RadioListTile<AccountId>(
-              key: key(a.id),
-              value: a.id,
-              enabled: editable,
-              contentPadding: EdgeInsets.zero,
-              title: Text(a.name),
-              subtitle: Text(
-                [accountTypeText(l10n, a.type), a.currency.code].join(' · '),
-              ),
+    }) => Wrap(
+      spacing: 8,
+      children: [
+        for (final a in review.accounts)
+          ChoiceChip(
+            key: key(a.id),
+            selected: selected == a.id,
+            label: Text(
+              sameCurrency ? a.name : [a.name, a.currency.code].join(' · '),
             ),
-        ],
-      ),
+            tooltip: accountTypeText(l10n, a.type),
+            onSelected: editable ? (_) => onChosen(a.id) : null,
+          ),
+      ],
     );
     return [
-      const SizedBox(height: 16),
+      const SizedBox(height: 4),
       SectionHeading(l10n.captureDirectionHeading),
-      RadioGroup<CaptureDirection>(
-        groupValue: direction,
-        onChanged: (d) {
-          if (editable && d != null) review.choose(direction: d);
-        },
-        child: Column(
-          children: [
-            for (final (d, text) in [
-              (CaptureDirection.spending, l10n.captureDirectionSpending),
-              (CaptureDirection.income, l10n.captureDirectionIncome),
-              (CaptureDirection.ownTransfer, l10n.captureDirectionTransfer),
-            ])
-              RadioListTile<CaptureDirection>(
-                key: CaptureReviewKeys.direction(d),
-                value: d,
-                enabled: editable,
-                contentPadding: EdgeInsets.zero,
-                title: Text(text),
-              ),
-          ],
-        ),
+      Wrap(
+        spacing: 8,
+        children: [
+          for (final (d, label) in [
+            (CaptureDirection.spending, l10n.captureDirectionSpending),
+            (CaptureDirection.income, l10n.captureDirectionIncome),
+            (CaptureDirection.ownTransfer, l10n.captureDirectionTransfer),
+          ])
+            ChoiceChip(
+              key: CaptureReviewKeys.direction(d),
+              labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              label: Text(label),
+              selected: direction == d,
+              onSelected: editable
+                  ? (_) {
+                      FocusScope.of(context).unfocus();
+                      review.choose(direction: d);
+                    }
+                  : null,
+            ),
+        ],
       ),
       if (direction != null && review.accounts.isEmpty)
         Text(l10n.captureNoAccounts),
       if (direction == CaptureDirection.ownTransfer) ...[
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         SectionHeading(l10n.captureFromAccountHeading),
         accounts(
           selected: review.fromAccountId,
           key: CaptureReviewKeys.fromAccount,
           onChosen: (id) => review.choose(fromAccountId: id),
         ),
+        const SizedBox(height: 12),
         SectionHeading(l10n.captureToAccountHeading),
         accounts(
           selected: review.toAccountId,
@@ -949,7 +1152,7 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
           onChosen: (id) => review.choose(toAccountId: id),
         ),
       ] else if (direction != null) ...[
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         SectionHeading(l10n.captureAccountHeading),
         accounts(
           selected: review.accountId,
@@ -965,36 +1168,51 @@ class _CaptureReviewScreenState extends State<CaptureReviewScreen> {
     return ExpansionTile(
       key: CaptureReviewKeys.categoryDetails,
       tilePadding: EdgeInsets.zero,
-      title: Text(l10n.captureExtraDetails),
+      title: Text(
+        review.direction == CaptureDirection.ownTransfer
+            ? l10n.captureNoteLabel
+            : l10n.captureExtraDetails,
+      ),
+      subtitle:
+          review.direction != CaptureDirection.ownTransfer &&
+              review.categoryId != null
+          ? Text(
+              categoryName(
+                l10n,
+                review.categories.firstWhere((c) => c.id == review.categoryId),
+              ),
+            )
+          : null,
       children: [
         if (review.direction != CaptureDirection.ownTransfer &&
             review.categories.isNotEmpty) ...[
           SectionHeading(l10n.captureCategoryHeading),
-          RadioGroup<String?>(
-            groupValue: review.categoryId,
-            onChanged: (id) => id == null
-                ? review.choose(clearCategory: true)
-                : review.choose(categoryId: id),
-            child: Column(
-              children: [
-                RadioListTile<String?>(
-                  key: CaptureReviewKeys.noCategory,
-                  value: null,
-                  enabled: editable,
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(l10n.entryNoCategory),
+          Wrap(
+            spacing: 8,
+            children: [
+              ChoiceChip(
+                key: CaptureReviewKeys.noCategory,
+                selected: review.categoryId == null,
+                label: Text(l10n.entryNoCategory),
+                onSelected: editable
+                    ? (_) => review.choose(clearCategory: true)
+                    : null,
+              ),
+              for (final c in review.categories)
+                ChoiceChip(
+                  key: CaptureReviewKeys.category(c.id),
+                  selected: review.categoryId == c.id,
+                  avatar: review.categoryId == c.id
+                      ? null
+                      : Icon(categoryStyle(c.id).icon, size: 18),
+                  label: Text(categoryName(l10n, c)),
+                  onSelected: editable
+                      ? (_) => review.choose(categoryId: c.id)
+                      : null,
                 ),
-                for (final c in review.categories)
-                  RadioListTile<String?>(
-                    key: CaptureReviewKeys.category(c.id),
-                    value: c.id,
-                    enabled: editable,
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(c.name),
-                  ),
-              ],
-            ),
+            ],
           ),
+          const SizedBox(height: 8),
         ],
         PrivateTextField(
           key: CaptureReviewKeys.note,
@@ -1148,7 +1366,14 @@ class _StatusLine extends StatelessWidget {
 /// The provenance state of one field, plus the original read value of a
 /// corrected field.
 class _FieldStateRow extends StatelessWidget {
-  const _FieldStateRow({required this.item, required this.field});
+  const _FieldStateRow({
+    required this.item,
+    required this.field,
+    this.editedText,
+    this.suggested = false,
+  });
+  final String? editedText;
+  final bool suggested;
 
   final CaptureItem item;
   final SlipField field;
@@ -1156,34 +1381,43 @@ class _FieldStateRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final value = item.fields[field]!;
-    final shown = captureValueText(context, item, field);
+    final stored = item.fields[field]!;
+    final edited = editedText;
+    final value = edited == null || edited.isEmpty
+        ? stored
+        : stored.edit(edited);
+    final shown = field == SlipField.date && edited == null && !suggested
+        ? captureValueText(context, item, field)
+        : null;
+    final inferred = suggested && stored is FieldAmbiguous;
+    final state = inferred ? FieldState.read : value.state;
     return MergeSemantics(
-      child: Padding(
+      child: Row(
         key: CaptureReviewKeys.fieldState(field),
-        padding: const EdgeInsets.only(bottom: 4),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ExcludeSemantics(child: Icon(captureFieldStateIcon(value.state))),
-            const SizedBox(width: 8),
-            Expanded(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ExcludeSemantics(child: Icon(captureFieldStateIcon(state), size: 16)),
+          const SizedBox(width: 4),
+          Flexible(
+            child: DefaultTextStyle.merge(
+              style: Theme.of(context).textTheme.bodySmall,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (field == SlipField.date && shown != null) Text(shown),
                   Text(
-                    field == SlipField.date && shown != null
-                        ? '${captureFieldLabel(l10n, field)}: $shown'
-                        : captureFieldLabel(l10n, field),
+                    inferred
+                        ? l10n.slipSuggestedDate
+                        : captureFieldStateText(l10n, state),
                   ),
-                  Text(captureFieldStateText(l10n, value.state)),
                   if (value case FieldUserCorrected(:final originalReadValue))
                     Text(l10n.captureFieldOriginal(originalReadValue)),
                 ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -26,7 +26,7 @@ void main() {
     test('is versioned, bank-agnostic and reads Thai baht', () {
       expect(generic.id, genericThaiSlipTemplateId);
       expect(generic.id, isNot(startsWith('SYNTHETIC-')));
-      expect(generic.version, 1);
+      expect(generic.version, 2);
       expect(generic.displayName, isNotEmpty);
       expect(generic.currency.code, 'THB');
     });
@@ -34,6 +34,93 @@ void main() {
     test('every extraction has every field', () {
       for (final text in [styleNextLine, amountOnly, unreadableValues]) {
         expect(read(text).keys.toSet(), SlipField.values.toSet());
+      }
+    });
+  });
+
+  group('OCR fragments', () {
+    test('currency must belong to a recognized payment amount', () {
+      for (final sample in [
+        'Amount (THB)\n125.00',
+        'จำนวนเงิน (บาท) 125.00',
+        'Amount\nTHB\n125.00',
+        'Amount: 125.00\nบาท',
+        'จำนวนเงิน\n125.00\n฿',
+        'Amount: thb 125.00',
+        'จำนวนเงิน 125.00 ฿',
+        'Amount THB\n125.00',
+      ]) {
+        final fields = read(OcrText.fromText(sample));
+        expect(fields[SlipField.amount]!.value, '125.00', reason: sample);
+        expect(fields[SlipField.currency]!.value, 'THB', reason: sample);
+      }
+    });
+
+    test(
+      'no implicit baht from language, fees, unrelated or conflicting lines',
+      () {
+        for (final sample in [
+          'จำนวนเงิน 125.00',
+          'Amount 125.00\nFee\n0.00\nTHB',
+          'Amount 125.00\nOther\nTHB',
+          'Amount 125.00\nUSD',
+          'Amount (THB) 125.00\nAmount 130.00',
+          'Amount (THB)\nFee 0.00',
+        ]) {
+          expect(
+            read(OcrText.fromText(sample))[SlipField.currency],
+            const FieldNotRead(),
+            reason: sample,
+          );
+        }
+      },
+    );
+
+    test('fragmented payment dates reach review with the correct calendar', () {
+      for (final sample in [
+        '17 ต ค 69',
+        '17 ต.ค 69',
+        '๑๗ ตค ๒๕๖๙',
+        '17 ต. ค.\n69 14:35',
+        '17\nต.ค.\n2569',
+        '17 / 10 / 2569',
+        '17/10/\n69',
+        '17 Oct 2026',
+        '17 OCT. 26',
+        '17 October 2026',
+      ]) {
+        final field = read(
+          OcrText.fromText('Amount 125.00\n$sample'),
+        )[SlipField.date];
+        expect(field, isA<FieldAmbiguous>(), reason: sample);
+        final parsed = parseSlipDate(
+          (field as FieldAmbiguous).sourceText!,
+        ) as DateRequiresConfirmation;
+        expect(
+          paymentDateOptions(
+            parsed.candidates,
+            CalendarDate(2026, 12, 22),
+          ).single.date,
+          CalendarDate(2026, 10, 17),
+          reason: sample,
+        );
+      }
+    });
+
+    test('reject invalid, reference and inconsistent dates', () {
+      for (final sample in [
+        '31 ก พ 69',
+        'Ref: 17/10/2569',
+        '17 ตค 69\n18 ตค 69',
+        '17\nFee 0.00\nOct 2026',
+        '12.50\n17.00',
+        '125.17\nOct 2026',
+      ]) {
+        expect(
+          read(OcrText.fromText('Amount 125.00\n$sample'))[SlipField.date],
+          const FieldNotRead(),
+          reason: sample,
+        );
       }
     });
   });
@@ -227,6 +314,42 @@ void main() {
       expect(fields[SlipField.amount]!.value, '1250.00');
     });
 
+    test(
+      'reference identifiers require inner, rather than trailing, hyphens',
+      () {
+        final fields = read(OcrText(['Amount: 1250.00', 'Reference: ABC123-']));
+
+        expect(fields[SlipField.reference], const FieldNotRead());
+      },
+    );
+
+    test('reference identifiers accept permitted sizes, inner hyphens and Thai digits', () {
+      for (final value in ['A12345', 'AB-12-34', 'A${'1' * 59}', 'A๑๒๓๔๕']) {
+        final fields = read(OcrText(['Amount: 1250.00', 'Reference: $value']));
+        expect(
+          fields[SlipField.reference],
+          FieldRead(value, sourceText: value),
+          reason: value,
+        );
+      }
+    });
+
+    test(
+      'reference identifiers reject fewer than six or more than 60 characters',
+      () {
+        for (final value in ['A1234', 'A${'1' * 60}']) {
+          final fields = read(
+            OcrText(['Amount: 1250.00', 'Reference: $value']),
+          );
+          expect(
+            fields[SlipField.reference],
+            const FieldNotRead(),
+            reason: value,
+          );
+        }
+      },
+    );
+
     test('balance lines are dropped before any label is read', () {
       final fields = read(balanceLines);
       expect(
@@ -298,7 +421,7 @@ void main() {
       expect(production.fallback!.id, genericThaiSlipTemplateId);
       final extraction = production.extract(styleNextLine);
       expect(extraction.templateId, genericThaiSlipTemplateId);
-      expect(extraction.templateVersion, 1);
+      expect(extraction.templateVersion, 2);
       expect(extraction.fields[SlipField.amount]!.value, '1250.00');
     });
 

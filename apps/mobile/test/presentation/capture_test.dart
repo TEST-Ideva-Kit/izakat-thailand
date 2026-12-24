@@ -17,6 +17,8 @@ import 'package:mobile/features/capture/application/ports.dart';
 import 'package:mobile/features/capture/domain/capture_item.dart';
 import 'package:mobile/features/capture/domain/slip_fields.dart';
 import 'package:mobile/features/capture/domain/slip_templates.dart';
+import 'package:mobile/features/capture/domain/slip_parsing.dart';
+import 'package:mobile/features/ledger/presentation/ledger_format.dart';
 import 'package:mobile/features/capture/presentation/capture_review_screen.dart';
 import 'package:mobile/features/capture/presentation/inbox_screen.dart';
 import 'package:mobile/features/ledger/domain/accounts.dart';
@@ -65,10 +67,14 @@ Future<void> _enter(WidgetTester tester, Finder finder, String text) async {
 
 /// One open in-memory ledger with two accounts and the capture service.
 final class _World {
-  _World({ImageSourcePort? source, ImageSourcePort? camera})
-    : source = source ?? FakeImageSource(),
-      camera = camera ?? FakeImageSource();
+  _World({
+    ImageSourcePort? source,
+    ImageSourcePort? camera,
+    this.production = false,
+  }) : source = source ?? FakeImageSource(),
+       camera = camera ?? FakeImageSource();
 
+  final bool production;
   final MemoryLedger ledger = MemoryLedger(today: CalendarDate(2026, 10, 18));
   final FakeOcr ocr = FakeOcr();
   final ImageSourcePort source;
@@ -77,7 +83,9 @@ final class _World {
     store: ledger.store,
     ledger: ledger.service,
     ocr: ocr,
-    templates: SlipTemplateRegistry([syntheticA]),
+    templates: production
+        ? SlipTemplateRegistry.production
+        : SlipTemplateRegistry([syntheticA]),
     clock: ledger.clock,
     ids: ledger.ids,
   );
@@ -186,20 +194,54 @@ Future<void> _importSlip(
   ]);
 }
 
-DateCandidate _beReading(CalendarDate date, String text) => DateCandidate(
-  date: date,
-  interpretation: DateInterpretation(
-    calendar: DateCalendar.buddhistEra,
-    order: DateFieldOrder.dayMonthYear,
-    originalText: text,
-  ),
-);
-
 void main() {
+  test('payment dates resolve calendars without guessing the day or month', () {
+    List<CalendarDate> options(String text, {int year = 2026}) {
+      final parsed = parseSlipDate(text) as DateRequiresConfirmation;
+      return paymentDateOptions(
+        parsed.candidates,
+        CalendarDate(year, 10, 18),
+      ).map((c) => c.date).toList();
+    }
+
+    for (final year in ['69', '26', '2569', '2026', '๒๕๖๙']) {
+      expect(options('17 ต.ค. $year'), [CalendarDate(2026, 10, 17)]);
+    }
+    expect(options('17 ต.ค. 69', year: 2027), [CalendarDate(2026, 10, 17)]);
+    expect(options('17 ต.ค. 27'), isEmpty);
+    expect(options('19 ต.ค. 69'), isEmpty);
+    expect(
+      options('04/06/69'),
+      unorderedEquals([CalendarDate(2026, 6, 4), CalendarDate(2026, 4, 6)]),
+    );
+  });
+
   for (final (language, locale) in _languages) {
     final l10n = _l10n(locale);
 
     group('$language:', () {
+      testWidgets(
+        'SCB currency needs confirmation before it becomes an entry',
+        (tester) async {
+          final world = _World(production: true);
+          await world.seed(tester);
+          await _importSlip(
+            tester,
+            world,
+            text: 'SCB\nโอนเงินสำเร็จ\nจาก\nไปยัง\nรหัสอ้างอิง ABC12345\nจำนวนเงิน 125.00\n17 ต.ค. 69',
+          );
+          await _pumpInbox(tester, world, locale: locale);
+          await _tap(tester, find.byKey(InboxKeys.addPhoto));
+          final input = find.descendant(
+            of: find.byKey(CaptureReviewKeys.field(SlipField.currency)),
+            matching: find.byType(EditableText),
+          );
+          expect(tester.widget<EditableText>(input).controller.text, isEmpty);
+          await _tap(tester, find.text(l10n.slipSuggestedCurrency('THB')));
+          expect(tester.widget<EditableText>(input).controller.text, 'THB');
+          expect(find.text(l10n.slipSuggestedCurrency('THB')), findsNothing);
+        },
+      );
       testWidgets('manual entry posts one slip entry only after the user '
           'chose a direction, an account and a date; every field starts as '
           '"Not read", never zero, and the posted item links to its entry', (
@@ -237,15 +279,14 @@ void main() {
         expect(find.text('0'), findsNothing);
         expect(find.text('0.00'), findsNothing);
         // No direction and no account is preselected.
-        expect(
-          tester
-              .widget<RadioGroup<CaptureDirection>>(
-                find.byType(RadioGroup<CaptureDirection>),
-              )
-              .groupValue,
-          isNull,
-        );
-
+        for (final d in CaptureDirection.values) {
+          expect(
+            tester
+                .widget<ChoiceChip>(find.byKey(CaptureReviewKeys.direction(d)))
+                .selected,
+            isFalse,
+          );
+        }
         await _enter(
           tester,
           find.byKey(CaptureReviewKeys.field(SlipField.amount)),
@@ -267,30 +308,34 @@ void main() {
           tester,
           find.byKey(CaptureReviewKeys.direction(CaptureDirection.spending)),
         );
-        expect(
-          tester
-              .widget<RadioGroup<AccountId>>(find.byType(RadioGroup<AccountId>))
-              .groupValue,
-          isNull,
-        );
+        for (final id in [world.cash, world.bank]) {
+          expect(
+            tester
+                .widget<ChoiceChip>(find.byKey(CaptureReviewKeys.account(id)))
+                .selected,
+            isFalse,
+          );
+        }
         await _tap(tester, find.byKey(CaptureReviewKeys.account(world.cash)));
-        // A Buddhist Era date through the 002 date-confirmation flow.
-        await _enter(
-          tester,
-          find.byKey(DateConfirmationKeys.text),
-          '17/10/2569',
-        );
-        expect(find.text(l10n.dateNeedsChoice), findsOneWidget);
-        await _tap(tester, find.byKey(CaptureReviewKeys.confirm));
-        expect(await world.slipOperations(tester), 0);
+        await _tap(tester, find.byKey(CaptureReviewKeys.calendar));
+        final dialog = find.byType(DatePickerDialog);
+        final material = MaterialLocalizations.of(tester.element(dialog));
         await _tap(
           tester,
-          find.byKey(
-            DateConfirmationKeys.candidate(
-              _beReading(CalendarDate(2026, 10, 17), '17/10/2569'),
-            ),
+          find.descendant(
+            of: dialog,
+            matching: find.byIcon(Icons.edit_outlined),
           ),
         );
+        final local = material.formatCompactDate(DateTime(2026, 10, 17));
+        await _enter(
+          tester,
+          find.descendant(of: dialog, matching: find.byType(TextField)),
+          local.replaceAll('2026', '2569'),
+        );
+        await _tap(tester, find.text(material.okButtonLabel));
+        expect(find.byType(DatePickerDialog), findsNothing);
+        expect(await world.slipOperations(tester), 0);
         await _tap(tester, find.byKey(CaptureReviewKeys.confirm));
 
         expect(find.text(l10n.capturePostedTitle), findsOneWidget);
@@ -298,6 +343,7 @@ void main() {
         expect(await world.cashMinor(tester), before - 125000);
         final posted = (await world.items(tester)).single;
         expect(posted.item.state, CaptureState.posted);
+        expect(posted.item.fields[SlipField.date]!.value, '2026-10-17');
         expect(
           posted.item.fields[SlipField.amount],
           const FieldUserEntered('1250.00'),
@@ -319,8 +365,87 @@ void main() {
         );
       });
 
+      testWidgets(
+        'currency picker, Today and one-tap account post exactly once',
+        (tester) async {
+          tester.view.devicePixelRatio = 1;
+          tester.view.physicalSize = const Size(390, 844);
+          addTearDown(tester.view.reset);
+          final world = _World();
+          await world.seed(tester);
+          final before = await world.cashMinor(tester);
+          await _pumpInbox(tester, world, locale: locale);
+          await _tap(tester, find.byKey(InboxKeys.enterManually));
+          await _enter(
+            tester,
+            find.byKey(CaptureReviewKeys.field(SlipField.amount)),
+            '35',
+          );
+          await _tap(tester, find.byKey(CaptureReviewKeys.currencyMenu));
+          await _tap(tester, find.text('THB').last);
+          await _tap(
+            tester,
+            find.byKey(CaptureReviewKeys.direction(CaptureDirection.spending)),
+          );
+          await _tap(tester, find.byKey(CaptureReviewKeys.account(world.cash)));
+          await _tap(tester, find.byKey(CaptureReviewKeys.today));
+          expect(
+            find.text(
+              formatDate(
+                tester.element(find.byType(CaptureReviewScreen)),
+                world.ledger.today,
+              ),
+            ),
+            findsOneWidget,
+          );
+          expect(
+            find.descendant(
+              of: find.byKey(CaptureReviewKeys.fieldState(SlipField.date)),
+              matching: find.text(l10n.captureFieldUserEntered),
+            ),
+            findsOneWidget,
+          );
+          await _tap(tester, find.byKey(CaptureReviewKeys.save));
+          expect(
+            (await world.items(tester))
+                .single
+                .item
+                .fields[SlipField.date]!
+                .value,
+            world.ledger.today.toIso(),
+          );
+          expect(await world.slipOperations(tester), 0);
+          await _tap(tester, find.byKey(CaptureReviewKeys.confirm));
+          expect(await world.slipOperations(tester), 1);
+          expect(await world.cashMinor(tester), before - 3500);
+        },
+      );
+
+      testWidgets('erasing the scanned amount never posts the old value', (
+        tester,
+      ) async {
+        final world = _World();
+        await world.seed(tester);
+        await _importSlip(tester, world);
+        await _pumpInbox(tester, world, locale: locale);
+        await _tap(tester, find.byKey(InboxKeys.addPhoto));
+        await _tap(
+          tester,
+          find.byKey(CaptureReviewKeys.direction(CaptureDirection.spending)),
+        );
+        await _tap(tester, find.byKey(CaptureReviewKeys.account(world.cash)));
+        await _enter(
+          tester,
+          find.byKey(CaptureReviewKeys.field(SlipField.amount)),
+          '',
+        );
+        await _tap(tester, find.byKey(CaptureReviewKeys.confirm));
+        expect(find.text(l10n.captureIssueAmountRequired), findsOneWidget);
+        expect(await world.slipOperations(tester), 0);
+      });
+
       testWidgets('a recognized slip shows read and ambiguous fields; the '
-          'date needs an explicit reading; a corrected amount is labelled '
+          'date gets a calendar suggestion; a corrected amount is labelled '
           'and posted, never the misread one', (tester) async {
         final world = _World();
         await world.seed(tester);
@@ -337,24 +462,12 @@ void main() {
           matching: find.text(text),
         );
         expect(state(SlipField.amount, l10n.captureFieldRead), findsOneWidget);
-        expect(
-          state(SlipField.date, l10n.captureFieldAmbiguous),
-          findsOneWidget,
-        );
+        expect(state(SlipField.date, l10n.slipSuggestedDate), findsOneWidget);
         expect(state(SlipField.time, l10n.captureFieldNotRead), findsNothing);
-        // The slip's readings are offered; none is chosen for the user.
-        final be = _beReading(CalendarDate(2026, 10, 17), '17 ต.ค. 69');
-        final ce = DateCandidate(
-          date: CalendarDate(2069, 10, 17),
-          interpretation: const DateInterpretation(
-            calendar: DateCalendar.gregorian,
-            order: DateFieldOrder.dayMonthYear,
-            originalText: '17 ต.ค. 69',
-          ),
-        );
-        expect(find.byKey(CaptureReviewKeys.slipDate(be)), findsOneWidget);
-        expect(find.byKey(CaptureReviewKeys.slipDate(ce)), findsOneWidget);
-        expect(find.text(l10n.dateNeedsChoice), findsOneWidget);
+        expect(find.byType(RadioListTile<DateCandidate>), findsNothing);
+        expect(find.text(l10n.dateNeedsChoice), findsNothing);
+        expect(find.textContaining('2069'), findsNothing);
+        expect(find.textContaining('2026'), findsOneWidget);
 
         // Correct the amount, as if OCR had misread it.
         await _enter(
@@ -367,7 +480,7 @@ void main() {
           find.byKey(CaptureReviewKeys.direction(CaptureDirection.spending)),
         );
         await _tap(tester, find.byKey(CaptureReviewKeys.account(world.cash)));
-        await _tap(tester, find.byKey(CaptureReviewKeys.slipDate(be)));
+
         await _tap(tester, find.byKey(CaptureReviewKeys.confirm));
 
         expect(find.text(l10n.capturePostedTitle), findsOneWidget);
@@ -383,6 +496,60 @@ void main() {
           state(SlipField.amount, l10n.captureFieldUserCorrected),
           findsOneWidget,
         );
+      });
+
+      testWidgets('calendar starts at the suggestion and saves a correction', (
+        tester,
+      ) async {
+        final world = _World();
+        await world.seed(tester);
+        await _importSlip(tester, world);
+        await _pumpInbox(tester, world, locale: locale);
+        await _tap(tester, find.byKey(InboxKeys.addPhoto));
+        expect(find.byKey(DateConfirmationKeys.text), findsNothing);
+        await _tap(tester, find.byKey(CaptureReviewKeys.calendar));
+        final dialog = find.byType(DatePickerDialog);
+        expect(dialog, findsOneWidget);
+        expect(
+          tester.widget<DatePickerDialog>(dialog).initialDate,
+          DateTime(2026, 10, 17),
+        );
+        final material = MaterialLocalizations.of(tester.element(dialog));
+        const calendar = PaymentCalendar(2026);
+        for (final year in ['2024', '2567', '๒๕๖๗', '24', '67']) {
+          final input = material
+              .formatCompactDate(DateTime(2024, 2, 29))
+              .replaceAll('2024', year);
+          expect(
+            calendar.parseCompactDate(input, material),
+            DateTime(2024, 2, 29),
+          );
+        }
+        await _tap(tester, find.text('18'));
+        await _tap(tester, find.text(material.okButtonLabel));
+        expect(
+          find.text(
+            formatDate(
+              tester.element(find.byType(CaptureReviewScreen)),
+              world.ledger.today,
+            ),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: find.byKey(CaptureReviewKeys.fieldState(SlipField.date)),
+            matching: find.text(l10n.captureFieldUserEntered),
+          ),
+          findsOneWidget,
+        );
+        await _tap(tester, find.byKey(CaptureReviewKeys.save));
+        expect(
+          (await world.items(tester)).single.item.fields[SlipField.date]!.value,
+          '2026-10-18',
+        );
+        expect(find.byKey(DateConfirmationKeys.text), findsNothing);
+        expect(await world.slipOperations(tester), 0);
       });
 
       testWidgets('the original slip opens without posting the entry', (
@@ -432,14 +599,6 @@ void main() {
           find.byKey(CaptureReviewKeys.direction(CaptureDirection.spending)),
         );
         await _tap(tester, find.byKey(CaptureReviewKeys.account(world.cash)));
-        await _tap(
-          tester,
-          find.byKey(
-            CaptureReviewKeys.slipDate(
-              _beReading(CalendarDate(2026, 10, 17), '17 ต.ค. 69'),
-            ),
-          ),
-        );
         await _tap(tester, find.byKey(CaptureReviewKeys.confirm));
         expect(find.text(l10n.captureDuplicateDecide), findsWidgets);
         expect(await world.slipOperations(tester), 0);
@@ -573,10 +732,11 @@ void main() {
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
         await _tap(tester, find.byKey(InboxKeys.addPhoto));
         expect(tester.takeException(), isNull);
+        expect(find.byKey(DateConfirmationKeys.text), findsNothing);
         for (final label in [
           l10n.captureFieldAmount,
           l10n.captureFieldCurrency,
-          l10n.dateTextLabel,
+          l10n.slipCalendar,
         ]) {
           expect(
             find.bySemanticsLabel(RegExp(RegExp.escape(label))),

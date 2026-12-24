@@ -761,6 +761,20 @@ class _TransferScreenState extends State<TransferScreen> {
         ],
         const SizedBox(height: 8),
         SectionHeading(l10n.transferFeeHeading),
+        ExpansionTile(
+          title: Text(
+            Localizations.localeOf(context).languageCode == 'th'
+                ? 'การโอนเงินนับอย่างไร'
+                : 'How transfers count',
+          ),
+          children: [
+            Text(
+              Localizations.localeOf(context).languageCode == 'th'
+                  ? 'การย้ายเงินระหว่างบัญชีของคุณเองจะทำให้ยอดคงเหลือรวมเท่าเดิม และไม่นับเป็นค่าใช้จ่าย'
+                  : 'Moving money between your own accounts keeps your combined balance the same and is not counted as spending.',
+            ),
+          ],
+        ),
         Text(l10n.transferFeeHint),
         PrivateTextField(
           key: TransferKeys.fee,

@@ -20,6 +20,7 @@ class PrivateTextField extends StatelessWidget {
     this.controller,
     this.initialValue,
     this.keyboardType,
+    this.style,
     this.decoration = const InputDecoration(),
     this.onChanged,
     this.autofocus = false,
@@ -34,6 +35,7 @@ class PrivateTextField extends StatelessWidget {
   /// Text shown when the field first appears (no controller).
   final String? initialValue;
   final TextInputType? keyboardType;
+  final TextStyle? style;
   final InputDecoration decoration;
   final ValueChanged<String>? onChanged;
   final bool autofocus;
@@ -77,6 +79,7 @@ class PrivateTextField extends StatelessWidget {
         initialValue: initialValue,
         keyboardType: keyboardType,
         decoration: decoration,
+        style: style,
         onChanged: onChanged,
         autofocus: autofocus,
         enabled: enabled,
@@ -93,6 +96,7 @@ class PrivateTextField extends StatelessWidget {
       controller: controller,
       keyboardType: keyboardType,
       decoration: decoration,
+      style: style,
       onChanged: onChanged,
       autofocus: autofocus,
       enabled: enabled,

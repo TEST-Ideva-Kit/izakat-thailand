@@ -90,15 +90,16 @@ class _PlanningHomeScreenState extends State<PlanningHomeScreen> {
   Widget _body(BuildContext context, AppLocalizations l10n) {
     final view = _vm.view;
     final code = _vm.unavailable;
+    final colors = Theme.of(context).colorScheme;
     Widget link(Key key, IconData icon, String label, VoidCallback? onTap) =>
-        Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: OutlinedButton.icon(
-            key: key,
-            onPressed: onTap,
-            icon: Icon(icon),
-            label: Text(label),
-          ),
+        ListTile(
+          key: key,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+          leading: Icon(icon, color: onTap == null ? null : colors.primary),
+          title: Text(label),
+          trailing: const ExcludeSemantics(child: Icon(Icons.chevron_right)),
+          enabled: onTap != null,
+          onTap: onTap,
         );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -111,10 +112,25 @@ class _PlanningHomeScreenState extends State<PlanningHomeScreen> {
           Center(child: CircularProgressIndicator(semanticsLabel: l10n.loading))
         else ...[
           if (_vm.updating) const PlanningUpdatingLine(),
-          Text(l10n.zakatPlanningAsOf(formatDate(context, view.asOf))),
-          PlanningIndicators(
-            displayStatus: view.displayStatus,
-            evidence: view.evidence,
+          Card(
+            color: colors.primaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    l10n.zakatPlanningAsOf(formatDate(context, view.asOf)),
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  PlanningIndicators(
+                    displayStatus: view.displayStatus,
+                    evidence: view.evidence,
+                  ),
+                ],
+              ),
+            ),
           ),
           if (view.tasks.isNotEmpty) ...[
             const SizedBox(height: 12),
@@ -140,7 +156,8 @@ class _PlanningHomeScreenState extends State<PlanningHomeScreen> {
           const SizedBox(height: 12),
           PlanningReasons(reasons: view.reasons, issues: view.inputIssues),
         ],
-        const SizedBox(height: 12),
+        const SizedBox(height: 16),
+        const Divider(),
         link(
           PlanningHomeKeys.timeline,
           Icons.timeline,

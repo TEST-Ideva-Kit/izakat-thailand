@@ -647,11 +647,11 @@ class _EntryScreenState extends State<EntryScreen> {
       _note.text = draft.note ?? '';
     }
     final busy = entry.posting;
+    final theme = Theme.of(context);
     final names = {for (final a in entry.accounts) a.id.value: a.name};
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.entryDraftNote),
         FeedbackList(
           entry.feedback.generalMessages(
             l10n,
@@ -659,24 +659,60 @@ class _EntryScreenState extends State<EntryScreen> {
             subjectNames: names,
           ),
         ),
-        SectionHeading(l10n.entryTypeLabel),
-        RadioGroup<RoutineEntryType>(
-          groupValue: draft.type,
-          onChanged: (t) {
-            if (t != null && !busy) entry.update(type: t);
-          },
-          child: Column(
-            children: [
-              for (final t in entryTypes)
-                RadioListTile<RoutineEntryType>(
-                  key: EntryKeys.type(t),
-                  value: t,
-                  enabled: !busy,
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(entryTypeText(l10n, t.entryType)),
-                ),
-            ],
+        PrivateTextField(
+          key: EntryKeys.amount,
+          autofocus:
+              widget.draftId == null &&
+              entry.accounts.isNotEmpty &&
+              entry.amountText.isEmpty,
+          controller: _amount,
+          enabled: !busy,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          style: theme.textTheme.headlineSmall?.copyWith(
+            fontFeatures: const [FontFeature.tabularFigures()],
           ),
+          decoration: InputDecoration(
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 20,
+            ),
+            fillColor: theme.colorScheme.primaryContainer,
+            labelText: l10n.entryAmountLabel,
+            floatingLabelBehavior: FloatingLabelBehavior.always,
+            suffixText: entry.account?.currency.code,
+            errorText: _error(l10n, 'amount'),
+          ),
+          onChanged: (v) => entry.update(amount: v),
+        ),
+        const SizedBox(height: 20),
+        SectionHeading(l10n.entryTypeLabel),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: TextButton(
+            onPressed: () => FocusScope.of(context).unfocus(),
+            child: Text(
+              Localizations.localeOf(context).languageCode == 'th'
+                  ? 'ซ่อนคีย์บอร์ด'
+                  : 'Hide keyboard',
+            ),
+          ),
+        ),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final t in entryTypes)
+              ChoiceChip(
+                key: EntryKeys.type(t),
+                label: Text(entryTypeText(l10n, t.entryType)),
+                selected: draft.type == t,
+                onSelected: busy
+                    ? null
+                    : (selected) {
+                        if (selected) entry.update(type: t);
+                      },
+              ),
+          ],
         ),
         if (draft.type == RoutineEntryType.refund) ...[
           SectionHeading(l10n.refundOffsetsLabel),
@@ -704,20 +740,9 @@ class _EntryScreenState extends State<EntryScreen> {
             ),
           ),
         ],
-        const SizedBox(height: 8),
-        PrivateTextField(
-          key: EntryKeys.amount,
-          controller: _amount,
-          enabled: !busy,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: InputDecoration(
-            labelText: l10n.entryAmountLabel,
-            suffixText: entry.account?.currency.code,
-            errorText: _error(l10n, 'amount'),
-          ),
-          onChanged: (v) => entry.update(amount: v),
-        ),
         const SizedBox(height: 16),
+        const Divider(height: 1),
+        const SizedBox(height: 12),
         SectionHeading(l10n.entryAccountLabel),
         if (_error(l10n, 'accountId') case final e?) ErrorLine(e),
         if (entry.accounts.isEmpty) Text(l10n.entryNoAccounts),
@@ -740,8 +765,7 @@ class _EntryScreenState extends State<EntryScreen> {
             ],
           ),
         ),
-        const SizedBox(height: 8),
-        SectionHeading(l10n.entryDateLabel),
+        const SizedBox(height: 12),
         DateChoiceTile(
           label: l10n.entryDateLabel,
           date: entry.date,
@@ -790,6 +814,7 @@ class _EntryScreenState extends State<EntryScreen> {
             ),
           ),
         ],
+        const SizedBox(height: 12),
         PrivateTextField(
           key: EntryKeys.note,
           controller: _note,
@@ -797,11 +822,33 @@ class _EntryScreenState extends State<EntryScreen> {
           decoration: InputDecoration(labelText: l10n.rationaleLabel),
           onChanged: (v) => entry.update(note: v),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 20),
         FilledButton(
           key: EntryKeys.post,
           onPressed: busy ? null : _post,
           child: Text(l10n.postEntryAction),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ExcludeSemantics(
+              child: Icon(
+                Icons.lock_outline,
+                size: 18,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                l10n.entryDraftNote,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 8),
         OutlinedButton(

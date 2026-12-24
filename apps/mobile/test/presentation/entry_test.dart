@@ -108,6 +108,64 @@ void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   WidgetController.hitTestWarningShouldBeFatal = true;
 
+  testWidgets('Office handoff 60 interaction', (tester) async {
+    final ledger = MemoryLedger();
+    final cash = await _cash(tester, ledger);
+    await _balance(tester, ledger, cash);
+
+    await _openEntry(tester, ledger);
+    final action = find.text('Hide keyboard');
+    expect(action, findsOneWidget);
+    expect(tester.testTextInput.isVisible, isTrue);
+    await tester.ensureVisible(action);
+    await tester.pump();
+    await tester.tap(action);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(tester.testTextInput.isVisible, isFalse);
+  });
+  testWidgets(
+    'Office entry focuses the amount for a new draft, not a resumed draft',
+    (tester) async {
+      final ledger = MemoryLedger();
+      final cash = await _cash(tester, ledger);
+      final openingBalance = await _balance(tester, ledger, cash);
+
+      await _openEntry(tester, ledger);
+      final amount = find.descendant(
+        of: find.byKey(EntryKeys.amount),
+        matching: find.byType(EditableText),
+      );
+      expect(amount, findsOneWidget);
+      expect(tester.widget<EditableText>(amount).focusNode.hasFocus, isTrue);
+      expect(await _entries(tester, ledger), isEmpty);
+      expect(await _balance(tester, ledger, cash), openingBalance);
+
+      await _tap(tester, find.byKey(EntryKeys.account(cash)));
+      await _enter(tester, EntryKeys.amount, '50');
+      await _tap(tester, find.byKey(EntryKeys.keepDraft));
+      await _settle(tester, ledger);
+      final draft = (await ledger.run(tester, ledger.service.drafts)).single;
+
+      await _openEntry(tester, ledger, draftId: draft.id);
+      expect(amount, findsOneWidget);
+      expect(
+        tester
+            .widget<EditableText>(
+              find.descendant(
+                of: find.byKey(EntryKeys.amount),
+                matching: find.byType(EditableText),
+              ),
+            )
+            .focusNode
+            .hasFocus,
+        isFalse,
+      );
+      expect(await _entries(tester, ledger), isEmpty);
+      expect(await _balance(tester, ledger, cash), openingBalance);
+    },
+  );
+
   group('quick entry', () {
     testWidgets('today is shown and editable; posting an expense uses the '
         'chosen account and remembers it', (tester) async {

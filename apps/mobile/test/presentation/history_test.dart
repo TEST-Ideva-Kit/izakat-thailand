@@ -15,6 +15,7 @@ import 'package:mobile/features/ledger/domain/ledger_models.dart';
 import 'package:mobile/features/ledger/domain/selections.dart';
 import 'package:mobile/features/ledger/domain/transfers.dart';
 import 'package:mobile/features/ledger/presentation/history_screen.dart';
+import 'package:mobile/features/ledger/presentation/ledger_format.dart';
 import 'package:mobile/features/ledger/presentation/refund_editor.dart';
 
 import '../support/presentation_harness.dart';
@@ -175,6 +176,89 @@ int _cards(WidgetTester tester) => find
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   WidgetController.hitTestWarningShouldBeFatal = true;
+
+  testWidgets('Office handoff 60 interaction', (tester) async {
+    final ledger = MemoryLedger(today: _today);
+    final seed = _Seed();
+    await seed.plant(tester, ledger);
+    await _showHistory(tester, ledger);
+    final action = find.text('This month');
+    expect(action, findsOneWidget);
+
+    final account = find.byKey(HistoryKeys.accountFilter(seed.fund));
+    await _tap(tester, account);
+    await _settle(tester, ledger);
+    final count = _cards(tester);
+    expect(count, greaterThan(0));
+    await _tap(
+      tester,
+      find.text(
+        MaterialLocalizations.of(tester.element(find.byType(HistoryScreen)))
+            .currentDateLabel,
+      ),
+    );
+    await _settle(tester, ledger);
+    expect(_cards(tester), lessThan(count));
+    await tester.ensureVisible(action);
+    await tester.pump();
+    await tester.tap(action);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    await _settle(tester, ledger);
+    expect(tester.widget<FilterChip>(account).selected, isTrue);
+    expect(_cards(tester), count);
+    expect(
+      tester
+          .widgetList<DateChoiceTile>(find.byType(DateChoiceTile))
+          .map((w) => w.date),
+      [_march(1), _today],
+    );
+  });
+  testWidgets('Office history returns to today without clearing filters', (
+    tester,
+  ) async {
+    final ledger = MemoryLedger(today: _today);
+    final seed = _Seed();
+    await seed.plant(tester, ledger);
+    await _showHistory(tester, ledger);
+
+    await _tap(tester, find.byKey(HistoryKeys.accountFilter(seed.fund)));
+    await _tap(tester, find.byKey(HistoryKeys.typeFilter(EntryType.transfer)));
+    await _settle(tester, ledger);
+    final today = find.text(
+      MaterialLocalizations.of(tester.element(find.byType(HistoryScreen)))
+          .currentDateLabel,
+    );
+    expect(today, findsOneWidget);
+    await _tap(tester, today);
+    await _settle(tester, ledger);
+
+    expect(
+      tester
+          .widget<FilterChip>(find.byKey(HistoryKeys.accountFilter(seed.fund)))
+          .selected,
+      isTrue,
+    );
+    expect(
+      tester
+          .widget<FilterChip>(
+            find.byKey(HistoryKeys.typeFilter(EntryType.transfer)),
+          )
+          .selected,
+      isTrue,
+    );
+    expect(_cards(tester), 0);
+
+    await _showHistory(tester, ledger, locale: const Locale('th'));
+    expect(
+      find.text(
+        MaterialLocalizations.of(tester.element(find.byType(HistoryScreen)))
+            .currentDateLabel,
+      ),
+      findsOneWidget,
+    );
+  });
 
   testWidgets('income, expenses, refunds and nets are separate; openings '
       'and transfers are not cash flow', (tester) async {

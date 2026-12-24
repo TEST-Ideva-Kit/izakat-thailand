@@ -362,7 +362,7 @@ When data is stale or missing:
 - Definitive assessments requiring unavailable data remain incomplete.
 - No zero-value fallback is permitted.
 
-Provider selection, historical coverage, licensing, and freshness limits must be resolved before production approval. In Thailand the gold quote’s unit and purity must match the reviewed nisab convention; the user’s illustrative 5.66 × quoted-price formula is not an approved implementation rule.
+The gold price provider is the Gold Traders Association of Thailand (สมาคมค้าทองคำ, goldtraders.or.th): its announced 96.5% gold bar price per baht-weight (owner decision 2026-12-19). Its terms of use for the price data, historical coverage, freshness limits, and whether the buying or the selling price is the nisab reference must be resolved before production approval. In Thailand the gold quote’s unit and purity must match the reviewed nisab convention; the user’s illustrative 5.66 × quoted-price formula is not an approved implementation rule.
 
 The app downloads the Thai gold price automatically (at least daily when online) and keeps each dated price locally for the nisab history. Users do not enter gold prices; a manual price remains possible only as an offline fallback and is labelled user-supplied. The download sends no holdings or transactions.
 

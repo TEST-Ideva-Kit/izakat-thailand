@@ -2985,6 +2985,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureInboxTitle => 'Slip inbox';
 
   @override
+  String get slipFolderHelp =>
+      'Choose a folder containing bank slips. iZakat reads supported images there on this device.';
+
+  @override
+  String get slipChooseFolder => 'Choose slip folder';
+
+  @override
+  String get slipAutomaticSetting => 'Read slips automatically';
+
+  @override
+  String get slipScanNow => 'Scan now';
+
+  @override
+  String get slipNotNow => 'Not now';
+
+  @override
+  String get slipScanPrompt => 'New slips found. Scan now?';
+
+  @override
+  String slipReadingCount(int count) {
+    return 'Reading new slips ($count remaining)';
+  }
+
+  @override
+  String slipScanResult(int posted, int pending) {
+    return '$posted posted · $pending to review';
+  }
+
+  @override
+  String get slipFolderUnavailable =>
+      'Some images could not be read. You can still add a slip manually.';
+
+  @override
   String get captureViewImage => 'View original slip';
 
   @override
@@ -3080,6 +3113,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureItemPossibleDuplicate => 'Possible duplicate';
 
   @override
+  String get slipView => 'View slip';
+
+  @override
+  String slipSuggestedCurrency(Object code) {
+    return 'SCB layout suggests $code · Tap to confirm';
+  }
+
+  @override
+  String get slipSuggestedDate => 'Suggested from slip';
+
+  @override
+  String get slipToday => 'Today';
+
+  @override
+  String get slipCalendar => 'Choose date';
+
+  @override
   String get captureReviewTitle => 'Check slip';
 
   @override
@@ -3094,8 +3144,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Text has not been read from this image yet. Enter the values from the slip.';
 
   @override
-  String get captureOcrRecognized =>
-      'Text was read on this phone. Check every value.';
+  String get captureOcrRecognized => 'Check the values read from your slip.';
 
   @override
   String get captureOcrUnavailable =>
@@ -3110,7 +3159,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reading the text failed. Enter the values from the slip.';
 
   @override
-  String get captureFieldsHeading => 'Slip values';
+  String get captureFieldsHeading => 'Other slip details';
 
   @override
   String get captureFieldAmount => 'Amount';
@@ -3160,7 +3209,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureFieldNotReadHint => 'Type it from the slip';
 
   @override
-  String get captureDateHeading => 'Date of the payment';
+  String get captureDateHeading => 'Payment date';
 
   @override
   String get captureDateSlipReadings => 'Readings of the slip date';
@@ -3170,16 +3219,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Or type the date. A Buddhist Era year such as 2569 is accepted. A typed date replaces the slip date.';
 
   @override
-  String get captureDirectionHeading => 'What does this slip record?';
+  String get captureDirectionHeading => 'Transaction type';
 
   @override
-  String get captureDirectionIncome => 'Money received (income)';
+  String get captureDirectionIncome => 'Income';
 
   @override
-  String get captureDirectionSpending => 'Money paid (spending)';
+  String get captureDirectionSpending => 'Spending';
 
   @override
-  String get captureDirectionTransfer => 'Transfer between my own accounts';
+  String get captureDirectionTransfer => 'Own transfer';
 
   @override
   String get captureAccountHeading => 'Account';
@@ -3206,7 +3255,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get captureSaveAction => 'Save without posting';
 
   @override
-  String get captureSaved => 'Saved. Nothing was posted.';
+  String get captureSaved =>
+      'Slip fields saved. Account, category and note are only saved when you post.';
 
   @override
   String get captureEditRejected =>
@@ -3324,11 +3374,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'This currency isn\'t supported.';
 
   @override
-  String get captureIssueDateRequired => 'Choose or type the date.';
+  String get captureIssueDateRequired => 'Choose the payment date.';
 
   @override
   String get captureIssueDateMismatch =>
-      'The date doesn\'t match the slip. Choose or type it again.';
+      'The date doesn\'t match the slip. Choose the payment date again.';
 
   @override
   String get capturePending =>
@@ -3887,4 +3937,133 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportsExportScope =>
       'Based only on records and choices entered in iZakat.';
+
+  @override
+  String get dailyAddRecord => 'Add record';
+
+  @override
+  String get dailyEntryTitle => 'Add record';
+
+  @override
+  String get dailyEntrySpending => 'Spending';
+
+  @override
+  String get dailyEntryIncome => 'Income';
+
+  @override
+  String get dailyEntryTransfer => 'Transfer';
+
+  @override
+  String get dailyEntryAmountLabel => 'Amount';
+
+  @override
+  String get dailyEntryAmountHint => 'Type the amount on the keypad';
+
+  @override
+  String get dailyEntryCategory => 'Category';
+
+  @override
+  String get dailyEntrySuggested => 'Suggested from your earlier record';
+
+  @override
+  String get dailyEntryAccount => 'From account';
+
+  @override
+  String get dailyEntryAccountIncome => 'To account';
+
+  @override
+  String get dailyEntryNote => 'Note (shop or description)';
+
+  @override
+  String get dailyEntrySave => 'Save';
+
+  @override
+  String get dailyEntrySaved => 'Saved';
+
+  @override
+  String get dailyEntryNeedAmount => 'Enter an amount above zero.';
+
+  @override
+  String get dailyEntryNeedAccount => 'Choose an account.';
+
+  @override
+  String get dailyEntryNoAccounts =>
+      'Add a THB account or use Detailed entry for other currencies.';
+
+  @override
+  String get dailyEntryFailed =>
+      'Not saved. Your entry is still here; try again.';
+
+  @override
+  String get dailyKeyBackspace => 'Delete last digit';
+
+  @override
+  String get dailyKeyClear => 'Clear amount';
+
+  @override
+  String get dailyKeyPlus => 'Plus';
+
+  @override
+  String get dailyKeyMinus => 'Minus';
+
+  @override
+  String get dailyKeyTimes => 'Times';
+
+  @override
+  String get dailyKeyDivide => 'Divided by';
+
+  @override
+  String get dailyKeyPoint => 'Decimal point';
+
+  @override
+  String get dailyCategoryFood => 'Food';
+
+  @override
+  String get dailyCategoryTransport => 'Transport';
+
+  @override
+  String get dailyCategoryShopping => 'Shopping';
+
+  @override
+  String get dailyCategoryBills => 'Bills';
+
+  @override
+  String get dailyCategoryHealth => 'Health';
+
+  @override
+  String get dailyCategoryFamily => 'Family';
+
+  @override
+  String get dailyCategorySadaqah => 'Sadaqah';
+
+  @override
+  String get dailyCategorySalary => 'Salary';
+
+  @override
+  String get dailyCategoryOther => 'Other';
+
+  @override
+  String get dailyEntryAddTag => 'Add a tag';
+
+  @override
+  String dailyTag(String tag) {
+    return 'Tag $tag';
+  }
+
+  @override
+  String dailyRemoveTag(String tag) {
+    return 'Remove tag $tag';
+  }
+
+  @override
+  String get homeActivity => 'Recent activity';
+
+  @override
+  String get fullEntry => 'Detailed entry';
+
+  @override
+  String get homeTools => 'More tools';
+
+  @override
+  String get homeEmptyActivity => 'Your latest records will appear here.';
 }

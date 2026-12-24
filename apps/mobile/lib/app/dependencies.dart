@@ -3,11 +3,13 @@
 /// once and passes it down.
 library;
 
+import '../features/capture/adapters/android_slip_folder.dart';
 import '../features/capture/adapters/image_picker_source.dart';
 import '../features/capture/adapters/manual_entry_ocr.dart';
 import '../features/capture/adapters/paddle_ocr.dart';
 import '../features/capture/adapters/unavailable_image_source.dart';
 import '../features/capture/application/capture_service.dart';
+import '../features/capture/application/automatic_slip_import.dart';
 import '../features/capture/application/ports.dart';
 import '../features/capture/domain/slip_templates.dart';
 import '../features/ledger/application/ledger_service.dart';
@@ -38,7 +40,7 @@ import 'storage_lifecycle.dart';
 
 /// The build name and number written into backup manifests. Keep equal to
 /// `version:` in pubspec.yaml (a host test checks it).
-const String appBuildVersion = '1.0.0+1';
+const String appBuildVersion = '1.0.0+2';
 
 final class AppDependencies {
   AppDependencies({
@@ -50,6 +52,7 @@ final class AppDependencies {
     required this.planning,
     required this.capture,
     required this.reports,
+    this.automaticSlipImport,
     this.imageSource = const UnavailableImageSource(),
     this.camera = const UnavailableImageSource(),
     this.delivery = const AppPrivateDelivery(),
@@ -78,8 +81,17 @@ final class AppDependencies {
     ExportDeliveryPort delivery = const AppPrivateDelivery(),
     DocumentImportPort documentImport = const UnavailableDocumentImport(),
     OcrPort ocr = const ManualEntryOcr(),
+    SlipFolder? slipFolder,
   }) {
     final service = LedgerService(store: lifecycle, clock: clock, ids: ids);
+    final capture = CaptureService(
+      store: lifecycle,
+      ledger: service,
+      ocr: ocr,
+      templates: SlipTemplateRegistry.production,
+      clock: clock,
+      ids: ids,
+    );
     final recovery = files != null && keyStore != null && swap != null;
     return AppDependencies(
       lifecycle: lifecycle,
@@ -96,18 +108,16 @@ final class AppDependencies {
         ids: ids,
         build: PlanningBuild.syntheticPrototype,
       ),
-      // Fields come only from a registered template. The production
-      // registry has no bank-specific template and the generic label-based
-      // Thai template as its fallback (005 D-02, changed 2026-10-24); every
-      // read field still needs the user's confirmation.
-      capture: CaptureService(
-        store: lifecycle,
-        ledger: service,
-        ocr: ocr,
-        templates: SlipTemplateRegistry.production,
-        clock: clock,
-        ids: ids,
-      ),
+      capture: capture,
+      // The production registry has no validated bank-specific posting routes.
+      automaticSlipImport: slipFolder == null
+          ? null
+          : AutomaticSlipImport(
+              folder: slipFolder,
+              capture: capture,
+              ledger: service,
+              clock: clock,
+            ),
       // Reports read 004 through its own adapters; plaintext CSV goes only
       // to the delivery port, after the user's acknowledgement.
       reports: ReportService.withPlanningSources(
@@ -187,6 +197,7 @@ final class AppDependencies {
       delivery: delivery,
       documentImport: const FileSelectorImport(),
       ocr: PaddleOcr.bundled(),
+      slipFolder: AndroidSlipFolder.ifSupported,
     );
   }
 
@@ -205,6 +216,7 @@ final class AppDependencies {
 
   /// The slip inbox (005) with the given OCR port.
   final CaptureService capture;
+  final AutomaticSlipImport? automaticSlipImport;
 
   /// On-device reports and the CSV export (005).
   final ReportService reports;

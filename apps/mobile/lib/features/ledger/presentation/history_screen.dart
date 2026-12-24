@@ -333,6 +333,27 @@ class _HistoryScreenState extends State<HistoryScreen> {
         if (!vm.rangeInvalid) _Summary(vm),
         const SizedBox(height: 16),
         SectionHeading(l10n.historyFiltersHeading),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton(
+            onPressed: () => vm.setDates(
+              from: CalendarDate(vm.today.year, vm.today.month, 1),
+              to: vm.today,
+            ),
+            child: Text(
+              Localizations.localeOf(context).languageCode == 'th'
+                  ? 'เดือนนี้'
+                  : 'This month',
+            ),
+          ),
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton(
+            onPressed: () => vm.setDates(from: vm.today, to: vm.today),
+            child: Text(MaterialLocalizations.of(context).currentDateLabel),
+          ),
+        ),
         DateChoiceTile(
           label: l10n.historyFromLabel,
           date: vm.from,

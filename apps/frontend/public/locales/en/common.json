@@ -1,0 +1,71 @@
+{
+  "app": {
+    "name": "iZakat Thailand",
+    "tagline": "Calculate and manage your Zakat obligations"
+  },
+  "nav": {
+    "calculate": "Calculate Zakat",
+    "assets": "Assets",
+    "liabilities": "Liabilities",
+    "payments": "Payments",
+    "profile": "Profile"
+  },
+  "zakat": {
+    "calculate": "Calculate Zakat",
+    "amount": "Zakat Amount",
+    "nisab": "Nisab Threshold",
+    "hawl": "Hawl (Lunar Year)",
+    "breakdown": "Calculation Breakdown",
+    "totalAssets": "Total Assets",
+    "totalLiabilities": "Total Liabilities",
+    "zakatableWealth": "Zakatable Wealth",
+    "rate": "Zakat Rate (2.5%)"
+  },
+  "assets": {
+    "title": "Assets",
+    "add": "Add Asset",
+    "edit": "Edit Asset",
+    "type": "Asset Type",
+    "value": "Value",
+    "currency": "Currency",
+    "acquisitionDate": "Acquisition Date",
+    "types": {
+      "cash": "Cash",
+      "gold": "Gold",
+      "silver": "Silver",
+      "stocks": "Stocks & Investments",
+      "business": "Business Assets",
+      "property": "Property"
+    }
+  },
+  "liabilities": {
+    "title": "Liabilities",
+    "add": "Add Liability",
+    "edit": "Edit Liability",
+    "type": "Liability Type",
+    "amount": "Amount",
+    "currency": "Currency",
+    "dueDate": "Due Date"
+  },
+  "payments": {
+    "title": "Zakat Payments",
+    "record": "Record Payment",
+    "date": "Payment Date",
+    "amount": "Amount Paid",
+    "notes": "Notes",
+    "downloadReceipt": "Download Receipt"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Success"
+  },
+  "guidance": {
+    "disclaimer": "This application provides guidance based on Shafi'i jurisprudence. Please consult a qualified scholar for specific rulings applicable to your situation.",
+    "nisabNote": "Nisab is calculated based on the current gold/silver market prices."
+  }
+}

@@ -2954,6 +2954,39 @@ class AppLocalizationsTh extends AppLocalizations {
   String get captureInboxTitle => 'กล่องสลิป';
 
   @override
+  String get slipFolderHelp =>
+      'เลือกโฟลเดอร์ที่เก็บสลิปธนาคาร iZakat จะอ่านรูปที่รองรับบนอุปกรณ์นี้';
+
+  @override
+  String get slipChooseFolder => 'เลือกโฟลเดอร์สลิป';
+
+  @override
+  String get slipAutomaticSetting => 'อ่านสลิปอัตโนมัติ';
+
+  @override
+  String get slipScanNow => 'สแกนตอนนี้';
+
+  @override
+  String get slipNotNow => 'ไว้ทีหลัง';
+
+  @override
+  String get slipScanPrompt => 'พบสลิปใหม่ ต้องการสแกนตอนนี้ไหม';
+
+  @override
+  String slipReadingCount(int count) {
+    return 'กำลังอ่านสลิปใหม่ (เหลือ $count รายการ)';
+  }
+
+  @override
+  String slipScanResult(int posted, int pending) {
+    return 'บันทึกแล้ว $posted รายการ · รอตรวจสอบ $pending รายการ';
+  }
+
+  @override
+  String get slipFolderUnavailable =>
+      'ไม่สามารถอ่านรูปบางรูปได้ คุณยังเพิ่มสลิปด้วยตนเองได้';
+
+  @override
   String get captureViewImage => 'ดูสลิปต้นฉบับ';
 
   @override
@@ -3042,6 +3075,23 @@ class AppLocalizationsTh extends AppLocalizations {
   String get captureItemPossibleDuplicate => 'อาจซ้ำกัน';
 
   @override
+  String get slipView => 'ดูสลิป';
+
+  @override
+  String slipSuggestedCurrency(Object code) {
+    return 'แนะนำ $code จากรูปแบบสลิป SCB · แตะเพื่อยืนยัน';
+  }
+
+  @override
+  String get slipSuggestedDate => 'วันที่แนะนำจากสลิป';
+
+  @override
+  String get slipToday => 'วันนี้';
+
+  @override
+  String get slipCalendar => 'เลือกวันที่';
+
+  @override
   String get captureReviewTitle => 'ตรวจสอบสลิป';
 
   @override
@@ -3056,8 +3106,7 @@ class AppLocalizationsTh extends AppLocalizations {
       'ยังไม่ได้อ่านข้อความจากรูปภาพนี้ กรอกค่าจากสลิปได้เลย';
 
   @override
-  String get captureOcrRecognized =>
-      'อ่านข้อความบนโทรศัพท์เครื่องนี้แล้ว โปรดตรวจสอบทุกค่า';
+  String get captureOcrRecognized => 'ตรวจสอบข้อมูลที่อ่านได้จากสลิป';
 
   @override
   String get captureOcrUnavailable =>
@@ -3071,7 +3120,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get captureOcrFailed => 'อ่านข้อความไม่สำเร็จ กรอกค่าจากสลิปได้เลย';
 
   @override
-  String get captureFieldsHeading => 'ค่าจากสลิป';
+  String get captureFieldsHeading => 'รายละเอียดอื่นในสลิป';
 
   @override
   String get captureFieldAmount => 'จำนวนเงิน';
@@ -3121,7 +3170,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get captureFieldNotReadHint => 'พิมพ์ตามสลิป';
 
   @override
-  String get captureDateHeading => 'วันที่ของรายการ';
+  String get captureDateHeading => 'วันที่ทำรายการ';
 
   @override
   String get captureDateSlipReadings => 'วันที่ในสลิปอ่านได้ว่า';
@@ -3131,16 +3180,16 @@ class AppLocalizationsTh extends AppLocalizations {
       'หรือพิมพ์วันที่เอง ใช้ปีพุทธศักราช เช่น 2569 ได้ วันที่ที่พิมพ์จะใช้แทนวันที่ในสลิป';
 
   @override
-  String get captureDirectionHeading => 'สลิปนี้เป็นรายการแบบใด';
+  String get captureDirectionHeading => 'ประเภทรายการ';
 
   @override
-  String get captureDirectionIncome => 'เงินเข้า (รายรับ)';
+  String get captureDirectionIncome => 'รายรับ';
 
   @override
-  String get captureDirectionSpending => 'เงินออก (รายจ่าย)';
+  String get captureDirectionSpending => 'รายจ่าย';
 
   @override
-  String get captureDirectionTransfer => 'โอนระหว่างบัญชีของฉันเอง';
+  String get captureDirectionTransfer => 'โอนระหว่างบัญชี';
 
   @override
   String get captureAccountHeading => 'บัญชี';
@@ -3167,7 +3216,8 @@ class AppLocalizationsTh extends AppLocalizations {
   String get captureSaveAction => 'บันทึกค่าไว้โดยยังไม่ลงรายการ';
 
   @override
-  String get captureSaved => 'บันทึกค่าแล้ว ยังไม่มีการลงรายการ';
+  String get captureSaved =>
+      'บันทึกข้อมูลสลิปแล้ว บัญชี หมวดหมู่ และหมายเหตุจะถูกบันทึกเมื่อยืนยันลงรายการเท่านั้น';
 
   @override
   String get captureEditRejected =>
@@ -3282,11 +3332,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get captureIssueCurrencyUnsupported => 'ยังไม่รองรับสกุลเงินนี้';
 
   @override
-  String get captureIssueDateRequired => 'โปรดเลือกหรือพิมพ์วันที่';
+  String get captureIssueDateRequired => 'โปรดเลือกวันที่ชำระเงิน';
 
   @override
   String get captureIssueDateMismatch =>
-      'วันที่ไม่ตรงกับสลิป โปรดเลือกหรือพิมพ์อีกครั้ง';
+      'วันที่ไม่ตรงกับสลิป โปรดเลือกวันที่ชำระเงินอีกครั้ง';
 
   @override
   String get capturePending =>
@@ -3841,4 +3891,132 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get reportsExportScope =>
       'อิงจากรายการและตัวเลือกที่บันทึกใน iZakat เท่านั้น';
+
+  @override
+  String get dailyAddRecord => 'บันทึกรายการ';
+
+  @override
+  String get dailyEntryTitle => 'บันทึกรายการ';
+
+  @override
+  String get dailyEntrySpending => 'รายจ่าย';
+
+  @override
+  String get dailyEntryIncome => 'รายรับ';
+
+  @override
+  String get dailyEntryTransfer => 'โอน';
+
+  @override
+  String get dailyEntryAmountLabel => 'จำนวนเงิน';
+
+  @override
+  String get dailyEntryAmountHint => 'พิมพ์จำนวนเงินด้วยแป้นตัวเลข';
+
+  @override
+  String get dailyEntryCategory => 'หมวดหมู่';
+
+  @override
+  String get dailyEntrySuggested => 'แนะนำจากรายการก่อนหน้าของคุณ';
+
+  @override
+  String get dailyEntryAccount => 'จากบัญชี';
+
+  @override
+  String get dailyEntryAccountIncome => 'เข้าบัญชี';
+
+  @override
+  String get dailyEntryNote => 'บันทึก (ร้านหรือรายละเอียด)';
+
+  @override
+  String get dailyEntrySave => 'บันทึก';
+
+  @override
+  String get dailyEntrySaved => 'บันทึกแล้ว';
+
+  @override
+  String get dailyEntryNeedAmount => 'ใส่จำนวนเงินที่มากกว่าศูนย์';
+
+  @override
+  String get dailyEntryNeedAccount => 'เลือกบัญชี';
+
+  @override
+  String get dailyEntryNoAccounts =>
+      'เพิ่มบัญชีเงินบาท หรือใช้บันทึกแบบละเอียดสำหรับสกุลเงินอื่น';
+
+  @override
+  String get dailyEntryFailed => 'ยังไม่ได้บันทึก รายการยังอยู่ ลองอีกครั้ง';
+
+  @override
+  String get dailyKeyBackspace => 'ลบตัวเลขสุดท้าย';
+
+  @override
+  String get dailyKeyClear => 'ล้างจำนวนเงิน';
+
+  @override
+  String get dailyKeyPlus => 'บวก';
+
+  @override
+  String get dailyKeyMinus => 'ลบ';
+
+  @override
+  String get dailyKeyTimes => 'คูณ';
+
+  @override
+  String get dailyKeyDivide => 'หาร';
+
+  @override
+  String get dailyKeyPoint => 'จุดทศนิยม';
+
+  @override
+  String get dailyCategoryFood => 'อาหาร';
+
+  @override
+  String get dailyCategoryTransport => 'เดินทาง';
+
+  @override
+  String get dailyCategoryShopping => 'ช้อปปิ้ง';
+
+  @override
+  String get dailyCategoryBills => 'บิล';
+
+  @override
+  String get dailyCategoryHealth => 'สุขภาพ';
+
+  @override
+  String get dailyCategoryFamily => 'ครอบครัว';
+
+  @override
+  String get dailyCategorySadaqah => 'ซอดะเกาะฮ์';
+
+  @override
+  String get dailyCategorySalary => 'เงินเดือน';
+
+  @override
+  String get dailyCategoryOther => 'อื่น ๆ';
+
+  @override
+  String get dailyEntryAddTag => 'เพิ่มแท็ก';
+
+  @override
+  String dailyTag(String tag) {
+    return 'แท็ก $tag';
+  }
+
+  @override
+  String dailyRemoveTag(String tag) {
+    return 'ลบแท็ก $tag';
+  }
+
+  @override
+  String get homeActivity => 'รายการล่าสุด';
+
+  @override
+  String get fullEntry => 'บันทึกแบบละเอียด';
+
+  @override
+  String get homeTools => 'เครื่องมือเพิ่มเติม';
+
+  @override
+  String get homeEmptyActivity => 'รายการที่คุณบันทึกจะแสดงที่นี่';
 }

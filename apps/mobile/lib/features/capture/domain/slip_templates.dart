@@ -236,3 +236,34 @@ final class SlipTemplateRegistry {
     });
   }
 }
+
+/// A review hint, never a read field. Do not use the folder, account currency
+/// or verified labels to infer the currency of an unmarked transfer.
+String? suggestedSlipCurrency(
+  OcrText text,
+  Map<SlipField, SlipFieldValue> fields,
+) {
+  if (fields[SlipField.currency] is! FieldNotRead ||
+      fields[SlipField.amount] is! FieldRead) {
+    return null;
+  }
+  final receipt = composeSaraAm(text.fieldLines.join('\n'));
+  if (!_scbName.hasMatch(receipt) ||
+      !receipt.contains('สำเร็จ') ||
+      !receipt.contains('จาก') ||
+      !receipt.contains('ไปยัง') ||
+      !(receipt.contains('รหัสอ้างอิง') || receipt.contains('เลขที่รายการ')) ||
+      _foreignTransfer.hasMatch(receipt)) {
+    return null;
+  }
+  return 'THB';
+}
+
+final _scbName = RegExp(r'(?<![a-z])SCB(?![a-z])', caseSensitive: false);
+final _foreignTransfer = RegExp(
+  r'[$€£¥₹₩₫₭₱]|ต่างประเทศ|แลกเปลี่ยน|ดอลลาร์|ยูโร|เยน|หยวน|ปอนด์|ริงกิต|'
+  r'international|exchange|remittance|\bfx\b|'
+  r'(?<![a-z])(?:USD|EUR|GBP|JPY|CNY|RMB|SGD|HKD|MYR|AUD|CAD|CHF|NZD|'
+  r'INR|IDR|KRW|VND|LAK|MMK|PHP|KHR|TWD|AED|SAR|BND)(?![a-z])',
+  caseSensitive: false,
+);

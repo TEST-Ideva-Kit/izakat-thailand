@@ -1,5 +1,7 @@
 # Feature specification: Capture and recovery
 
+> **Scope update 2026-11-08:** This document records the earlier prototype baseline. [Feature 006](../006-android-slip-automation/spec.md), PRD v1.2 and constitution v3.0.0 govern upcoming identity/network exceptions, Pro automation, app lock and validated OCR auto-posting. Existing implementation/evidence below is not rewritten or claimed complete by that decision. Reconcile conflicting contracts/tests before implementing 006.
+
 **Feature ID:** 005-capture-recovery  
 **Created:** 2026-10-17  
 **Status:** Draft for technical planning; not implemented  

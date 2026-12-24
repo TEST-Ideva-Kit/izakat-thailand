@@ -1974,6 +1974,32 @@
   },
   "zakatPlanningAllocationAdvance": "Advance payment: needs review",
   "captureInboxTitle": "Slip inbox",
+  "slipFolderHelp": "Choose a folder containing bank slips. iZakat reads supported images there on this device.",
+  "slipChooseFolder": "Choose slip folder",
+  "slipAutomaticSetting": "Read slips automatically",
+  "slipScanNow": "Scan now",
+  "slipNotNow": "Not now",
+  "slipScanPrompt": "New slips found. Scan now?",
+  "slipReadingCount": "Reading new slips ({count} remaining)",
+  "slipScanResult": "{posted} posted · {pending} to review",
+  "slipFolderUnavailable": "Some images could not be read. You can still add a slip manually.",
+  "@slipReadingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@slipScanResult": {
+    "placeholders": {
+      "posted": {
+        "type": "int"
+      },
+      "pending": {
+        "type": "int"
+      }
+    }
+  },
   "captureViewImage": "View original slip",
   "captureExtraDetails": "Category and note",
   "captureNeedsReviewCount": "{count, plural, =1{1 slip to review} other{{count} slips to review}}",
@@ -2016,15 +2042,20 @@
     }
   },
   "captureItemPossibleDuplicate": "Possible duplicate",
+  "slipView": "View slip",
+  "slipSuggestedCurrency": "SCB layout suggests {code} · Tap to confirm",
+  "slipSuggestedDate": "Suggested from slip",
+  "slipToday": "Today",
+  "slipCalendar": "Choose date",
   "captureReviewTitle": "Check slip",
   "captureReviewIntro": "Check each value against the slip. Nothing is posted until you choose what it records, the account and the date, and confirm.",
   "captureSourceManual": "Entered manually, without an image.",
   "captureOcrNotRun": "Text has not been read from this image yet. Enter the values from the slip.",
-  "captureOcrRecognized": "Text was read on this phone. Check every value.",
+  "captureOcrRecognized": "Check the values read from your slip.",
   "captureOcrUnavailable": "Reading text from images is not available in this build. Enter the values from the slip.",
   "captureOcrUnsupportedImage": "This image can't be read. Enter the values from the slip.",
   "captureOcrFailed": "Reading the text failed. Enter the values from the slip.",
-  "captureFieldsHeading": "Slip values",
+  "captureFieldsHeading": "Other slip details",
   "captureFieldAmount": "Amount",
   "captureFieldCurrency": "Currency",
   "captureFieldCurrencyHelper": "Three-letter code, for example THB",
@@ -2047,13 +2078,13 @@
     }
   },
   "captureFieldNotReadHint": "Type it from the slip",
-  "captureDateHeading": "Date of the payment",
+  "captureDateHeading": "Payment date",
   "captureDateSlipReadings": "Readings of the slip date",
   "captureDateOtherHint": "Or type the date. A Buddhist Era year such as 2569 is accepted. A typed date replaces the slip date.",
-  "captureDirectionHeading": "What does this slip record?",
-  "captureDirectionIncome": "Money received (income)",
-  "captureDirectionSpending": "Money paid (spending)",
-  "captureDirectionTransfer": "Transfer between my own accounts",
+  "captureDirectionHeading": "Transaction type",
+  "captureDirectionIncome": "Income",
+  "captureDirectionSpending": "Spending",
+  "captureDirectionTransfer": "Own transfer",
   "captureAccountHeading": "Account",
   "captureFromAccountHeading": "From account",
   "captureToAccountHeading": "To account",
@@ -2062,7 +2093,7 @@
   "captureNoteLabel": "Note (optional)",
   "captureConfirmAction": "Confirm and post",
   "captureSaveAction": "Save without posting",
-  "captureSaved": "Saved. Nothing was posted.",
+  "captureSaved": "Slip fields saved. Account, category and note are only saved when you post.",
   "captureEditRejected": "A value couldn't be saved. Check it and try again.",
   "captureDismissAction": "Dismiss",
   "captureDismissTitle": "Dismiss this slip?",
@@ -2096,8 +2127,8 @@
   "captureIssueAmountInvalid": "Enter an amount above zero, with no more decimals than the currency uses.",
   "captureIssueCurrencyRequired": "Enter the currency.",
   "captureIssueCurrencyUnsupported": "This currency isn't supported.",
-  "captureIssueDateRequired": "Choose or type the date.",
-  "captureIssueDateMismatch": "The date doesn't match the slip. Choose or type it again.",
+  "captureIssueDateRequired": "Choose the payment date.",
+  "captureIssueDateMismatch": "The date doesn't match the slip. Choose the payment date again.",
   "capturePending": "Your confirmation is saved and will finish when your data is available again. It will not be posted twice.",
   "backupTitle": "Encrypted backup",
   "backupIntro": "A backup is a copy of all your records, locked with a backup passphrase you choose.",
@@ -2487,5 +2518,60 @@
   "reportsExportNotAvailable": "Save or share isn't available on this phone. No file was written.",
   "reportsExportFailed": "Saving or sharing failed. iZakat kept no copy.",
   "reportsExportNeedsAcknowledgement": "Confirm that you understand the file is not encrypted.",
-  "reportsExportScope": "Based only on records and choices entered in iZakat."
+  "reportsExportScope": "Based only on records and choices entered in iZakat.",
+  "dailyAddRecord": "Add record",
+  "dailyEntryTitle": "Add record",
+  "dailyEntrySpending": "Spending",
+  "dailyEntryIncome": "Income",
+  "dailyEntryTransfer": "Transfer",
+  "dailyEntryAmountLabel": "Amount",
+  "dailyEntryAmountHint": "Type the amount on the keypad",
+  "dailyEntryCategory": "Category",
+  "dailyEntrySuggested": "Suggested from your earlier record",
+  "dailyEntryAccount": "From account",
+  "dailyEntryAccountIncome": "To account",
+  "dailyEntryNote": "Note (shop or description)",
+  "dailyEntrySave": "Save",
+  "dailyEntrySaved": "Saved",
+  "dailyEntryNeedAmount": "Enter an amount above zero.",
+  "dailyEntryNeedAccount": "Choose an account.",
+  "dailyEntryNoAccounts": "Add a THB account or use Detailed entry for other currencies.",
+  "dailyEntryFailed": "Not saved. Your entry is still here; try again.",
+  "dailyKeyBackspace": "Delete last digit",
+  "dailyKeyClear": "Clear amount",
+  "dailyKeyPlus": "Plus",
+  "dailyKeyMinus": "Minus",
+  "dailyKeyTimes": "Times",
+  "dailyKeyDivide": "Divided by",
+  "dailyKeyPoint": "Decimal point",
+  "dailyCategoryFood": "Food",
+  "dailyCategoryTransport": "Transport",
+  "dailyCategoryShopping": "Shopping",
+  "dailyCategoryBills": "Bills",
+  "dailyCategoryHealth": "Health",
+  "dailyCategoryFamily": "Family",
+  "dailyCategorySadaqah": "Sadaqah",
+  "dailyCategorySalary": "Salary",
+  "dailyCategoryOther": "Other",
+  "dailyEntryAddTag": "Add a tag",
+  "dailyTag": "Tag {tag}",
+  "@dailyTag": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyRemoveTag": "Remove tag {tag}",
+  "@dailyRemoveTag": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "homeActivity": "Recent activity",
+  "fullEntry": "Detailed entry",
+  "homeTools": "More tools",
+  "homeEmptyActivity": "Your latest records will appear here."
 }
