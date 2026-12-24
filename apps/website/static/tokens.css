@@ -1,0 +1,102 @@
+/* Shared defaults for the office and new pages. Override roles on the document root. */
+:root {
+  --canvas: #f7f7f1;
+  --paper: #fdfcf7;
+  --surface: #fffefa;
+  --surface-soft: #f6f6ee;
+  --surface-highlight: #e1eddf;
+  --surface-selected: #e4eee2;
+  --surface-hover: #eaf2e8;
+  --surface-info: #eef3e9;
+  --ink: #202e2a;
+  --muted: #52615b;
+  --line: #dedfd5;
+  --line-input: #cbd4c5;
+  --line-control: #cfd9cf;
+  --line-select: #cbd5c9;
+  --action: #245747;
+  --on-action: #fff;
+  --focus: #217963;
+  --focus-ring: 3px solid var(--focus);
+  --focus-offset: 3px;
+  --inverse: #193c33;
+  --accent: #cbe8b1;
+  --disabled: #e1e7df;
+  --on-disabled: #526358;
+  --success: #21734a;
+  --attention: #ae570d;
+  --warning-text: #914312;
+  --error-text: #9a3c28;
+  --backdrop: #23352d86;
+  --code-background: #51645324;
+
+  /* Typography */
+  --font-body: "Avenir Next", Avenir, system-ui, sans-serif;
+  --font-heading: Georgia, serif;
+  --text-tiny: 10px;
+  --text-caption: 11px;
+  --text-label: 12px;
+  --text-meta: 13px;
+  --text-body: 14px;
+  --text-lead: 15px;
+  --text-control: 16px;
+  --text-subtitle: 17px;
+  --text-section: 20px;
+  --text-title: 25px;
+  --text-metric: 28px;
+  --text-feature: clamp(24px, 2vw, 30px);
+  --text-display: clamp(32px, 3.5vw, 48px);
+  --tracking-heading: -.035em;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-strong: 750;
+  --weight-heavy: 800;
+  --leading-body: 1.5;
+
+  /* Spacing steps use a 4px unit, with half steps for compact controls. */
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-4-5: 18px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-control: var(--radius-md);
+  --radius-panel: 15px;
+  --radius-round: 50%;
+  --shadow-panel: 0 4px 14px #28372a08;
+  --shadow-drawer: 0 6px 18px #21372c40;
+  --shadow-dialog: 0 6px 18px #1a362742;
+  --shadow-tooltip: 0 6px 18px #20372c38;
+}
+
+/* Preserve the public preview's green palette, system type and larger controls. */
+:root[data-theme="marketing"] {
+  --canvas: #faf9ef;
+  --ink: #183f34;
+  --line: #bbcdbf;
+  --action: #165441;
+  --surface-highlight: #e2efdf;
+  --focus: #974500;
+  --font-body: system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --text-body: 1.125rem;
+  --text-display: clamp(2rem, 7vw, 3.6rem);
+  --text-control: 1rem;
+  --text-metric: 2rem;
+  --leading-body: 1.6;
+  --radius-control: var(--radius-xl);
+  --radius-panel: 20px;
+}

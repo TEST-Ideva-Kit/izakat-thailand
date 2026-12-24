@@ -568,7 +568,7 @@ void main() {
         expect(delivery.deliveries, hasLength(1));
         final sent = delivery.deliveries.single;
         expect(sent.mediaType, ExportMediaType.csv);
-        expect(sent.name, 'izakat-summary-2026-03-31.csv');
+        expect(sent.name, 'jaizakat-summary-2026-03-31.csv');
         expect(sent.bytes.sublist(0, 3), [0xEF, 0xBB, 0xBF]);
         expect(find.text(l10n.reportsExportDelivered), findsOneWidget);
 
@@ -616,14 +616,17 @@ void main() {
         await _acknowledgeAndExport(tester);
         expect(
           delivery.deliveries.single.name,
-          'izakat-history-2026-03-31.csv',
+          'jaizakat-history-2026-03-31.csv',
         );
         expect(find.text(l10n.reportsExportFailed), findsOneWidget);
 
         await _pump(tester, world.paymentsScreen, locale: locale);
         await _openExport(tester, l10n);
         await _acknowledgeAndExport(tester);
-        expect(delivery.deliveries.last.name, 'izakat-payments-2026-03-31.csv');
+        expect(
+          delivery.deliveries.last.name,
+          'jaizakat-payments-2026-03-31.csv',
+        );
         expect(find.text(l10n.reportsExportDelivered), findsOneWidget);
 
         final unavailable = _World(delivery: const AppPrivateDelivery());

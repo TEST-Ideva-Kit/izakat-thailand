@@ -10,7 +10,7 @@ import 'package:sqlite3/sqlite3.dart';
 
 import '../../../platform/key_store.dart';
 
-/// Non-financial SQLite `application_id` identifying an iZakat ledger file.
+/// Non-financial SQLite `application_id` identifying a JaiZakat ledger file.
 const int ledgerApplicationId = 0x495a4b31;
 
 /// Cipher pinned for every dataset (SQLite3MultipleCiphers ChaCha20-Poly1305).

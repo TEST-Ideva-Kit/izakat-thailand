@@ -216,7 +216,7 @@ DatasetDeletionToken _token() => const DatasetDeletionToken.forTesting(
 Future<void> _pumpApp(WidgetTester tester, StorageLifecycle lifecycle) async {
   tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
   await tester.pumpWidget(
-    IzakatApp(key: UniqueKey(), dependencies: _deps(lifecycle)),
+    JaiZakatApp(key: UniqueKey(), dependencies: _deps(lifecycle)),
   );
   await tester.pumpAndSettle();
 }
@@ -299,7 +299,7 @@ void main() {
       final lifecycle = _ScriptedLifecycle()..hold = Completer<void>();
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pumpWidget(
-        IzakatApp(key: UniqueKey(), dependencies: _deps(lifecycle)),
+        JaiZakatApp(key: UniqueKey(), dependencies: _deps(lifecycle)),
       );
       await tester.pump();
 
@@ -682,7 +682,7 @@ void main() {
           AppLifecycleState.resumed,
         );
         await tester.pumpWidget(
-          IzakatApp(key: UniqueKey(), dependencies: deps),
+          JaiZakatApp(key: UniqueKey(), dependencies: deps),
         );
         await tester.pumpAndSettle();
         // An open editor with a kept draft (any route stands in for it).
@@ -1097,7 +1097,7 @@ void main() {
 
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       app = deps();
-      await tester.pumpWidget(IzakatApp(key: UniqueKey(), dependencies: app));
+      await tester.pumpWidget(JaiZakatApp(key: UniqueKey(), dependencies: app));
       await until(
         tester,
         () => find.text(en.welcomeTitle).evaluate().isNotEmpty,
@@ -1161,14 +1161,14 @@ void main() {
       // a foreground pass in the old cover.
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       await tester.pumpWidget(const SizedBox.shrink());
-      expect(find.byType(IzakatApp), findsNothing);
+      expect(find.byType(JaiZakatApp), findsNothing);
       expect(
         NativeEncryptedDatabaseOpener.isOwned(files.databasePath),
         isFalse,
       );
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       app = deps();
-      await tester.pumpWidget(IzakatApp(key: UniqueKey(), dependencies: app));
+      await tester.pumpWidget(JaiZakatApp(key: UniqueKey(), dependencies: app));
       await until(
         tester,
         () => find.text(th.overviewTitle).evaluate().isNotEmpty,
@@ -1206,7 +1206,7 @@ void main() {
       // A cold relaunch still refuses to replace the dataset.
       await tester.pumpWidget(const SizedBox.shrink());
       app = deps();
-      await tester.pumpWidget(IzakatApp(key: UniqueKey(), dependencies: app));
+      await tester.pumpWidget(JaiZakatApp(key: UniqueKey(), dependencies: app));
       await until(
         tester,
         () => app.lifecycle.status.phase == StoragePhase.unavailable,
@@ -1232,7 +1232,7 @@ void main() {
           clock: _Clock(),
         ),
       );
-      await tester.pumpWidget(IzakatApp(key: UniqueKey(), dependencies: app));
+      await tester.pumpWidget(JaiZakatApp(key: UniqueKey(), dependencies: app));
       await until(
         tester,
         () => find.text(en.welcomeTitle).evaluate().isNotEmpty,
@@ -1330,7 +1330,7 @@ void main() {
           clock: _Clock(),
         ),
       );
-      await tester.pumpWidget(IzakatApp(key: UniqueKey(), dependencies: app));
+      await tester.pumpWidget(JaiZakatApp(key: UniqueKey(), dependencies: app));
       await until(
         tester,
         () => find.text(en.welcomeTitle).evaluate().isNotEmpty,

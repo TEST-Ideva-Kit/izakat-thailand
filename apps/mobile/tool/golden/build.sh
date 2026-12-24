@@ -10,15 +10,15 @@ rsync -a --exclude=key.properties --exclude='*.jks' --exclude='*.keystore' --exc
 mkdir -p "$work/tool"
 cp -R tool/golden "$work/tool/"
 cd "$work"
-cp tool/golden/MainActivity.kt android/app/src/main/kotlin/com/izakat/mobile/MainActivity.kt
+cp tool/golden/MainActivity.kt android/app/src/main/kotlin/com/jaizakat/app/MainActivity.kt
 python3 - <<'PY'
 from pathlib import Path
 for name in ['backup_rules','data_extraction_rules']:
  p=Path('android/app/src/main/res/xml/'+name+'.xml')
  p.write_text(p.read_text().replace('path="izakat_dataset"', 'path="."'))
 for file, before, after in [
- ('android/app/build.gradle.kts','applicationId = "com.izakat.mobile"','applicationId = "com.izakat.mobile.golden"'),
- ('android/app/src/main/AndroidManifest.xml','android:label="iZakat"','android:label="iZakat Golden Set"'),
+ ('android/app/build.gradle.kts','applicationId = "com.jaizakat.app"','applicationId = "com.jaizakat.app.golden"'),
+ ('android/app/src/main/AndroidManifest.xml','android:label="JaiZakat"','android:label="JaiZakat Golden Set"'),
 ]:
  p=Path(file)
  s=p.read_text()

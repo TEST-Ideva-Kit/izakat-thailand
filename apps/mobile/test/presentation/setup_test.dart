@@ -676,7 +676,7 @@ void main() {
 
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       var app = deps();
-      await tester.pumpWidget(IzakatApp(key: UniqueKey(), dependencies: app));
+      await tester.pumpWidget(JaiZakatApp(key: UniqueKey(), dependencies: app));
       await until(() => find.byKey(ShellKeys.primaryAction).exists);
       await tapReal(find.byKey(ShellKeys.primaryAction));
       await until(() => find.byKey(OverviewKeys.manageAccounts).exists);
@@ -711,7 +711,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       app = deps();
-      await tester.pumpWidget(IzakatApp(key: UniqueKey(), dependencies: app));
+      await tester.pumpWidget(JaiZakatApp(key: UniqueKey(), dependencies: app));
       await until(() => find.byKey(OverviewKeys.manageAccounts).exists);
       await tapReal(find.byKey(OverviewKeys.manageAccounts));
       await until(() => find.widgetWithText(ListTile, 'Synthetic cash').exists);

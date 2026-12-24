@@ -161,7 +161,7 @@ Future<void> launch(WidgetTester tester, DeviceApp device) async {
   }
   tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
   await tester.pumpWidget(
-    IzakatApp(key: UniqueKey(), dependencies: device.launch()),
+    JaiZakatApp(key: UniqueKey(), dependencies: device.launch()),
   );
 }
 

@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'iZakat';
+  String get appTitle => 'JaiZakat';
 
   @override
   String get appSubtitle => 'Personal money ledger';
@@ -2986,7 +2986,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get slipFolderHelp =>
-      'Choose a folder containing bank slips. iZakat reads supported images there on this device.';
+      'Choose a folder containing bank slips. JaiZakat reads supported images there on this device.';
 
   @override
   String get slipChooseFolder => 'Choose slip folder';
@@ -3062,11 +3062,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get captureImagePermissionDenied =>
-      'iZakat can\'t open your photos because access was not allowed. You can enter the slip manually.';
+      'JaiZakat can\'t open your photos because access was not allowed. You can enter the slip manually.';
 
   @override
   String get captureImagePermissionLimited =>
-      'iZakat can see only some of your photos, and no slip was chosen. You can enter it manually.';
+      'JaiZakat can see only some of your photos, and no slip was chosen. You can enter it manually.';
 
   @override
   String get captureImagePermissionRevoked =>
@@ -3280,7 +3280,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get captureDeleteBody =>
-      'This removes the slip, its image, the text read from it and its fingerprint from iZakat. Nothing in your records changes. The original photo elsewhere on your phone is not deleted.';
+      'This removes the slip, its image, the text read from it and its fingerprint from JaiZakat. Nothing in your records changes. The original photo elsewhere on your phone is not deleted.';
 
   @override
   String get captureDeletePostedRefused =>
@@ -3305,7 +3305,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get captureDuplicateIntro =>
-      'This slip looks like a payment already in iZakat. Nothing was merged or removed.';
+      'This slip looks like a payment already in JaiZakat. Nothing was merged or removed.';
 
   @override
   String get captureDuplicateAmountDate =>
@@ -3393,7 +3393,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupForgottenWarning =>
-      'Nobody, including iZakat, can recover a forgotten backup passphrase. Without it the backup can\'t be opened.';
+      'Nobody, including JaiZakat, can recover a forgotten backup passphrase. Without it the backup can\'t be opened.';
 
   @override
   String get backupSeparateFromDeviceLock =>
@@ -3401,7 +3401,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupKeepCopyElsewhere =>
-      'Backups are kept inside iZakat on this phone. To be protected if the phone is lost or reset, or if iZakat is removed, use “Save or share” to keep a copy somewhere else.';
+      'Backups are kept inside JaiZakat on this phone. To be protected if the phone is lost or reset, or if JaiZakat is removed, use “Save or share” to keep a copy somewhere else.';
 
   @override
   String get backupPolicyRules =>
@@ -3498,7 +3498,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deliveryNotAvailable =>
-      'Save or share isn\'t available on this phone. The backup stays inside iZakat.';
+      'Save or share isn\'t available on this phone. The backup stays inside JaiZakat.';
 
   @override
   String get deliveryDelivered => 'The backup was handed over.';
@@ -3508,7 +3508,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deliveryFailed =>
-      'Saving or sharing failed. The backup is still kept in iZakat.';
+      'Saving or sharing failed. The backup is still kept in JaiZakat.';
 
   @override
   String get backupIssueTooShort => 'Use at least 12 characters.';
@@ -3561,7 +3561,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreBackupSources =>
-      'Choose a backup kept in iZakat on this phone, or import a backup file, for example one saved from another phone.';
+      'Choose a backup kept in JaiZakat on this phone, or import a backup file, for example one saved from another phone.';
 
   @override
   String get restoreBackupNone => 'No backups are kept on this phone.';
@@ -3616,7 +3616,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreBackupReplaceAction => 'Replace my current records';
 
   @override
-  String get restoreBackupReplacing => 'Restoring… Keep iZakat open.';
+  String get restoreBackupReplacing => 'Restoring… Keep JaiZakat open.';
 
   @override
   String get restoreBackupCompleted => 'Records restored from the backup.';
@@ -3626,7 +3626,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreOutcomeDamaged =>
-      'This file is damaged or is not an iZakat backup. Nothing changed.';
+      'This file is damaged or is not a JaiZakat backup. Nothing changed.';
 
   @override
   String get restoreOutcomeWrongPassphrase =>
@@ -3664,7 +3664,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreImportPermissionDenied =>
-      'iZakat wasn\'t allowed to open that file. Nothing changed.';
+      'JaiZakat wasn\'t allowed to open that file. Nothing changed.';
 
   @override
   String get restoreImportUnavailable =>
@@ -3691,7 +3691,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreRefusalCancelled =>
-      'The restore stopped because iZakat was closed or locked. Nothing changed.';
+      'The restore stopped because JaiZakat was closed or locked. Nothing changed.';
 
   @override
   String get settingsBackupHeading => 'Backups';
@@ -3783,7 +3783,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsPaymentsNotice =>
-      'Payments are listed as you recorded them in Zakat planning. iZakat does not work out a remaining balance.';
+      'Payments are listed as you recorded them in Zakat planning. JaiZakat does not work out a remaining balance.';
 
   @override
   String reportsPaymentTitle(String amount, String date) {
@@ -3903,7 +3903,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsExportWarning =>
-      'The CSV file is plain text. Anyone who can open it can read these records. iZakat does not keep a copy.';
+      'The CSV file is plain text. Anyone who can open it can read these records. JaiZakat does not keep a copy.';
 
   @override
   String get reportsExportAcknowledge =>
@@ -3920,7 +3920,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsExportDelivered =>
-      'The file was handed over. iZakat kept no copy.';
+      'The file was handed over. JaiZakat kept no copy.';
 
   @override
   String get reportsExportNotAvailable =>
@@ -3928,7 +3928,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsExportFailed =>
-      'Saving or sharing failed. iZakat kept no copy.';
+      'Saving or sharing failed. JaiZakat kept no copy.';
 
   @override
   String get reportsExportNeedsAcknowledgement =>
@@ -3936,7 +3936,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportsExportScope =>
-      'Based only on records and choices entered in iZakat.';
+      'Based only on records and choices entered in JaiZakat.';
 
   @override
   String get dailyAddRecord => 'Add record';

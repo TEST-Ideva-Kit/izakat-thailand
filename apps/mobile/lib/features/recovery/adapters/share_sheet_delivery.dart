@@ -12,7 +12,7 @@
 /// outbox sweep at the next launch.
 ///
 /// The user-chosen target may send the file anywhere, which the PRD allows
-/// for user-selected exports. iZakat itself opens no socket.
+/// for user-selected exports. JaiZakat itself opens no socket.
 library;
 
 import 'dart:io';

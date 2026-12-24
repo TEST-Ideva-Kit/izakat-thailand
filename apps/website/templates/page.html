@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="$robots">
+<title>$title</title>
+<meta name="description" content="$description">
+<link rel="canonical" href="$canonical">
+$alternates
+<link rel="stylesheet" href="${root}assets/tokens.css">
+<link rel="stylesheet" href="${root}assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">$skip</a>
+<header>
+<a class="brand" href="${root}$lang/">$brand</a>
+<nav aria-label="$nav_label"><ul>$nav</ul></nav>
+<a class="lang" href="$switch_href" lang="$switch_lang" hreflang="$switch_lang">$switch_label</a>
+</header>
+<main id="main">
+$main
+</main>
+<footer>
+<p class="disclaimer">$disclaimer</p>
+<p>$independence</p>
+</footer>
+</body>
+</html>

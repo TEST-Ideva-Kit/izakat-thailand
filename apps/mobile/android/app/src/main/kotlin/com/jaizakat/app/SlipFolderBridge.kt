@@ -1,4 +1,4 @@
-package com.izakat.mobile
+package com.jaizakat.app
 
 import android.content.Context
 import android.content.Intent
@@ -21,7 +21,7 @@ import java.util.concurrent.Executors
  */
 class SlipFolderBridge(context: Context) {
     companion object {
-        const val channelName = "com.izakat.mobile/slip_folder"
+        const val channelName = "com.jaizakat.app/slip_folder"
 
         private const val preferencesName = "slip_folder"
         private const val treeUriKey = "tree_uri"

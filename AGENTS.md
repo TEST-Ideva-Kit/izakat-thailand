@@ -19,7 +19,7 @@ Do not infer the target architecture from the retained legacy application code.
 
 ## Repository state
 
-iZakat is a personal-money ledger and (later) Zakat-planning app for Thailand. This directory (`izakat-thailand/`) is the application Git repo; the parent `izakat/` holds only the root `PRD.md` (must stay byte-identical to `specs/PRD.md`), `AGENTS.md`, and `.omc/`.
+JaiZakat (renamed from iZakat on 2026-12-24) is a personal-money ledger and (later) Zakat-planning app for Thailand. This directory (`izakat-thailand/`) is the application Git repo; the parent `izakat/` holds only the root `PRD.md` (must stay byte-identical to `specs/PRD.md`), `AGENTS.md`, and `.omc/`.
 
 The repo is mid-pivot and contains two unrelated generations of code:
 

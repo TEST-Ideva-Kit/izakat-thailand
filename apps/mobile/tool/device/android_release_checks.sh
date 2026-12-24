@@ -28,6 +28,10 @@ if [[ "${skip_build}" == "0" ]]; then
   izk_log "building release APK"
   (cd "${IZK_APP_DIR}" && flutter build apk --release) >"${IZK_EVIDENCE}/build.log" 2>&1 ||
     izk_die "release build failed (see build.log)"
+  izk_log "building release app bundle (Google Play testing)"
+  (cd "${IZK_APP_DIR}" && flutter build appbundle --release) >>"${IZK_EVIDENCE}/build.log" 2>&1 ||
+    izk_die "release app bundle build failed (see build.log)"
+  shasum -a 256 "${IZK_APP_DIR}/build/app/outputs/bundle/release/app-release.aab" >"${IZK_EVIDENCE}/aab.sha256"
 fi
 [[ -f "${apk}" ]] || izk_die "missing ${apk}"
 shasum -a 256 "${apk}" >"${IZK_EVIDENCE}/apk.sha256"

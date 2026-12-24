@@ -822,7 +822,7 @@ void main() {
       final handed = delivery.deliveries.single;
       expect(handed.mediaType, ExportMediaType.csv);
       expect(isDeliverableName(handed.name), isTrue);
-      expect(handed.name, 'izakat-summary-2026-04-01.csv');
+      expect(handed.name, 'jaizakat-summary-2026-04-01.csv');
       final rows = _parseCsv(handed.bytes);
       expect(rows.first, [...csvLeadingColumns, ...csvSummaryColumns]);
       final meta = _records(rows, 'meta');
@@ -876,8 +876,8 @@ void main() {
         warningAcknowledgedAtUtc: _ackAt,
       );
       expect(delivery.deliveries.map((d) => d.name), [
-        'izakat-history-2026-04-01.csv',
-        'izakat-payments-2026-04-01.csv',
+        'jaizakat-history-2026-04-01.csv',
+        'jaizakat-payments-2026-04-01.csv',
       ]);
       expect(_parseCsv(delivery.deliveries[0].bytes).first, [
         ...csvLeadingColumns,

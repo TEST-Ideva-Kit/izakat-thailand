@@ -7,6 +7,7 @@ Date: 2026-11-09. Goal: prepare a signed, identifiable sample-data Android candi
 ## Artifact and provenance
 
 - App/package: iZakat, `com.izakat.mobile`, version **1.0.0+2**.
+- Rename: this candidate predates the 2026-12-24 rename to JaiZakat (`com.jaizakat.app`). Later candidates use the new package, so they install as a separate app and do not update this one.
 - APK: workspace `pilot-builds/internal-pilot-1/tester-package/izakat-internal-pilot-1-1.0.0-build2.apk`, 167,799,140 bytes.
 - SHA-256: `88cfa8f635d51a6c35d3f9b3a5767f3710d71bfb26ef4ae6d2ba6dbc7659e7d8`.
 - Pilot certificate SHA-256: `6e31719addd5abda0a7b275d1636a9c6f59805e9bd1263f3956544b29c89dafa`; APK signature verified and compared with the retained key's certificate.

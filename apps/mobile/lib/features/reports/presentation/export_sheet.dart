@@ -5,7 +5,7 @@
 /// encrypted, and nothing is generated until the user ticks "I understand
 /// this file is not encrypted". The tick is consumed by each export, so
 /// every export needs a fresh acknowledgement. Bytes are built in memory by
-/// [ReportService.exportCsv] and handed to the delivery port; iZakat writes
+/// [ReportService.exportCsv] and handed to the delivery port; JaiZakat writes
 /// no file. The delivery outcome (or why nothing was generated) is shown as
 /// a localized code message. Nothing is logged.
 library;

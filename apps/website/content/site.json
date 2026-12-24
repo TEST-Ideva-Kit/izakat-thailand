@@ -1,0 +1,95 @@
+{
+  "base_url": "https://jaizakat.com",
+  "contact": "",
+  "brand": {"en": "JaiZakat", "th": "จ่ายซะกาต"},
+  "tagline": {
+    "en": "Track your money daily. Plan for Zakat with clarity.",
+    "th": "ติดตามเงินทุกวัน วางแผนซะกาตอย่างเข้าใจ"
+  },
+  "summary": {
+    "en": "JaiZakat (จ่ายซะกาต) is an Android app in early access for Muslims in Thailand. It records personal cash, bank and e-wallet balances on the phone and shows a provisional estimate of Zakat on money that may need review.",
+    "th": "จ่ายซะกาต (JaiZakat) เป็นแอป Android ช่วงทดลองใช้สำหรับมุสลิมในประเทศไทย ใช้บันทึกเงินสด บัญชีธนาคาร และวอลเล็ตส่วนตัวบนโทรศัพท์ และแสดงประมาณการซะกาตเงินเบื้องต้นที่อาจต้องตรวจสอบ"
+  },
+  "disclaimer": {
+    "en": "Estimate under the app's Shafi'i policy · consult a scholar if unsure",
+    "th": "ประมาณการตามนโยบายมัซฮับชาฟิอีของแอป · หากไม่แน่ใจโปรดปรึกษาผู้รู้"
+  },
+  "independence": {
+    "en": "JaiZakat is an independent app. It does not collect or distribute Zakat and is not affiliated with any Zakat authority, mosque or government body.",
+    "th": "จ่ายซะกาตเป็นแอปอิสระ ไม่ได้รับหรือแจกจ่ายซะกาต และไม่ได้สังกัดหน่วยงานซะกาต มัสยิด หรือหน่วยงานรัฐใด"
+  },
+  "nav": [
+    {"path": "", "en": "Home", "th": "หน้าแรก"},
+    {"path": "#articles", "en": "Articles", "th": "บทความ"},
+    {"path": "privacy/", "en": "Privacy", "th": "ความเป็นส่วนตัว"}
+  ],
+  "labels": {
+    "en": {"switch": "ภาษาไทย", "skip": "Skip to content", "nav": "Main", "sources": "Sources", "fetched": "retrieved", "home": "Home", "privacy": "Privacy policy", "contact_pending": "The contact address will be added before publication.", "draft": "Draft · not published"},
+    "th": {"switch": "English", "skip": "ข้ามไปยังเนื้อหา", "nav": "เมนูหลัก", "sources": "แหล่งอ้างอิง", "fetched": "ดึงข้อมูลเมื่อ", "home": "หน้าแรก", "privacy": "นโยบายความเป็นส่วนตัว", "contact_pending": "จะเพิ่มช่องทางติดต่อก่อนเผยแพร่", "draft": "ฉบับร่าง · ยังไม่เผยแพร่"}
+  },
+  "home": {
+    "en": {
+      "badge": "Early access",
+      "title": "Track your money daily. Plan for Zakat with clarity.",
+      "lead": "Record income and expenses in Thai baht on your phone, and see a provisional Zakat estimate for your personal money.",
+      "features": [
+        {"heading": "Daily ledger", "text": "Cash, personal bank accounts and spendable e-wallet balances in one place. A transfer between your own accounts is not counted as spending."},
+        {"heading": "Hawl tracking", "text": "The app follows your balances across the Hijri year against the nisab threshold and tells you what it could not check."},
+        {"heading": "Estimate · needs review", "text": "When a balance, a gold price or a date is missing, the app says the estimate needs review instead of showing a final amount."},
+        {"heading": "Stays on your phone", "text": "No account is required. Your ledger is stored on your device, with no analytics or trackers."}
+      ],
+      "note_heading": "Provisional estimate · needs review",
+      "note": "JaiZakat shows estimates, not religious rulings. Investment values you enter yourself are not checked by the app. If your situation is unusual, ask a qualified scholar.",
+      "cta": "Early access on Google Play is by invitation while we test the app.",
+      "articles_heading": "Articles",
+      "articles_empty": "Articles are on the way."
+    },
+    "th": {
+      "badge": "ทดลองใช้ก่อนเปิดตัว (Early access)",
+      "title": "ติดตามเงินทุกวัน วางแผนซะกาตอย่างเข้าใจ",
+      "lead": "บันทึกรายรับรายจ่ายเป็นเงินบาทบนโทรศัพท์ของคุณ และดูประมาณการซะกาตเบื้องต้นสำหรับเงินส่วนตัว",
+      "features": [
+        {"heading": "บันทึกเงินรายวัน", "text": "เงินสด บัญชีธนาคารส่วนตัว และยอดเงินในวอลเล็ตที่ใช้จ่ายได้ รวมอยู่ในที่เดียว การโอนระหว่างบัญชีของคุณเองไม่นับเป็นรายจ่าย"},
+        {"heading": "ติดตามฮาวล์", "text": "แอปติดตามยอดเงินของคุณตลอดปีฮิจเราะห์เทียบกับเกณฑ์นิศอบ และบอกว่ามีส่วนใดที่ยังตรวจสอบไม่ได้"},
+        {"heading": "ประมาณการ · ต้องตรวจสอบ", "text": "เมื่อยังขาดยอดเงิน ราคาทอง หรือวันที่ แอปจะแจ้งว่าประมาณการต้องตรวจสอบ แทนการแสดงยอดสุดท้าย"},
+        {"heading": "ข้อมูลอยู่บนโทรศัพท์", "text": "ไม่ต้องสมัครบัญชี ข้อมูลบันทึกเงินเก็บอยู่ในอุปกรณ์ของคุณ ไม่มีระบบวิเคราะห์การใช้งานหรือตัวติดตาม"}
+      ],
+      "note_heading": "ประมาณการซะกาตเบื้องต้น · ต้องตรวจสอบ",
+      "note": "จ่ายซะกาตแสดงประมาณการ ไม่ใช่คำวินิจฉัยทางศาสนา แอปไม่ได้ตรวจสอบมูลค่าการลงทุนที่คุณกรอกเอง หากสถานการณ์ของคุณไม่ปกติ โปรดปรึกษาผู้รู้",
+      "cta": "ช่วงทดลองใช้บน Google Play เปิดให้เฉพาะผู้ที่ได้รับเชิญ ระหว่างที่เราทดสอบแอป",
+      "articles_heading": "บทความ",
+      "articles_empty": "บทความกำลังจะมาเร็ว ๆ นี้"
+    }
+  },
+  "privacy": {
+    "updated": "2026-12-24",
+    "en": {
+      "title": "Privacy policy",
+      "summary": "How the JaiZakat app and this website handle your information.",
+      "updated_label": "Last updated",
+      "sections": [
+        {"heading": "Your ledger stays on your device", "paragraphs": ["Your accounts, balances, entries and Zakat planning records are stored only on your device. JaiZakat has no server that holds your records."]},
+        {"heading": "No account required", "paragraphs": ["You can use the app without creating an account or signing in."]},
+        {"heading": "No analytics or trackers", "paragraphs": ["The app contains no analytics, advertising or tracking libraries and does not send usage data."]},
+        {"heading": "Network use", "paragraphs": ["The app does not send your financial data anywhere.", "If a feature that downloads public information, such as a Thai gold reference price or Hijri calendar dates, is available and enabled, the app requests only that public information. Nothing about your money is included in those requests."]},
+        {"heading": "This website", "paragraphs": ["This website uses no cookies, analytics, external fonts or scripts. The web host may keep standard server logs."]},
+        {"heading": "Changes", "paragraphs": ["If the way the app handles data changes, this page will be updated and its date changed."]}
+      ],
+      "contact_heading": "Contact"
+    },
+    "th": {
+      "title": "นโยบายความเป็นส่วนตัว",
+      "summary": "แอปจ่ายซะกาตและเว็บไซต์นี้จัดการข้อมูลของคุณอย่างไร",
+      "updated_label": "ปรับปรุงล่าสุด",
+      "sections": [
+        {"heading": "ข้อมูลบันทึกเงินอยู่บนอุปกรณ์ของคุณ", "paragraphs": ["บัญชี ยอดเงิน รายการ และข้อมูลการวางแผนซะกาตของคุณเก็บไว้บนอุปกรณ์ของคุณเท่านั้น จ่ายซะกาตไม่มีเซิร์ฟเวอร์ที่เก็บข้อมูลของคุณ"]},
+        {"heading": "ไม่ต้องสมัครบัญชี", "paragraphs": ["คุณใช้แอปได้โดยไม่ต้องสร้างบัญชีหรือเข้าสู่ระบบ"]},
+        {"heading": "ไม่มีระบบวิเคราะห์หรือตัวติดตาม", "paragraphs": ["แอปไม่มีไลบรารีวิเคราะห์การใช้งาน โฆษณา หรือการติดตาม และไม่ส่งข้อมูลการใช้งาน"]},
+        {"heading": "การใช้เครือข่าย", "paragraphs": ["แอปไม่ส่งข้อมูลการเงินของคุณไปที่ใด", "หากมีฟีเจอร์ดาวน์โหลดข้อมูลสาธารณะ เช่น ราคาทองอ้างอิงของไทยหรือวันที่ตามปฏิทินฮิจเราะห์ และเปิดใช้งานอยู่ แอปจะขอเฉพาะข้อมูลสาธารณะนั้น โดยไม่มีข้อมูลเกี่ยวกับเงินของคุณอยู่ในคำขอ"]},
+        {"heading": "เว็บไซต์นี้", "paragraphs": ["เว็บไซต์นี้ไม่ใช้คุกกี้ ระบบวิเคราะห์ ฟอนต์หรือสคริปต์จากภายนอก ผู้ให้บริการโฮสต์อาจเก็บบันทึกเซิร์ฟเวอร์ตามปกติ"]},
+        {"heading": "การเปลี่ยนแปลง", "paragraphs": ["หากวิธีที่แอปจัดการข้อมูลเปลี่ยนไป หน้านี้จะได้รับการปรับปรุงพร้อมเปลี่ยนวันที่"]}
+      ],
+      "contact_heading": "ติดต่อ"
+    }
+  }
+}

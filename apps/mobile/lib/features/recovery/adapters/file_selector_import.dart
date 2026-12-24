@@ -12,7 +12,7 @@
 /// provider does not report, which reads as "cancelled".
 ///
 /// No network: a cloud document is fetched by its provider app, outside
-/// iZakat.
+/// JaiZakat.
 library;
 
 import 'dart:io';

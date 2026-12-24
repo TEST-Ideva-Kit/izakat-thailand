@@ -10,7 +10,7 @@ class AppLocalizationsTh extends AppLocalizations {
   AppLocalizationsTh([String locale = 'th']) : super(locale);
 
   @override
-  String get appTitle => 'iZakat';
+  String get appTitle => 'JaiZakat';
 
   @override
   String get appSubtitle => 'บัญชีเงินส่วนตัว';
@@ -2955,7 +2955,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get slipFolderHelp =>
-      'เลือกโฟลเดอร์ที่เก็บสลิปธนาคาร iZakat จะอ่านรูปที่รองรับบนอุปกรณ์นี้';
+      'เลือกโฟลเดอร์ที่เก็บสลิปธนาคาร JaiZakat จะอ่านรูปที่รองรับบนอุปกรณ์นี้';
 
   @override
   String get slipChooseFolder => 'เลือกโฟลเดอร์สลิป';
@@ -3026,11 +3026,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get captureImagePermissionDenied =>
-      'iZakat เปิดรูปภาพไม่ได้เพราะไม่ได้รับอนุญาตให้เข้าถึง คุณกรอกสลิปเองได้';
+      'JaiZakat เปิดรูปภาพไม่ได้เพราะไม่ได้รับอนุญาตให้เข้าถึง คุณกรอกสลิปเองได้';
 
   @override
   String get captureImagePermissionLimited =>
-      'iZakat เห็นรูปภาพได้เพียงบางส่วน และไม่ได้เลือกสลิป คุณกรอกสลิปเองได้';
+      'JaiZakat เห็นรูปภาพได้เพียงบางส่วน และไม่ได้เลือกสลิป คุณกรอกสลิปเองได้';
 
   @override
   String get captureImagePermissionRevoked =>
@@ -3241,7 +3241,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get captureDeleteBody =>
-      'การลบจะนำสลิป รูปภาพ ข้อความที่อ่านได้ และลายนิ้วมือของรูปภาพออกจาก iZakat รายการของคุณไม่เปลี่ยนแปลง และรูปภาพต้นฉบับในโทรศัพท์จะไม่ถูกลบ';
+      'การลบจะนำสลิป รูปภาพ ข้อความที่อ่านได้ และลายนิ้วมือของรูปภาพออกจาก JaiZakat รายการของคุณไม่เปลี่ยนแปลง และรูปภาพต้นฉบับในโทรศัพท์จะไม่ถูกลบ';
 
   @override
   String get captureDeletePostedRefused =>
@@ -3266,7 +3266,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get captureDuplicateIntro =>
-      'สลิปนี้คล้ายกับรายการที่มีอยู่แล้วใน iZakat ไม่มีการรวมหรือลบสิ่งใด';
+      'สลิปนี้คล้ายกับรายการที่มีอยู่แล้วใน JaiZakat ไม่มีการรวมหรือลบสิ่งใด';
 
   @override
   String get captureDuplicateAmountDate =>
@@ -3351,7 +3351,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get backupForgottenWarning =>
-      'ไม่มีใคร รวมถึง iZakat กู้วลีรหัสสำรองข้อมูลที่ลืมได้ หากไม่มีวลีรหัสจะเปิดข้อมูลสำรองไม่ได้';
+      'ไม่มีใคร รวมถึง JaiZakat กู้วลีรหัสสำรองข้อมูลที่ลืมได้ หากไม่มีวลีรหัสจะเปิดข้อมูลสำรองไม่ได้';
 
   @override
   String get backupSeparateFromDeviceLock =>
@@ -3359,7 +3359,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get backupKeepCopyElsewhere =>
-      'ข้อมูลสำรองเก็บไว้ใน iZakat บนโทรศัพท์เครื่องนี้ หากต้องการให้ปลอดภัยเมื่อโทรศัพท์สูญหาย ถูกรีเซ็ต หรือ iZakat ถูกลบ ให้ใช้ “บันทึกหรือแชร์” เพื่อเก็บสำเนาไว้ที่อื่น';
+      'ข้อมูลสำรองเก็บไว้ใน JaiZakat บนโทรศัพท์เครื่องนี้ หากต้องการให้ปลอดภัยเมื่อโทรศัพท์สูญหาย ถูกรีเซ็ต หรือ JaiZakat ถูกลบ ให้ใช้ “บันทึกหรือแชร์” เพื่อเก็บสำเนาไว้ที่อื่น';
 
   @override
   String get backupPolicyRules =>
@@ -3456,7 +3456,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get deliveryNotAvailable =>
-      'การบันทึกหรือแชร์ใช้ไม่ได้บนโทรศัพท์เครื่องนี้ ข้อมูลสำรองยังอยู่ใน iZakat';
+      'การบันทึกหรือแชร์ใช้ไม่ได้บนโทรศัพท์เครื่องนี้ ข้อมูลสำรองยังอยู่ใน JaiZakat';
 
   @override
   String get deliveryDelivered => 'ส่งต่อข้อมูลสำรองแล้ว';
@@ -3466,7 +3466,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get deliveryFailed =>
-      'บันทึกหรือแชร์ไม่สำเร็จ ข้อมูลสำรองยังอยู่ใน iZakat';
+      'บันทึกหรือแชร์ไม่สำเร็จ ข้อมูลสำรองยังอยู่ใน JaiZakat';
 
   @override
   String get backupIssueTooShort => 'ใช้อย่างน้อย 12 ตัวอักษร';
@@ -3520,7 +3520,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get restoreBackupSources =>
-      'เลือกข้อมูลสำรองที่เก็บไว้ใน iZakat บนโทรศัพท์เครื่องนี้ หรือนำเข้าไฟล์ข้อมูลสำรอง เช่น ไฟล์ที่บันทึกไว้จากโทรศัพท์เครื่องอื่น';
+      'เลือกข้อมูลสำรองที่เก็บไว้ใน JaiZakat บนโทรศัพท์เครื่องนี้ หรือนำเข้าไฟล์ข้อมูลสำรอง เช่น ไฟล์ที่บันทึกไว้จากโทรศัพท์เครื่องอื่น';
 
   @override
   String get restoreBackupNone => 'ไม่มีข้อมูลสำรองบนโทรศัพท์เครื่องนี้';
@@ -3575,7 +3575,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get restoreBackupReplaceAction => 'แทนที่รายการปัจจุบันของฉัน';
 
   @override
-  String get restoreBackupReplacing => 'กำลังกู้คืน… โปรดเปิด iZakat ไว้';
+  String get restoreBackupReplacing => 'กำลังกู้คืน… โปรดเปิด JaiZakat ไว้';
 
   @override
   String get restoreBackupCompleted => 'กู้คืนรายการจากข้อมูลสำรองแล้ว';
@@ -3585,7 +3585,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get restoreOutcomeDamaged =>
-      'ไฟล์นี้เสียหายหรือไม่ใช่ข้อมูลสำรองของ iZakat ไม่มีสิ่งใดเปลี่ยนแปลง';
+      'ไฟล์นี้เสียหายหรือไม่ใช่ข้อมูลสำรองของ JaiZakat ไม่มีสิ่งใดเปลี่ยนแปลง';
 
   @override
   String get restoreOutcomeWrongPassphrase =>
@@ -3622,7 +3622,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get restoreImportPermissionDenied =>
-      'iZakat ไม่ได้รับอนุญาตให้เปิดไฟล์นั้น ไม่มีสิ่งใดเปลี่ยนแปลง';
+      'JaiZakat ไม่ได้รับอนุญาตให้เปิดไฟล์นั้น ไม่มีสิ่งใดเปลี่ยนแปลง';
 
   @override
   String get restoreImportUnavailable =>
@@ -3648,7 +3648,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get restoreRefusalCancelled =>
-      'การกู้คืนหยุดลงเพราะ iZakat ถูกปิดหรือล็อก ไม่มีสิ่งใดเปลี่ยนแปลง';
+      'การกู้คืนหยุดลงเพราะ JaiZakat ถูกปิดหรือล็อก ไม่มีสิ่งใดเปลี่ยนแปลง';
 
   @override
   String get settingsBackupHeading => 'ข้อมูลสำรอง';
@@ -3740,7 +3740,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get reportsPaymentsNotice =>
-      'รายการจ่ายแสดงตามที่คุณบันทึกไว้ในการวางแผนซะกาต iZakat ไม่คำนวณยอดคงเหลือ';
+      'รายการจ่ายแสดงตามที่คุณบันทึกไว้ในการวางแผนซะกาต JaiZakat ไม่คำนวณยอดคงเหลือ';
 
   @override
   String reportsPaymentTitle(String amount, String date) {
@@ -3859,7 +3859,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get reportsExportWarning =>
-      'ไฟล์ CSV เป็นข้อความธรรมดา ใครก็ตามที่เปิดไฟล์ได้จะอ่านรายการเหล่านี้ได้ iZakat ไม่เก็บสำเนาไว้';
+      'ไฟล์ CSV เป็นข้อความธรรมดา ใครก็ตามที่เปิดไฟล์ได้จะอ่านรายการเหล่านี้ได้ JaiZakat ไม่เก็บสำเนาไว้';
 
   @override
   String get reportsExportAcknowledge => 'ฉันเข้าใจว่าไฟล์นี้ไม่ได้เข้ารหัส';
@@ -3874,7 +3874,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get reportsExportWorking => 'กำลังเตรียมไฟล์…';
 
   @override
-  String get reportsExportDelivered => 'ส่งไฟล์แล้ว iZakat ไม่เก็บสำเนาไว้';
+  String get reportsExportDelivered => 'ส่งไฟล์แล้ว JaiZakat ไม่เก็บสำเนาไว้';
 
   @override
   String get reportsExportNotAvailable =>
@@ -3882,7 +3882,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get reportsExportFailed =>
-      'การบันทึกหรือแชร์ล้มเหลว iZakat ไม่เก็บสำเนาไว้';
+      'การบันทึกหรือแชร์ล้มเหลว JaiZakat ไม่เก็บสำเนาไว้';
 
   @override
   String get reportsExportNeedsAcknowledgement =>
@@ -3890,7 +3890,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get reportsExportScope =>
-      'อิงจากรายการและตัวเลือกที่บันทึกใน iZakat เท่านั้น';
+      'อิงจากรายการและตัวเลือกที่บันทึกใน JaiZakat เท่านั้น';
 
   @override
   String get dailyAddRecord => 'บันทึกรายการ';

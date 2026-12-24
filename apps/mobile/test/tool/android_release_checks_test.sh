@@ -15,7 +15,7 @@ touch "${scratch}/app/build/app/outputs/flutter-apk/app-release.apk"
 
 cat >"${scratch}/tool/device/lib.sh" <<'LIB'
 set -euo pipefail
-IZK_PACKAGE="com.izakat.mobile"
+IZK_PACKAGE="com.jaizakat.app"
 IZK_ACTIVITY="${IZK_PACKAGE}/.MainActivity"
 IZK_APP_DIR="${TEST_ROOT}/app"
 izk_setup_android_tools() { :; }
@@ -34,7 +34,7 @@ izk_aapt2() { printf '%s/bin/aapt2' "${TEST_ROOT}"; }
 izk_scan_file() { izk_result PASS "scan:$2" "0 hits"; }
 izk_adb() {
   case "$*" in
-    'shell pm list packages -U com.izakat.mobile') printf 'package:com.izakat.mobile uid:10001\n' ;;
+    'shell pm list packages -U com.jaizakat.app') printf 'package:com.jaizakat.app uid:10001\n' ;;
     'shell cat /proc/net/tcp')
       if [[ "${MOCK_TCP:-unreadable}" == "malformed" ]]; then
         printf 'header\nmalformed\n'
@@ -47,7 +47,7 @@ izk_adb() {
       fi
       ;;
     'shell cat /proc/net/'*) printf 'sl local_address rem_address st tx_queue rx_queue tr tm->when retrnsmt uid timeout inode\n' ;;
-    'shell dumpsys window windows') printf 'com.izakat.mobile/.MainActivity\n  SECURE\n' ;;
+    'shell dumpsys window windows') printf 'com.jaizakat.app/.MainActivity\n  SECURE\n' ;;
     'exec-out screencap -p') printf 'png' ;;
     *) : ;;
   esac

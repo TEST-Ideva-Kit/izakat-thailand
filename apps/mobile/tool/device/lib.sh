@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Shared helpers for the iZakat device-evidence scripts. Source it; do not
+# Shared helpers for the JaiZakat device-evidence scripts. Source it; do not
 # run it. Every script writes into a timestamped evidence folder OUTSIDE the
 # repository (default: $HOME/izakat-device-evidence). Synthetic data only:
 # the scripts never print keys or financial content; scans report counts.
 
 set -euo pipefail
 
-IZK_PACKAGE="com.izakat.mobile"
+IZK_PACKAGE="com.jaizakat.app"
 IZK_ACTIVITY="${IZK_PACKAGE}/.MainActivity"
 IZK_BUNDLE_ID="com.izakat.mobile"
 
@@ -137,6 +137,20 @@ izk_android_device() {
   adb -s "${serial}" get-state >/dev/null 2>&1 || izk_die "device ${serial} not reachable"
   ANDROID_SERIAL="${serial}"
   export ANDROID_SERIAL
+  izk_refuse_owner_phone
+}
+
+# These scripts install over, clear and run-as IZK_PACKAGE. The owner's own
+# apps use these ids, so they may only be touched on a disposable emulator.
+IZK_PROTECTED_PACKAGES=("com.jaizakat.app" "com.izakat.mobile")
+izk_refuse_owner_phone() {
+  local protected
+  [[ "$(izk_adb shell getprop ro.kernel.qemu | tr -d '\r')" == "1" ]] && return 0
+  for protected in "${IZK_PROTECTED_PACKAGES[@]}"; do
+    [[ "${IZK_PACKAGE}" == "${protected}" ]] &&
+      izk_die "refusing ${IZK_PACKAGE} on physical device ${ANDROID_SERIAL}: it may hold the owner's app; use an emulator"
+  done
+  return 0
 }
 
 izk_adb() {

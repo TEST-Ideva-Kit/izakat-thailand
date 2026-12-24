@@ -107,16 +107,16 @@ ThemeData _theme() {
 
 /// The app root: localization, theme, routes and the privacy cover wired to
 /// the storage lifecycle. No login, analytics, network or policy step.
-class IzakatApp extends StatefulWidget {
-  const IzakatApp({super.key, required this.dependencies});
+class JaiZakatApp extends StatefulWidget {
+  const JaiZakatApp({super.key, required this.dependencies});
 
   final AppDependencies dependencies;
 
   @override
-  State<IzakatApp> createState() => _IzakatAppState();
+  State<JaiZakatApp> createState() => _JaiZakatAppState();
 }
 
-class _IzakatAppState extends State<IzakatApp> with WidgetsBindingObserver {
+class _JaiZakatAppState extends State<JaiZakatApp> with WidgetsBindingObserver {
   final GlobalKey<NavigatorState> _navigator = GlobalKey<NavigatorState>();
   late final StorageViewModel _storage = StorageViewModel(_lifecycle);
   late final AppRouter _router = AppRouter(

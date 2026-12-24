@@ -4,7 +4,7 @@ Date: 2026-11-09. Status: [candidate 1 built and host-verified](candidate-1.md);
 
 ## Goal and scope
 
-Learn whether a small group can use iZakat for daily money tracking, recover their data, and understand provisional planning. Start with Android and 3–5 invited testers. This is a proposed cohort size, not evidence of demand or a statistical study.
+Learn whether a small group can use JaiZakat for daily money tracking, recover their data, and understand provisional planning. Start with Android and 3–5 invited testers. This is a proposed cohort size, not evidence of demand or a statistical study.
 
 Use the existing Flutter app in `apps/mobile`. Start with accounts, manual income/expenses, transfers, corrections, reconciliation, encrypted backup/restore and clearly labelled sample planning histories. An initial sample-data trial may precede the complete feature 006 milestone; this does not reduce the first production release requirements.
 

@@ -1,4 +1,4 @@
-package com.izakat.mobile
+package com.jaizakat.app
 
 import android.app.Activity
 import android.content.Intent

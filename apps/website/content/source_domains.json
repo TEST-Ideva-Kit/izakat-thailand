@@ -1,0 +1,5 @@
+{
+  "note": "Sources the office may cite. Shafi'i/Sunni focus. The owner edits this list; subdomains of a listed domain are allowed.",
+  "allowed": ["quran.com", "sunnah.com", "islamqa.org", "aliftaa.jo", "dar-alifta.org", "islamweb.net", "skthai.org", "cicot.or.th", "goldtraders.or.th", "bot.or.th"],
+  "excluded": ["al-islam.org"]
+}

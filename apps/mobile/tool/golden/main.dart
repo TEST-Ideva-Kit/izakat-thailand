@@ -36,7 +36,7 @@ class GoldenApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
-    title: 'iZakat Golden Set',
+    title: 'JaiZakat Golden Set',
     theme: ThemeData(
       colorScheme: ColorScheme.fromSeed(seedColor: green)
           .copyWith(primary: green, surface: const Color(0xfffafbf6)),

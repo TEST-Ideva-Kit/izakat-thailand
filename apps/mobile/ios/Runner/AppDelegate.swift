@@ -9,7 +9,7 @@ import UIKit
   private static let datasetDirectoryName = "izakat_dataset"
   private static let coverTag = 0x495A_4B31
   /// Same name as `PlatformBackupExclusion` in dataset_bootstrap.dart.
-  private static let backupChannelName = "com.izakat.mobile/backup_exclusion"
+  private static let backupChannelName = "com.jaizakat.app/backup_exclusion"
   private var backupChannel: FlutterMethodChannel?
 
   override func application(

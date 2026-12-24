@@ -1,7 +1,8 @@
-# iZakat — Mobile Product Requirements Document
+# JaiZakat — Mobile Product Requirements Document
 
 - **Version:** 1.4 — MeowJot-style daily money tracker with automatic hawl and Zakat status (owner decisions 2026-11-17)
 - **Updated:** 2026-11-18
+- **Name:** JaiZakat (Thai จ่ายซะกาต). Renamed from iZakat on 2026-12-24 because izakat.com belongs to Zakat Melaka, an official Malaysian zakat body; Android applicationId `com.jaizakat.app`.
 - **Platforms:** Android first, then iOS
 - **Initial market:** Thailand
 - **Languages:** Thai and English
@@ -12,13 +13,13 @@ This revision supersedes the cash-only scope of version 1.0 and the earlier web/
 
 ## 1. Product Purpose
 
-iZakat shows the Zakat status of a person’s money. Day to day it is a MeowJot-style money tracker: bank e-slips are read automatically, entry is a few taps, and spending is organised by category. Every recorded movement updates the user’s total money (cash, bank, e-wallet, stocks, funds). The app compares that total with the gold nisab every day, tracks the Hijri hawl automatically, and tells the user when Zakat is due and how much.
+JaiZakat shows the Zakat status of a person’s money. Day to day it is a MeowJot-style money tracker: bank e-slips are read automatically, entry is a few taps, and spending is organised by category. Every recorded movement updates the user’s total money (cash, bank, e-wallet, stocks, funds). The app compares that total with the gold nisab every day, tracks the Hijri hawl automatically, and shows a provisional Zakat estimate at the anniversary. The estimate needs review and is not a ruling.
 
 Financial records and calculations remain on the user’s phone. Manual entry remains available to everyone. Automatic on-device slip reading is the default daily input on Android; image permission is optional.
 
 **Product promise**
 
-> Track your money like any money app. iZakat follows your hawl automatically and tells you when Zakat is due—all on your phone.
+> Track your money like any money app. JaiZakat follows your hawl automatically and shows a provisional Zakat estimate for your review—all on your phone.
 
 ### Primary user
 
@@ -189,7 +190,7 @@ No verified service account, email address, or phone number is required for free
 
 ### B. Reconstruct an unknown start date
 
-Setup asks only for the last Zakat payout date (Journey A step 6). If the user has none, the hawl starts on the setup date, labelled “started in iZakat on <date>”. From the hawl screen the user can later supply an earlier known date, historical balances, or an estimate. The app must:
+Setup asks only for the last Zakat payout date (Journey A step 6). If the user has none, the hawl starts on the setup date, labelled “started in JaiZakat on <date>”. From the hawl screen the user can later supply an earlier known date, historical balances, or an estimate. The app must:
 
 - Distinguish recorded evidence, user recollection, estimates, and the setup-date default.
 - Record a date range when an exact date cannot be established.
@@ -466,7 +467,7 @@ Supabase is limited to anonymous/verified identity and email and authentication/
 
 Use encrypted local storage with keys protected by platform facilities. Do not include financial content in logs, crash reports, notifications, or analytics.
 
-Original photos may already exist in the user’s photo-cloud service. The privacy statement must distinguish this from uploads performed by iZakat.
+Original photos may already exist in the user’s photo-cloud service. The privacy statement must distinguish this from uploads performed by JaiZakat.
 
 ### Minimum internal interfaces
 

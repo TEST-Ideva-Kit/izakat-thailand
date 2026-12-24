@@ -445,7 +445,7 @@ class ReportService {
     DeliveryOutcome outcome;
     try {
       outcome = await _delivery.deliver(
-        name: 'izakat-$label-${_clock.today().toIso()}.csv',
+        name: 'jaizakat-$label-${_clock.today().toIso()}.csv',
         mediaType: ExportMediaType.csv,
         bytes: bytes,
       );

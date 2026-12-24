@@ -102,7 +102,7 @@ abstract interface class ImageSourcePort {
   Future<ImageSourceResult> pick();
 }
 
-/// Images shared into iZakat from another app (proposal
+/// Images shared into JaiZakat from another app (proposal
 /// `receive_sharing_intent`, D-04).
 abstract interface class ShareIntakePort {
   Future<ImageSourceResult> receiveShared();

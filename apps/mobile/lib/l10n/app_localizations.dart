@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// Product name shown in the app bar and task switcher.
   ///
   /// In en, this message translates to:
-  /// **'iZakat'**
+  /// **'JaiZakat'**
   String get appTitle;
 
   /// No description provided for @appSubtitle.
@@ -5078,7 +5078,7 @@ abstract class AppLocalizations {
   /// No description provided for @slipFolderHelp.
   ///
   /// In en, this message translates to:
-  /// **'Choose a folder containing bank slips. iZakat reads supported images there on this device.'**
+  /// **'Choose a folder containing bank slips. JaiZakat reads supported images there on this device.'**
   String get slipFolderHelp;
 
   /// No description provided for @slipChooseFolder.
@@ -5198,13 +5198,13 @@ abstract class AppLocalizations {
   /// No description provided for @captureImagePermissionDenied.
   ///
   /// In en, this message translates to:
-  /// **'iZakat can\'t open your photos because access was not allowed. You can enter the slip manually.'**
+  /// **'JaiZakat can\'t open your photos because access was not allowed. You can enter the slip manually.'**
   String get captureImagePermissionDenied;
 
   /// No description provided for @captureImagePermissionLimited.
   ///
   /// In en, this message translates to:
-  /// **'iZakat can see only some of your photos, and no slip was chosen. You can enter it manually.'**
+  /// **'JaiZakat can see only some of your photos, and no slip was chosen. You can enter it manually.'**
   String get captureImagePermissionLimited;
 
   /// No description provided for @captureImagePermissionRevoked.
@@ -5588,7 +5588,7 @@ abstract class AppLocalizations {
   /// No description provided for @captureDeleteBody.
   ///
   /// In en, this message translates to:
-  /// **'This removes the slip, its image, the text read from it and its fingerprint from iZakat. Nothing in your records changes. The original photo elsewhere on your phone is not deleted.'**
+  /// **'This removes the slip, its image, the text read from it and its fingerprint from JaiZakat. Nothing in your records changes. The original photo elsewhere on your phone is not deleted.'**
   String get captureDeleteBody;
 
   /// No description provided for @captureDeletePostedRefused.
@@ -5630,7 +5630,7 @@ abstract class AppLocalizations {
   /// No description provided for @captureDuplicateIntro.
   ///
   /// In en, this message translates to:
-  /// **'This slip looks like a payment already in iZakat. Nothing was merged or removed.'**
+  /// **'This slip looks like a payment already in JaiZakat. Nothing was merged or removed.'**
   String get captureDuplicateIntro;
 
   /// No description provided for @captureDuplicateAmountDate.
@@ -5780,7 +5780,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupForgottenWarning.
   ///
   /// In en, this message translates to:
-  /// **'Nobody, including iZakat, can recover a forgotten backup passphrase. Without it the backup can\'t be opened.'**
+  /// **'Nobody, including JaiZakat, can recover a forgotten backup passphrase. Without it the backup can\'t be opened.'**
   String get backupForgottenWarning;
 
   /// No description provided for @backupSeparateFromDeviceLock.
@@ -5792,7 +5792,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupKeepCopyElsewhere.
   ///
   /// In en, this message translates to:
-  /// **'Backups are kept inside iZakat on this phone. To be protected if the phone is lost or reset, or if iZakat is removed, use “Save or share” to keep a copy somewhere else.'**
+  /// **'Backups are kept inside JaiZakat on this phone. To be protected if the phone is lost or reset, or if JaiZakat is removed, use “Save or share” to keep a copy somewhere else.'**
   String get backupKeepCopyElsewhere;
 
   /// No description provided for @backupPolicyRules.
@@ -5936,7 +5936,7 @@ abstract class AppLocalizations {
   /// No description provided for @deliveryNotAvailable.
   ///
   /// In en, this message translates to:
-  /// **'Save or share isn\'t available on this phone. The backup stays inside iZakat.'**
+  /// **'Save or share isn\'t available on this phone. The backup stays inside JaiZakat.'**
   String get deliveryNotAvailable;
 
   /// No description provided for @deliveryDelivered.
@@ -5954,7 +5954,7 @@ abstract class AppLocalizations {
   /// No description provided for @deliveryFailed.
   ///
   /// In en, this message translates to:
-  /// **'Saving or sharing failed. The backup is still kept in iZakat.'**
+  /// **'Saving or sharing failed. The backup is still kept in JaiZakat.'**
   String get deliveryFailed;
 
   /// No description provided for @backupIssueTooShort.
@@ -6038,7 +6038,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreBackupSources.
   ///
   /// In en, this message translates to:
-  /// **'Choose a backup kept in iZakat on this phone, or import a backup file, for example one saved from another phone.'**
+  /// **'Choose a backup kept in JaiZakat on this phone, or import a backup file, for example one saved from another phone.'**
   String get restoreBackupSources;
 
   /// No description provided for @restoreBackupNone.
@@ -6128,7 +6128,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreBackupReplacing.
   ///
   /// In en, this message translates to:
-  /// **'Restoring… Keep iZakat open.'**
+  /// **'Restoring… Keep JaiZakat open.'**
   String get restoreBackupReplacing;
 
   /// No description provided for @restoreBackupCompleted.
@@ -6146,7 +6146,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreOutcomeDamaged.
   ///
   /// In en, this message translates to:
-  /// **'This file is damaged or is not an iZakat backup. Nothing changed.'**
+  /// **'This file is damaged or is not a JaiZakat backup. Nothing changed.'**
   String get restoreOutcomeDamaged;
 
   /// No description provided for @restoreOutcomeWrongPassphrase.
@@ -6206,7 +6206,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreImportPermissionDenied.
   ///
   /// In en, this message translates to:
-  /// **'iZakat wasn\'t allowed to open that file. Nothing changed.'**
+  /// **'JaiZakat wasn\'t allowed to open that file. Nothing changed.'**
   String get restoreImportPermissionDenied;
 
   /// No description provided for @restoreImportUnavailable.
@@ -6248,7 +6248,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreRefusalCancelled.
   ///
   /// In en, this message translates to:
-  /// **'The restore stopped because iZakat was closed or locked. Nothing changed.'**
+  /// **'The restore stopped because JaiZakat was closed or locked. Nothing changed.'**
   String get restoreRefusalCancelled;
 
   /// No description provided for @settingsBackupHeading.
@@ -6390,7 +6390,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportsPaymentsNotice.
   ///
   /// In en, this message translates to:
-  /// **'Payments are listed as you recorded them in Zakat planning. iZakat does not work out a remaining balance.'**
+  /// **'Payments are listed as you recorded them in Zakat planning. JaiZakat does not work out a remaining balance.'**
   String get reportsPaymentsNotice;
 
   /// No description provided for @reportsPaymentTitle.
@@ -6570,7 +6570,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportsExportWarning.
   ///
   /// In en, this message translates to:
-  /// **'The CSV file is plain text. Anyone who can open it can read these records. iZakat does not keep a copy.'**
+  /// **'The CSV file is plain text. Anyone who can open it can read these records. JaiZakat does not keep a copy.'**
   String get reportsExportWarning;
 
   /// No description provided for @reportsExportAcknowledge.
@@ -6600,7 +6600,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportsExportDelivered.
   ///
   /// In en, this message translates to:
-  /// **'The file was handed over. iZakat kept no copy.'**
+  /// **'The file was handed over. JaiZakat kept no copy.'**
   String get reportsExportDelivered;
 
   /// No description provided for @reportsExportNotAvailable.
@@ -6612,7 +6612,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportsExportFailed.
   ///
   /// In en, this message translates to:
-  /// **'Saving or sharing failed. iZakat kept no copy.'**
+  /// **'Saving or sharing failed. JaiZakat kept no copy.'**
   String get reportsExportFailed;
 
   /// No description provided for @reportsExportNeedsAcknowledgement.
@@ -6624,7 +6624,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportsExportScope.
   ///
   /// In en, this message translates to:
-  /// **'Based only on records and choices entered in iZakat.'**
+  /// **'Based only on records and choices entered in JaiZakat.'**
   String get reportsExportScope;
 
   /// No description provided for @dailyAddRecord.

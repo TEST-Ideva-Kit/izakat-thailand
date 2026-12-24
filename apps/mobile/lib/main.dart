@@ -22,5 +22,5 @@ Future<void> main() async {
     runApp(const StartupFailureApp());
     return;
   }
-  runApp(IzakatApp(dependencies: dependencies));
+  runApp(JaiZakatApp(dependencies: dependencies));
 }

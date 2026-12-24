@@ -509,7 +509,7 @@ class PlatformBackupExclusion implements BackupExclusion {
   const PlatformBackupExclusion();
 
   static const MethodChannel _channel = MethodChannel(
-    'com.izakat.mobile/backup_exclusion',
+    'com.jaizakat.app/backup_exclusion',
   );
 
   @override

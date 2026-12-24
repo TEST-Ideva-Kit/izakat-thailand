@@ -1,4 +1,4 @@
-# iZakat internal Android trial
+# JaiZakat internal Android trial
 
 Build: **1.0.0+2 — internal pilot 1**. Android 7.0 (API 24) or later. This candidate is for sample data only; physical-device acceptance is still pending. The maintainer must clear the entry gates before inviting testers.
 

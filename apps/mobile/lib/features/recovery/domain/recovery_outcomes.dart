@@ -8,7 +8,7 @@ library;
 
 /// The distinct outcome a restore candidate can fail with (FR-016).
 enum RecoveryOutcome {
-  /// V1: not an iZakat backup container.
+  /// V1: not a JaiZakat backup container.
   notABackup,
 
   /// V2/V3/V5: damaged or truncated.

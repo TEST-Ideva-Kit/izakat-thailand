@@ -25,12 +25,14 @@ find lib test integration_test tool -name '*.dart' ! -name '*.g.dart' ! -name 'a
 flutter analyze --no-pub
 flutter test --no-pub --reporter expanded
 bash test/tool/android_release_checks_test.sh
+bash test/tool/device_lib_guard_test.sh
 flutter build apk --release
+flutter build appbundle --release   # Google Play internal/closed testing upload
 ```
 
 Install the locked dependencies with `flutter pub get` first on a fresh checkout. Run these commands sequentially without source edits: Flutter test/build commands share generated platform files. Keep the release build's pub step enabled: this SDK regenerates the native plugin registrant without dev-only integration plugins there. Keep `pubspec.yaml` and `appBuildVersion` in `lib/app/dependencies.dart` equal: backup manifests require the numeric `major.minor.patch+build` format. Put pilot labels in artifact filenames and release records. Do not override only the APK version at build time. Increase the build number for subsequent candidates.
 
-Verify the artifact with the installed Android build-tools `apksigner verify --verbose --print-certs`, compare its signer fingerprint with the retained pilot certificate, and compute `shasum -a 256` on the exact APK being shared. Use `aapt2 dump badging` and `dump permissions` to check package/version/minSdk and the current offline permission boundary. Capture the exact tool versions and source changes with the candidate.
+Verify the artifact with the installed Android build-tools `apksigner verify --verbose --print-certs`, compare its signer fingerprint with the retained pilot certificate, and compute `shasum -a 256` on the exact APK being shared. For Google Play testing, upload `build/app/outputs/bundle/release/app-release.aab` (package `com.jaizakat.app`), record its SHA-256 the same way, and check it with `jarsigner -verify -verbose -certs`. Use `aapt2 dump badging` and `dump permissions` to check package/version/minSdk and the current offline permission boundary. Capture the exact tool versions and source changes with the candidate.
 
 ## Device checks and distribution
 

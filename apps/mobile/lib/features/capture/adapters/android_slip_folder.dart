@@ -13,7 +13,7 @@ final class AndroidSlipFolder implements SlipFolder {
   static SlipFolder? get ifSupported =>
       Platform.isAndroid ? const AndroidSlipFolder() : null;
 
-  static const _channel = MethodChannel('com.izakat.mobile/slip_folder');
+  static const _channel = MethodChannel('com.jaizakat.app/slip_folder');
 
   @override
   Future<bool> choose() async =>
@@ -55,4 +55,3 @@ final class AndroidSlipFolder implements SlipFolder {
     return type == null ? null : ImagePicked(data, type);
   }
 }
-

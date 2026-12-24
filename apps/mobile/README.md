@@ -1,4 +1,4 @@
-# Izakat mobile (prototype shell)
+# JaiZakat mobile (prototype shell)
 
 Flutter shell for the synthetic-data personal money ledger (`specs/002-core-ledger`).
 Scope: this app only; legacy `apps/frontend` and `apps/backend` are not used.
@@ -25,6 +25,7 @@ flutter pub get
 flutter analyze
 flutter build ios --release --no-codesign
 flutter build apk --release   # needs Android SDK 36 + accepted licenses
+flutter build appbundle --release   # AAB for Google Play testing
 ```
 
 Release builds require ignored `android/key.properties` referencing an external keystore; they never fall back to debug signing. Pilot builds remain sample-data-only and need physical-device acceptance before distribution. See the pilot build guide above.

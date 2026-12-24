@@ -40,7 +40,7 @@ final RegExp _deliverableName = RegExp(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$');
 bool isDeliverableName(String name) => _deliverableName.hasMatch(name);
 
 /// Hands bytes out of the app after an explicit user action (proposal
-/// `share_plus`, D-04). iZakat writes no plaintext file; an adapter that
+/// `share_plus`, D-04). JaiZakat writes no plaintext file; an adapter that
 /// needs one uses `izakat_dataset/outbox/tmp/` and deletes it on return.
 abstract interface class ExportDeliveryPort {
   Future<DeliveryOutcome> deliver({
