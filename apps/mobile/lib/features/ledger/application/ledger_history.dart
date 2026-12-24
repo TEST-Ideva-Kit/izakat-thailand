@@ -11,6 +11,8 @@
 /// no Flutter, database or network.
 library;
 
+import '../../../core/money/currency_registry.dart';
+import '../../../core/money/money.dart';
 import '../../../core/money/rate_evidence.dart';
 import '../../../core/time/effective_date.dart';
 import '../domain/accounts.dart';
@@ -19,6 +21,95 @@ import '../domain/ledger_command.dart';
 import '../domain/ledger_models.dart';
 import '../domain/replay.dart';
 import '../domain/selections.dart';
+
+/// Exact period cash-flow totals in one currency.
+final class PeriodTotals {
+  const PeriodTotals({required this.income, required this.expense});
+
+  /// Income less income reversals.
+  final Money income;
+
+  /// Expenses and fees less refunds and expense reversals.
+  final Money expense;
+}
+
+/// Income and expense totals of active current revisions dated from [from]
+/// to [to], both inclusive. Transfer principal (complete or incomplete),
+/// openings, valuation, reconciliation and ownership adjustments are left
+/// out; fee movements count as expenses. Operations in
+/// [zakatPaymentOperations] (expenses linked to recorded zakat payments) are
+/// excluded from both totals. Fails on a currency mismatch or overflow.
+MoneyResult<PeriodTotals> periodTotals({
+  required Iterable<OperationRevision> revisions,
+  required Currency currency,
+  required CalendarDate from,
+  required CalendarDate to,
+  Set<OperationId> zakatPaymentOperations = const {},
+}) {
+  if (from.isAfter(to)) {
+    throw ArgumentError.value(to, 'to', 'before from');
+  }
+  final tips = currentRevisions(revisions);
+  final byId = {for (final r in tips) r.operationId: r};
+  var income = BigInt.zero;
+  var expense = BigInt.zero;
+  for (final r in tips) {
+    final date = r.effectiveDate.date;
+    if (!r.isActive ||
+        date.isBefore(from) ||
+        date.isAfter(to) ||
+        zakatPaymentOperations.contains(r.operationId)) {
+      continue;
+    }
+    for (final m in r.movements) {
+      final counted =
+          m.role == MovementRole.fee ||
+          r.type == EntryType.income ||
+          r.type == EntryType.expense ||
+          r.type == EntryType.refund ||
+          r.type == EntryType.reversal;
+      if (!counted) continue;
+      if (m.amount.currency != currency) {
+        return const MoneyFailure(MoneyErrorCode.currencyMismatch);
+      }
+      final abs = m.amount.wideMinorUnits.abs();
+      if (m.role == MovementRole.fee) {
+        expense += abs;
+        continue;
+      }
+      switch (r.type) {
+        case EntryType.income:
+          income += abs;
+        case EntryType.expense:
+          expense += abs;
+        case EntryType.refund:
+          expense -= abs;
+        case EntryType.reversal:
+          final linked = r.linkedOperationId;
+          final originalType = linked == null ? null : byId[linked]?.type;
+          final ofExpense = originalType == null
+              ? m.amount.isPositive
+              : originalType == EntryType.expense;
+          if (ofExpense) {
+            expense -= abs;
+          } else {
+            income -= abs;
+          }
+        default:
+          break;
+      }
+    }
+  }
+  final inc = Money.fromMinor(currency, income);
+  final exp = Money.fromMinor(currency, expense);
+  return switch ((inc, exp)) {
+    (MoneyOk(value: final i), MoneyOk(value: final e)) => MoneyOk(
+      PeriodTotals(income: i, expense: e),
+    ),
+    (MoneyFailure(:final code), _) => MoneyFailure(code),
+    (_, MoneyFailure(:final code)) => MoneyFailure(code),
+  };
+}
 
 /// One operation's active revision with its history facts.
 final class HistoryOperation {

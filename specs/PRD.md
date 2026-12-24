@@ -1,19 +1,19 @@
 # JaiZakat — Mobile Product Requirements Document
 
-- **Version:** 1.4 — MeowJot-style daily money tracker with automatic hawl and Zakat status (owner decisions 2026-11-17)
-- **Updated:** 2026-11-18
+- **Version:** 1.5 — Personal gold bars and Ar-Rahnu
+- **Updated:** 2026-12-24
 - **Name:** JaiZakat (Thai จ่ายซะกาต). Renamed from iZakat on 2026-12-24 because izakat.com belongs to Zakat Melaka, an official Malaysian zakat body; Android applicationId `com.jaizakat.app`.
 - **Platforms:** Android first, then iOS
 - **Initial market:** Thailand
 - **Languages:** Thai and English
 - **Initial pricing:** Everything free for now; no advertisements; monetization deferred
-- **Assessment scope:** User-selected personal monetary and investment balances in THB; calculation rulings follow the owner-cited Shafi’i policy (§3)
+- **Assessment scope:** User-selected personal money, investments and physical gold bars, including bars pledged under Ar-Rahnu, valued in THB; calculation rulings follow the owner-cited Shafi’i policy (§3)
 
 This revision supersedes the cash-only scope of version 1.0 and the earlier web/server-account PRD. It defines the intended mobile product, not the current implementation or a claim of production readiness. The root PRD and `izakat-thailand/specs/PRD.md` must remain identical.
 
 ## 1. Product Purpose
 
-JaiZakat shows the Zakat status of a person’s money. Day to day it is a MeowJot-style money tracker: bank e-slips are read automatically, entry is a few taps, and spending is organised by category. Every recorded movement updates the user’s total money (cash, bank, e-wallet, stocks, funds). The app compares that total with the gold nisab every day, tracks the Hijri hawl automatically, and shows a provisional Zakat estimate at the anniversary. The estimate needs review and is not a ruling.
+JaiZakat shows the Zakat status of a person’s money. Day to day it is a MeowJot-style money tracker: bank e-slips are read automatically, entry is a few taps, and spending is organised by category. The app tracks cash, bank and e-wallet balances, investments and personal gold bars, including pledged bars. It compares the selected Zakat base with the gold nisab every day, tracks the Hijri hawl automatically, and shows a provisional Zakat estimate at the anniversary. The estimate needs review and is not a ruling.
 
 Financial records and calculations remain on the user’s phone. Manual entry remains available to everyone. Automatic on-device slip reading is the default daily input on Android; image permission is optional.
 
@@ -49,13 +49,14 @@ The founder’s workflow establishes a concrete individual need. Demand, sustain
 
 - User-managed personal cash, bank accounts, and spendable fiat e-wallet balances.
 - User-managed investment accounts or holdings, including stocks, ETFs, mutual funds, and retirement funds, recorded as monetary values.
+- Physical gold bars held as personal savings (ทองคำแท่ง), including gold pledged as collateral under Ar-Rahnu (จำนำทอง). Track the gold once and show financing separately (FR-12).
 - Explicit Zakat inclusion choices: full recorded balance, a user-specified amount, excluded, or undecided. No account is silently classified.
 - Guided onboarding and an unknown-start-date workflow.
 - Quick manual spending, income, transfer, and balance entry using Spending / Income / Transfer tabs, a calculator keypad, an icon category grid, tags, notes, reusable entry details, and recurring-entry templates.
 - Automatic categorization from known merchants and the user’s previous choices; the user can correct it.
 - Home screen: total money and hawl status at the top, then a day-by-day timeline of records (§2A).
 - Separate total recorded wealth and selected Zakat base; daily comparison with the 85 g gold nisab and an automatic, auditable Hijri hawl history.
-- Automatic daily gold-price download for the nisab benchmark (FR-06).
+- Automatic daily gold-price download for the nisab benchmark and compatible bar valuations (FR-06).
 - On-device image-slip extraction, validated auto-import into the normal transaction list, and pending review for ambiguous entries.
 - Automatic slip reading when the app opens, on by default, with a setting to ask before each scan (FR-07); no unattended background OCR.
 - Budgets by category or tag with alerts; monthly, quarterly, and yearly summaries; month-over-month charts; filters by bank, category, and tag (FR-11).
@@ -70,7 +71,8 @@ The founder’s workflow establishes a concrete individual need. Demand, sustain
 
 ### Excluded from the first release
 
-- Gold or silver holdings, cryptoassets, business assets, property, agricultural assets, livestock, and receivables.
+- Jewellery (including personal adornment), coins, digital gold, gold trading inventory and silver holdings. A pledge alone does not bring an excluded asset into scope.
+- Cryptoassets, business assets, property, agricultural assets, livestock, and receivables.
 - Foreign-currency accounts and holdings; the first release is THB only.
 - Paid tiers, subscriptions, store billing, and scan allowances; everything is free until monetization is decided.
 - Automated investment identification, broker connections, live security prices, portfolio advice, fund-asset look-through, and investment eligibility or Shariah screening.
@@ -83,7 +85,7 @@ The founder’s workflow establishes a concrete individual need. Demand, sustain
 - App-managed cloud storage, synchronization, or remote financial processing.
 - Advertising, annual subscriptions, Lago integration, and paid restrictions on manual tracking, manual OCR, or encrypted backup/restore.
 
-Unsupported asset classes must be described as **outside this assessment**, never as necessarily exempt from Zakat. Gold or silver prices may be used as a nisab benchmark without supporting metal holdings. Do not provide an unrestricted “other assets” category that bypasses the supported account types.
+Unsupported asset classes must be described as **outside this assessment**, never as necessarily exempt from Zakat. The nisab benchmark is reference data. Only user-recorded holdings contribute to wealth. Do not provide an unrestricted “other assets” category that bypasses the supported account types.
 
 Users may leave a supported account out of their selected assessment while retaining it in their ledger. Reports must distinguish this user choice from unsupported assets. Investment support means user-entered values and selection; it does not imply that the app determines a fund’s eligible portion.
 
@@ -127,11 +129,11 @@ After comparing the built prototype with MeowJot, the owner decided:
 | Platform | Android first with gallery e-slip reading; iOS later |
 | Islamic date (2026-11-18) | Download Hijri dates from a public global API (first candidate: Aladhan); the user can shift the calendar by −2 to +2 days to match สำนักจุฬาราชมนตรี or their local mosque, in a simple one-screen setting (FR-05) |
 
-Where earlier text in this PRD conflicts with this table, this table wins.
+Where earlier text conflicts with this table, the table wins for the 2026-11-17 daily-use decisions. The 2026-12-24 expansion adds gold bars and Ar-Rahnu under §3 and FR-12. It supersedes earlier exclusions of physical bars. The existing policy `provisional-2026.1` does not assess gold holdings.
 
 ## 2A. Daily-Use Experience
 
-**Home.** The top card shows total money (all included accounts) and hawl status, for example “Above nisab · Day 212 of 354 · Zakat due 3 Ramadan 1448 (≈ 12,400 THB)”, or “Below nisab · 41,000 THB to go”. Below it, a day-by-day timeline lists records with daily totals. A floating **Add record** button opens entry; its secondary action opens credit-card statement import. A bank/card filter shows records per account with the institution’s name and icon.
+**Home.** The top card shows total money and hawl status. Show gold separately from spendable cash and identify the selected base used for comparison. Examples for supported cases include “Above nisab · Day 212 of 354 · Zakat due 3 Ramadan 1448 (≈ 12,400 THB)”, or “Below nisab · 41,000 THB to go”. Below it, a day-by-day timeline lists records with daily totals. A floating **Add record** button opens entry; its secondary action opens credit-card statement import. A bank/card filter shows records per account with the institution’s name and icon.
 
 **Entry.** Spending / Income / Transfer tabs; a calculator keypad (+ − × ÷ %, paste); date defaulting to today; an icon category grid with tags; an optional note. The last used account is preselected.
 
@@ -162,6 +164,18 @@ Owner decisions recorded 2026-11-17, each still needing its al-Majmūʿ citation
 
 Shafi’i guidance supports restarting the hawl after eligible wealth falls below nisab. Published guidance on newly acquired money requires careful reconciliation before selecting an implementation rule. [Shafi’i continuity guidance](https://islamqa.org/shafii/qibla-shafii/33682/zakat-dont-know-if-wealth-is-above-or-below-nisab/), [Jordan Iftaa on acquired wealth](https://www.aliftaa.jo/research-fatwas/2951).
 
+### Gold and Ar-Rahnu evidence review (2026-12-24)
+
+The owner added personal gold bars and Ar-Rahnu to product scope. The following sources inform the proposed calculation rules. These research references do not count as owner-recorded approvals. Page references below follow the indexed AB Library text or the cited fatwas. Links to the Arabic text use the Dhad transcription, which has different pagination. Confirm the edition and page for each ruling, document any modern application and approve worked cases in a new policy version before enabling it.
+
+- **Gold held for savings.** [Al-Majmūʿ 6:8](https://www.dhadproject.org/books/nawawi-majmu/201) gives the full hawl and one-fortieth (2.5%) rate. [6:19](https://www.dhadproject.org/books/nawawi-majmu/201) uses the pure metal content of alloys. [Jordan Iftaa 4327](https://aliftaa.jo/QuestionPrint.aspx?QuestionId=4327) uses 85 g of 24-karat gold and the price a dealer pays the owner on the due date. Review the Thai buyback quote for that purpose separately from the daily nisab quote (FR-06).
+- **Cash and gold together.** [Jordan Iftaa 4324](https://aliftaa.jo/QuestionPrint.aspx?QuestionId=4324) and [Mufti Wilayah, Al-Kafi 1733](https://muftiwp.gov.my/ms/artikel/al-kafi-li-al-fatawi/4534-al-kafi-1732-adakah-nilai-emas-perlu-digabungkan-dengan-nilai-wang-kertas-sehingga-mencukupi-nisab-yang-diwajibkan-) support combining eligible savings gold and cash once for nisab. Al-Majmūʿ 6:8 treats gold and silver separately. Applying the modern paper-money reasoning to THB needs an explicit policy decision. A combined threshold alone does not give every acquisition the same anniversary.
+- **Buying bars with cash.** [Al-Majmūʿ 6:60](https://www.dhadproject.org/books/nawawi-majmu/204) restarts the hawl for the described non-trade exchange of gold or silver. [Jordan Iftaa 2670](https://aliftaa.jo/QuestionPrint.aspx?QuestionId=2670) and 4324 continue the hawl of paper money that already reached nisab when used to buy savings gold. Preserve both dates and the source of funds. Resolve this difference explicitly before automating either outcome. Review mixed funding, gifts and sale proceeds separately.
+- **Pledge and debt.** [Al-Majmūʿ 5:343](https://www.dhadproject.org/books/nawawi-majmu/188) grounds liability in continuing ownership. [Mufti Wilayah, Irsyad 699](https://www.muftiwp.gov.my/en/artikel/irsyad-fatwa/irsyad-fatwa-umum-cat/5310-irsyad-al-fatwa-siri-ke-699-adakah-dikenakan-zakat-pada-emas-yang-telah-digadai) applies this to pawned gold and cites 5:343 and 5:471. [Jordan Iftaa 3401](https://aliftaa.jo/QuestionPrint.aspx?QuestionId=3401) explains hawl continuity for pledged property. The proposed rule counts eligible bars once while ownership continues, preserves the hawl across pledge and redemption, and makes no deduction for outstanding financing.
+- **Payment when access is restricted.** [Al-Majmūʿ 5:335](https://www.dhadproject.org/books/nawawi-majmu/187) calls for prompt payment when able. [5:471, discussion of pledged property](https://www.dhadproject.org/books/nawawi-majmu/198) directs payment from other property when available and discusses collection from the collateral when no other property exists, with a differing view on the creditor’s prior right. [Jordan Iftaa 4330](https://aliftaa.jo/QuestionPrint.aspx?QuestionId=4330) addresses accessible savings gold. If neither other funds nor collateral are accessible, retain the assessment and flag payment timing for qualified review. Never assume an exemption, authorize disposal of collateral or automatically defer until redemption.
+
+Until the applicable rules and evidence are complete, show **Needs review** with the reason, any known subtotal and missing information. Do not issue a definitive due or not-due result, reset the hawl or send a definitive payment reminder based on an unresolved event. Continue bookkeeping and anniversary review reminders.
+
 ### Release policy
 
 - No unreviewed assumption may silently become a calculation rule.
@@ -181,8 +195,8 @@ Shafi’i guidance supports restarting the hawl after eligible wealth falls belo
 1. Choose Thai or English.
 2. Read the supported-account scope and local-data explanation.
 3. Set up the default app lock using device biometrics with device-passcode fallback.
-4. Add accounts or holdings with nicknames and current balances (the opening value, entered once); investment names and tickers are optional.
-5. Choose each account’s Zakat inclusion basis (default: full balance), then see total money and its nisab comparison. Undecided accounts remain visible.
+4. Add accounts or holdings with nicknames and opening balances. Investment names and tickers are optional. For gold, enter weight, purity and any existing pledge (FR-12).
+5. Choose each account’s Zakat inclusion basis (default: full balance), then see recorded wealth and the selected base’s nisab comparison. Undecided accounts remain visible.
 6. Answer “When did you last pay Zakat on this money?” with a date, or “I haven’t / I don’t know”. Do not frame this as paying every Ramadan; hawl is the user’s own lunar year. With no date, the hawl starts on the setup date if the total is at or above nisab.
 7. Allow image access for automatic slip reading (optional) and choose reminder preferences.
 
@@ -217,7 +231,7 @@ If a user tracks both a brokerage total and individual holdings, only one repres
 ### E. Review the anniversary and record payment
 
 1. Notify the user when the recorded/projected anniversary is reached.
-2. Ask for current balances and investment values, showing stale or missing entries.
+2. Confirm anniversary balances, investment values, gold weights, ownership, pledge status and dated quotes. Highlight stale or missing entries.
 3. Present each account’s recorded value, selected contribution, exclusions, and unresolved items.
 4. Show the selected base, applicable nisab, reviewed rate, formula, and estimated amount. An anniversary alone does not prove liability; missing continuity or unresolved policy stays visible.
 5. Let the user correct values and save a dated assessment snapshot.
@@ -225,13 +239,19 @@ If a user tracks both a brokerage total and individual holdings, only one repres
 
 A payment record is a user declaration, not proof of distribution or religious acceptance. Later edits must not overwrite the saved snapshot or silently erase an existing obligation.
 
+### F. Track savings gold and Ar-Rahnu
+
+1. Add an existing bar or record a purchase from a tracked account. Review its weight, fine-gold content, THB value and inclusion choice.
+2. Select the bars being pledged. Record financing received and the repayment terms without removing the gold from the ledger.
+3. Record repayments, release of collateral or a confirmed sale. Review the remaining gold, cash, debt and any unresolved Zakat questions separately.
+
 ## 5. Functional Requirements
 
 ### FR-01 — Accounts, holdings, and user-selected assessment scope
 
-Supported types are cash, bank, fiat e-wallet, and investment. Investment subtypes may include stock, ETF, mutual fund, and retirement fund; a subtype is descriptive and does not determine religious treatment.
+Supported asset types are cash, bank, fiat e-wallet, investment and physical gold bars (FR-12). Investment subtypes may include stock, ETF, mutual fund, and retirement fund; a subtype is descriptive and does not determine religious treatment.
 
-Each account or holding records a user-defined name, type, currency, owned share, dated opening value, and source. The canonical ledger amount is always the user’s owned portion, including opening values, transactions, transfers, and valuation snapshots. For joint accounts, optionally retain the whole-account value and a dated ownership percentage (0–100%) as derivation evidence; convert to the owned amount once at entry and clearly label the resulting value. Never multiply an already-owned amount by that percentage again. A percentage change requires an explicit dated owned-balance adjustment; it must not retroactively rescale past entries. Account numbers, broker credentials, tickers, and independently verified product identities are unnecessary.
+Each account or holding records a user-defined name, type, currency, owned share, dated opening value (owned weight for gold pending valuation), and source. The canonical ledger amount is always the user’s owned portion, including opening values, transactions, transfers, and valuation snapshots. For joint accounts, optionally retain the whole-account value and a dated ownership percentage (0–100%) as derivation evidence; convert to the owned amount once at entry and clearly label the resulting value. Never multiply an already-owned amount by that percentage again. A percentage change requires an explicit dated owned-balance adjustment; it must not retroactively rescale past entries. Account numbers, broker credentials, tickers, and independently verified product identities are unnecessary.
 
 For each owned balance, require an explicit choice:
 
@@ -246,7 +266,7 @@ A specified amount must be nonnegative and must not exceed the recorded owned ba
 
 Changes to ownership, selection, or specified amounts require an effective date. Do not rewrite all prior periods using today’s choices. If historical coverage is missing, mark affected comparisons incomplete. A current selection does not establish prior eligibility.
 
-Show total recorded wealth separately from the selected Zakat base. An investment’s opening value is its value on the opening date, not automatically its historical purchase cost. Units and transaction-level lots are not required in v1; users may track a holding or a combined investment account, without double-counting both.
+Show total recorded wealth separately from the selected Zakat base. An investment’s opening value is its value on the opening date, not automatically its historical purchase cost. For investment accounts, units and transaction-level lots are optional in v1; users may track a holding or a combined investment account, without double-counting both.
 
 The first release is THB only; foreign-currency accounts are a later addition and would use dated rates under FR-06. No short positions, margin borrowing, or negative asset balances are modelled in v1; discrepancies require correction or review, not a silent zero clamp.
 
@@ -258,7 +278,7 @@ Support:
 
 - Income.
 - Actual expenses.
-- Transfers between owned holdings.
+- Transfers between owned holdings, including gold purchases and sales, plus separate financing and repayment entries (FR-12).
 - Refunds and reversals.
 - Explicit reconciliation adjustments and investment valuation adjustments, distinguished from cash flow.
 - Manually recorded zakat payments.
@@ -314,7 +334,7 @@ Reaching an anniversary alone does not establish an amount due. Display **“Ann
 
 Under the approved continuity rule, a supported below-nisab event in the selected base interrupts the current hawl. Reaching nisab again starts a new period rather than resuming the previous one.
 
-Automation (2026-11-17): the app recomputes hawl status after every posted record, balance edit, and daily gold-price update, with no user action. The nisab is 85 g of gold at the downloaded price for that date. When the selected base falls below nisab, the hawl resets and the user gets a notice with the date and the record that caused it. When the base reaches nisab again, a new hawl starts automatically. The home card always shows the current state.
+Automation (2026-11-17): the app recomputes hawl status after every posted record, balance edit, and daily gold-price update, with no user action. The nisab is 85 g of gold at the downloaded price for that date. For an unresolved gold event, retain the last supported history and show needs review (§3). When a supported comparison under the approved rule shows the selected base has fallen below nisab, the hawl resets and the user gets a notice with the date and the record that caused it. When a supported comparison confirms the base reaches nisab again, a new hawl starts automatically. The home card always shows the current state.
 
 Users may accept a suggested start date, enter a known date, or correct it with a reason. Keep system-inferred dates separate from user assertions and show conflicts for review. Do not erase an interruption just because the user changes the displayed start date.
 
@@ -365,7 +385,11 @@ When data is stale or missing:
 
 The gold price provider is the Gold Traders Association of Thailand (สมาคมค้าทองคำ, goldtraders.or.th): its announced 96.5% gold bar price per baht-weight (owner decision 2026-12-19). Its terms of use for the price data, historical coverage, freshness limits, and whether the buying or the selling price is the nisab reference must be resolved before production approval. In Thailand the gold quote’s unit and purity must match the reviewed nisab convention; the user’s illustrative 5.66 × quoted-price formula is not an approved implementation rule.
 
-The app downloads the Thai gold price automatically (at least daily when online) and keeps each dated price locally for the nisab history. Users do not enter gold prices; a manual price remains possible only as an offline fallback and is labelled user-supplied. The download sends no holdings or transactions.
+The app downloads the Thai gold price automatically (at least daily when online) and keeps each dated price locally for nisab history and bar valuations. Users do not enter gold prices; a manual price remains possible only as an offline fallback and is labelled user-supplied. The download sends no holdings or transactions.
+
+For bars, [Thailand’s Gold Traders Association](https://www.goldtraders.or.th/definition-of-gold-bars-and-gold-jewelry) specifies 15.244 g per baht-weight. Store the entered unit and purity. Calculate fine grams as owned gross grams × purity fraction. One baht-weight at 96.5% contains 14.71046 g fine gold. Under the proposed 85 g fine standard, compare unrounded quantities against 85 g. The equivalent 85 ÷ 14.71046 ≈ 5.7782 baht-weight is for display only.
+
+Value a matching 96.5% bar by multiplying its owned baht-weight by the applicable dated THB quote. For the proposed benchmark, multiply 85 g by the price per fine gram derived from the reference quote. Apply purity exactly once. Record each quote’s purpose, side, date, source, unit and purity. A different purity needs a matching quote or an approved conversion. Missing or incompatible data leaves the affected value unresolved. A price change alone cannot alter physical weight or trigger a gold-only fine-weight crossing.
 
 Investment quotes are not required public-data feeds in v1. Users supply dated investment values locally. Optional manually supplied benchmark/FX data must record its source and remain user-supplied; it cannot bypass validation or freshness rules.
 
@@ -402,11 +426,12 @@ Provide reviewed explanations of:
 - Recorded wealth versus the selected assessment base, user exclusions, undecided accounts, and supported asset types.
 - Actual spending versus earmarked money.
 - Transfers, DCA, fees, duplicate counting, and investment value changes versus income.
+- Gold weight versus THB value, ownership during a pledge, and how financing differs from sale proceeds.
 - Unknown start dates.
 - Interrupted hawl.
 - Ramadan versus the user’s own anniversary.
 
-Use local notifications for pending reviews, hawl resets, and Zakat due dates. Send Zakat-due reminders 30 days and 7 days before the anniversary and on the day; the in-app notice shows the amount (2.5% of the selected base). Notifications must avoid exposing amounts on the lock screen by default.
+Use local notifications for pending reviews, hawl resets, and Zakat due dates. Schedule reminders 30 days and 7 days before the anniversary and on the day. When the assessment needs review, prompt the user to review it without declaring payment due. Show an amount due in the app only when supported by FR-04A. Notifications must avoid exposing amounts on the lock screen by default.
 
 Notification denial must not block use. The dashboard must retain the relevant tasks and dates. Let users change or disable reminder preferences; revise scheduled reminders when relevant dates change.
 
@@ -416,7 +441,7 @@ PDF and CSV exports must identify:
 
 - Assessment scope and the statement that inputs are user-selected.
 - Included contributions, recorded balances, user exclusions, undecided items, and valuation timestamps.
-- Nisab and valuation evidence.
+- Nisab and valuation evidence, including bar weight, purity, dated quote, pledge status and any unresolved payment access issue.
 - Hawl dates and evidence quality.
 - Rule version.
 - Result and limitations.
@@ -428,7 +453,7 @@ Payment records include amount, currency, effective date, linked assessment, and
 
 ### FR-10 — Backup, restoration, and deletion
 
-The first release provides password-protected encrypted backup files containing the ledger, dated valuations, inclusion and ownership history, manual date corrections, templates, settings, assessment history, and retained attachments.
+The first release provides password-protected encrypted backup files containing the ledger, gold and pledge history, linked financing and settlements, dated valuations, inclusion and ownership history, manual date corrections, templates, settings, assessment history, and retained attachments.
 
 Requirements:
 
@@ -452,6 +477,15 @@ Exclude sensitive app-managed data from automatic OS cloud backups. User-selecte
 - **Credit cards:** cards are debt accounts. Card spending is recorded against the card; paying the bill is a transfer from a bank account. Statement import (PDF or image, on-device) lets the user choose which items to record and skips items already recorded. Card balances appear under debts, separately from total money, and are not deducted from the Zakat base (§3).
 - **Export:** CSV export of records follows FR-09 rules.
 
+### FR-12 — Physical gold bars and Ar-Rahnu
+
+- **Holding.** Record a name, owned weight in grams or Thai baht-weight (บาททองคำ), purity, acquisition date or unknown, source and dated changes. Keep acquisition history for bars bought at different times. Apply FR-01 inclusion choices to each holding. Allow incomplete opening records and show missing facts. Keep valued gold in recorded wealth, separate from spendable money. Show known subtotals if valuation is incomplete.
+- **Purchase and sale.** Link the weight added or removed to the actual THB paid or received under FR-02. Record valuation differences separately from cash flow. Record fees as expenses. Keep the funding history for hawl review. Repricing changes the THB value without creating income or spending.
+- **Pledge.** Mark only the affected bars or weight as pledged. Record the pledge date, financing principal, outstanding amount, maturity if known and any actual release date. Prevent overlapping pledges of the same weight. The owner retains the original holding and acquisition history. The pledge does not create another gold asset or a sale. Recording an existing pledge must not credit historical proceeds to an opening balance a second time.
+- **Financing.** Link new proceeds to the receiving account and the liability. Principal received is borrowing. Principal repaid reduces cash and debt together. Exclude both from income and spending, record fees separately and reconcile imported slips against existing entries. Show debt separately with no automatic deduction. Assess cash still held only through its account and the approved receipt rule.
+- **Redemption and enforcement.** Release the confirmed weight on redemption without recording another purchase. An overdue date alone cannot establish loss of ownership. On confirmed sale or auction, remove only the weight sold on the effective date, reconcile gross proceeds against fees, debt settled, any remaining debt and cash returned. Credit only the actual surplus to cash. Preserve previous assessments. Uncertain ownership or settlement requires review.
+- **Review.** Keep weight, ownership and payment access separate. Preserve hawl evidence through custody changes. Apply §3 to each affected assessment and explain any uncertainty. Corrections and reversals update all linked records atomically.
+
 ## 6. Privacy and Architecture Boundaries
 
 All financial interpretation, OCR, balances, rules execution, and report generation run on-device.
@@ -461,6 +495,7 @@ The first release must not send:
 - Slip images or extracted text.
 - Balances or transactions.
 - Bank, wallet, or investment account identifiers.
+- Gold holdings, weights, pledge details, financing or settlement records.
 - Hawl dates or assessment results.
 
 Supabase is limited to anonymous/verified identity and email and authentication/session metadata. Scan allowances and paid entitlements are deferred with monetization. The gold-price download is a public-data request (FR-06); this decision does not add a Supabase reference-data catalog. This exception does not authorize uploading financial ledgers, bank-slip images/text, local account names/IDs, balances, hawl dates, or assessments. Anonymous identity is not permission for behavior analytics. Signing in must not upload, merge, delete, or restore local financial datasets. Public-data services must not require a financial profile. Disclose identity, store and ordinary network metadata separately from the on-device financial-data promise.
@@ -482,7 +517,7 @@ Keep separate components for:
 - Backup and restoration.
 - Local notifications.
 
-The calculation interface accepts posted financial history with explicit source, confirmation and evidence status, ownership and inclusion history, user-declared investment amounts, dated valuation snapshots, start-date assertions with evidence status, and a policy version. It returns a result, evidence limitations, explanation, and relevant dates.
+The calculation interface accepts posted financial history with explicit source, confirmation and evidence status, ownership and inclusion history, user-declared investment amounts, bar weights and purities, pledge events, dated valuation snapshots, start-date assertions with evidence status, and a policy version. It returns a result, evidence limitations, explanation, and relevant dates.
 
 Use decimal-safe financial arithmetic and explicit currency precision. Persist posted changes atomically, and make import retries idempotent. Preserve the distinction between pending extracted entries, automatically posted entries and explicitly user-confirmed ledger entries.
 
@@ -514,7 +549,8 @@ Reference devices, OS support, and the slip test corpus must be fixed before per
 
 Testing must include:
 
-- Below, exactly at, and above nisab.
+- Below, exactly at, and above nisab, including fine-weight boundaries, combined cash and gold, different purities and missing historical quotes.
+- Gold purchases from qualifying and mixed funds, partial pledges, redemption, duplicate slips, auction settlement, restricted access, backdated corrections and encrypted restoration of all linked records.
 - First known crossing and uncertain historical crossings.
 - Spending that does and does not interrupt hawl.
 - New salary receipts under the approved policy.
@@ -596,6 +632,7 @@ Business support follows a separate requirements phase after personal workflows 
 | Decision | Required evidence or outcome |
 |---|---|
 | Religious calculation policy | Owner-recorded al-Majmūʿ citation for every ruling, approved version, references, and worked fixtures, including declared investment amounts, ownership/inclusion changes, uncertain chronology, and gold-price-only threshold changes |
+| Gold bars and Ar-Rahnu | Approve the §3 applications, including the exchange rule, financing receipts and payment access. Verify FR-06 conversions and FR-12 ownership, debt and settlement examples. |
 | User-managed scope | Clear full/specified/excluded/undecided behavior; no asset-verification requirement; usability evidence that users understand the result’s scope |
 | Calendar convention | Downloaded Hijri dates with user shift (FR-05, 2026-11-18); still needed: chosen API method compared against past สำนักจุฬาราชมนตรี announcements, API terms and limits, al-Majmūʿ citation for the date rules, and historical date-boundary behavior |
 | Valuation providers | Licensed feeds with verified historical coverage and defined freshness limits |
@@ -623,3 +660,10 @@ These examples verify bookkeeping and explanations. They do not establish a reli
 | Joint account value is 100,000 THB and owned share is 50% | Store owned balance 50,000 THB, with optional whole-value/share evidence. Transferring 5,000 THB of that owned money to a personal account leaves 45,000 there and adds 5,000 at the destination. A later confirmed owned valuation of 48,000 records +3,000; do not halve it again. |
 | Two date-only transactions could put the selected base below nisab depending on their order | Display records deterministically but mark continuity incomplete until the relevant chronology is clarified. Saving entries remains available. |
 | User excludes an account without selling it or changing ownership | Preserve the ledger and show the changed selected scope. Apply the reviewed inclusion-change rule or show needs review; a preference toggle alone does not cancel an existing obligation. |
+| Two 96.5% bar fixtures weigh 5.77 and 5.78 baht-weight respectively | Test each separately. Fine weights are 84.8793542 g and 85.0264588 g. Under the proposed 85 g standard only the second reaches the gold-only threshold. Neither proves a completed hawl. |
+| Each of cash and bars is below nisab. The fixture values cash at 200,000 THB and 3 baht-weight of 96.5% bars at 60,000 THB each. | At the same quote the proposed 85 g benchmark is about 346,692 THB. The combined 380,000 THB clears it. Show this only as an illustrative comparison pending aggregation approval and hawl evidence. |
+| Cash already above nisab is partly exchanged for bars one month before its anniversary | Link the purchase, retain the cash history and acquisition date, and show needs review until the exchange rule is approved. No automatic restart or assumed continuity. |
+| Fixture quote is 60,000 THB per baht-weight of 96.5% gold. Of 10 baht-weight owned, 5 are pledged. Bank balance of 200,000 THB already includes financing proceeds. Debt outstanding is 200,000 THB. | Gold is 600,000 THB once. With full selection, an illustrative combined base is 800,000 THB and 2.5% is 20,000 THB if all conditions hold. Show debt separately. Do not credit proceeds again or infer payment ability. |
+| User repays 200,000 THB from that bank and redeems the bars without fees | Bank and debt both reach zero. All 10 baht-weight remain owned and are now unpledged. Preserve acquisition dates and any earlier outstanding assessment. |
+| Instead, the pledged 5 baht-weight are auctioned for 300,000 THB with 2,000 THB fees and 200,000 THB settlement | Retain 5 baht-weight, clear the debt and credit 98,000 THB once. A maturity notice alone makes none of these changes. |
+| All bars are pledged at the anniversary and the owner cannot access them or other funds | Keep the anniversary and any established obligation visible. Flag payment timing for review without assuming redemption is the due date. |

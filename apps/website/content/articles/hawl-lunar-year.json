@@ -1,0 +1,98 @@
+{
+  "slug": "hawl-lunar-year",
+  "status": "draft",
+  "approved_by_decision": null,
+  "approved_at": null,
+  "sources": [
+    "sunnah-com-5e6447b7",
+    "islamqa-org-49b37f97",
+    "islamqa-org-5161576f",
+    "islamqa-org-10809f4a",
+    "jaizakat-policy",
+    "jaizakat-review"
+  ],
+  "th": {
+    "title": "ฮาวล์ ปีจันทรคติ และเมื่อยอดเงินต่ำกว่านิศอบ",
+    "summary": "บทความอธิบายฮาวล์ ปีจันทรคติ และการที่ยอดเงินลดต่ำกว่านิศอบ พร้อมแนวทางประมาณการของจ่ายซะกาต",
+    "sections": [
+      {
+        "heading": "ฮาวล์และปีจันทรคติ",
+        "paragraphs": [
+          {
+            "text": "ฮาวล์หมายถึงระยะเวลาหนึ่งปีที่เกี่ยวข้องกับทรัพย์สิน โดยแหล่งข้อมูลหนึ่งกล่าวถึงการถือครองทรัพย์อย่างน้อยถึงเกณฑ์ตลอดหนึ่งปีจันทรคติ",
+            "cites": [
+              "sunnah-com-5e6447b7",
+              "islamqa-org-49b37f97"
+            ]
+          },
+          {
+            "text": "อีกแหล่งหนึ่งกล่าวถึงเงื่อนไขที่ทรัพย์สินไม่เสียหายหรือลดต่ำกว่าเกณฑ์นิศอบตลอดปีนั้น ส่วนแหล่งข้อมูลอีกแห่งระบุว่าฮาวล์ของเงินที่ได้รับใหม่เริ่มนับจากวันที่ได้รับเงิน",
+            "cites": [
+              "islamqa-org-5161576f",
+              "islamqa-org-10809f4a"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "การประมาณการของจ่ายซะกาต",
+        "paragraphs": [
+          {
+            "text": "การประมาณการของจ่ายซะกาตเป็นไปตามนโยบายชาฟิอีของแอป โดยใช้นิศอบเทียบกับทองคำ 85 กรัมตามราคาทองคำไทย และเริ่มนับฮาวล์จันทรคติใหม่หากเงินลดต่ำกว่านิศอบ นโยบายนี้ไม่หักหนี้และใช้อัตรา 2.5% กฎเหล่านี้ยังรอการอ้างอิงจากผู้รู้ ดังนั้นจำนวนเงินที่ประมาณจึงเป็นเพียงค่าเบื้องต้น",
+            "cites": [
+              "jaizakat-policy"
+            ]
+          },
+          {
+            "text": "จ่ายซะกาตแสดงเพียงค่าประมาณ ไม่ใช่คำวินิจฉัยทางศาสนา หากไม่มียอดเงิน ราคาทองคำ หรือวันที่ แอประบุว่าค่าประมาณต้องได้รับการทบทวนแทนการแสดงจำนวนเงินสุดท้าย หากกรณีของคุณมีลักษณะเฉพาะ โปรดสอบถามผู้รู้ศาสนาที่มีคุณสมบัติเหมาะสม",
+            "cites": [
+              "jaizakat-review"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Hawl, the lunar year, and dropping below nisab",
+    "summary": "An introduction to hawl, the lunar year and falling below nisab, alongside JaiZakat's approach to estimates.",
+    "sections": [
+      {
+        "heading": "Hawl and the lunar year",
+        "paragraphs": [
+          {
+            "text": "Hawl refers to a period of one year associated with wealth. One source describes ownership of at least the threshold amount throughout an entire lunar year.",
+            "cites": [
+              "sunnah-com-5e6447b7",
+              "islamqa-org-49b37f97"
+            ]
+          },
+          {
+            "text": "Another source describes a condition that property is not destroyed or reduced below the nisab threshold during that year. A further source says the hawl of newly earned money starts on the date it is earned.",
+            "cites": [
+              "islamqa-org-5161576f",
+              "islamqa-org-10809f4a"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "JaiZakat estimates",
+        "paragraphs": [
+          {
+            "text": "JaiZakat estimates follow the app's Shafi'i policy: nisab is based on 85 grams of gold at a Thai gold price, and the lunar hawl restarts if money falls below nisab. The policy does not deduct debts and uses a rate of 2.5%. These rules await scholarly citation, so estimated amounts are provisional.",
+            "cites": [
+              "jaizakat-policy"
+            ]
+          },
+          {
+            "text": "JaiZakat shows estimates, not religious rulings. If a balance, gold price or date is missing, the app says the estimate needs review instead of showing a final amount. If your situation is unusual, ask a qualified scholar.",
+            "cites": [
+              "jaizakat-review"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "slug": "nisab-for-money",
+  "status": "draft",
+  "approved_by_decision": null,
+  "approved_at": null,
+  "sources": [
+    "aliftaa-jo-0e3ff06b",
+    "jaizakat-policy",
+    "goldtraders-or-th-acf2f387",
+    "jaizakat-review"
+  ],
+  "th": {
+    "title": "นิศอบของเงิน: ทองคำ 85 กรัมและราคาทองไทย",
+    "summary": "ทำความเข้าใจเกณฑ์ทองคำ 85 กรัม ราคาทองไทย และข้อควรระวังในการประมาณนิศอบของเงินส่วนบุคคล",
+    "sections": [
+      {
+        "heading": "เกณฑ์ทองคำ",
+        "paragraphs": [
+          {
+            "text": "กรมฟัตวาแห่งจอร์แดนระบุว่านิศอบของทองคำ 24 กะรัตเท่ากับ 85 กรัม",
+            "cites": [
+              "aliftaa-jo-0e3ff06b"
+            ]
+          },
+          {
+            "text": "ตามนโยบายชาฟิอีของจ่ายซะกาต แอปใช้ทองคำ 85 กรัมที่ราคาทองไทยเป็นเกณฑ์นิศอบ รีเซ็ตระยะเวลาครบรอบปีจันทรคติเมื่อเงินต่ำกว่านิศอบ ไม่หักหนี้ และใช้อัตรา 2.5% กฎเหล่านี้ยังรอการอ้างอิงจากนักวิชาการ ดังนั้นจำนวนเงินจึงเป็นเพียงการประมาณเบื้องต้นที่อาจต้องทบทวน",
+            "cites": [
+              "jaizakat-policy"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "ราคาทองไทยและการทบทวน",
+        "paragraphs": [
+          {
+            "text": "สมาคมค้าทองคำระบุว่าตัวอย่างราคาขายออกทองรูปพรรณ 96.5% แบ่งตามน้ำหนักเป็นเพียงการประมาณ ไม่ใช่ราคาซื้อขายจริง และควรตรวจสอบราคากับร้านที่ทำการซื้อขายอีกครั้ง",
+            "cites": [
+              "goldtraders-or-th-acf2f387"
+            ]
+          },
+          {
+            "text": "จ่ายซะกาตแสดงผลประมาณการ ไม่ใช่คำวินิจฉัยทางศาสนา หากขาดยอดเงิน ราคาทอง หรือวันที่ แอปจะแจ้งว่าประมาณการต้องได้รับการทบทวนแทนการแสดงจำนวนเงินสุดท้าย หากสถานการณ์ของคุณมีลักษณะเฉพาะ ควรสอบถามนักวิชาการศาสนาที่มีคุณสมบัติเหมาะสม",
+            "cites": [
+              "jaizakat-review"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "Nisab for money: 85 g of gold and Thai gold prices",
+    "summary": "An introduction to the 85 g gold reference, Thai gold prices, and cautions when estimating nisab for personal money.",
+    "sections": [
+      {
+        "heading": "The gold reference",
+        "paragraphs": [
+          {
+            "text": "The Iftaa’ Department of Jordan states that the nisab for 24-karat gold is 85 g.",
+            "cites": [
+              "aliftaa-jo-0e3ff06b"
+            ]
+          },
+          {
+            "text": "Under JaiZakat’s Shafi’i policy, the app uses 85 g of gold at a Thai gold price as the nisab, restarts the lunar hawl if money falls below nisab, does not deduct debts, and uses a 2.5% rate. These rules await scholarly citation, so amounts are provisional estimates that may need review.",
+            "cites": [
+              "jaizakat-policy"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Thai gold prices and review",
+        "paragraphs": [
+          {
+            "text": "The Gold Traders Association states that its examples of selling prices for 96.5% gold ornaments by weight are estimates, not actual transaction prices, and advises checking the price again with the shop conducting the transaction.",
+            "cites": [
+              "goldtraders-or-th-acf2f387"
+            ]
+          },
+          {
+            "text": "JaiZakat shows estimates, not religious rulings. When a balance, gold price or date is missing, the app says the estimate needs review instead of showing a final amount. If your situation is unusual, ask a qualified scholar.",
+            "cites": [
+              "jaizakat-review"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

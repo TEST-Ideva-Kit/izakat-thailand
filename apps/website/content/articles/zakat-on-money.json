@@ -1,0 +1,127 @@
+{
+  "slug": "zakat-on-money",
+  "status": "draft",
+  "approved_by_decision": null,
+  "approved_at": null,
+  "sources": [
+    "quran-com-868eb1e2",
+    "sunnah-com-5e6447b7",
+    "aliftaa-jo-43d0f3ce",
+    "jaizakat-review",
+    "jaizakat-policy"
+  ],
+  "th": {
+    "title": "ซะกาตเงินคืออะไร และเกี่ยวข้องกับใคร",
+    "summary": "บทความแนะนำความหมายของซะกาตเงิน ผู้ที่อาจเกี่ยวข้อง และแนวทางประมาณการของจ่ายซะกาต",
+    "sections": [
+      {
+        "heading": "ซะกาตเงินคืออะไร",
+        "paragraphs": [
+          {
+            "text": "อัลกุรอานกล่าวถึงการนำเศาะดะเกาะฮ์จากทรัพย์สินของพวกเขาเพื่อชำระพวกเขาให้บริสุทธิ์และนำพรมาให้ [quran-com-868eb1e2]",
+            "cites": [
+              "quran-com-868eb1e2"
+            ]
+          },
+          {
+            "text": "หะดีษระบุว่าไม่มีซะกาตในทรัพย์สินจนกว่าจะผ่านรอบปี หรือเฮาล์ [sunnah-com-5e6447b7]",
+            "cites": [
+              "sunnah-com-5e6447b7"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "เกี่ยวข้องกับใคร",
+        "paragraphs": [
+          {
+            "text": "ข้อมูลจากกรมอิฟตาอ์จอร์แดนอธิบายถึงเงินเดือนและเงินออม โดยกล่าวถึงเงินที่ถึงเกณฑ์ขั้นต่ำหรือนิศอบและผ่านไปหนึ่งปีจันทรคติ [aliftaa-jo-43d0f3ce]",
+            "cites": [
+              "aliftaa-jo-43d0f3ce"
+            ]
+          },
+          {
+            "text": "จ่ายซะกาตแสดงผลเป็นประมาณการ ไม่ใช่คำวินิจฉัยทางศาสนา หากสถานการณ์ของคุณมีลักษณะผิดปกติ ควรปรึกษาผู้รู้ศาสนาที่มีคุณสมบัติเหมาะสม [jaizakat-review]",
+            "cites": [
+              "jaizakat-review"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "จ่ายซะกาตประมาณการอย่างไร",
+        "paragraphs": [
+          {
+            "text": "ประมาณการของจ่ายซะกาตใช้นโยบายมัซฮับชาฟิอี โดยกำหนดนิศอบเทียบเท่าทองคำ 85 กรัมตามราคาทองคำไทย เริ่มนับเฮาล์จันทรคติใหม่หากเงินต่ำกว่านิศอบ ไม่หักหนี้ และใช้อัตรา 2.5% กฎเหล่านี้ยังรอแหล่งอ้างอิงทางวิชาการศาสนา จึงเป็นประมาณการเบื้องต้น [jaizakat-policy]",
+            "cites": [
+              "jaizakat-policy"
+            ]
+          },
+          {
+            "text": "หากไม่มียอดเงิน ราคาทองคำ หรือวันที่ แอประบุว่าประมาณการต้องได้รับการทบทวนแทนการแสดงจำนวนสุดท้าย [jaizakat-review]",
+            "cites": [
+              "jaizakat-review"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "What Zakat on money is and who it is for",
+    "summary": "An introduction to Zakat on money, who may be concerned, and how JaiZakat approaches estimates.",
+    "sections": [
+      {
+        "heading": "What is Zakat on money?",
+        "paragraphs": [
+          {
+            "text": "The Quran speaks of taking charity from their wealth to purify and bless them. [quran-com-868eb1e2]",
+            "cites": [
+              "quran-com-868eb1e2"
+            ]
+          },
+          {
+            "text": "A hadith states that there is no Zakat on wealth until a year, or hawl, has passed. [sunnah-com-5e6447b7]",
+            "cites": [
+              "sunnah-com-5e6447b7"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Who may be concerned?",
+        "paragraphs": [
+          {
+            "text": "The Jordan Iftaa’ Department discusses salaries and savings in relation to money reaching a minimum threshold, or nisab, and the passing of one lunar year. [aliftaa-jo-43d0f3ce]",
+            "cites": [
+              "aliftaa-jo-43d0f3ce"
+            ]
+          },
+          {
+            "text": "JaiZakat shows estimates, not religious rulings. If your situation is unusual, ask a qualified scholar. [jaizakat-review]",
+            "cites": [
+              "jaizakat-review"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "How JaiZakat estimates",
+        "paragraphs": [
+          {
+            "text": "JaiZakat estimates follow its Shafi'i policy: nisab is 85 grams of gold at a Thai gold price, the lunar hawl restarts if money falls below nisab, debts are not deducted, and the rate is 2.5%. These rules await scholarly citation, so estimates are provisional. [jaizakat-policy]",
+            "cites": [
+              "jaizakat-policy"
+            ]
+          },
+          {
+            "text": "When a balance, gold price or date is missing, the app says the estimate needs review instead of showing a final amount. [jaizakat-review]",
+            "cites": [
+              "jaizakat-review"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

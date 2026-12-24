@@ -1,0 +1,114 @@
+{
+  "slug": "how-the-app-estimates",
+  "status": "draft",
+  "approved_by_decision": null,
+  "approved_at": null,
+  "sources": [
+    "jaizakat-policy",
+    "sunnah-com-5e6447b7",
+    "jaizakat-review",
+    "jaizakat-privacy"
+  ],
+  "th": {
+    "title": "แอปประมาณการซะกาตอย่างไร และทำไมจึงอาจขึ้นว่า ‘ต้องตรวจสอบ’",
+    "summary": "อธิบายแนวทางประมาณการซะกาตของจ่ายซะกาต ข้อมูลที่อาจทำให้ต้องตรวจสอบ และข้อจำกัดของผลประมาณการ",
+    "sections": [
+      {
+        "heading": "การประมาณการทำงานอย่างไร",
+        "paragraphs": [
+          {
+            "text": "ค่าประมาณของจ่ายซะกาตเป็นไปตามนโยบายมัซฮับชาฟิอีของแอป โดยกำหนดนิศอบเท่ากับทองคำ 85 กรัมตามราคาทองคำในไทย เริ่มนับรอบปีจันทรคติใหม่หากเงินลดลงต่ำกว่านิศอบ ไม่หักหนี้ และใช้อัตรา 2.5% กฎเหล่านี้ยังรอการอ้างอิงทางวิชาการศาสนา ดังนั้นจำนวนเงินจึงเป็นเพียงค่าประมาณเบื้องต้น",
+            "cites": [
+              "jaizakat-policy"
+            ]
+          },
+          {
+            "text": "หะดีษในสุนัน อิบนุ มาญะฮ์ 1792 กล่าวถึงการที่ทรัพย์สินต้องผ่านระยะเวลาหนึ่งปี หรือเฮาล์",
+            "cites": [
+              "sunnah-com-5e6447b7"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "เมื่อใดจึงอาจขึ้นว่า ‘ต้องตรวจสอบ’",
+        "paragraphs": [
+          {
+            "text": "หากยอดเงิน ราคาทองคำ หรือวันที่ขาดหายไป แอปจะแสดงว่าค่าประมาณต้องตรวจสอบแทนการแสดงจำนวนเงินสุดท้าย มูลค่าการลงทุนที่คุณกรอกเองไม่ได้รับการตรวจสอบโดยแอป",
+            "cites": [
+              "jaizakat-review"
+            ]
+          },
+          {
+            "text": "จ่ายซะกาตแสดงค่าประมาณ ไม่ใช่คำวินิจฉัยทางศาสนา หากสถานการณ์ของคุณมีความพิเศษ ควรสอบถามผู้รู้ศาสนาที่มีคุณสมบัติเหมาะสม",
+            "cites": [
+              "jaizakat-review"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "ข้อมูลของคุณ",
+        "paragraphs": [
+          {
+            "text": "ไม่จำเป็นต้องมีบัญชี สมุดบันทึกรายการของคุณจัดเก็บอยู่บนอุปกรณ์ โดยไม่มีระบบวิเคราะห์หรือตัวติดตาม",
+            "cites": [
+              "jaizakat-privacy"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "title": "How the app estimates Zakat and why it can say ‘needs review’",
+    "summary": "An explanation of JaiZakat’s estimation approach, information that may trigger review, and the limits of an estimate.",
+    "sections": [
+      {
+        "heading": "How estimation works",
+        "paragraphs": [
+          {
+            "text": "JaiZakat estimates follow the app’s Shafi’i policy. Nisab is 85 grams of gold at a Thai gold price, the lunar hawl restarts if money falls below nisab, debts are not deducted, and the rate is 2.5%. These rules await scholarly citation, so amounts are provisional estimates.",
+            "cites": [
+              "jaizakat-policy"
+            ]
+          },
+          {
+            "text": "Sunan Ibn Majah 1792 refers to wealth passing a period of one year, or hawl.",
+            "cites": [
+              "sunnah-com-5e6447b7"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "When an estimate may need review",
+        "paragraphs": [
+          {
+            "text": "When a balance, gold price or date is missing, the app says the estimate needs review instead of showing a final amount. The app does not check investment values you enter yourself.",
+            "cites": [
+              "jaizakat-review"
+            ]
+          },
+          {
+            "text": "JaiZakat shows estimates, not religious rulings. If your situation is unusual, ask a qualified scholar.",
+            "cites": [
+              "jaizakat-review"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Your information",
+        "paragraphs": [
+          {
+            "text": "No account is required. Your ledger is stored on your device, with no analytics or trackers.",
+            "cites": [
+              "jaizakat-privacy"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

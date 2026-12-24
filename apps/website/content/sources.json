@@ -28,5 +28,105 @@
     "url": "https://jaizakat.com/en/privacy/",
     "title": "Privacy",
     "excerpt": "No account is required. Your ledger is stored on your device, with no analytics or trackers."
+  },
+  {
+    "id": "quran-com-868eb1e2",
+    "url": "https://quran.com/en/at-tawbah/103",
+    "publisher": "Quran.com",
+    "title": "Surah At-Tawbah, Ayah 103",
+    "language": "en",
+    "excerpt": "Take from their wealth ˹O Prophet˺ charity to purify and bless them",
+    "fetched_at": "2026-12-24T01:11:10Z",
+    "verified": true
+  },
+  {
+    "id": "sunnah-com-5e6447b7",
+    "url": "https://sunnah.com/ibnmajah/8/10",
+    "publisher": "Sunnah.com",
+    "title": "Sunan Ibn Majah 1792",
+    "language": "en",
+    "excerpt": "There is not Zakat on wealth until Hawl (one year) has passed.",
+    "fetched_at": "2026-12-24T01:11:10Z",
+    "verified": true
+  },
+  {
+    "id": "aliftaa-jo-43d0f3ce",
+    "url": "https://aliftaa.jo/QuestionPrintEn.aspx?QuestionId=3092",
+    "publisher": "Jordan Iftaa’ Department",
+    "title": "Zakah on salaries and savings",
+    "language": "en",
+    "excerpt": "From an Islamic viewpoint, Zakah becomes due on money that has reached the minimum Zakatable amount (Nisaab) after the elapse of one lunar year.",
+    "fetched_at": "2026-12-24T01:11:10Z",
+    "verified": true
+  },
+  {
+    "id": "aliftaa-jo-0e3ff06b",
+    "url": "https://aliftaa.jo/en-fatwas/4327/Article.aspx?ArticleId=6047",
+    "publisher": "Iftaa’ Department of Jordan",
+    "title": "Is the niṣāb calculated based on the price of 21-karat gold, or 24-karat gold?",
+    "language": "en",
+    "excerpt": "The niṣāb is (85) grams of 24-karat gold; for 21-karat gold, the niṣāb equals (97) grams; and for 18-karat gold, it equals (113) grams.",
+    "fetched_at": "2026-12-24T01:12:14Z",
+    "verified": true
+  },
+  {
+    "id": "aliftaa-jo-e19aa912",
+    "url": "https://www.aliftaa.jo/en-fatwas/854/Sharia-Basis-for-Nissab-of-Gold-and-its-Assessment-in-Modern",
+    "publisher": "Iftaa’ Department of Jordan",
+    "title": "Sharia Basis for Nissab of Gold and its Assessment in Modern",
+    "language": "en",
+    "excerpt": "Those who estimated the weight of the old gold dinar at (4.25 grams) said: The Nisaab for gold is the product of multiplying twenty by (4.25 grams), and that is (85 grams).",
+    "fetched_at": "2026-12-24T01:12:14Z",
+    "verified": true
+  },
+  {
+    "id": "goldtraders-or-th-acf2f387",
+    "url": "https://goldtraders.or.th/dailyprices",
+    "publisher": "สมาคมค้าทองคำ",
+    "title": "ราคาทองคำวันนี้ ทองคำแท่ง ทองรูปพรรณ 96.5% ล่าสุด",
+    "language": "th",
+    "excerpt": "ตัวอย่าง ราคาทองรูปพรรณ 96.5% ขายออก แบ่งตามน้ำหนัก (ใช้สำหรับประมาณการเท่านั้น ไม่ใช่ราคาซื้อขายจริง กรุณาตรวจสอบราคาจากร้านที่ทำการซื้อขายอีกครั้ง)",
+    "fetched_at": "2026-12-24T01:12:14Z",
+    "verified": true
+  },
+  {
+    "id": "islamqa-org-49b37f97",
+    "url": "https://islamqa.org/shafii/qibla-shafii/33710/zakah-wih-debt-and-extra-earned-money/",
+    "publisher": "IslamQA.org, Qibla Shafi‘i",
+    "title": "Zakah wih Debt and Extra earned money",
+    "language": "en",
+    "excerpt": "at least this amount remained in your ownership for an entire lunar year.",
+    "fetched_at": "2026-12-24T01:13:11Z",
+    "verified": true
+  },
+  {
+    "id": "islamqa-org-5161576f",
+    "url": "https://islamqa.org/shafii/seekersguidance-shafii/31522/is-advance-payment-of-zakat-permissible-in-the-shafii-school/",
+    "publisher": "IslamQA.org, SeekersGuidance",
+    "title": "Is Advance Payment of Zakat Permissible in the Shafi’i School?",
+    "language": "en",
+    "excerpt": "The property for which one is paying Zakat has not been destroyed nor has decreased under the Zakat-payable amount (nisab) for the duration of that year.",
+    "fetched_at": "2026-12-24T01:13:11Z",
+    "verified": true
+  },
+  {
+    "id": "islamqa-org-10809f4a",
+    "url": "https://islamqa.org/shafii/darul-iftaa-jordan/227971/",
+    "publisher": "IslamQA.org, Darul Iftaa Jordan",
+    "title": "Ruling on Money Earned during Hawl",
+    "language": "en",
+    "excerpt": "The Hawl of the new money starts from the date of its earning",
+    "fetched_at": "2026-12-24T01:13:11Z",
+    "verified": true
+  },
+  {
+    "id": "quran-com-30e01e47",
+    "url": "https://quran.com/at-tawbah/103",
+    "publisher": "Quran.com",
+    "title": "Surah At-Tawbah Ayah 103",
+    "language": "en",
+    "excerpt": "Take from their wealth ˹O Prophet˺ charity to purify and bless them",
+    "fetched_at": "2026-12-24T01:18:00Z",
+    "verified": true
   }
 ]
